@@ -1,0 +1,363 @@
+{
+ "id": "006-alaska",
+ "title": "Alaska neden ABD'nin",
+ "start_cam": [
+  35,
+  45,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Alaska neden *Rusya*'nın değil de ABD'nin?",
+   "cam": [
+    -150,
+    60,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Alaska, bir zamanlar *Rus İmparatorluğu*'nun toprağıydı.",
+   "cam": [
+    -160,
+    63,
+    1300
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     172,
+     66,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "red",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      170,
+      50,
+      180,
+      56
+     ],
+     "from": "red",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Ama 1867'de Rusya, Alaska'yı ABD'ye sattı.",
+   "say": "Ama bin sekiz yüz altmış yedide Rusya, Alaska'yı ABD'ye sattı.",
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     172,
+     66,
+     "red"
+    ],
+    [
+     "ALASKA",
+     -152,
+     64.5,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1867"
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "red",
+     "to": "blue",
+     "t0": 0.3,
+     "t1": 0.7
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      170,
+      50,
+      180,
+      56
+     ],
+     "from": "red",
+     "to": "blue",
+     "t0": 0.3,
+     "t1": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Fiyatı: *7,2 milyon dolar*.",
+   "say": "Fiyatı: yedi virgül iki milyon dolar.",
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "ALASKA",
+     -152,
+     64.5,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "from": 0,
+     "to": 7200000,
+     "prefix": "$",
+     "size": 84,
+     "t0": 0.05,
+     "t1": 0.7
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      170,
+      50,
+      180,
+      56
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Kilometrekaresine *5 dolardan* az düştü.",
+   "say": "Kilometrekaresine beş dolardan az düştü.",
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "ALASKA",
+     -152,
+     64.5,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "< $5 / km²"
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      170,
+      50,
+      180,
+      56
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Sonra altın bulundu, 1968'de de dev *petrol* yatakları.",
+   "say": "Sonra altın bulundu, bin dokuz yüz altmış sekizde de dev petrol yatakları.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      170,
+      50,
+      180,
+      56
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "point",
+     "at": [
+      -165.4,
+      64.5
+     ],
+     "label": "ALTIN",
+     "color": "yellow",
+     "offset": [
+      0,
+      -50
+     ]
+    },
+    {
+     "type": "point",
+     "at": [
+      -148.4,
+      70.25
+     ],
+     "label": "PETROL",
+     "color": "orange",
+     "offset": [
+      0,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bugün iki ülkeyi ayıran *Bering Boğazı*, yaklaşık 82 kilometre.",
+   "say": "Bugün iki ülkeyi ayıran Bering Boğazı, yaklaşık seksen iki kilometre.",
+   "cam": [
+    -169,
+    65.9,
+    4200
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     -173.5,
+     66.6,
+     "red"
+    ],
+    [
+     "ALASKA",
+     -163.5,
+     65.4,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "USA",
+     "bbox": [
+      -180,
+      51,
+      -129,
+      72
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "bracket",
+     "from": [
+      -169.65,
+      66.08
+     ],
+     "to": [
+      -168.08,
+      65.6
+     ],
+     "label": "~82 km"
+    }
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    -165,
+    55,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Alaska neden Rusya'nın değil de ABD'nin? 💰 #shorts",
+  "description": "1867'de 7,2 milyon dolara satılan toprak.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#alaska",
+   "#rusya"
+  ]
+ }
+}

@@ -1,0 +1,308 @@
+{
+ "id": "003-rusya",
+ "title": "Rusya'da 11 saat dilimi",
+ "start_cam": [
+  30,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Rusya'da neden *11 farklı saat* var?",
+   "cam": [
+    95,
+    58,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Çünkü Rusya, dünyanın *en büyük* ülkesi.",
+   "cam": [
+    100,
+    62,
+    560
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     95,
+     62,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Batıdan doğuya yaklaşık *9.000 kilometre* uzanıyor.",
+   "say": "Batıdan doğuya yaklaşık dokuz bin kilometre uzanıyor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "measure",
+     "from": [
+      27,
+      50
+     ],
+     "to": [
+      178,
+      58
+     ],
+     "value": 9000,
+     "unit": "km",
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "text": "Yüzölçümü Türkiye'nin yaklaşık *22 katı*.",
+   "say": "Yüzölçümü Türkiye'nin yaklaşık yirmi iki katı.",
+   "hl": {
+    "RUS": "red",
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     95,
+     62,
+     "red"
+    ],
+    [
+     "TÜRKİYE",
+     35,
+     43.5,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Güneş doğuda doğarken, batıda hâlâ gece oluyor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "bands",
+     "key": "bands",
+     "country": "RUS",
+     "edges": [
+      20,
+      35.5,
+      51,
+      66.5,
+      82,
+      97.5,
+      113,
+      128.5,
+      144,
+      159.5,
+      175,
+      190
+     ],
+     "numbers": true,
+     "label_lat": 63,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden ülke *11 saat dilimine* bölünmüş.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "bands",
+     "key": "bands",
+     "full": true,
+     "country": "RUS",
+     "edges": [
+      20,
+      35.5,
+      51,
+      66.5,
+      82,
+      97.5,
+      113,
+      128.5,
+      144,
+      159.5,
+      175,
+      190
+     ],
+     "numbers": true,
+     "label_lat": 63,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    },
+    {
+     "type": "badge",
+     "from": 1,
+     "to": 11,
+     "plain": true,
+     "suffix": " SAAT DİLİMİ",
+     "size": 72,
+     "t0": 0,
+     "t1": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Batıdaki Kaliningrad'da saat sabah 8 iken...",
+   "say": "Batıdaki Kaliningrad'da saat sabah sekiz iken",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "key": "kal",
+     "at": [
+      20.5,
+      54.7
+     ],
+     "label": "KALİNİNGRAD 08:00",
+     "color": "blue",
+     "offset": [
+      60,
+      -50
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "text": "Doğudaki Kamçatka'da akşam 6 oluyor.",
+   "say": "Doğudaki Kamçatka'da akşam altı oluyor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "key": "kal",
+     "at": [
+      20.5,
+      54.7
+     ],
+     "label": "KALİNİNGRAD 08:00",
+     "color": "blue",
+     "offset": [
+      60,
+      -50
+     ],
+     "size": 36
+    },
+    {
+     "type": "point",
+     "key": "kam",
+     "at": [
+      158.6,
+      53.0
+     ],
+     "label": "KAMÇATKA 18:00",
+     "color": "orange",
+     "offset": [
+      -40,
+      -50
+     ],
+     "size": 36
+    }
+   ]
+  },
+  {
+   "text": "Yani aynı ülkenin içinde *10 saat* fark var!",
+   "say": "Yani aynı ülkenin içinde on saat fark var!",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "key": "kal",
+     "at": [
+      20.5,
+      54.7
+     ],
+     "label": "KALİNİNGRAD 08:00",
+     "color": "blue",
+     "offset": [
+      60,
+      -50
+     ],
+     "size": 36
+    },
+    {
+     "type": "point",
+     "key": "kam",
+     "at": [
+      158.6,
+      53.0
+     ],
+     "label": "KAMÇATKA 18:00",
+     "color": "orange",
+     "offset": [
+      -40,
+      -50
+     ],
+     "size": 36
+    },
+    {
+     "type": "arrow",
+     "from": [
+      24,
+      56
+     ],
+     "to": [
+      154,
+      55
+     ],
+     "color": "yellow",
+     "bend": -0.25,
+     "label": "10 SAAT",
+     "label_at": [
+      90,
+      74
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    90,
+    50,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Rusya'da neden 11 farklı saat var? 🕐 #shorts",
+  "description": "Batıdan doğuya 9.000 km. Kaliningrad'da sabah 8 iken Kamçatka'da akşam 6.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#rusya"
+  ]
+ }
+}

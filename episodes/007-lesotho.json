@@ -1,0 +1,228 @@
+{
+ "id": "007-lesotho",
+ "title": "Başka bir ülkenin içindeki ülke",
+ "start_cam": [
+  35,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Tamamen *başka bir ülkenin içinde* olan ülke",
+   "cam": [
+    26,
+    -28,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Bu, *Güney Afrika*.",
+   "cam": [
+    25,
+    -29,
+    1700
+   ],
+   "hl": {
+    "ZAF": "teal"
+   },
+   "labels": [
+    [
+     "GÜNEY AFRİKA",
+     22.5,
+     -31,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Ama haritaya dikkatli bak: tam ortasında bir *delik* var.",
+   "hl": {
+    "ZAF": "teal"
+   },
+   "labels": [
+    [
+     "GÜNEY AFRİKA",
+     22.5,
+     -31,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      28.2,
+      -29.5
+     ],
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "O delik, bağımsız bir ülke: *Lesotho*.",
+   "cam": [
+    28.2,
+    -29.6,
+    6000
+   ],
+   "hl": {
+    "ZAF": "teal",
+    "LSO": "red"
+   },
+   "labels": [
+    [
+     "LESOTHO",
+     28.2,
+     -29.4,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Dünyada etrafı tamamen tek bir ülkeyle çevrili sadece *3 ülke* var.",
+   "say": "Dünyada etrafı tamamen tek bir ülkeyle çevrili sadece üç ülke var.",
+   "hl": {
+    "ZAF": "teal",
+    "LSO": "red"
+   },
+   "labels": [
+    [
+     "LESOTHO",
+     28.2,
+     -29.4,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "3"
+    }
+   ]
+  },
+  {
+   "text": "Diğer ikisi İtalya'nın içinde: *Vatikan* ve *San Marino*.",
+   "cam": [
+    12.4,
+    42.9,
+    4200
+   ],
+   "hl": {
+    "ITA": "purple"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      12.45,
+      41.9
+     ],
+     "label": "VATİKAN",
+     "color": "yellow",
+     "offset": [
+      -40,
+      60
+     ]
+    },
+    {
+     "type": "point",
+     "at": [
+      12.46,
+      43.94
+     ],
+     "label": "SAN MARİNO",
+     "color": "yellow",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Lesotho'nun en alçak noktası bile yaklaşık *1.400 metre* yükseklikte.",
+   "say": "Lesotho'nun en alçak noktası bile yaklaşık bin dört yüz metre yükseklikte.",
+   "cam": [
+    28.2,
+    -29.6,
+    6000
+   ],
+   "hl": {
+    "ZAF": "teal",
+    "LSO": "red"
+   },
+   "labels": [
+    [
+     "LESOTHO",
+     28.2,
+     -29.4,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "~1.400 m"
+    }
+   ]
+  },
+  {
+   "text": "Bu, dünyadaki en yüksek *en alçak nokta*.",
+   "hl": {
+    "ZAF": "teal",
+    "LSO": "red"
+   },
+   "labels": [
+    [
+     "LESOTHO",
+     28.2,
+     -29.4,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Bu yüzden ona *Gökyüzündeki Krallık* deniyor.",
+   "hl": {
+    "ZAF": "teal",
+    "LSO": "red"
+   },
+   "labels": [
+    [
+     "LESOTHO",
+     28.2,
+     -29.4,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    25,
+    -20,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "LSO": "red"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Tamamen başka bir ülkenin içinde olan ülke 🏔️ #shorts",
+  "description": "Lesotho: etrafı tamamen Güney Afrika ile çevrili 'Gökyüzündeki Krallık'.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#lesotho"
+  ]
+ }
+}

@@ -1,0 +1,300 @@
+{
+ "id": "002-bolivya",
+ "title": "Denizi olmayan ülkenin donanması",
+ "start_cam": [
+  -71,
+  -30,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Denizi olmayan bir ülkenin neden *donanması* var?",
+   "cam": [
+    -65,
+    -17,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Bu ülke *Bolivya*. Dört bir yanı karayla çevrili.",
+   "cam": [
+    -64.5,
+    -17,
+    1900
+   ],
+   "hl": {
+    "BOL": "yellow"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -64.5,
+     -16.5,
+     "yellow"
+    ]
+   ]
+  },
+  {
+   "text": "Ama hep böyle değildi. 1879'a kadar Pasifik'e kıyısı vardı.",
+   "say": "Ama hep böyle değildi. Bin sekiz yüz yetmiş dokuza kadar Pasifik'e kıyısı vardı.",
+   "cam": [
+    -67.5,
+    -21,
+    2500
+   ],
+   "hl": {
+    "BOL": "yellow",
+    "CHL": "red"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -64.5,
+     -16.5,
+     "yellow"
+    ],
+    [
+     "ŞİLİ",
+     -71.5,
+     -27.5,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1879"
+    },
+    {
+     "type": "region",
+     "country": "CHL",
+     "bbox": [
+      -80,
+      -25.4,
+      -60,
+      -21.5
+     ],
+     "from": "yellow",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "*Pasifik Savaşı*'nı kaybedince bu kıyı Şili'ye geçti.",
+   "hl": {
+    "BOL": "yellow",
+    "CHL": "red"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -64.5,
+     -16.5,
+     "yellow"
+    ],
+    [
+     "ŞİLİ",
+     -71.5,
+     -27.5,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "from": 1879,
+     "to": 1884,
+     "plain": true,
+     "t0": 0.15,
+     "t1": 0.6
+    },
+    {
+     "type": "region",
+     "country": "CHL",
+     "bbox": [
+      -80,
+      -25.4,
+      -60,
+      -21.5
+     ],
+     "from": "yellow",
+     "t0": 0.2,
+     "t1": 0.65
+    }
+   ]
+  },
+  {
+   "text": "Ama Bolivya donanmasını hiç dağıtmadı.",
+   "cam": [
+    -69.3,
+    -15.9,
+    7500
+   ],
+   "hl": {
+    "BOL": "yellow",
+    "PER": "purple"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -68.3,
+     -16.9,
+     "yellow"
+    ],
+    [
+     "PERU",
+     -70.3,
+     -15.0,
+     "purple"
+    ]
+   ]
+  },
+  {
+   "text": "Gemileri *Titikaka Gölü*'nde ve nehirlerde devriye geziyor.",
+   "hl": {
+    "BOL": "yellow",
+    "PER": "purple"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -68.3,
+     -16.9,
+     "yellow"
+    ],
+    [
+     "PERU",
+     -70.3,
+     -15.0,
+     "purple"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "name": "Lago Titicaca",
+     "color": "blue",
+     "key": "titicaca"
+    }
+   ]
+  },
+  {
+   "text": "Bu göl, deniz seviyesinden yaklaşık *3.800 metre* yüksekte.",
+   "say": "Bu göl, deniz seviyesinden yaklaşık üç bin sekiz yüz metre yüksekte.",
+   "hl": {
+    "BOL": "yellow",
+    "PER": "purple"
+   },
+   "fx": [
+    {
+     "type": "lake",
+     "name": "Lago Titicaca",
+     "color": "blue",
+     "key": "titicaca"
+    },
+    {
+     "type": "badge",
+     "text": "~3.800 m"
+    }
+   ]
+  },
+  {
+   "text": "Her yıl *23 Mart*'ta Bolivya, Deniz Günü'nü anıyor.",
+   "say": "Her yıl yirmi üç Mart'ta Bolivya, Deniz Günü'nü anıyor.",
+   "cam": [
+    -66.5,
+    -20,
+    1900
+   ],
+   "hl": {
+    "BOL": "yellow",
+    "CHL": "red"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -64.5,
+     -16.5,
+     "yellow"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "23 MART"
+    }
+   ]
+  },
+  {
+   "text": "Kaybettiği denize bir gün dönmeyi hâlâ umuyor.",
+   "hl": {
+    "BOL": "yellow",
+    "CHL": "red"
+   },
+   "labels": [
+    [
+     "BOLİVYA",
+     -64.5,
+     -16.5,
+     "yellow"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      -66,
+      -19
+     ],
+     "to": [
+      -71.5,
+      -23
+     ],
+     "color": "yellow",
+     "label": "DENİZ?",
+     "label_at": [
+      -74.5,
+      -21.2
+     ]
+    },
+    {
+     "type": "waves",
+     "at": [
+      -78,
+      -24
+     ],
+     "label": ""
+    }
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    -60,
+    -18,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "BOL": "yellow"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Denizi olmayan Bolivya'nın neden donanması var? ⚓ #shorts",
+  "description": "Pasifik Savaşı'nda denizini kaybeden Bolivya, donanmasını hiç dağıtmadı. Gemileri bugün Titikaka Gölü'nde.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#bolivya"
+  ]
+ }
+}

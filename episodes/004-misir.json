@@ -1,0 +1,263 @@
+{
+ "id": "004-misir",
+ "title": "Mısırlılar neden aynı yerde yaşıyor",
+ "start_cam": [
+  35,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Mısırlıların neredeyse hepsi neden *aynı yerde* yaşıyor?",
+   "cam": [
+    31,
+    27,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Mısır topraklarının çok büyük kısmı *çöl*.",
+   "cam": [
+    30.5,
+    26.5,
+    2600
+   ],
+   "hl": {
+    "EGY": "sand"
+   },
+   "labels": [
+    [
+     "MISIR",
+     28,
+     25,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "text": "Ülkede yağmur neredeyse hiç yağmıyor.",
+   "hl": {
+    "EGY": "sand"
+   },
+   "labels": [
+    [
+     "MISIR",
+     28,
+     25,
+     "sand"
+    ]
+   ]
+  },
+  {
+   "text": "Ama içinden dünyanın en uzun nehirlerinden biri geçiyor: *Nil*.",
+   "hl": {
+    "EGY": "sand"
+   },
+   "labels": [
+    [
+     "NİL",
+     33.6,
+     26.5,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "text": "Nüfusun yaklaşık *yüzde 95*'i, Nil boyunca ince bir şeritte yaşıyor.",
+   "say": "Nüfusun yaklaşık yüzde doksan beşi, Nil boyunca ince bir şeritte yaşıyor.",
+   "hl": {
+    "EGY": "sand"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "green",
+     "width": 22
+    },
+    {
+     "type": "badge",
+     "text": "%95"
+    },
+    {
+     "type": "point",
+     "at": [
+      31.24,
+      30.04
+     ],
+     "label": "KAHİRE",
+     "color": "red",
+     "offset": [
+      -120,
+      -10
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Nehir, denize ulaşmadan önce yelpaze gibi açılıp *Nil Deltası*'nı oluşturuyor.",
+   "cam": [
+    31,
+    30.6,
+    7000
+   ],
+   "hl": {
+    "EGY": "sand"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "green",
+     "width": 22
+    },
+    {
+     "type": "point",
+     "at": [
+      31.1,
+      30.9
+     ],
+     "label": "NİL DELTASI",
+     "color": "green",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Güneyde ise 1970'te tamamlanan *Asvan Barajı* var.",
+   "say": "Güneyde ise bin dokuz yüz yetmişte tamamlanan Asvan Barajı var.",
+   "cam": [
+    32.6,
+    23.4,
+    5000
+   ],
+   "hl": {
+    "EGY": "sand"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    },
+    {
+     "type": "badge",
+     "text": "1970"
+    },
+    {
+     "type": "point",
+     "key": "aswan",
+     "at": [
+      32.88,
+      23.97
+     ],
+     "label": "ASVAN",
+     "color": "red",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Barajın arkasında devasa bir göl oluştu: *Nasır Gölü*.",
+   "hl": {
+    "EGY": "sand"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    },
+    {
+     "type": "lake",
+     "name": "Lake Nasser",
+     "color": "blue"
+    },
+    {
+     "type": "point",
+     "key": "aswan",
+     "at": [
+      32.88,
+      23.97
+     ],
+     "label": "ASVAN",
+     "color": "red",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yani Mısır, aslında çölün ortasında *yeşil bir şerit*.",
+   "cam": [
+    30.5,
+    26.5,
+    2600
+   ],
+   "hl": {
+    "EGY": "sand"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "green",
+     "width": 22
+    }
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    25,
+    25,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "EGY": "sand"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Mısırlıların neredeyse hepsi neden aynı yerde yaşıyor? 🏜️ #shorts",
+  "description": "Çölün ortasında yeşil bir şerit: Nil.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#mısır",
+   "#nil"
+  ]
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "id": "005-kazakistan",
+ "title": "Denize kıyısı olmayan en büyük ülke",
+ "start_cam": [
+  35,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Denize kıyısı olmayan *en büyük ülke* hangisi?",
+   "cam": [
+    67,
+    46,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Cevap: *Kazakistan*.",
+   "cam": [
+    67,
+    48,
+    1500
+   ],
+   "hl": {
+    "KAZ": "blue"
+   },
+   "labels": [
+    [
+     "KAZAKİSTAN",
+     67,
+     48,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "Yüzölçümü yaklaşık *2,7 milyon* kilometrekare.",
+   "say": "Yüzölçümü yaklaşık iki virgül yedi milyon kilometrekare.",
+   "hl": {
+    "KAZ": "blue"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "from": 0,
+     "to": 2724900,
+     "suffix": " km²",
+     "size": 76,
+     "t0": 0.05,
+     "t1": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Dünyanın en büyük *9. ülkesi*.",
+   "say": "Dünyanın en büyük dokuzuncu ülkesi.",
+   "hl": {
+    "KAZ": "blue"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "#9"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi içine koysak, yaklaşık *3,5 tane* sığar.",
+   "say": "Türkiye'yi içine koysak, yaklaşık üç buçuk tane sığar.",
+   "hl": {
+    "KAZ": "blue"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      67,
+      48.5
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Batısında *Hazar Denizi* var. Peki bu bir kıyı sayılmaz mı?",
+   "cam": [
+    52,
+    42,
+    1800
+   ],
+   "hl": {
+    "KAZ": "blue"
+   },
+   "labels": [
+    [
+     "HAZAR",
+     50.6,
+     41.5,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Hazar, adı deniz olsa da okyanusa açılmıyor. Dünyanın en büyük *gölü* sayılıyor.",
+   "hl": {
+    "KAZ": "blue"
+   },
+   "labels": [
+    [
+     "HAZAR",
+     50.6,
+     41.5,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Yani bu dev ülkenin, açık denize doğrudan kıyısı yok.",
+   "cam": [
+    67,
+    48,
+    1500
+   ],
+   "hl": {
+    "KAZ": "blue"
+   },
+   "labels": [
+    [
+     "KAZAKİSTAN",
+     67,
+     48,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "Her gün bir harita sırrı için *takip et*!",
+   "cam": [
+    60,
+    40,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "KAZ": "blue"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Denize kıyısı olmayan en büyük ülke hangisi? 🌍 #shorts",
+  "description": "2,7 milyon km², dünyanın 9. büyük ülkesi ve açık denize kıyısı yok.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#kazakistan"
+  ]
+ }
+}
