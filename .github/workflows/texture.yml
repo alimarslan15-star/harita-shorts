@@ -1,0 +1,44 @@
+name: Uydu dokusu indir
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - name: İndir
+        run: |
+          mkdir -p tex && cd tex
+          get() { curl -sSfL --retry 2 --connect-timeout 20 --max-time 420 -o "$1" "$2" && echo "OK $2 $(stat -c%s "$1")" || { echo "FAIL $2"; rm -f "$1"; }; }
+          get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg"
+          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg"
+          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://neo.gsfc.nasa.gov/archive/bluemarble/bmng/world_500m/world.topo.bathy.200412.3x21600x10800.jpg"
+          get ne1.zip "https://naciscdn.org/naturalearth/50m/raster/NE1_50M_SR_W.zip"
+          [ -s ne1.zip ] && unzip -o -q ne1.zip || true
+          ls -la . */ 2>/dev/null | head -30
+      - name: Küçült ve kaydet
+        run: |
+          python - <<'PY'
+          import glob, os
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = None
+          os.makedirs("data/tex", exist_ok=True)
+          c = [f for f in glob.glob("tex/bm_bathy.jpg")] + glob.glob("tex/**/*.tif", recursive=True)
+          for f in c:
+              if os.path.getsize(f) < 200000: continue
+              im = Image.open(f).convert("RGB")
+              if im.size[0] > 10800: im = im.resize((10800, 5400), Image.LANCZOS)
+              name = ("bathy" if "bm_" in f else "ne1") + f"_{im.size[0]}.jpg"
+              im.save(f"data/tex/{name}", quality=88, optimize=True)
+              print("SAVED", name, im.size, os.path.getsize(f"data/tex/{name}"))
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tex && git commit -m "Uydu dokusu" && git push || echo "doku yok"
