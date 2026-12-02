@@ -1,0 +1,44 @@
+name: Araçlar (ses örnekleri + uydu dokusu)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install edge-tts pillow
+      - name: Ses örnekleri
+        run: python scripts/voice_samples.py
+      - name: NASA Blue Marble dokusu
+        run: |
+          mkdir -p tex
+          B=https://eoimages.gsfc.nasa.gov/images/imagerecords
+          for u in "$B/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg" "$B/74000/74218/world.200412.3x21600x10800.jpg" "$B/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg" "$B/74000/74218/world.200412.3x5400x2700.jpg"; do
+            f="tex/$(basename "$u")"; curl -sSfL --retry 3 -o "$f" "$u" && echo "OK $u $(stat -c%s "$f")" || echo "FAIL $u"
+          done
+          ls -la tex
+      - name: Dokuları küçült ve kaydet
+        run: |
+          python - <<'PY'
+          import glob, os
+          from PIL import Image
+          Image.MAX_IMAGE_PIXELS = None
+          os.makedirs("data/tex", exist_ok=True)
+          for f in glob.glob("tex/*21600x10800.jpg"):
+              im = Image.open(f).convert("RGB").resize((10800, 5400), Image.LANCZOS)
+              name = "bathy" if "topo.bathy" in f else "plain"
+              im.save(f"data/tex/{name}_10800.jpg", quality=88, optimize=True)
+              print(name, os.path.getsize(f"data/tex/{name}_10800.jpg"))
+          PY
+      - name: Yayınla
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete ses-ornekleri --yes --cleanup-tag 2>/dev/null || true
+          gh release create ses-ornekleri samples/*.mp3 --title "Ses örnekleri" --notes "Edge TTS ses karşılaştırması" --prerelease
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tex && git commit -m "Uydu dokuları (NASA Blue Marble)" && git push || echo "doku yok"
