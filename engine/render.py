@@ -284,6 +284,8 @@ def caption_chunks(beat):
             if len(strip_marks(test)) >= 26 and strip_marks(w)[-1:] in ".:!?;" and w is not words[-1]:
                 chunks.append(cur); cur = []
     if cur: chunks.append(cur)
+    if len(chunks) > 1 and len(chunks[-1]) == 1:   # never leave a lone word on screen
+        chunks[-2] += chunks.pop()
     # keep *highlight* markers balanced inside each chunk
     open_ = False
     for c in chunks:
