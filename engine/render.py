@@ -100,6 +100,61 @@ def world():
         WORLD["grat"] = Geo(grat, closed=False)
     return WORLD
 
+# ---------------------------------------------------------------- satellite texture
+TEX = None
+def texture():
+    global TEX
+    if TEX is None:
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        for name in ("bathy_10800.jpg", "plain_10800.jpg", "earth_day_4096.jpg"):
+            p = os.path.join(ROOT, "data", "tex", name)
+            if os.path.exists(p):
+                im = np.asarray(Image.open(p).convert("RGB"))
+                # slightly cooler, darker grade so highlights and captions pop
+                im = (im.astype(np.float32) * np.array([0.82, 0.88, 0.98], np.float32)).clip(0, 255).astype(np.uint8)
+                TEX = im; break
+        else:
+            TEX = False
+    return TEX
+
+def globe_image(cam):
+    """Orthographic render of the satellite texture, RGBA uint8 W x H (transparent outside the disk)."""
+    tex = texture()
+    out = np.zeros((H, W, 4), np.uint8)
+    R = cam.R
+    x0, x1 = max(0, int(CX - R) - 1), min(W, int(CX + R) + 2)
+    y0, y1 = max(0, int(CY - R) - 1), min(H, int(CY + R) + 2)
+    if x1 <= x0 or y1 <= y0: return out
+    ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
+    X = (xs + 0.5 - CX) / R; Y = (CY - ys - 0.5) / R
+    rho2 = X * X + Y * Y
+    inside = rho2 < 1.0
+    Z = np.sqrt(np.clip(1 - rho2, 0, 1))
+    sp, cp = math.sin(cam.p0), math.cos(cam.p0)
+    lat = np.arcsin(np.clip(Z * sp + Y * cp, -1, 1))
+    lon = cam.l0 + np.arctan2(X, Z * cp - Y * sp)
+    th, tw = tex.shape[:2]
+    u = ((lon / (2 * math.pi) + 0.5) % 1.0) * tw - 0.5
+    v = (0.5 - lat / math.pi) * th - 0.5
+    u0 = np.floor(u).astype(np.int32); v0 = np.floor(v).astype(np.int32)
+    fu = (u - u0)[..., None]; fv = (v - v0)[..., None]
+    u0 %= tw; u1 = (u0 + 1) % tw
+    v0 = np.clip(v0, 0, th - 1); v1 = np.clip(v0 + 1, 0, th - 1)
+    c = (tex[v0, u0] * (1 - fu) * (1 - fv) + tex[v0, u1] * fu * (1 - fv) +
+         tex[v1, u0] * (1 - fu) * fv + tex[v1, u1] * fu * fv)
+    # soft lighting: limb darkening + light from upper-left
+    light = 0.62 + 0.38 * Z + 0.10 * (-X * 0.5 + Y * 0.6)
+    c = c * np.clip(light, 0.35, 1.15)[..., None]
+    # antialiased disk edge
+    edge = np.clip((1 - np.sqrt(rho2)) * R, 0, 1)
+    a = np.where(inside, edge, 0)
+    out[y0:y1, x0:x1, :3] = np.clip(c, 0, 255).astype(np.uint8)
+    out[y0:y1, x0:x1, 3] = (a * 255).astype(np.uint8)
+    # premultiply for skia
+    out[..., :3] = (out[..., :3].astype(np.uint16) * out[..., 3:4] // 255).astype(np.uint8)
+    return out
+
 # ---------------------------------------------------------------- camera
 class Cam:
     def __init__(self, lon, lat, R):
@@ -296,6 +351,32 @@ def fill_geo(cv, cam, geo, color, alpha, glow=0, border=None):
     if glow: cv.drawPath(path, P(hexc(color, 200 * alpha), blur=glow))
     cv.drawPath(path, P(hexc(color, 255 * alpha)))
     if border: cv.drawPath(path, P(hexc(border, 230 * alpha), stroke=2.5))
+
+def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0):
+    """Country that lifts off the globe: shadow, translucent raised fill, glowing traced border."""
+    path = make_path(cam, geo)
+    if path is None: return
+    age = t - since
+    lift = 14 * ease(win(age, 0.15, 0.9)) * alpha
+    trace = ease(win(age, 0.0, 0.9))
+    sh = skia.Path(path); sh.offset(lift * 0.5, lift * 0.9)
+    cv.drawPath(sh, P(hexc("#000000", 140 * alpha * min(1, lift / 6 + 0.01)), blur=10))
+    up = skia.Path(path); up.offset(0, -lift)
+    cv.drawPath(up, P(hexc(color, (95 + 35 * trace) * alpha)))
+    glow = 10 + 24 * pulse
+    paint = P(hexc(color, 255 * alpha), stroke=4, blur=0)
+    if trace < 0.999:
+        meas = skia.PathMeasure(up, True)
+        total = 0.0
+        while True:
+            total += meas.getLength()
+            if not meas.nextContour(): break
+        total = max(total, 1.0)
+        paint.setPathEffect(skia.DashPathEffect.Make([total * trace, total + 1], 0))
+    gl = P(hexc(color, 220 * alpha), stroke=10, blur=glow)
+    if trace < 0.999: gl.setPathEffect(paint.getPathEffect())
+    cv.drawPath(up, gl)
+    cv.drawPath(up, P(hexc("#ffffff", 235 * alpha), stroke=2.2) if trace >= 0.999 else paint)
 
 def fmt_num(v, dec=0):
     s = f"{v:,.{dec}f}"
@@ -517,6 +598,15 @@ class Scene:
         self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()})
         self.lbl_keys = sorted({tuple(l[:4]) for b in beats for l in b.get("labels", [])}, key=str)
 
+    def first_seen(self, a3, col):
+        prev = False; st = 0.0
+        for b in self.beats:
+            has = b.get("hl", {}).get(a3) == col
+            if has and not prev: st = b["start"]
+            if b["start"] > getattr(self, "_t", 1e9): break
+            prev = has
+        return st
+
     @staticmethod
     def fx_key(fx):
         if fx["type"] == "region": return ("region", fx["country"], tuple(fx["bbox"]))
@@ -542,20 +632,29 @@ class Scene:
         surf = skia.Surface(W, H); cv = surf.getCanvas()
         sh = skia.GradientShader.MakeRadial(skia.Point(CX, 820), 1300, [hexc(BG1), hexc(BG2)])
         cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
+        self._t = t
         cam = cam_at(self.beats, t, self.ep)
         wd = world()
-        cv.drawCircle(CX, CY, cam.R + 12, P(hexc("#3b82f6", 120), blur=40))
-        cv.drawCircle(CX, CY, cam.R, P(hexc(OCEAN)))
+        cv.drawCircle(CX, CY, cam.R + 14, P(hexc("#4a90ff", 150), blur=46))
+        sat = texture() is not False and self.ep.get("style", "satellite") == "satellite"
+        if sat:
+            img = skia.Image.fromarray(globe_image(cam), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+            cv.drawImage(img, 0, 0)
+        else:
+            cv.drawCircle(CX, CY, cam.R, P(hexc(OCEAN)))
         cv.save()
         clip = skia.Path(); clip.addCircle(CX, CY, cam.R); cv.clipPath(clip, doAntiAlias=True)
         gp = make_path(cam, wd["grat"])
-        if gp: cv.drawPath(gp, P(hexc("#5b7bb0", 45), stroke=1.5))
+        if gp: cv.drawPath(gp, P(hexc("#9fc0ff", 28 if sat else 45), stroke=1.2))
         land = skia.Path()
         for geo in wd["countries"].values():
             p = make_path(cam, geo)
             if p is not None: land.addPath(p)
-        cv.drawPath(land, P(hexc(LAND)))
-        cv.drawPath(land, P(hexc(BORDER), stroke=1.6))
+        if sat:
+            cv.drawPath(land, P(hexc("#ffffff", 70), stroke=1.3))
+        else:
+            cv.drawPath(land, P(hexc(LAND)))
+            cv.drawPath(land, P(hexc(BORDER), stroke=1.6))
         # highlights
         bt = self.beats
         for a3, col in self.hl_keys:
@@ -564,7 +663,7 @@ class Scene:
                 pulse = 0
                 if any(f.get("type") == "pulse" and f.get("country") == a3 for b in bt if b["start"] <= t < b["end"] for f in b.get("fx", [])):
                     pulse = 0.5 + 0.5 * math.sin(t * 6)
-                fill_geo(cv, cam, wd["countries"][a3], col, al, glow=12 + 26 * pulse, border="#ffffff")
+                raised(cv, cam, wd["countries"][a3], col, al, t, self.first_seen(a3, col), pulse)
         # region floods (inside globe clip)
         for key, al, b, fx in self.active_fx(t, only=("region",)):
             u = (t - b["start"]) / (b["end"] - b["start"])
@@ -582,6 +681,8 @@ class Scene:
             if al > 0:
                 txt, lon, lat, col = key
                 q = cam.pt(lon, lat); pill(cv, txt, q[0], q[1], col, al, 42)
+        vg = skia.GradientShader.MakeRadial(skia.Point(CX, CY), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#000000", 150)], [0, 0.6, 1.0])
+        cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vg))
         # captions
         for (a, e, s, top) in self.caps:
             if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top)
