@@ -14,31 +14,39 @@ jobs:
       - run: pip install edge-tts pillow
       - name: Ses örnekleri
         run: python scripts/voice_samples.py
+      - name: Ses örneklerini yayınla
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release delete ses-ornekleri --yes --cleanup-tag 2>/dev/null || true
+          gh release create ses-ornekleri samples/*.mp3 --title "Ses örnekleri" --notes "Edge TTS ses karşılaştırması" --prerelease
       - name: NASA Blue Marble dokusu
+        continue-on-error: true
+        timeout-minutes: 12
         run: |
           mkdir -p tex
           B=https://eoimages.gsfc.nasa.gov/images/imagerecords
-          for u in "$B/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg" "$B/74000/74218/world.200412.3x21600x10800.jpg" "$B/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg" "$B/74000/74218/world.200412.3x5400x2700.jpg"; do
-            f="tex/$(basename "$u")"; curl -sSfL --retry 3 -o "$f" "$u" && echo "OK $u $(stat -c%s "$f")" || echo "FAIL $u"
+          for u in "$B/73000/73909/world.topo.bathy.200412.3x5400x2700.jpg" "$B/73000/73909/world.topo.bathy.200412.3x21600x10800.jpg"; do
+            f="tex/$(basename "$u")"; curl -sSfL --retry 2 --connect-timeout 20 --max-time 240 -o "$f" "$u" && echo "OK $u $(stat -c%s "$f")" || echo "FAIL $u"
           done
           ls -la tex
       - name: Dokuları küçült ve kaydet
+        continue-on-error: true
         run: |
           python - <<'PY'
           import glob, os
           from PIL import Image
           Image.MAX_IMAGE_PIXELS = None
           os.makedirs("data/tex", exist_ok=True)
-          for f in glob.glob("tex/*21600x10800.jpg"):
-              im = Image.open(f).convert("RGB").resize((10800, 5400), Image.LANCZOS)
-              name = "bathy" if "topo.bathy" in f else "plain"
-              im.save(f"data/tex/{name}_10800.jpg", quality=88, optimize=True)
-              print(name, os.path.getsize(f"data/tex/{name}_10800.jpg"))
+          for f in sorted(glob.glob("tex/*.jpg")):
+              if os.path.getsize(f) < 100000: continue
+              im = Image.open(f).convert("RGB")
+              if im.size[0] > 10800: im = im.resize((10800, 5400), Image.LANCZOS)
+              name = f"bathy_{im.size[0]}.jpg"
+              im.save(f"data/tex/{name}", quality=88, optimize=True)
+              print(name, os.path.getsize(f"data/tex/{name}"))
           PY
       - name: Yayınla
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release delete ses-ornekleri --yes --cleanup-tag 2>/dev/null || true
-          gh release create ses-ornekleri samples/*.mp3 --title "Ses örnekleri" --notes "Edge TTS ses karşılaştırması" --prerelease
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/tex && git commit -m "Uydu dokuları (NASA Blue Marble)" && git push || echo "doku yok"
