@@ -15,7 +15,7 @@
     58,
     470
    ],
-   "hold": 0.3
+   "say": "Rusya'da aynı anda on bir farklı saat yaşanıyor. Peki neden?"
   },
   {
    "text": "Çünkü Rusya, dünyanın *en büyük* ülkesi.",
@@ -37,8 +37,7 @@
    ]
   },
   {
-   "text": "Batıdan doğuya yaklaşık *9.000 kilometre* uzanıyor.",
-   "say": "Batıdan doğuya yaklaşık dokuz bin kilometre uzanıyor.",
+   "text": "Ülke, batıdan doğuya yaklaşık *9.000 kilometre* boyunca uzanıyor.",
    "hl": {
     "RUS": "red"
    },
@@ -57,11 +56,11 @@
      "unit": "km",
      "side": "left"
     }
-   ]
+   ],
+   "say": "Ülke, batıdan doğuya yaklaşık dokuz bin kilometre boyunca uzanıyor."
   },
   {
-   "text": "Yüzölçümü Türkiye'nin yaklaşık *22 katı*.",
-   "say": "Yüzölçümü Türkiye'nin yaklaşık yirmi iki katı.",
+   "text": "Yüzölçümü ise Türkiye'nin yaklaşık *22 katı*.",
    "hl": {
     "RUS": "red",
     "TUR": "teal"
@@ -79,10 +78,11 @@
      43.5,
      "teal"
     ]
-   ]
+   ],
+   "say": "Yüzölçümü ise Türkiye'nin yaklaşık yirmi iki katı."
   },
   {
-   "text": "Güneş doğuda doğarken, batıda hâlâ gece oluyor.",
+   "text": "Bu kadar geniş bir ülkede, doğuda güneş doğarken batıda insanlar hâlâ uyuyor.",
    "hl": {
     "RUS": "red"
    },
@@ -115,7 +115,7 @@
    ]
   },
   {
-   "text": "Bu yüzden ülke *11 saat dilimine* bölünmüş.",
+   "text": "Bu yüzden Rusya *11 saat dilimine* bölünmüş.",
    "hl": {
     "RUS": "red"
    },
@@ -156,11 +156,11 @@
      "t0": 0,
      "t1": 0.6
     }
-   ]
+   ],
+   "say": "Bu yüzden Rusya on bir saat dilimine bölünmüş."
   },
   {
-   "text": "Batıdaki Kaliningrad'da saat sabah 8 iken...",
-   "say": "Batıdaki Kaliningrad'da saat sabah sekiz iken",
+   "text": "Örneğin batıdaki Kaliningrad'da saat sabahın 8'i olsun.",
    "hl": {
     "RUS": "red"
    },
@@ -180,11 +180,11 @@
      ],
      "size": 36
     }
-   ]
+   ],
+   "say": "Örneğin batıdaki Kaliningrad'da saat sabahın sekizi olsun."
   },
   {
-   "text": "Doğudaki Kamçatka'da akşam 6 oluyor.",
-   "say": "Doğudaki Kamçatka'da akşam altı oluyor.",
+   "text": "Aynı anda doğudaki Kamçatka'da saat akşamın 6'sı oluyor.",
    "hl": {
     "RUS": "red"
    },
@@ -219,11 +219,11 @@
      ],
      "size": 36
     }
-   ]
+   ],
+   "say": "Aynı anda doğudaki Kamçatka'da saat akşamın altısı oluyor."
   },
   {
-   "text": "Yani aynı ülkenin içinde *10 saat* fark var!",
-   "say": "Yani aynı ülkenin içinde on saat fark var!",
+   "text": "Yani aynı ülkenin iki ucu arasında tam *10 saat* fark var!",
    "hl": {
     "RUS": "red"
    },
@@ -276,10 +276,11 @@
       74
      ]
     }
-   ]
+   ],
+   "say": "Yani aynı ülkenin iki ucu arasında tam on saat fark var!"
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     90,
     50,
@@ -304,5 +305,6 @@
    "#shorts",
    "#rusya"
   ]
- }
+ },
+ "rate": "+3%"
 }

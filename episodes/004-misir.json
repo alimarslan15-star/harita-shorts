@@ -9,16 +9,16 @@
  "beats": [
   {
    "title": true,
-   "text": "Mısırlıların neredeyse hepsi neden *aynı yerde* yaşıyor?",
+   "text": "Mısırlıların neredeyse tamamı neden *aynı yerde* yaşıyor?",
    "cam": [
     31,
     27,
     470
    ],
-   "hold": 0.3
+   "say": "Mısır'da yüz milyonu aşkın insan yaşıyor ve neredeyse hepsi aynı bölgede. Peki neden?"
   },
   {
-   "text": "Mısır topraklarının çok büyük kısmı *çöl*.",
+   "text": "Çünkü Mısır topraklarının çok büyük bir kısmı *çöl*.",
    "cam": [
     30.5,
     26.5,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "text": "Ülkede yağmur neredeyse hiç yağmıyor.",
+   "text": "Ülkenin büyük bölümüne neredeyse hiç yağmur yağmıyor.",
    "hl": {
     "EGY": "sand"
    },
@@ -51,7 +51,7 @@
    ]
   },
   {
-   "text": "Ama içinden dünyanın en uzun nehirlerinden biri geçiyor: *Nil*.",
+   "text": "Ama ülkenin ortasından gerçek bir can damarı geçiyor: *Nil*.",
    "hl": {
     "EGY": "sand"
    },
@@ -74,8 +74,7 @@
    ]
   },
   {
-   "text": "Nüfusun yaklaşık *yüzde 95*'i, Nil boyunca ince bir şeritte yaşıyor.",
-   "say": "Nüfusun yaklaşık yüzde doksan beşi, Nil boyunca ince bir şeritte yaşıyor.",
+   "text": "Nüfusun yaklaşık *yüzde 95*'i, Nil boyunca uzanan bu dar şeritte yaşıyor.",
    "hl": {
     "EGY": "sand"
    },
@@ -104,10 +103,11 @@
       -10
      ]
     }
-   ]
+   ],
+   "say": "Nüfusun yaklaşık yüzde doksan beşi, Nil boyunca uzanan bu dar şeritte yaşıyor."
   },
   {
-   "text": "Nehir, denize ulaşmadan önce yelpaze gibi açılıp *Nil Deltası*'nı oluşturuyor.",
+   "text": "Nil, denize ulaşmadan hemen önce yelpaze gibi açılarak *Nil Deltası*'nı oluşturuyor.",
    "cam": [
     31,
     30.6,
@@ -140,8 +140,7 @@
    ]
   },
   {
-   "text": "Güneyde ise 1970'te tamamlanan *Asvan Barajı* var.",
-   "say": "Güneyde ise bin dokuz yüz yetmişte tamamlanan Asvan Barajı var.",
+   "text": "Güneyde ise 1970'te tamamlanan *Asvan Barajı* bulunuyor.",
    "cam": [
     32.6,
     23.4,
@@ -176,10 +175,11 @@
       -50
      ]
     }
-   ]
+   ],
+   "say": "Güneyde ise bin dokuz yüz yetmişte tamamlanan Asvan Barajı bulunuyor."
   },
   {
-   "text": "Barajın arkasında devasa bir göl oluştu: *Nasır Gölü*.",
+   "text": "Barajın arkasında da dev bir yapay göl oluştu: *Nasır Gölü*.",
    "hl": {
     "EGY": "sand"
    },
@@ -213,7 +213,7 @@
    ]
   },
   {
-   "text": "Yani Mısır, aslında çölün ortasında *yeşil bir şerit*.",
+   "text": "Bu yüzden uzaydan bakıldığında Mısır, çölün ortasında *yeşil bir çizgi* gibi görünüyor.",
    "cam": [
     30.5,
     26.5,
@@ -233,7 +233,7 @@
    ]
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     25,
     25,
@@ -259,5 +259,6 @@
    "#mısır",
    "#nil"
   ]
- }
+ },
+ "rate": "+3%"
 }

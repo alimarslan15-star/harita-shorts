@@ -15,10 +15,10 @@
     -28,
     470
    ],
-   "hold": 0.3
+   "say": "Dört bir yanı tek bir ülkeyle çevrili bir ülke düşünebiliyor musun?"
   },
   {
-   "text": "Bu, *Güney Afrika*.",
+   "text": "Haritadaki bu ülke *Güney Afrika*.",
    "cam": [
     25,
     -29,
@@ -37,7 +37,7 @@
    ]
   },
   {
-   "text": "Ama haritaya dikkatli bak: tam ortasında bir *delik* var.",
+   "text": "Ama dikkatli bakarsan tam ortasında bir *boşluk* göreceksin.",
    "hl": {
     "ZAF": "teal"
    },
@@ -61,7 +61,7 @@
    ]
   },
   {
-   "text": "O delik, bağımsız bir ülke: *Lesotho*.",
+   "text": "O boşluk aslında bağımsız bir ülke: *Lesotho*.",
    "cam": [
     28.2,
     -29.6,
@@ -81,8 +81,7 @@
    ]
   },
   {
-   "text": "Dünyada etrafı tamamen tek bir ülkeyle çevrili sadece *3 ülke* var.",
-   "say": "Dünyada etrafı tamamen tek bir ülkeyle çevrili sadece üç ülke var.",
+   "text": "Dünyada etrafı tamamen tek bir ülkeyle çevrili yalnızca *3 ülke* var.",
    "hl": {
     "ZAF": "teal",
     "LSO": "red"
@@ -100,10 +99,11 @@
      "type": "badge",
      "text": "3"
     }
-   ]
+   ],
+   "say": "Dünyada etrafı tamamen tek bir ülkeyle çevrili yalnızca üç ülke var."
   },
   {
-   "text": "Diğer ikisi İtalya'nın içinde: *Vatikan* ve *San Marino*.",
+   "text": "Diğer ikisi, İtalya'nın içindeki *Vatikan* ve *San Marino*.",
    "cam": [
     12.4,
     42.9,
@@ -142,8 +142,7 @@
    ]
   },
   {
-   "text": "Lesotho'nun en alçak noktası bile yaklaşık *1.400 metre* yükseklikte.",
-   "say": "Lesotho'nun en alçak noktası bile yaklaşık bin dört yüz metre yükseklikte.",
+   "text": "Lesotho'yu asıl ilginç kılan ise yüksekliği. Ülkenin en alçak noktası bile yaklaşık *1.400 metre* yükseklikte.",
    "cam": [
     28.2,
     -29.6,
@@ -166,10 +165,11 @@
      "type": "badge",
      "text": "~1.400 m"
     }
-   ]
+   ],
+   "say": "Lesotho'yu asıl ilginç kılan ise yüksekliği. Ülkenin en alçak noktası bile yaklaşık bin dört yüz metre yükseklikte."
   },
   {
-   "text": "Bu, dünyadaki en yüksek *en alçak nokta*.",
+   "text": "Dünyada en alçak noktası bu kadar yüksek olan başka bir ülke yok.",
    "hl": {
     "ZAF": "teal",
     "LSO": "red"
@@ -184,7 +184,7 @@
    ]
   },
   {
-   "text": "Bu yüzden ona *Gökyüzündeki Krallık* deniyor.",
+   "text": "Bu yüzden Lesotho'ya *Gökyüzündeki Krallık* deniyor.",
    "hl": {
     "ZAF": "teal",
     "LSO": "red"
@@ -199,7 +199,7 @@
    ]
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     25,
     -20,
@@ -224,5 +224,6 @@
    "#shorts",
    "#lesotho"
   ]
- }
+ },
+ "rate": "+3%"
 }

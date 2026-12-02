@@ -216,37 +216,60 @@ def decode(path):
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
+def _say(b): return b.get("say") or strip_marks(b["text"])
+
 def make_voice(ep, work, fake):
-    voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+6%")
-    clips = []
-    for i, b in enumerate(ep["beats"]):
-        text = b.get("say") or strip_marks(b["text"])
-        if fake:
-            n = len(text.split()); dur = 0.42 * n + 0.3
-            clips.append((np.zeros(int(dur * SR), np.float32), []))
-            continue
-        mp3 = os.path.join(work, f"beat{i:02d}.mp3")
+    """Voices the whole episode in ONE take (natural flow between sentences), then finds where each beat starts."""
+    voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
+    says = [_say(b) for b in ep["beats"]]
+    counts = [len(x.split()) for x in says]
+    if fake:
+        words, t = [], 0.0
+        for x in says:
+            for w in x.split(): words.append((t, t + 0.36, w)); t += 0.40
+            t += 0.35
+        audio = np.zeros(int((t + 0.3) * SR), np.float32)
+    else:
+        mp3 = os.path.join(work, "voice.mp3")
         words = None
         for attempt in range(4):
             try:
-                words = asyncio.run(_tts(text, voice, rate, mp3)); break
+                words = asyncio.run(_tts(" ".join(says), voice, rate, mp3)); break
             except Exception as e:
-                print("tts retry", i, e, file=sys.stderr)
+                print("tts retry", attempt, e, file=sys.stderr)
         if words is None: raise RuntimeError("TTS failed")
-        clips.append((decode(mp3), words))
-    return clips
+        audio = decode(mp3)
+    total_len = len(audio) / SR
+    n_txt, n_tts = sum(counts), len(words)
+    print(f"tts words {n_tts} / text words {n_txt}", file=sys.stderr)
+    starts, acc = [], 0
+    for c in counts:
+        starts.append(acc if n_tts == n_txt else min(n_tts - 1, round(acc * n_tts / max(1, n_txt)))); acc += c
+    bounds = []
+    for i in range(len(says)):
+        st = 0.0 if i == 0 else (words[starts[i] - 1][1] + words[starts[i]][0]) / 2
+        en = total_len if i == len(says) - 1 else (words[starts[i + 1] - 1][1] + words[starts[i + 1]][0]) / 2
+        hi = starts[i + 1] if i + 1 < len(says) else n_tts
+        bounds.append((st, en, [(x0 - st, x1 - st, w) for x0, x1, w in words[starts[i]:hi]]))
+    return audio, bounds
 
 # ---------------------------------------------------------------- timeline
-LEAD, GAP, TAIL = 0.35, 0.30, 1.3
+LEAD, TAIL = 0.45, 1.4
 
-def build_timeline(ep, clips):
-    t = LEAD; beats = []
-    for i, (b, (audio, words)) in enumerate(zip(ep["beats"], clips)):
-        d = len(audio) / SR + GAP + (b.get("hold", 0))
-        if i == len(clips) - 1: d += TAIL
-        beats.append(dict(b, start=t, end=t + d, voice_start=t, voice_len=len(audio) / SR, words=words))
+def build_timeline(ep, voice):
+    """Cuts the single take at beat boundaries and inserts optional 'hold' pauses."""
+    audio, bounds = voice
+    pieces, beats, t = [np.zeros(int(LEAD * SR), np.float32)], [], LEAD
+    last = len(bounds) - 1
+    for i, (b, (st, en, w)) in enumerate(zip(ep["beats"], bounds)):
+        seg = audio[int(st * SR):int(en * SR)]
+        hold = b.get("hold", 0) + (TAIL if i == last else 0)
+        d = len(seg) / SR + hold
+        beats.append(dict(b, start=max(0.0, t - (0.12 if i else 0.0)), end=t + d - (0.12 if i < last else 0.0),
+                          voice_start=t, voice_len=len(seg) / SR, words=w))
+        pieces.append(seg); pieces.append(np.zeros(int(hold * SR), np.float32))
         t += d
-    return beats, t
+    return beats, t, np.concatenate(pieces)
 
 def caption_chunks(beat):
     """Split caption into chunks of <= ~26 chars per line / 2 lines, timed to the voice."""
@@ -725,11 +748,10 @@ def whoosh(buf, at, dur=1.1, amp=0.18, seed=0):
     y = lo * (1 - np.sin(np.pi * k)) + hi * np.sin(np.pi * k)
     buf[a:a + m] += amp * y * np.sin(np.pi * k) ** 2
 
-def mix(beats, clips, total, path):
+def mix(beats, voice_track, total, path):
     n = int(total * SR) + SR
     voice = np.zeros(n, np.float32)
-    for b, (audio, _) in zip(beats, clips):
-        a = int(b["voice_start"] * SR); voice[a:a + len(audio)] += audio[: n - a]
+    voice[:min(n, len(voice_track))] = voice_track[:n]
     mus = music(n / SR)[:n]
     env = np.convolve((np.abs(voice) > 0.01).astype(np.float32), np.ones(SR // 5) / (SR // 5), "same")
     duck = 1 - 0.55 * np.clip(env * 3, 0, 1)
@@ -770,8 +792,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     work = tempfile.mkdtemp(prefix="hs_")
     world()
-    clips = make_voice(ep, work, a.fake_tts)
-    beats, total = build_timeline(ep, clips)
+    voice = make_voice(ep, work, a.fake_tts)
+    beats, total, vtrack = build_timeline(ep, voice)
     _SCENE = Scene(ep, beats, total)
     eid = ep["id"]
     if a.preview:
@@ -783,7 +805,7 @@ def main():
         sheet.save(os.path.join(a.out, f"{eid}_preview.jpg"), quality=88)
         print("beats:", [(round(b["start"], 2), round(b["end"], 2)) for b in beats], "total", round(total, 2))
         return
-    wav = os.path.join(work, "mix.wav"); mix(beats, clips, total, wav)
+    wav = os.path.join(work, "mix.wav"); mix(beats, vtrack, total, wav)
     nfr = int(total * FPS)
     step = max(60, nfr // (a.jobs * 2) + 1)
     jobs = [(i, f0, min(nfr, f0 + step), os.path.join(work, f"c{i:03d}.mp4")) for i, f0 in enumerate(range(0, nfr, step))]

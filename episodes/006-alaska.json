@@ -15,10 +15,10 @@
     60,
     470
    ],
-   "hold": 0.3
+   "say": "Alaska, Rusya'ya bu kadar yakınken neden Amerika Birleşik Devletleri'nin toprağı?"
   },
   {
-   "text": "Alaska, bir zamanlar *Rus İmparatorluğu*'nun toprağıydı.",
+   "text": "Çünkü Alaska bir zamanlar *Rus İmparatorluğu*'na aitti.",
    "cam": [
     -160,
     63,
@@ -65,8 +65,7 @@
    ]
   },
   {
-   "text": "Ama 1867'de Rusya, Alaska'yı ABD'ye sattı.",
-   "say": "Ama bin sekiz yüz altmış yedide Rusya, Alaska'yı ABD'ye sattı.",
+   "text": "1867'de Rusya, Alaska'yı ABD'ye sattı.",
    "hl": {
     "RUS": "red"
    },
@@ -117,11 +116,11 @@
      "t0": 0.3,
      "t1": 0.7
     }
-   ]
+   ],
+   "say": "Bin sekiz yüz altmış yedide Rusya, Alaska'yı Amerika Birleşik Devletleri'ne sattı."
   },
   {
-   "text": "Fiyatı: *7,2 milyon dolar*.",
-   "say": "Fiyatı: yedi virgül iki milyon dolar.",
+   "text": "Satış bedeli yalnızca *7,2 milyon dolardı*.",
    "hl": {
     "RUS": "red"
    },
@@ -169,11 +168,11 @@
      "t0": 2,
      "t1": 3
     }
-   ]
+   ],
+   "say": "Satış bedeli yalnızca yedi virgül iki milyon dolardı."
   },
   {
-   "text": "Kilometrekaresine *5 dolardan* az düştü.",
-   "say": "Kilometrekaresine beş dolardan az düştü.",
+   "text": "Bu da kilometrekare başına *5 dolardan* az demekti.",
    "hl": {
     "RUS": "red"
    },
@@ -216,11 +215,11 @@
      "t0": 2,
      "t1": 3
     }
-   ]
+   ],
+   "say": "Bu da kilometrekare başına beş dolardan az demekti."
   },
   {
-   "text": "Sonra altın bulundu, 1968'de de dev *petrol* yatakları.",
-   "say": "Sonra altın bulundu, bin dokuz yüz altmış sekizde de dev petrol yatakları.",
+   "text": "Sonraki yıllarda bölgede altın bulundu, 1968'de ise dev *petrol* yatakları keşfedildi.",
    "hl": {
     "RUS": "red"
    },
@@ -277,11 +276,11 @@
       60
      ]
     }
-   ]
+   ],
+   "say": "Sonraki yıllarda bölgede altın bulundu, bin dokuz yüz altmış sekizde ise dev petrol yatakları keşfedildi."
   },
   {
-   "text": "Bugün iki ülkeyi ayıran *Bering Boğazı*, yaklaşık 82 kilometre.",
-   "say": "Bugün iki ülkeyi ayıran Bering Boğazı, yaklaşık seksen iki kilometre.",
+   "text": "Bugün iki ülkeyi yalnızca yaklaşık 82 kilometre genişliğindeki *Bering Boğazı* ayırıyor.",
    "cam": [
     -169,
     65.9,
@@ -330,10 +329,11 @@
      ],
      "label": "~82 km"
     }
-   ]
+   ],
+   "say": "Bugün iki ülkeyi yalnızca yaklaşık seksen iki kilometre genişliğindeki Bering Boğazı ayırıyor."
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     -165,
     55,
@@ -359,5 +359,6 @@
    "#alaska",
    "#rusya"
   ]
- }
+ },
+ "rate": "+3%"
 }

@@ -9,13 +9,13 @@
  "beats": [
   {
    "title": true,
-   "text": "Denizi olmayan bir ülkenin neden *donanması* var?",
+   "text": "Denize kıyısı olmayan bir ülkenin neden *donanması* olsun?",
    "cam": [
     -65,
     -17,
     470
    ],
-   "hold": 0.3
+   "say": "Denize kıyısı olmayan bir ülkenin neden donanması olsun? Kulağa şaka gibi geliyor ama gerçek."
   },
   {
    "text": "Bu ülke *Bolivya*. Dört bir yanı karayla çevrili.",
@@ -37,8 +37,7 @@
    ]
   },
   {
-   "text": "Ama hep böyle değildi. 1879'a kadar Pasifik'e kıyısı vardı.",
-   "say": "Ama hep böyle değildi. Bin sekiz yüz yetmiş dokuza kadar Pasifik'e kıyısı vardı.",
+   "text": "Oysa 1879'a kadar Bolivya'nın Pasifik Okyanusu'na açılan bir kıyısı vardı.",
    "cam": [
     -67.5,
     -21,
@@ -80,10 +79,11 @@
      "t0": 2,
      "t1": 3
     }
-   ]
+   ],
+   "say": "Oysa bin sekiz yüz yetmiş dokuza kadar Bolivya'nın Pasifik Okyanusu'na açılan bir kıyısı vardı."
   },
   {
-   "text": "*Pasifik Savaşı*'nı kaybedince bu kıyı Şili'ye geçti.",
+   "text": "*Pasifik Savaşı*'nı kaybedince bu kıyı Şili'nin oldu.",
    "hl": {
     "BOL": "yellow",
     "CHL": "red"
@@ -127,7 +127,7 @@
    ]
   },
   {
-   "text": "Ama Bolivya donanmasını hiç dağıtmadı.",
+   "text": "İlginç olan şu: Bolivya, donanmasını hiçbir zaman kapatmadı.",
    "cam": [
     -69.3,
     -15.9,
@@ -153,7 +153,7 @@
    ]
   },
   {
-   "text": "Gemileri *Titikaka Gölü*'nde ve nehirlerde devriye geziyor.",
+   "text": "Donanmanın gemileri bugün *Titikaka Gölü*'nde ve ülkenin nehirlerinde görev yapıyor.",
    "hl": {
     "BOL": "yellow",
     "PER": "purple"
@@ -182,8 +182,7 @@
    ]
   },
   {
-   "text": "Bu göl, deniz seviyesinden yaklaşık *3.800 metre* yüksekte.",
-   "say": "Bu göl, deniz seviyesinden yaklaşık üç bin sekiz yüz metre yüksekte.",
+   "text": "Titikaka Gölü, deniz seviyesinden yaklaşık *3.800 metre* yükseklikte.",
    "hl": {
     "BOL": "yellow",
     "PER": "purple"
@@ -199,11 +198,11 @@
      "type": "badge",
      "text": "~3.800 m"
     }
-   ]
+   ],
+   "say": "Titikaka Gölü, deniz seviyesinden yaklaşık üç bin sekiz yüz metre yükseklikte."
   },
   {
-   "text": "Her yıl *23 Mart*'ta Bolivya, Deniz Günü'nü anıyor.",
-   "say": "Her yıl yirmi üç Mart'ta Bolivya, Deniz Günü'nü anıyor.",
+   "text": "Bolivya'da her yıl *23 Mart*'ta Deniz Günü anılıyor.",
    "cam": [
     -66.5,
     -20,
@@ -226,10 +225,11 @@
      "type": "badge",
      "text": "23 MART"
     }
-   ]
+   ],
+   "say": "Bolivya'da her yıl yirmi üç Mart'ta Deniz Günü anılıyor."
   },
   {
-   "text": "Kaybettiği denize bir gün dönmeyi hâlâ umuyor.",
+   "text": "Çünkü Bolivya, kaybettiği denize bir gün yeniden kavuşmayı hâlâ umuyor.",
    "hl": {
     "BOL": "yellow",
     "CHL": "red"
@@ -271,7 +271,7 @@
    ]
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     -60,
     -18,
@@ -296,5 +296,6 @@
    "#shorts",
    "#bolivya"
   ]
- }
+ },
+ "rate": "+3%"
 }

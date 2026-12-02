@@ -15,7 +15,7 @@
     46,
     470
    ],
-   "hold": 0.3
+   "say": "Denize kıyısı olmayan en büyük ülke hangisi? Bir tahminde bulun."
   },
   {
    "text": "Cevap: *Kazakistan*.",
@@ -37,8 +37,7 @@
    ]
   },
   {
-   "text": "Yüzölçümü yaklaşık *2,7 milyon* kilometrekare.",
-   "say": "Yüzölçümü yaklaşık iki virgül yedi milyon kilometrekare.",
+   "text": "Kazakistan'ın yüzölçümü yaklaşık *2,7 milyon* kilometrekare.",
    "hl": {
     "KAZ": "blue"
    },
@@ -52,11 +51,11 @@
      "t0": 0.05,
      "t1": 0.7
     }
-   ]
+   ],
+   "say": "Kazakistan'ın yüzölçümü yaklaşık iki virgül yedi milyon kilometrekare."
   },
   {
-   "text": "Dünyanın en büyük *9. ülkesi*.",
-   "say": "Dünyanın en büyük dokuzuncu ülkesi.",
+   "text": "Bu da onu dünyanın en büyük *9.* ülkesi yapıyor.",
    "hl": {
     "KAZ": "blue"
    },
@@ -65,11 +64,11 @@
      "type": "badge",
      "text": "#9"
     }
-   ]
+   ],
+   "say": "Bu da onu dünyanın en büyük dokuzuncu ülkesi yapıyor."
   },
   {
-   "text": "Türkiye'yi içine koysak, yaklaşık *3,5 tane* sığar.",
-   "say": "Türkiye'yi içine koysak, yaklaşık üç buçuk tane sığar.",
+   "text": "Türkiye'yi içine koysak yaklaşık *3,5 tane* sığar.",
    "hl": {
     "KAZ": "blue"
    },
@@ -88,10 +87,11 @@
      "rotate": 0,
      "color": "teal"
     }
-   ]
+   ],
+   "say": "Türkiye'yi içine koysak yaklaşık üç buçuk tane sığar."
   },
   {
-   "text": "Batısında *Hazar Denizi* var. Peki bu bir kıyı sayılmaz mı?",
+   "text": "Peki batıdaki *Hazar Denizi* kıyı sayılmaz mı?",
    "cam": [
     52,
     42,
@@ -110,7 +110,7 @@
    ]
   },
   {
-   "text": "Hazar, adı deniz olsa da okyanusa açılmıyor. Dünyanın en büyük *gölü* sayılıyor.",
+   "text": "Adı deniz olsa da Hazar, okyanusa doğal bağlantısı olmayan kapalı bir su kütlesi. Bu yüzden dünyanın en büyük *gölü* kabul ediliyor.",
    "hl": {
     "KAZ": "blue"
    },
@@ -124,7 +124,7 @@
    ]
   },
   {
-   "text": "Yani bu dev ülkenin, açık denize doğrudan kıyısı yok.",
+   "text": "Yani bu dev ülkenin açık denize hiç kıyısı yok.",
    "cam": [
     67,
     48,
@@ -143,7 +143,7 @@
    ]
   },
   {
-   "text": "Her gün bir harita sırrı için *takip et*!",
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
    "cam": [
     60,
     40,
@@ -168,5 +168,6 @@
    "#shorts",
    "#kazakistan"
   ]
- }
+ },
+ "rate": "+3%"
 }
