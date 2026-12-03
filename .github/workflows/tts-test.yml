@@ -14,7 +14,8 @@ jobs:
       - run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
       - run: python scripts/tts_test.py yazgi
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create ses-testi-yazgi samples/*.wav --title "Ses testi: yazgı" --notes "test" --prerelease || gh release upload ses-testi-yazgi samples/*.wav --clobber
+        run: |
+          gh release create ses-testi-yazgi samples/*.wav --title "Ses testi - yazgı" --notes "test" --prerelease || gh release upload ses-testi-yazgi samples/*.wav --clobber
   chatterbox:
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -25,4 +26,5 @@ jobs:
       - run: pip install chatterbox-tts
       - run: python scripts/tts_test.py chatterbox
       - env: { GH_TOKEN: "${{ github.token }}" }
-        run: gh release create ses-testi-chatterbox samples/*.wav --title "Ses testi: Chatterbox" --notes "test" --prerelease || gh release upload ses-testi-chatterbox samples/*.wav --clobber
+        run: |
+          gh release create ses-testi-chatterbox samples/*.wav --title "Ses testi - Chatterbox" --notes "test" --prerelease || gh release upload ses-testi-chatterbox samples/*.wav --clobber
