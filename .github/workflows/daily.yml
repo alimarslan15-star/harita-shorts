@@ -2,7 +2,11 @@ name: Günlük Short
 
 on:
   schedule:
-    - cron: "17 4 * * *"   # her gün 07:17 (Türkiye saati)
+    # GitHub zamanlayıcısı bazen gecikir ya da atlar; yedek saatler var.
+    # Gün içinde zaten bir bölüm üretildiyse sonraki saatler hiçbir şey yapmaz.
+    - cron: "17 4 * * *"   # 07:17 Türkiye
+    - cron: "47 6 * * *"   # 09:47 Türkiye (yedek)
+    - cron: "17 9 * * *"   # 12:17 Türkiye (yedek)
   workflow_dispatch:
     inputs:
       episode:
@@ -35,14 +39,29 @@ jobs:
       - name: Python paketleri
         run: pip install -r requirements.txt
 
+      - name: Bugün zaten üretildi mi?
+        id: today
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=$(gh release list --exclude-pre-releases --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
+          today=$(TZ=Europe/Istanbul date +%F)
+          if [ -n "$last" ] && [ "$(TZ=Europe/Istanbul date -d "$last" +%F)" = "$today" ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Bugünün bölümü zaten üretilmiş, atlanıyor."
+          fi
+
       - name: Sıradaki bölüm
         id: pick
         env:
           WANT: ${{ github.event.inputs.episode }}
-        run: python scripts/next_episode.py "$WANT" >> "$GITHUB_OUTPUT"
+          SKIP: ${{ steps.today.outputs.skip }}
+        run: |
+          if [ "$SKIP" = "1" ]; then echo "id=" >> "$GITHUB_OUTPUT"; echo "path=" >> "$GITHUB_OUTPUT"; echo "skipped=1" >> "$GITHUB_OUTPUT"
+          else python scripts/next_episode.py "$WANT" >> "$GITHUB_OUTPUT"; fi
 
       - name: Bölüm kalmadı
-        if: steps.pick.outputs.id == ''
+        if: steps.pick.outputs.id == '' && steps.pick.outputs.skipped != '1'
         run: echo "::warning::Sırada yeni bölüm yok. episodes/ klasörüne yeni bölüm eklenmeli."
 
       - name: Videoyu üret (seslendirme + animasyon)
@@ -64,5 +83,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add done.txt
             git commit -m "Üretildi: $EID"
+            git pull --rebase -q origin main || true
             git push
           fi

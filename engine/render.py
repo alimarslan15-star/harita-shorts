@@ -285,7 +285,7 @@ def caption_chunks(beat):
                 chunks.append(cur); cur = []
     if cur: chunks.append(cur)
     if len(chunks) > 1 and len(chunks[-1]) == 1:   # never leave a lone word on screen
-        chunks[-2] += chunks.pop()
+        lone = chunks.pop(); chunks[-1] += lone
     # keep *highlight* markers balanced inside each chunk
     open_ = False
     for c in chunks:
