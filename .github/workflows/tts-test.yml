@@ -1,0 +1,28 @@
+name: Ses modeli testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  yazgi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
+      - run: python scripts/tts_test.py yazgi
+      - uses: actions/upload-artifact@v4
+        with: { name: yazgi, path: samples/ }
+  chatterbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install chatterbox-tts
+      - run: python scripts/tts_test.py chatterbox
+      - uses: actions/upload-artifact@v4
+        with: { name: chatterbox, path: samples/ }
