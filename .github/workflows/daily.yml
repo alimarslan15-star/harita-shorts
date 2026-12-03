@@ -30,14 +30,16 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
           cache: pip
 
       - name: Sistem paketleri
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 fontconfig
 
       - name: Python paketleri
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
 
       - name: Bugün zaten üretildi mi?
         id: today

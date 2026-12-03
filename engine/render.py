@@ -218,10 +218,41 @@ def decode(path):
 
 def _say(b): return b.get("say") or strip_marks(b["text"])
 
+BEAT_PAUSE = 0.32
+
+def make_voice_yazgi(ep, work, says):
+    """yazgı-tts (Apache-2.0, Turkish-only): one clip per sentence group, joined with short natural pauses."""
+    voice = ep.get("yazgi_voice", "male-01")
+    clips = []
+    for i, text in enumerate(says):
+        wav = os.path.join(work, f"y{i:02d}.wav")
+        for attempt in range(3):
+            r = subprocess.run([sys.executable, "-m", "yazgi_tts", text, "-o", wav, "--voice", voice])
+            if r.returncode == 0 and os.path.exists(wav): break
+        else:
+            raise RuntimeError(f"yazgi failed on beat {i}")
+        a = decode(wav)
+        nz = np.nonzero(np.abs(a) > 0.01)[0]          # trim leading/trailing silence
+        if len(nz): a = a[max(0, nz[0] - int(0.03 * SR)): nz[-1] + int(0.08 * SR)]
+        clips.append(a)
+    pieces, bounds, t = [], [], 0.0
+    for i, (a, text) in enumerate(zip(clips, says)):
+        dur = len(a) / SR
+        ws = text.split(); tot = sum(len(w) + 1 for w in ws); acc = 0; words = []
+        for w in ws:   # word timings spread by length (yazgı gives no word boundaries)
+            st = dur * acc / tot; acc += len(w) + 1; words.append((st, dur * acc / tot, w))
+        pause = BEAT_PAUSE if i < len(clips) - 1 else 0.0
+        bounds.append((t, t + dur + pause, words))
+        pieces += [a, np.zeros(int(pause * SR), np.float32)]
+        t += dur + pause
+    return np.concatenate(pieces), bounds
+
 def make_voice(ep, work, fake):
-    """Voices the whole episode in ONE take (natural flow between sentences), then finds where each beat starts."""
-    voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
+    """Voices the episode, then finds where each beat starts."""
     says = [_say(b) for b in ep["beats"]]
+    if not fake and ep.get("tts", "yazgi") == "yazgi":
+        return make_voice_yazgi(ep, work, says)
+    voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
     counts = [len(x.split()) for x in says]
     if fake:
         words, t = [], 0.0
