@@ -2,3 +2,4 @@
 002-bolivya
 003-rusya
 004-misir
+005-kazakistan
