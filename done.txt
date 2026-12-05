@@ -3,3 +3,4 @@
 003-rusya
 004-misir
 005-kazakistan
+006-alaska
