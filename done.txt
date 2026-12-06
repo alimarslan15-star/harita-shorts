@@ -4,3 +4,4 @@
 004-misir
 005-kazakistan
 006-alaska
+007-lesotho
