@@ -79,11 +79,12 @@ jobs:
           title="$(head -n 1 "out/$EID.txt")"
           gh release delete "$EID" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$EID" "out/$EID.mp4" --title "$title" --notes-file "out/$EID.txt"
-          if ! grep -qx "$EID" done.txt; then
-            echo "$EID" >> done.txt
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add done.txt
+          grep -qx "$EID" done.txt || echo "$EID" >> done.txt
+          python scripts/feed.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add done.txt feed.xml published.json
+          if ! git diff --cached --quiet; then
             git commit -m "Üretildi: $EID"
             git pull --rebase -q origin main || true
             git push
