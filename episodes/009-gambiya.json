@@ -42,6 +42,16 @@
      14.45,
      "white"
     ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "gmbdraw",
+     "country": "GMB",
+     "color": "white",
+     "t0": 0.0,
+     "t1": 0.7
+    }
    ]
   },
   {
@@ -72,6 +82,20 @@
       13.9
      ],
      "label": "ATLAS\nOKYANUSU"
+    },
+    {
+     "type": "place",
+     "at": [
+      -16.58,
+      13.45
+     ],
+     "name": "BANJUL",
+     "sub": "BAŞKENT",
+     "offset": [
+      -120,
+      -150
+     ],
+     "size": 52
     }
    ]
   },
@@ -92,18 +116,6 @@
    ],
    "fx": [
     {
-     "type": "bracket",
-     "from": [
-      -14.6,
-      13.18
-     ],
-     "to": [
-      -14.6,
-      13.62
-     ],
-     "label": "< 48 km"
-    },
-    {
      "type": "point",
      "key": "nehir",
      "at": [
@@ -117,6 +129,19 @@
       -48
      ],
      "size": 34
+    },
+    {
+     "type": "callout",
+     "at": [
+      -14.6,
+      13.4
+     ],
+     "title": "< 48 KM",
+     "sub": "EN GENİŞ YERİ",
+     "offset": [
+      120,
+      -260
+     ]
     }
    ]
   },
@@ -160,32 +185,39 @@
    },
    "fx": [
     {
-     "type": "point",
-     "at": [
-      -16.5,
-      13.45
+     "type": "route",
+     "path": [
+      [
+       -16.75,
+       13.5
+      ],
+      [
+       -16.3,
+       13.44
+      ],
+      [
+       -15.8,
+       13.42
+      ],
+      [
+       -15.3,
+       13.48
+      ],
+      [
+       -14.8,
+       13.52
+      ],
+      [
+       -14.3,
+       13.55
+      ],
+      [
+       -13.9,
+       13.42
+      ]
      ],
-     "label": "TOP ATIŞI",
-     "color": "red",
-     "offset": [
-      0,
-      -50
-     ]
-    },
-    {
-     "type": "point",
-     "key": "nehir",
-     "at": [
-      -15.2,
-      13.47
-     ],
-     "label": "GAMBİYA NEHRİ",
-     "color": "blue",
-     "offset": [
-      0,
-      -48
-     ],
-     "size": 34
+     "icon": "ship",
+     "color": "white"
     }
    ]
   },
@@ -342,5 +374,6 @@
    "#gambiya",
    "#afrika"
   ]
- }
+ },
+ "hud": "Batı Afrika"
 }

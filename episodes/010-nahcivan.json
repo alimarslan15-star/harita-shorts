@@ -19,19 +19,8 @@
    "hold": 0.3
   },
   {
-   "text": "Biraz düşün…",
-   "say": "Üç, iki, bir.",
-   "fx": [
-    {
-     "type": "badge",
-     "from": 3,
-     "to": 1,
-     "plain": true,
-     "t0": 0.0,
-     "t1": 0.9,
-     "size": 110
-    }
-   ]
+   "text": "Düşün…",
+   "countdown": 3
   },
   {
    "text": "Cevap: *Azerbaycan*. Ama asıl ilginç olan, bu sınırın nerede olduğu.",
@@ -110,6 +99,20 @@
      "from": "blue",
      "t0": 2,
      "t1": 3
+    },
+    {
+     "type": "draw",
+     "key": "nakh",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "color": "white",
+     "t0": 0.0,
+     "t1": 0.7
     }
    ]
   },
@@ -189,16 +192,30 @@
      "t1": 3
     },
     {
-     "type": "point",
+     "type": "place",
      "at": [
       44.81,
       39.64
      ],
-     "label": "DİLUCU",
-     "color": "yellow",
+     "name": "DİLUCU",
+     "sub": "TÜRKİYE–NAHÇIVAN KAPISI",
      "offset": [
-      -110,
-      30
+      -90,
+      -200
+     ],
+     "size": 56
+    },
+    {
+     "type": "callout",
+     "at": [
+      44.95,
+      39.6
+     ],
+     "title": "< 20 KM",
+     "sub": "TÜRKİYE İLE SINIR",
+     "offset": [
+      140,
+      260
      ]
     }
    ]
@@ -254,21 +271,22 @@
      "t1": 3
     },
     {
-     "type": "point",
+     "type": "badge",
+     "text": "1992"
+    },
+    {
+     "type": "place",
      "at": [
       44.81,
       39.64
      ],
-     "label": "DİLUCU",
-     "color": "yellow",
+     "name": "DİLUCU",
+     "sub": "SINIR KAPISI",
      "offset": [
-      -110,
-      30
-     ]
-    },
-    {
-     "type": "badge",
-     "text": "1992"
+      -90,
+      -200
+     ],
+     "size": 56
     }
    ]
   },
@@ -379,5 +397,6 @@
    "#azerbaycan",
    "#türkiye"
   ]
- }
+ },
+ "hud": "Kafkasya"
 }

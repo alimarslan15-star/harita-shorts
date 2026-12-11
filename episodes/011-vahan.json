@@ -49,6 +49,20 @@
      "from": "orange",
      "t0": 2,
      "t1": 3
+    },
+    {
+     "type": "draw",
+     "key": "wak",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "color": "white",
+     "t0": 0.1,
+     "t1": 0.8
     }
    ]
   },
@@ -143,16 +157,17 @@
      "t1": 3
     },
     {
-     "type": "bracket",
-     "from": [
+     "type": "callout",
+     "at": [
       71.75,
-      36.72
+      36.78
      ],
-     "to": [
-      71.75,
-      36.85
-     ],
-     "label": "~13 km"
+     "title": "~13 KM",
+     "sub": "EN DAR YERİ",
+     "offset": [
+      60,
+      -300
+     ]
     }
    ]
   },
@@ -426,5 +441,6 @@
    "#vahan",
    "#tarih"
   ]
- }
+ },
+ "hud": "Orta Asya"
 }

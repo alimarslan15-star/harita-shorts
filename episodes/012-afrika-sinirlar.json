@@ -68,6 +68,34 @@
      18.5,
      "orange"
     ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "p22",
+     "path": [
+      [
+       24.98,
+       22.0
+      ],
+      [
+       31.4,
+       22.0
+      ],
+      [
+       33.18,
+       22.0
+      ],
+      [
+       36.9,
+       22.0
+      ]
+     ],
+     "color": "yellow",
+     "t0": 0.1,
+     "t1": 0.8,
+     "width": 6
+    }
    ]
   },
   {
@@ -184,17 +212,19 @@
    },
    "fx": [
     {
-     "type": "point",
+     "type": "place",
      "at": [
       33.7,
       21.6
      ],
-     "label": "BİR TAVİL",
-     "color": "red",
+     "name": "BİR TAVİL",
+     "sub": "KİMSENİN SAHİPLENMEDİĞİ TOPRAK",
      "offset": [
-      0,
-      -50
-     ]
+      -60,
+      -230
+     ],
+     "size": 56,
+     "color": "red"
     }
    ]
   },
@@ -236,5 +266,6 @@
    "#tarih",
    "#sınırlar"
   ]
- }
+ },
+ "hud": "Kuzey Afrika"
 }

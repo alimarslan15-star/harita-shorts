@@ -197,27 +197,25 @@
    ]
   },
   {
-   "text": "Biraz düşün…",
-   "say": "Üç, iki, bir.",
-   "fx": [
-    {
-     "type": "badge",
-     "from": 3,
-     "to": 1,
-     "plain": true,
-     "t0": 0.0,
-     "t1": 0.9,
-     "size": 110
-    }
-   ]
+   "text": "Düşün…",
+   "countdown": 3
   },
   {
    "text": "Cevap: *21 saat*! Büyük Diomede, komşusundan 21 saat ileride.",
    "say": "Cevap: yirmi bir saat! Büyük Diomede, komşusundan yirmi bir saat ileride.",
    "fx": [
     {
-     "type": "badge",
-     "text": "21 SAAT"
+     "type": "callout",
+     "at": [
+      -168.977,
+      65.85
+     ],
+     "title": "21 SAAT",
+     "sub": "ZAMAN FARKI",
+     "offset": [
+      0,
+      -330
+     ]
     },
     {
      "type": "meridian",
@@ -359,5 +357,6 @@
    "#alaska",
    "#zaman"
   ]
- }
+ },
+ "hud": "Bering Boğazı"
 }

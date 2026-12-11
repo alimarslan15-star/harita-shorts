@@ -216,7 +216,8 @@ def decode(path):
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
-def _say(b): return b.get("say") or strip_marks(b["text"])
+def _say(b): return "" if b.get("countdown") else (b.get("say") or strip_marks(b["text"]))
+def _silence(b): return float(b["countdown"]) + 0.35 if b.get("countdown") else 0.0
 
 BEAT_PAUSE = 0.32
 
@@ -229,6 +230,8 @@ def clips_yazgi(ep, work, says):
     voice = ep.get("yazgi_voice", "male-01")
     clips = []
     for i, text in enumerate(says):
+        if not text:
+            clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         wav = os.path.join(work, f"y{i:02d}.wav")
         for attempt in range(3):
             r = subprocess.run([sys.executable, "-m", "yazgi_tts", text, "-o", wav, "--voice", voice])
@@ -247,6 +250,8 @@ def clips_clone(ep, work, says):
     ex, cfg = ep.get("clone_exaggeration", 0.5), ep.get("clone_cfg", 0.5)
     clips = []
     for i, text in enumerate(says):
+        if not text:
+            clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         parts = []
         for sent in [x for x in re.split(r"(?<=[.?!…])\s+", text) if x.strip()]:
             w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
@@ -258,11 +263,15 @@ def clips_clone(ep, work, says):
     return clips
 
 def make_voice_yazgi(ep, work, says, engine="yazgi"):
-    clips = clips_clone(ep, work, says) if engine == "clone" else clips_yazgi(ep, work, says)
+    if engine == "fake":
+        clips = [np.zeros(int((_silence(b) if not x else 0.40 * len(x.split()) + 0.1) * SR), np.float32)
+                 for b, x in zip(ep["beats"], says)]
+    else:
+        clips = clips_clone(ep, work, says) if engine == "clone" else clips_yazgi(ep, work, says)
     pieces, bounds, t = [], [], 0.0
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
-        ws = text.split(); tot = sum(len(w) + 1 for w in ws); acc = 0; words = []
+        ws = text.split(); tot = max(1, sum(len(w) + 1 for w in ws)); acc = 0; words = []
         for w in ws:   # word timings spread by length (yazgı gives no word boundaries)
             st = dur * acc / tot; acc += len(w) + 1; words.append((st, dur * acc / tot, w))
         pause = BEAT_PAUSE if i < len(clips) - 1 else 0.0
@@ -276,7 +285,9 @@ def make_voice(ep, work, fake):
     says = [_say(b) for b in ep["beats"]]
     default = "clone" if os.path.exists(os.path.join(ROOT, "voice", "ref.wav")) else "yazgi"
     engine = ep.get("tts", default)
-    if not fake and engine in ("yazgi", "clone"):
+    if fake:
+        return make_voice_yazgi(ep, work, says, "fake")
+    if engine in ("yazgi", "clone"):
         return make_voice_yazgi(ep, work, says, engine)
     voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
     counts = [len(x.split()) for x in says]
@@ -460,6 +471,65 @@ def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0):
     cv.drawPath(up, gl)
     cv.drawPath(up, P(hexc("#ffffff", 235 * alpha), stroke=2.2) if trace >= 0.999 else paint)
 
+
+def draw_border(cv, cam, geo, color, k, alpha, width=5.0, head=True):
+    """Progressively draws a border/line with a glowing pen tip."""
+    if k <= 0.001 or alpha <= 0.01: return
+    path = make_path(cam, geo)
+    if path is None: return
+    lens = []
+    m = skia.PathMeasure(path, False)
+    while True:
+        lens.append(m.getLength())
+        if not m.nextContour(): break
+    total = max(1.0, sum(lens)); target = total * min(1.0, k)
+    dash = skia.DashPathEffect.Make([target, total + 10], 0) if k < 0.999 else None
+    glow = P(hexc(color, 150 * alpha), stroke=width * 3.2, blur=9)
+    main = P(hexc(color, 255 * alpha), stroke=width)
+    if dash: glow.setPathEffect(dash); main.setPathEffect(dash)
+    cv.drawPath(path, glow); cv.drawPath(path, main)
+    if head and k < 0.999:
+        m = skia.PathMeasure(path, False); acc = 0.0
+        for L in lens:
+            if acc + L >= target:
+                pos, tan = m.getPosTan(max(0.0, target - acc))
+                cv.drawCircle(pos.x(), pos.y(), 22, P(hexc("#ffffff", 120 * alpha), blur=12))
+                cv.drawCircle(pos.x(), pos.y(), 8, P(hexc("#ffffff", 255 * alpha)))
+                break
+            acc += L
+            if not m.nextContour(): break
+
+def icon_ship(cv, s=1.0, alpha=1.0):
+    hull = skia.Path(); hull.addPoly([skia.Point(-34*s, 0), skia.Point(34*s, 0), skia.Point(24*s, 14*s), skia.Point(-24*s, 14*s)], True)
+    cv.drawPath(hull, P(hexc("#8a5a2b", 255*alpha))); cv.drawPath(hull, P(hexc("#2a1a0a", 255*alpha), stroke=2.5))
+    for x, h in ((-14, 34), (4, 42), (20, 30)):
+        cv.drawLine(x*s, 0, x*s, -h*s, P(hexc("#2a1a0a", 255*alpha), stroke=2.5))
+        sail = skia.Path(); sail.addPoly([skia.Point(x*s, -h*s+4*s), skia.Point(x*s+11*s, -h*s/2), skia.Point(x*s, -4*s)], True)
+        cv.drawPath(sail, P(hexc("#f4f1e8", 255*alpha))); cv.drawPath(sail, P(hexc("#2a1a0a", 200*alpha), stroke=1.8))
+
+def icon_plane(cv, s=1.0, alpha=1.0):
+    pl = skia.Path()
+    pts = [(30, 0), (8, 5), (-4, 26), (-12, 26), (-6, 5), (-22, 4), (-28, 14), (-33, 14), (-30, 0),
+           (-33, -14), (-28, -14), (-22, -4), (-6, -5), (-12, -26), (-4, -26), (8, -5)]
+    pl.addPoly([skia.Point(x*s, y*s) for x, y in pts], True)
+    cv.drawPath(pl, P(hexc("#000000", 120*alpha), blur=6))
+    cv.drawPath(pl, P(hexc("#ffffff", 255*alpha))); cv.drawPath(pl, P(hexc("#1b2a44", 255*alpha), stroke=2))
+
+def card(cv, x, y, title, sub, alpha, scale=1.0, accent=None):
+    accent = accent or KEY
+    ft, fs = font("b", 86), font("b", 32)
+    wt, ws = ft.measureText(title), fs.measureText(sub) if sub else 0
+    w = max(wt, ws) + 64; h = 150 if sub else 112
+    cv.save(); cv.translate(x, y); cv.scale(scale, scale)
+    rr = skia.RRect.MakeRectXY(skia.Rect(-w/2, -h/2, w/2, h/2), 26, 26)
+    cv.drawRRect(rr, P(hexc("#000000", 120 * alpha), blur=16))
+    cv.drawRRect(rr, P(hexc("#0b1424", 235 * alpha)))
+    cv.drawRRect(rr, P(hexc("#ffffff", 40 * alpha), stroke=2))
+    cv.drawString(title, -wt/2, (-h/2 + 92) if sub else 30, ft, P(hexc("#ffffff", 255 * alpha)))
+    if sub: cv.drawString(sub, -ws/2, h/2 - 24, fs, P(hexc(accent, 255 * alpha)))
+    cv.restore()
+    return w * scale, h * scale
+
 def fmt_num(v, dec=0):
     s = f"{v:,.{dec}f}"
     return s.replace(",", "X").replace(".", ",").replace("X", ".")
@@ -636,6 +706,60 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         if fx.get("label"):
             q = cam.pt(fx["lon"], fx.get("label_lat", la1))
             pill(cv, fx["label"], q[0], q[1], col, alpha * k, 36)
+    elif typ == "draw":
+        geo = region_geo(fx["country"], fx["bbox"]) if fx.get("bbox") else (
+              Geo([fx["path"]], closed=False) if fx.get("path") else world()["countries"][fx["country"]])
+        k = ease(win(u, fx.get("t0", 0.0), fx.get("t1", 0.6)))
+        draw_border(cv, cam, geo, fx.get("color", "white"), k, alpha, fx.get("width", 5.0))
+    elif typ == "callout":
+        q = cam.pt(*fx["at"]); dx, dy = fx.get("offset", [-220, -180])
+        k = ease(win(u, 0.0, 0.25)); pop = 0.85 + 0.15 * (1 - (1 - k) ** 3)
+        cx, cy = q[0] + dx, q[1] + dy
+        cv.drawLine(q[0], q[1], cx, cy, P(hexc("#ffffff", 200 * alpha * k), stroke=3))
+        cv.drawCircle(q[0], q[1], 16 + 6 * math.sin(t * 5), P(hexc(KEY, 110 * alpha), blur=8))
+        cv.drawCircle(q[0], q[1], 9, P(hexc(KEY, 255 * alpha)))
+        card(cv, cx, cy, fx["title"], fx.get("sub", ""), alpha * k, pop)
+    elif typ == "place":
+        q = cam.pt(*fx["at"]); dx, dy = fx.get("offset", [140, -140])
+        k1 = ease(win(u, 0.0, 0.18)); k2 = ease(win(u, 0.12, 0.32))
+        ex, ey = q[0] + dx * k1, q[1] + dy * k1
+        side = 1 if dx >= 0 else -1
+        lp = P(hexc("#ffffff", 230 * alpha), stroke=3.5)
+        cv.drawLine(q[0], q[1], ex, ey, lp)
+        if k1 > 0.99: cv.drawLine(ex, ey, ex + side * 46 * k2, ey, lp)
+        cv.drawCircle(q[0], q[1], 18, P(hexc(fx.get("color", "red"), 120 * alpha), blur=8))
+        cv.drawCircle(q[0], q[1], 9, P(hexc("#ffffff", 255 * alpha)))
+        if k2 > 0.01:
+            fn, fs = font("b", fx.get("size", 62)), font("b", 28)
+            wn = fn.measureText(fx["name"]); wsub = fs.measureText(fx.get("sub", ""))
+            tx = ex + side * 62 if side > 0 else ex - 62 - max(wn, wsub)
+            slide = (1 - k2) * 30 * side
+            cv.drawString(fx["name"], tx - slide, ey + 20, fn, P(hexc("#000000", 210 * alpha * k2), stroke=10))
+            cv.drawString(fx["name"], tx - slide, ey + 20, fn, P(hexc("#ffffff", 255 * alpha * k2)))
+            if fx.get("sub"):
+                cv.drawString(fx["sub"], tx - slide, ey + 58, fs, P(hexc("#000000", 200 * alpha * k2), stroke=7))
+                cv.drawString(fx["sub"], tx - slide, ey + 58, fs, P(hexc(KEY, 255 * alpha * k2)))
+    elif typ == "route":
+        k = ease(win(u, fx.get("t0", 0.05), fx.get("t1", 0.85)))
+        pts_ll = np.array(fx["path"], float)
+        seg = np.linspace(0, 1, 160)
+        idx = seg * (len(pts_ll) - 1); i0 = np.minimum(idx.astype(int), len(pts_ll) - 2); f = (idx - i0)[:, None]
+        dense = pts_ll[i0] * (1 - f) + pts_ll[i0 + 1] * f
+        n = max(2, int(len(dense) * k))
+        xy, _ = cam.proj(np.radians(dense[:n]))
+        path = skia.Path(); path.addPoly([skia.Point(float(a), float(b)) for a, b in xy], False)
+        pa = P(hexc(fx.get("color", "white"), 235 * alpha), stroke=4.5)
+        pa.setPathEffect(skia.DashPathEffect.Make([20, 13], 0))
+        cv.drawPath(path, pa)
+        hx, hy = xy[-1]; px, py = xy[max(0, len(xy) - 4)]
+        ang = math.degrees(math.atan2(hy - py, hx - px)) if n > 3 else 0
+        cv.save(); cv.translate(float(hx), float(hy))
+        if fx.get("icon", "plane") == "plane":
+            cv.rotate(ang); icon_plane(cv, fx.get("scale", 1.6), alpha)
+        else:
+            if math.cos(math.radians(ang)) < 0: cv.scale(-1, 1)
+            icon_ship(cv, fx.get("scale", 1.5), alpha)
+        cv.restore()
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
 
@@ -657,30 +781,82 @@ def layout(s, f, maxw):
     if cur: lines.append((cur, cw))
     return lines, sp
 
-def draw_caption(cv, text, t, a, b, top=False):
+def draw_caption(cv, text, t, a, b, top=False, speak=None):
     k = win(t, a, a + 0.16); out = win(t, b - 0.08, b)
     alpha = k * (1 - out)
     if alpha <= 0.01: return
     sc = 0.86 + 0.14 * (1 - (1 - k) ** 3)
-    size = 70 if top else 62
+    size = 70 if top else 64
     f = font("b", size)
     lines, sp = layout(text, f, 920)
     lh = size * 1.25
     yc = 300 if top else 1540
     y0 = yc - (len(lines) - 1) * lh / 2
     boxw = max(cw for _, cw in lines) + 72; boxh = len(lines) * lh + 42
+    # which word is being spoken (spread by length across the chunk)
+    allw = [ww for words, _ in lines for _, ww in words]
+    cur = -1
+    if speak and not top:
+        s0, s1 = speak
+        tot = sum(allw) or 1; acc = 0
+        for i, ww in enumerate(allw):
+            acc += ww
+            if t < s0 + (s1 - s0) * acc / tot: cur = i; break
+        else: cur = len(allw) - 1
     cv.save(); cv.translate(CX, yc); cv.scale(sc, sc); cv.translate(-CX, -yc)
     rr = skia.RRect.MakeRectXY(skia.Rect(CX - boxw / 2, y0 - size * 0.98, CX + boxw / 2, y0 - size * 0.98 + boxh), 30, 30)
-    cv.drawRRect(rr, P(hexc("#050a18", 165 * alpha)))
+    cv.drawRRect(rr, P(hexc("#050a18", 150 * alpha)))
+    wi = 0
     for i, (words, cw) in enumerate(lines):
         x = CX - cw / 2; y = y0 + i * lh
         for segs, ww in words:
+            if wi == cur:
+                hr = skia.RRect.MakeRectXY(skia.Rect(x - 10, y - size * 0.82, x + ww + 10, y + size * 0.22), 12, 12)
+                cv.drawRRect(hr, P(hexc("#e63946", 235 * alpha)))
             for w, h, in segs:
                 cv.drawString(w, x, y, f, P(hexc("#000000", 200 * alpha), stroke=8))
-                cv.drawString(w, x, y, f, P(hexc(KEY if h else "#ffffff", 255 * alpha)))
+                col = "#ffffff" if wi == cur else (KEY if h else "#ffffff")
+                cv.drawString(w, x, y, f, P(hexc(col, 255 * alpha)))
                 x += f.measureText(w)
-            x += sp
+            x += sp; wi += 1
     cv.restore()
+
+def draw_countdown(cv, b, t):
+    n = int(b["countdown"]); el = t - b["voice_start"]
+    if el < 0 or el >= n + 0.3: return
+    num = max(1, n - int(el)); ph = el - int(el)
+    a = min(1.0, (b["end"] - t) / 0.25) if t > b["end"] - 0.25 else 1.0
+    cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#020610", 110 * a)))
+    cx, cy = CX, 880
+    ring = skia.Path(); ring.addArc(skia.Rect(cx - 170, cy - 170, cx + 170, cy + 170), -90, 360 * (1 - ph))
+    cv.drawCircle(cx, cy, 170, P(hexc("#ffffff", 40 * a), stroke=14))
+    cv.drawPath(ring, P(hexc(KEY, 255 * a), stroke=14))
+    pop = 1.0 + 0.35 * (1 - ease(ph / 0.25)) if ph < 0.25 else 1.0
+    f = font("b", 230); s_ = str(num); w = f.measureText(s_)
+    cv.save(); cv.translate(cx, cy); cv.scale(pop, pop)
+    cv.drawString(s_, -w / 2, 80, f, P(hexc("#000000", 160 * a), stroke=14))
+    cv.drawString(s_, -w / 2, 80, f, P(hexc("#ffffff", 255 * a)))
+    cv.restore()
+    if b.get("text"):
+        outlined(cv, strip_marks(b["text"]), CX, cy + 290, 56, "#ffffff", a)
+
+def draw_hud(cv, cam, ep, beat, t):
+    al = 0.82
+    lat, lon = math.degrees(cam.p0), (math.degrees(cam.l0) + 540) % 360 - 180
+    alt = 6371 * 1.6 * 470 / max(1.0, cam.R)
+    f1, f2 = font("m", 30), font("b", 30)
+    right = f"{abs(lat):.2f}° {'K' if lat >= 0 else 'G'}  {abs(lon):.2f}° {'D' if lon >= 0 else 'B'}"
+    r2 = f"İRTİFA {fmt_num(alt)} KM"
+    for i, txt in enumerate((right, r2)):
+        w = f1.measureText(txt)
+        cv.drawString(txt, W - 40 - w, 80 + i * 38, f1, P(hexc("#ffffff", 200 * al)))
+    for i in range(12):
+        x = W - 40 - i * 14; h = 12 if i % 4 == 0 else 7
+        cv.drawLine(x, 146, x, 146 + h, P(hexc("#ffffff", 150 * al), stroke=2))
+    tag = (beat.get("hud") if beat else None) or ep.get("hud")
+    if tag:
+        cv.drawRect(skia.Rect(40, 64, 46, 98), P(hexc("#e63946", 255 * al)))
+        cv.drawString(tag.upper(), 60, 92, f2, P(hexc("#ffffff", 230 * al)))
 
 # ---------------------------------------------------------------- frame
 class Scene:
@@ -688,7 +864,11 @@ class Scene:
         self.ep, self.beats, self.total = ep, beats, total
         self.caps = []
         for b in beats:
-            for (a, e, s) in caption_chunks(b): self.caps.append((a, e, s, bool(b.get("title"))))
+            if b.get("countdown"): continue
+            ch = caption_chunks(b)
+            for j, (a, e, s) in enumerate(ch):
+                s0 = max(a, b["voice_start"]); s1 = min(e, b["voice_start"] + b["voice_len"]) - 0.05
+                self.caps.append((a, e, s, bool(b.get("title")), (s0, max(s0 + 0.2, s1))))
         # highlight keys
         self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()})
         self.lbl_keys = sorted({tuple(l[:4]) for b in beats for l in b.get("labels", [])}, key=str)
@@ -778,13 +958,29 @@ class Scene:
                 q = cam.pt(lon, lat); pill(cv, txt, q[0], q[1], col, al, 42)
         vg = skia.GradientShader.MakeRadial(skia.Point(CX, CY), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#000000", 150)], [0, 0.6, 1.0])
         cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vg))
+        cur_b = next((b for b in self.beats if b["start"] <= t < b["end"]), self.beats[-1])
+        if self.ep.get("hud", True): draw_hud(cv, cam, self.ep, cur_b, t)
+        for b in self.beats:
+            if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
         # captions
-        for (a, e, s, top) in self.caps:
-            if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top)
+        for (a, e, s, top, spk) in self.caps:
+            if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top, spk)
         cv.drawRect(skia.Rect(0, 0, W * t / self.total, 10), P(hexc(KEY, 230)))
         fa = min(win(t, 0, 0.3), 1 - win(t, self.total - 0.5, self.total))
         if fa < 1: cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#000000", 255 * (1 - fa))))
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
+
+    def frame_mb(self, t):
+        """Adds motion blur on fast camera moves by averaging sub-frames."""
+        c0, c1 = cam_at(self.beats, t, self.ep), cam_at(self.beats, t + 1.0 / FPS, self.ep)
+        ang = math.acos(clamp(float(c0.cvec @ c1.cvec), -1, 1))
+        speed = ang * c0.R + abs(math.log(c1.R / c0.R)) * 900
+        if speed < 14: return self.frame(t)
+        acc = None; n = 3
+        for i in range(n):
+            f = self.frame(t + (i - (n - 1) / 2) / (FPS * n)).astype(np.uint16)
+            acc = f if acc is None else acc + f
+        return (acc // n).astype(np.uint8)
 
 # ---------------------------------------------------------------- audio mix
 def music(total, seed=1):
@@ -830,6 +1026,10 @@ def mix(beats, voice_track, total, path):
     fx = np.zeros(n, np.float32)
     for i, b in enumerate(beats):
         if i and "cam" in b: whoosh(fx, max(0, b["start"] - 0.25), seed=i)
+        if b.get("countdown"):
+            for k in range(int(b["countdown"])):
+                a0 = int((b["voice_start"] + k) * SR); m = int(0.09 * SR); kk = np.arange(m) / SR
+                fx[a0:a0 + m] += (0.22 * np.sin(2 * np.pi * 1250 * kk) * np.exp(-kk * 55)).astype(np.float32)[: max(0, n - a0)]
     out = voice * 1.0 + mus * duck * 0.9 + fx
     tt = np.arange(n) / SR
     out *= np.minimum(1, np.minimum(tt / 0.3, np.clip((total - tt) / 0.8, 0, 1)))
@@ -847,7 +1047,7 @@ def _render_chunk(args):
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                           "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
-    for fr in range(f0, f1): p.stdin.write(_SCENE.frame(fr / FPS).tobytes())
+    for fr in range(f0, f1): p.stdin.write(_SCENE.frame_mb(fr / FPS).tobytes())
     p.stdin.close()
     if p.wait() != 0: raise RuntimeError("ffmpeg chunk failed")
     os.replace(tmp, fin)

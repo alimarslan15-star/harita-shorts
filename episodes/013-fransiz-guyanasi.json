@@ -19,19 +19,8 @@
    "hold": 0.3
   },
   {
-   "text": "Biraz düşün…",
-   "say": "Üç, iki, bir.",
-   "fx": [
-    {
-     "type": "badge",
-     "from": 3,
-     "to": 1,
-     "plain": true,
-     "t0": 0.0,
-     "t1": 0.9,
-     "size": 110
-    }
-   ]
+   "text": "Düşün…",
+   "countdown": 3
   },
   {
    "text": "Cevap: *Brezilya*. Evet, Güney Amerika'daki Brezilya.",
@@ -70,10 +59,63 @@
   {
    "text": "Çünkü Güney Amerika'nın kuzeyinde Fransa'ya ait bir toprak var: *Fransız Guyanası*.",
    "cam": [
-    -53.3,
-    4.0,
-    4800
+    -28,
+    30,
+    560
    ],
+   "hl": {
+    "FRA": "blue",
+    "BRA": "green"
+   },
+   "labels": [],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       2.35,
+       48.85
+      ],
+      [
+       -10,
+       42
+      ],
+      [
+       -25,
+       30
+      ],
+      [
+       -40,
+       16
+      ],
+      [
+       -52.33,
+       4.92
+      ]
+     ],
+     "icon": "plane",
+     "color": "white",
+     "t0": 0.05,
+     "t1": 0.9
+    },
+    {
+     "type": "place",
+     "at": [
+      2.35,
+      48.85
+     ],
+     "name": "PARİS",
+     "offset": [
+      120,
+      -110
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Burası bir sömürge değil. 1946'dan beri Fransa'nın tam bir parçası.",
+   "say": "Burası bir sömürge değil. Bin dokuz yüz kırk altıdan beri Fransa'nın tam bir parçası.",
    "hl": {
     "BRA": "green",
     "SUR": "yellow"
@@ -111,33 +153,14 @@
      "from": "blue",
      "t0": 2,
      "t1": 3
-    }
-   ]
-  },
-  {
-   "text": "Burası bir sömürge değil. 1946'dan beri Fransa'nın tam bir parçası.",
-   "say": "Burası bir sömürge değil. Bin dokuz yüz kırk altıdan beri Fransa'nın tam bir parçası.",
-   "hl": {
-    "BRA": "green",
-    "SUR": "yellow"
-   },
-   "labels": [
-    [
-     "BREZİLYA",
-     -52.3,
-     1.4,
-     "green"
-    ],
-    [
-     "SURİNAM",
-     -56.0,
-     4.6,
-     "yellow"
-    ]
-   ],
-   "fx": [
+    },
     {
-     "type": "region",
+     "type": "badge",
+     "text": "1946"
+    },
+    {
+     "type": "draw",
+     "key": "fg",
      "country": "FRA",
      "bbox": [
       -54.7,
@@ -145,14 +168,15 @@
       -51.5,
       5.9
      ],
-     "from": "blue",
-     "t0": 2,
-     "t1": 3
-    },
-    {
-     "type": "badge",
-     "text": "1946"
+     "color": "white",
+     "t0": 0.0,
+     "t1": 0.6
     }
+   ],
+   "cam": [
+    -53.3,
+    4.0,
+    4800
    ]
   },
   {
@@ -218,8 +242,17 @@
      "t1": 3
     },
     {
-     "type": "badge",
-     "text": "~730 km"
+     "type": "callout",
+     "at": [
+      -52.6,
+      2.3
+     ],
+     "title": "~730 KM",
+     "sub": "FRANSA'NIN EN UZUN SINIRI",
+     "offset": [
+      -60,
+      -330
+     ]
     }
    ]
   },
@@ -290,17 +323,19 @@
      "t1": 3
     },
     {
-     "type": "point",
+     "type": "place",
      "at": [
       -52.65,
       5.16
      ],
-     "label": "KOUROU",
-     "color": "orange",
+     "name": "KOUROU",
+     "sub": "AVRUPA'NIN UZAY ÜSSÜ",
      "offset": [
-      0,
-      -50
-     ]
+      -100,
+      -200
+     ],
+     "size": 60,
+     "color": "orange"
     }
    ]
   },
@@ -390,5 +425,6 @@
    "#brezilya",
    "#avrupabirliği"
   ]
- }
+ },
+ "hud": "Güney Amerika"
 }
