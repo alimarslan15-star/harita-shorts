@@ -282,13 +282,20 @@ def clips_yazgi(ep, work, says):
         clips.append(_trim(decode(wav)))
     return clips
 
+def _liven(a, speed):
+    """Slight speed-up + presence: highpass and gentle compression (keeps pitch)."""
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
+                        "-af", f"atempo={speed},highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80",
+                        "-f", "f32le", "-ar", str(SR), "-ac", "1", "pipe:1"], input=a.astype(np.float32).tobytes(), capture_output=True)
+    return np.frombuffer(r.stdout, np.float32).copy() if r.returncode == 0 and r.stdout else a
+
 def clips_clone(ep, work, says):
     """Owner's cloned voice (Chatterbox Multilingual, MIT). Reference is decrypted into voice/ref.wav by the workflow."""
     import re, gc, torch, torchaudio
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     ref = os.path.join(ROOT, "voice", "ref.wav")
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-    ex, cfg = ep.get("clone_exaggeration", 0.5), ep.get("clone_cfg", 0.5)
+    ex, cfg = ep.get("clone_exaggeration", 0.7), ep.get("clone_cfg", 0.35)   # "B" setting, chosen by owner
     clips = []
     for i, text in enumerate(says):
         if not text:
@@ -298,7 +305,7 @@ def clips_clone(ep, work, says):
             w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
             w = torchaudio.functional.resample(w, m.sr, SR)[0].numpy().astype(np.float32)
             parts += [_trim(w), np.zeros(int(0.16 * SR), np.float32)]
-        clips.append(np.concatenate(parts[:-1]))
+        clips.append(_liven(np.concatenate(parts[:-1]), ep.get("clone_speed", 1.07)))
         print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
     del m; gc.collect()
     return clips
