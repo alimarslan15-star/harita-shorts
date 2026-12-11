@@ -1,0 +1,286 @@
+{
+ "id": "018b-bogazlar",
+ "title": "Dünyanın en önemli su yollarından biri bizde",
+ "start_cam": [
+  30,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu *700 metrelik* su yolundan yılda 40 bin gemi geçiyor",
+   "say": "Genişliği yer yer yedi yüz metreye inen bu su yolundan, her yıl yaklaşık kırk bin gemi geçiyor. Neresi mi?",
+   "cam": [
+    29,
+    41,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "red"
+   }
+  },
+  {
+   "text": "Burası *İstanbul Boğazı*. Karadeniz'i Marmara Denizi'ne bağlıyor.",
+   "cam": [
+    29.05,
+    41.12,
+    45000
+   ],
+   "labels": [
+    [
+     "KARADENİZ",
+     29.15,
+     41.3,
+     "white"
+    ],
+    [
+     "MARMARA",
+     28.98,
+     40.98,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Uzunluğu yaklaşık *30 kilometre*.",
+   "say": "Uzunluğu yaklaşık otuz kilometre.",
+   "fx": [
+    {
+     "type": "measure",
+     "from": [
+      29.0,
+      41.02
+     ],
+     "to": [
+      29.12,
+      41.23
+     ],
+     "value": 30,
+     "unit": "km"
+    }
+   ]
+  },
+  {
+   "text": "En dar yerinde iki yaka arası sadece *700 metre* kadar.",
+   "say": "En dar yerinde iki yaka arası sadece yedi yüz metre kadar.",
+   "cam": [
+    29.06,
+    41.085,
+    160000
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      29.06,
+      41.085
+     ],
+     "title": "~700 M",
+     "sub": "EN DAR YERİ",
+     "offset": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "2025'te buradan *40 binden fazla* gemi geçti. Günde ortalama 100'den fazla.",
+   "say": "İki bin yirmi beşte buradan kırk binden fazla gemi geçti. Günde ortalama yüzden fazla.",
+   "cam": [
+    29.05,
+    41.12,
+    45000
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      29.07,
+      41.15
+     ],
+     "title": "40.172",
+     "sub": "GEMİ · 2025",
+     "offset": [
+      -40,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Karadeniz'deki ülkelerin okyanusa açılan tek deniz yolu burası.",
+   "cam": [
+    27.8,
+    40.6,
+    3200
+   ],
+   "hl": {
+    "TUR": "red"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       30.2,
+       42.7
+      ],
+      [
+       29.6,
+       41.9
+      ],
+      [
+       29.1,
+       41.22
+      ],
+      [
+       28.98,
+       41.0
+      ],
+      [
+       27.5,
+       40.7
+      ],
+      [
+       26.65,
+       40.35
+      ],
+      [
+       26.2,
+       40.05
+      ],
+      [
+       25.8,
+       39.8
+      ],
+      [
+       25.2,
+       39.2
+      ]
+     ],
+     "icon": "ship",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Peki bu geçişleri kim düzenliyor? *1936*'da imzalanan Montrö Sözleşmesi.",
+   "say": "Peki bu geçişleri kim düzenliyor? Bin dokuz yüz otuz altıda imzalanan Montrö Sözleşmesi.",
+   "hl": {
+    "TUR": "red"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "MONTRÖ 1936"
+    }
+   ]
+  },
+  {
+   "text": "Bu sözleşmeyle Boğazlar'daki egemenlik tamamen Türkiye'ye geçti.",
+   "hl": {
+    "TUR": "red"
+   }
+  },
+  {
+   "text": "Ticaret gemileri barışta serbestçe geçiyor. Savaş gemilerine ise sıkı kurallar var.",
+   "hl": {
+    "TUR": "red"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       30.2,
+       42.7
+      ],
+      [
+       29.6,
+       41.9
+      ],
+      [
+       29.1,
+       41.22
+      ],
+      [
+       28.98,
+       41.0
+      ],
+      [
+       27.5,
+       40.7
+      ],
+      [
+       26.65,
+       40.35
+      ],
+      [
+       26.2,
+       40.05
+      ],
+      [
+       25.8,
+       39.8
+      ],
+      [
+       25.2,
+       39.2
+      ]
+     ],
+     "icon": "ship",
+     "color": "white",
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Sence İstanbul Boğazı'nın en güzel yeri neresi? *Yorumlara yaz!*",
+   "say": "Sence İstanbul Boğazı'nın en güzel yeri neresi? Yorumlara yaz!",
+   "cam": [
+    29.05,
+    41.1,
+    9000
+   ],
+   "drift": [
+    0.05,
+    0
+   ]
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    29.0,
+    41.0,
+    7000
+   ],
+   "drift": [
+    0.06,
+    0
+   ]
+  }
+ ],
+ "hud": "Türk Boğazları",
+ "youtube": {
+  "title": "Bu 700 metrelik su yolundan yılda 40 bin gemi geçiyor 🚢 #shorts",
+  "description": "İstanbul Boğazı: yaklaşık 30 km uzunluk, en dar yerinde 700 metre, 2025'te 40 binden fazla gemi geçişi. Geçişleri 1936 tarihli Montrö Sözleşmesi düzenliyor.\n\nSence Boğaz'ın en güzel yeri neresi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#istanbul",
+   "#boğaz",
+   "#montrö",
+   "#türkiye"
+  ]
+ },
+ "hook": [
+  "YILDA",
+  "*40 BİN GEMİ*"
+ ]
+}
