@@ -129,8 +129,9 @@ def hires():
             from PIL import Image
             Image.MAX_IMAGE_PIXELS = None
             for m in sorted(json.load(open(mp)), key=lambda m: m["z"]):
-                im = np.asarray(Image.open(os.path.join(ROOT, "data", "hires", m["file"])).convert("RGB"))
-                im = (im.astype(np.float32) * np.array([0.80, 0.86, 0.96], np.float32)).clip(0, 255).astype(np.uint8)
+                import cv2
+                im = np.ascontiguousarray(np.asarray(Image.open(os.path.join(ROOT, "data", "hires", m["file"])).convert("RGB")))
+                im = cv2.multiply(im, (0.80, 0.86, 0.96, 0), dtype=cv2.CV_8U)   # same grade as base, no float copy
                 HIRES.append((m, im))
     return HIRES
 
@@ -1127,6 +1128,7 @@ def main():
     nfr = int(total * FPS)
     step = max(60, nfr // (a.jobs * 2) + 1)
     jobs = [(i, f0, min(nfr, f0 + step), os.path.join(work, f"c{i:03d}.mp4")) for i, f0 in enumerate(range(0, nfr, step))]
+    texture(); hires(); world()   # load once before forking: workers share these pages (copy-on-write)
     with Pool(a.jobs) as pool: parts = pool.map(_render_chunk, jobs)
     lst = os.path.join(work, "list.txt")
     with open(lst, "w") as f:

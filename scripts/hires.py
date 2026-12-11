@@ -15,7 +15,7 @@ W, H = 1080, 1920
 CAPS = "https://tiles.maps.eox.at/wmts/1.0.0/WMTSCapabilities.xml"
 TILE = "https://tiles.maps.eox.at/wmts/1.0.0/{layer}/default/g/{z}/{y}/{x}.jpg"
 MIN_R = 1800        # below this the global 10800px texture is already sharp enough
-MAX_TILES = 900     # per patch
+MAX_TILES = 480     # per patch
 
 
 def get(url, tries=4):
