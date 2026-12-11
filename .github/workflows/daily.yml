@@ -3,7 +3,7 @@ name: Günlük Short
 on:
   schedule:
     # Günde 1 video. GitHub zamanlayıcısı gecikebildiği için yedek saatler var.
-    # Son 20 saat içinde bölüm üretildiyse çalışma hiçbir şey yapmaz (aynı gün iki video çıkmaz).
+    # Son 10 saat içinde yeni bölüm çıktıysa çalışma hiçbir şey yapmaz (aynı gün iki video çıkmaz).
     - cron: "17 5 * * *"    # 08:17 Türkiye
     - cron: "47 7 * * *"    # 10:47 Türkiye (yedek)
     - cron: "17 10 * * *"   # 13:17 Türkiye (yedek)
@@ -24,7 +24,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -40,17 +40,32 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
+          pip install chatterbox-tts
 
-      - name: Son 20 saatte üretildi mi?
+      - name: Ses referansını çöz (klon ses)
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+        run: |
+          if [ -n "$VOICE_KEY" ]; then
+            printf '%s' "$VOICE_KEY" > /tmp/k
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
+            rm -f /tmp/k
+          else
+            echo "::warning::VOICE_KEY yok, yazgı sesi kullanılacak"
+          fi
+
+      - name: Son 10 saatte yeni bölüm çıktı mı?
         id: today
         if: github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          last=$(gh release list --exclude-pre-releases --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
-          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 72000 ]; then
-            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Son 20 saatte bölüm üretilmiş, atlanıyor."
-          fi
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, datetime
+          p = "published.json"
+          if os.path.exists(p):
+              ts = [datetime.datetime.fromisoformat(v) for v in json.load(open(p)).values()]
+              if ts and (datetime.datetime.now(datetime.timezone.utc) - max(ts)).total_seconds() < 36000:
+                  print("skip=1")
+          PY
 
       - name: Sıradaki bölüm
         id: pick
@@ -79,6 +94,7 @@ jobs:
           gh release delete "$EID" --yes --cleanup-tag 2>/dev/null || true
           gh release create "$EID" "out/$EID.mp4" --title "$title" --notes-file "out/$EID.txt"
           grep -qx "$EID" done.txt || echo "$EID" >> done.txt
+          rm -f voice/ref.wav
           python scripts/feed.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

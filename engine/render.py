@@ -220,8 +220,12 @@ def _say(b): return b.get("say") or strip_marks(b["text"])
 
 BEAT_PAUSE = 0.32
 
-def make_voice_yazgi(ep, work, says):
-    """yazgı-tts (Apache-2.0, Turkish-only): one clip per sentence group, joined with short natural pauses."""
+def _trim(a):
+    nz = np.nonzero(np.abs(a) > 0.01)[0]          # trim leading/trailing silence
+    return a[max(0, nz[0] - int(0.03 * SR)): nz[-1] + int(0.08 * SR)] if len(nz) else a
+
+def clips_yazgi(ep, work, says):
+    """yazgı-tts (Apache-2.0, Turkish-only)."""
     voice = ep.get("yazgi_voice", "male-01")
     clips = []
     for i, text in enumerate(says):
@@ -231,10 +235,30 @@ def make_voice_yazgi(ep, work, says):
             if r.returncode == 0 and os.path.exists(wav): break
         else:
             raise RuntimeError(f"yazgi failed on beat {i}")
-        a = decode(wav)
-        nz = np.nonzero(np.abs(a) > 0.01)[0]          # trim leading/trailing silence
-        if len(nz): a = a[max(0, nz[0] - int(0.03 * SR)): nz[-1] + int(0.08 * SR)]
-        clips.append(a)
+        clips.append(_trim(decode(wav)))
+    return clips
+
+def clips_clone(ep, work, says):
+    """Owner's cloned voice (Chatterbox Multilingual, MIT). Reference is decrypted into voice/ref.wav by the workflow."""
+    import re, gc, torch, torchaudio
+    from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+    ref = os.path.join(ROOT, "voice", "ref.wav")
+    m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+    ex, cfg = ep.get("clone_exaggeration", 0.5), ep.get("clone_cfg", 0.5)
+    clips = []
+    for i, text in enumerate(says):
+        parts = []
+        for sent in [x for x in re.split(r"(?<=[.?!…])\s+", text) if x.strip()]:
+            w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
+            w = torchaudio.functional.resample(w, m.sr, SR)[0].numpy().astype(np.float32)
+            parts += [_trim(w), np.zeros(int(0.16 * SR), np.float32)]
+        clips.append(np.concatenate(parts[:-1]))
+        print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
+    del m; gc.collect()
+    return clips
+
+def make_voice_yazgi(ep, work, says, engine="yazgi"):
+    clips = clips_clone(ep, work, says) if engine == "clone" else clips_yazgi(ep, work, says)
     pieces, bounds, t = [], [], 0.0
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
@@ -250,8 +274,10 @@ def make_voice_yazgi(ep, work, says):
 def make_voice(ep, work, fake):
     """Voices the episode, then finds where each beat starts."""
     says = [_say(b) for b in ep["beats"]]
-    if not fake and ep.get("tts", "yazgi") == "yazgi":
-        return make_voice_yazgi(ep, work, says)
+    default = "clone" if os.path.exists(os.path.join(ROOT, "voice", "ref.wav")) else "yazgi"
+    engine = ep.get("tts", default)
+    if not fake and engine in ("yazgi", "clone"):
+        return make_voice_yazgi(ep, work, says, engine)
     voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
     counts = [len(x.split()) for x in says]
     if fake:
