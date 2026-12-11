@@ -17,7 +17,8 @@ for eid in reversed(done):
     if not os.path.exists(p): continue
     yt = json.load(open(p, encoding="utf-8")).get("youtube", {})
     title = yt.get("title", eid)
-    desc = (yt.get("description", "") + "\n\n" + " ".join(yt.get("tags", []))).strip()
+    desc = (yt.get("description", "") + "\n\n" + " ".join(yt.get("tags", [])) +
+            "\n\nUydu görüntüsü: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. NASA Blue Marble.").strip()
     url = f"https://github.com/{REPO}/releases/download/{eid}/{eid}.mp4"
     date = format_datetime(datetime.datetime.fromisoformat(pub[eid]))
     items.append(f"""  <item>

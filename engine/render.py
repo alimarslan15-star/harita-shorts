@@ -118,6 +118,46 @@ def texture():
             TEX = False
     return TEX
 
+HIRES = None
+def hires():
+    """High-res Sentinel-2 cloudless patches fetched by scripts/hires.py (equirectangular, lon/lat bounds)."""
+    global HIRES
+    if HIRES is None:
+        HIRES = []
+        mp = os.path.join(ROOT, "data", "hires", "patches.json")
+        if os.path.exists(mp):
+            from PIL import Image
+            Image.MAX_IMAGE_PIXELS = None
+            for m in sorted(json.load(open(mp)), key=lambda m: m["z"]):
+                im = np.asarray(Image.open(os.path.join(ROOT, "data", "hires", m["file"])).convert("RGB"))
+                im = (im.astype(np.float32) * np.array([0.80, 0.86, 0.96], np.float32)).clip(0, 255).astype(np.uint8)
+                HIRES.append((m, im))
+    return HIRES
+
+def hires_blend(c, lon, lat, R):
+    """Blend high-res patches over the base texture colours c (float32 HxWx3) in place; returns True if used."""
+    if R < 1200: return False
+    used = False
+    lond = (np.degrees(lon) + 180) % 360 - 180; latd = np.degrees(lat)
+    for m, im in hires():
+        lo = (lond - m["lon0"] + 180) % 360 - 180 + m["lon0"]   # unwrap near the patch
+        sel = (lo > m["lon0"]) & (lo < m["lon1"]) & (latd > m["lat0"]) & (latd < m["lat1"])
+        if not sel.any(): continue
+        ph, pw = im.shape[:2]
+        fx = (lo[sel] - m["lon0"]) / (m["lon1"] - m["lon0"]); fy = (m["lat1"] - latd[sel]) / (m["lat1"] - m["lat0"])
+        u = fx * pw - 0.5; v = fy * ph - 0.5
+        u0 = np.clip(np.floor(u).astype(np.int32), 0, pw - 2); v0 = np.clip(np.floor(v).astype(np.int32), 0, ph - 2)
+        au = np.clip(u - u0, 0, 1)[:, None]; av = np.clip(v - v0, 0, 1)[:, None]
+        px = (im[v0, u0] * (1 - au) * (1 - av) + im[v0, u0 + 1] * au * (1 - av) +
+              im[v0 + 1, u0] * (1 - au) * av + im[v0 + 1, u0 + 1] * au * av)
+        e = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy))
+        w = np.clip(e / 0.06, 0, 1)[:, None]
+        # fade in as we zoom: avoids aliasing when the patch is smaller than a pixel
+        w *= clamp((R - 1200) / 1500, 0, 1)
+        c[sel] = c[sel] * (1 - w) + px * w
+        used = True
+    return used
+
 def globe_image(cam):
     """Orthographic render of the satellite texture, RGBA uint8 W x H (transparent outside the disk)."""
     tex = texture()
@@ -143,6 +183,7 @@ def globe_image(cam):
     v0 = np.clip(v0, 0, th - 1); v1 = np.clip(v0 + 1, 0, th - 1)
     c = (tex[v0, u0] * (1 - fu) * (1 - fv) + tex[v0, u1] * fu * (1 - fv) +
          tex[v1, u0] * (1 - fu) * fv + tex[v1, u1] * fu * fv)
+    if hires(): cam.hires = hires_blend(c, lon, lat, R) or getattr(cam, "hires", False)
     # soft lighting: limb darkening + light from upper-left
     light = 0.62 + 0.38 * Z + 0.10 * (-X * 0.5 + Y * 0.6)
     c = c * np.clip(light, 0.35, 1.15)[..., None]
@@ -960,6 +1001,8 @@ class Scene:
         cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vg))
         cur_b = next((b for b in self.beats if b["start"] <= t < b["end"]), self.beats[-1])
         if self.ep.get("hud", True): draw_hud(cv, cam, self.ep, cur_b, t)
+        if getattr(cam, "hires", False):
+            outlined(cv, "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX (Copernicus 2016)", 24, H - 24, 19, "#ffffff", 0.55, kind="m", align="l", stroke=4)
         for b in self.beats:
             if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
         # captions

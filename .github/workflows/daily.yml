@@ -84,6 +84,11 @@ jobs:
         if: steps.pick.outputs.id == '' && steps.pick.outputs.skipped != '1'
         run: echo "::warning::Sırada yeni bölüm yok. episodes/ klasörüne yeni bölüm eklenmeli."
 
+      - name: Yüksek çözünürlüklü uydu görüntüsü
+        if: steps.pick.outputs.id != ''
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/hires.py "${{ steps.pick.outputs.path }}"
       - name: Videoyu üret (seslendirme + animasyon)
         if: steps.pick.outputs.id != ''
         run: python -m engine.render "${{ steps.pick.outputs.path }}" --out out
