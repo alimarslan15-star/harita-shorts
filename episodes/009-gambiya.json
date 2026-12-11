@@ -10,7 +10,7 @@
   {
    "title": true,
    "text": "Bu ülkenin sınırları *top atışıyla* mı çizildi?",
-   "say": "Söylentiye göre bu ülkenin sınırları, bir geminin top atışlarıyla çizildi. Efsane mi, gerçek mi?",
+   "say": "Söylentiye göre bu ülkenin sınırları, bir geminin top atışlarıyla çizildi. Peki bu bir efsane mi, yoksa gerçek mi?",
    "cam": [
     -15,
     13.5,

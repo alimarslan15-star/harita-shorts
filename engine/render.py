@@ -281,9 +281,20 @@ def clips_yazgi(ep, work, says):
 def _liven(a, speed):
     """Slight speed-up + presence: highpass and gentle compression (keeps pitch)."""
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
-                        "-af", f"atempo={speed},highpass=f=70,acompressor=threshold=-20dB:ratio=3:attack=5:release=80",
+                        "-af", f"atempo={speed},highpass=f=80,afftdn=nr=14:nf=-45:tn=1,agate=threshold=0.008:ratio=3:attack=5:release=150:range=0.06,"
+                        "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,lowpass=f=11000",
                         "-f", "f32le", "-ar", str(SR), "-ac", "1", "pipe:1"], input=a.astype(np.float32).tobytes(), capture_output=True)
     return np.frombuffer(r.stdout, np.float32).copy() if r.returncode == 0 and r.stdout else a
+
+def _sentences(text):
+    """Split for TTS, but keep very short sentences attached to a neighbour: alone they come out flat."""
+    out = []
+    for x in [x for x in re.split(r"(?<=[.?!…])\s+", text) if x.strip()]:
+        if out and (len(x.split()) < 5 or len(out[-1].split()) < 4) and len((out[-1] + " " + x).split()) <= 24:
+            out[-1] += " " + x
+        else:
+            out.append(x)
+    return out
 
 def clips_clone(ep, work, says):
     """Owner's cloned voice (Chatterbox Multilingual, MIT). Reference is decrypted into voice/ref.wav by the workflow."""
@@ -297,7 +308,7 @@ def clips_clone(ep, work, says):
         if not text:
             clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         parts = []
-        for sent in [x for x in re.split(r"(?<=[.?!…])\s+", text) if x.strip()]:
+        for sent in _sentences(text):
             w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
             w = torchaudio.functional.resample(w, m.sr, SR)[0].numpy().astype(np.float32)
             parts += [_trim(w), np.zeros(int(0.16 * SR), np.float32)]
