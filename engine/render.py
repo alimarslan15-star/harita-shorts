@@ -134,32 +134,34 @@ def hires():
                 HIRES.append((m, im))
     return HIRES
 
+def _remap(img, u, v, border):
+    import cv2
+    return cv2.remap(img, u, v, cv2.INTER_LINEAR, borderMode=border)
+
 def hires_blend(c, lon, lat, R):
-    """Blend high-res patches over the base texture colours c (float32 HxWx3) in place; returns True if used."""
+    """Blend high-res patches over base colours c (uint8 HxWx3) in place; returns True if used."""
     if R < 1200: return False
+    import cv2
     used = False
-    lond = (np.degrees(lon) + 180) % 360 - 180; latd = np.degrees(lat)
+    lond = np.degrees(lon); latd = np.degrees(lat)
+    zoomw = clamp((R - 1200) / 1500, 0, 1)   # fade in as we zoom (avoids aliasing)
     for m, im in hires():
-        lo = (lond - m["lon0"] + 180) % 360 - 180 + m["lon0"]   # unwrap near the patch
-        sel = (lo > m["lon0"]) & (lo < m["lon1"]) & (latd > m["lat0"]) & (latd < m["lat1"])
-        if not sel.any(): continue
+        if latd.max() < m["lat0"] or latd.min() > m["lat1"]: continue
+        lo = (lond - m["lon0"] + 180) % 360 - 180 + m["lon0"]
         ph, pw = im.shape[:2]
-        fx = (lo[sel] - m["lon0"]) / (m["lon1"] - m["lon0"]); fy = (m["lat1"] - latd[sel]) / (m["lat1"] - m["lat0"])
-        u = fx * pw - 0.5; v = fy * ph - 0.5
-        u0 = np.clip(np.floor(u).astype(np.int32), 0, pw - 2); v0 = np.clip(np.floor(v).astype(np.int32), 0, ph - 2)
-        au = np.clip(u - u0, 0, 1)[:, None]; av = np.clip(v - v0, 0, 1)[:, None]
-        px = (im[v0, u0] * (1 - au) * (1 - av) + im[v0, u0 + 1] * au * (1 - av) +
-              im[v0 + 1, u0] * (1 - au) * av + im[v0 + 1, u0 + 1] * au * av)
+        fx = (lo - m["lon0"]) / (m["lon1"] - m["lon0"]); fy = (m["lat1"] - latd) / (m["lat1"] - m["lat0"])
         e = np.minimum(np.minimum(fx, 1 - fx), np.minimum(fy, 1 - fy))
-        w = np.clip(e / 0.06, 0, 1)[:, None]
-        # fade in as we zoom: avoids aliasing when the patch is smaller than a pixel
-        w *= clamp((R - 1200) / 1500, 0, 1)
-        c[sel] = c[sel] * (1 - w) + px * w
+        w = np.clip(e / 0.06, 0, 1).astype(np.float32) * zoomw
+        if w.max() <= 0: continue
+        px = _remap(im, (fx * pw - 0.5).astype(np.float32), (fy * ph - 0.5).astype(np.float32), cv2.BORDER_REPLICATE)
+        w3 = cv2.merge([w, w, w])
+        c[:] = (c * (1 - w3) + px * w3).astype(np.uint8)
         used = True
     return used
 
 def globe_image(cam):
     """Orthographic render of the satellite texture, RGBA uint8 W x H (transparent outside the disk)."""
+    import cv2
     tex = texture()
     out = np.zeros((H, W, 4), np.uint8)
     R = cam.R
@@ -169,31 +171,24 @@ def globe_image(cam):
     ys, xs = np.mgrid[y0:y1, x0:x1].astype(np.float32)
     X = (xs + 0.5 - CX) / R; Y = (CY - ys - 0.5) / R
     rho2 = X * X + Y * Y
-    inside = rho2 < 1.0
     Z = np.sqrt(np.clip(1 - rho2, 0, 1))
     sp, cp = math.sin(cam.p0), math.cos(cam.p0)
     lat = np.arcsin(np.clip(Z * sp + Y * cp, -1, 1))
     lon = cam.l0 + np.arctan2(X, Z * cp - Y * sp)
     th, tw = tex.shape[:2]
-    u = ((lon / (2 * math.pi) + 0.5) % 1.0) * tw - 0.5
-    v = (0.5 - lat / math.pi) * th - 0.5
-    u0 = np.floor(u).astype(np.int32); v0 = np.floor(v).astype(np.int32)
-    fu = (u - u0)[..., None]; fv = (v - v0)[..., None]
-    u0 %= tw; u1 = (u0 + 1) % tw
-    v0 = np.clip(v0, 0, th - 1); v1 = np.clip(v0 + 1, 0, th - 1)
-    c = (tex[v0, u0] * (1 - fu) * (1 - fv) + tex[v0, u1] * fu * (1 - fv) +
-         tex[v1, u0] * (1 - fu) * fv + tex[v1, u1] * fu * fv)
+    u = (((lon / (2 * math.pi) + 0.5) % 1.0) * tw - 0.5).astype(np.float32)
+    v = ((0.5 - lat / math.pi) * th - 0.5).astype(np.float32)
+    c = _remap(tex, u, v, cv2.BORDER_WRAP)
     if hires(): cam.hires = hires_blend(c, lon, lat, R) or getattr(cam, "hires", False)
     # soft lighting: limb darkening + light from upper-left
-    light = 0.62 + 0.38 * Z + 0.10 * (-X * 0.5 + Y * 0.6)
-    c = c * np.clip(light, 0.35, 1.15)[..., None]
+    light = np.clip(0.62 + 0.38 * Z + 0.10 * (-X * 0.5 + Y * 0.6), 0.35, 1.15).astype(np.float32)
+    c = cv2.multiply(c, cv2.merge([light, light, light]), dtype=cv2.CV_8U)
     # antialiased disk edge
-    edge = np.clip((1 - np.sqrt(rho2)) * R, 0, 1)
-    a = np.where(inside, edge, 0)
-    out[y0:y1, x0:x1, :3] = np.clip(c, 0, 255).astype(np.uint8)
-    out[y0:y1, x0:x1, 3] = (a * 255).astype(np.uint8)
+    a = (np.clip((1 - np.sqrt(rho2)) * R, 0, 1) * 255).astype(np.uint8)
+    out[y0:y1, x0:x1, :3] = c
+    out[y0:y1, x0:x1, 3] = a
     # premultiply for skia
-    out[..., :3] = (out[..., :3].astype(np.uint16) * out[..., 3:4] // 255).astype(np.uint8)
+    out[..., :3] = cv2.multiply(out[..., :3], cv2.merge([out[..., 3]] * 3), scale=1 / 255)
     return out
 
 # ---------------------------------------------------------------- camera
