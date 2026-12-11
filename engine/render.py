@@ -342,7 +342,13 @@ def make_voice(ep, work, fake):
     engine = ep.get("tts", default)
     if fake:
         return make_voice_yazgi(ep, work, says, "fake")
-    if engine in ("yazgi", "clone"):
+    if engine == "clone":
+        try:
+            return make_voice_yazgi(ep, work, says, "clone")
+        except Exception as e:   # never lose a day's video over the voice: fall back to yazgı
+            print(f"::warning::klon ses başarısız ({e}); yazgı sesine geçiliyor", file=sys.stderr)
+            engine = "yazgi"
+    if engine == "yazgi":
         return make_voice_yazgi(ep, work, says, engine)
     voice, rate = ep.get("voice", "tr-TR-AhmetNeural"), ep.get("rate", "+3%")
     counts = [len(x.split()) for x in says]
