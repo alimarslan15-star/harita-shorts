@@ -1,0 +1,28 @@
+name: Ses klonu testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install chatterbox-tts
+      - name: Ses kaydını çöz
+        env: { VOICE_KEY: "${{ secrets.VOICE_KEY }}" }
+        run: |
+          test -n "$VOICE_KEY" || { echo "::error::VOICE_KEY secret eksik"; exit 1; }
+          printf '%s' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
+          rm -f /tmp/k
+      - run: python scripts/voice_clone_test.py
+      - name: Yayınla
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          rm -f voice/ref.wav
+          gh release delete ses-klon-testi --yes --cleanup-tag 2>/dev/null || true
+          gh release create ses-klon-testi samples/*.wav --title "Ses klonu testi" --notes "test" --prerelease
