@@ -2,11 +2,12 @@ name: Günlük Short
 
 on:
   schedule:
-    # GitHub zamanlayıcısı bazen gecikir ya da atlar; yedek saatler var.
-    # Gün içinde zaten bir bölüm üretildiyse sonraki saatler hiçbir şey yapmaz.
-    - cron: "17 4 * * *"   # 07:17 Türkiye
-    - cron: "47 6 * * *"   # 09:47 Türkiye (yedek)
-    - cron: "17 9 * * *"   # 12:17 Türkiye (yedek)
+    # Günde 2 video (~12 saatte bir). GitHub zamanlayıcısı gecikebildiği için her yayın için bir yedek saat var.
+    # Son 8 saat içinde bölüm üretildiyse çalışma hiçbir şey yapmaz (aynı yayın iki kez çıkmaz).
+    - cron: "17 5 * * *"    # 08:17 Türkiye
+    - cron: "47 7 * * *"    # 10:47 Türkiye (yedek)
+    - cron: "17 15 * * *"   # 18:17 Türkiye
+    - cron: "47 17 * * *"   # 20:47 Türkiye (yedek)
   workflow_dispatch:
     inputs:
       episode:
@@ -41,16 +42,15 @@ jobs:
           pip install -r requirements.txt
           pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
 
-      - name: Bugün zaten üretildi mi?
+      - name: Son 8 saatte üretildi mi?
         id: today
         if: github.event_name == 'schedule'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           last=$(gh release list --exclude-pre-releases --limit 1 --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
-          today=$(TZ=Europe/Istanbul date +%F)
-          if [ -n "$last" ] && [ "$(TZ=Europe/Istanbul date -d "$last" +%F)" = "$today" ]; then
-            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Bugünün bölümü zaten üretilmiş, atlanıyor."
+          if [ -n "$last" ] && [ $(( $(date +%s) - $(date -d "$last" +%s) )) -lt 28800 ]; then
+            echo "skip=1" >> "$GITHUB_OUTPUT"; echo "Son 8 saatte bölüm üretilmiş, atlanıyor."
           fi
 
       - name: Sıradaki bölüm
