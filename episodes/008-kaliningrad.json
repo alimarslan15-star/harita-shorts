@@ -1,0 +1,431 @@
+{
+ "id": "008-kaliningrad",
+ "title": "Rusya'nın Avrupa'daki kopuk parçası",
+ "rate": "+3%",
+ "start_cam": [
+  35,
+  45,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Rusya'nın Avrupa'nın ortasında *kopuk bir parçası* var",
+   "say": "Haritaya dikkatli bak: Rusya'nın, Avrupa'nın ortasında ana topraklarından kopuk bir parçası var. Sence burası neresi?",
+   "cam": [
+    24,
+    54,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Biraz düşün…",
+   "say": "Üç, iki, bir.",
+   "fx": [
+    {
+     "type": "badge",
+     "from": 3,
+     "to": 1,
+     "plain": true,
+     "t0": 0.0,
+     "t1": 0.9,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "text": "Cevap: *Kaliningrad*.",
+   "cam": [
+    21.3,
+    54.75,
+    7000
+   ],
+   "hl": {},
+   "labels": [
+    [
+     "KALİNİNGRAD",
+     20.3,
+     55.72,
+     "red"
+    ],
+    [
+     "LİTVANYA",
+     24.7,
+     55.1,
+     "teal"
+    ],
+    [
+     "POLONYA",
+     21.3,
+     53.75,
+     "purple"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "red",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Polonya ile Litvanya arasında, Baltık Denizi kıyısında sıkışmış küçük bir bölge.",
+   "hl": {},
+   "labels": [
+    [
+     "KALİNİNGRAD",
+     20.3,
+     55.72,
+     "red"
+    ],
+    [
+     "LİTVANYA",
+     24.7,
+     55.1,
+     "teal"
+    ],
+    [
+     "POLONYA",
+     21.3,
+     53.75,
+     "purple"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "red",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "waves",
+     "at": [
+      18.2,
+      55.35
+     ],
+     "label": "BALTIK\nDENİZİ"
+    }
+   ]
+  },
+  {
+   "text": "Peki Rusya'dan nasıl koptu? Hikâye 1945'e dayanıyor.",
+   "say": "Peki Rusya'dan nasıl koptu? Hikâye bin dokuz yüz kırk beşe dayanıyor.",
+   "cam": [
+    21.3,
+    54.75,
+    7000
+   ],
+   "hl": {},
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "red",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "badge",
+     "text": "1945"
+    }
+   ],
+   "labels": [
+    [
+     "KALİNİNGRAD",
+     20.3,
+     55.72,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Burası eskiden *Königsberg* adında bir Alman şehriydi.",
+   "say": "Burası eskiden Königsberg adında bir Alman şehriydi.",
+   "hl": {},
+   "labels": [
+    [
+     "KÖNIGSBERG",
+     20.3,
+     55.72,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "gray",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "badge",
+     "text": "1945"
+    }
+   ]
+  },
+  {
+   "text": "İkinci Dünya Savaşı'nın ardından Sovyet yönetimine geçti. 1946'da adı *Kaliningrad* oldu.",
+   "say": "İkinci Dünya Savaşı'nın ardından Sovyet yönetimine geçti. Bin dokuz yüz kırk altıda adı Kaliningrad oldu.",
+   "hl": {},
+   "labels": [
+    [
+     "KALİNİNGRAD",
+     20.3,
+     55.72,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "gray",
+     "t0": 0.1,
+     "t1": 0.4,
+     "to": "red"
+    },
+    {
+     "type": "badge",
+     "from": 1945,
+     "to": 1946,
+     "plain": true,
+     "t0": 0.4,
+     "t1": 0.7
+    }
+   ]
+  },
+  {
+   "text": "1991'de Sovyetler Birliği dağılınca Litvanya, Letonya ve Belarus bağımsız oldu. Kaliningrad, Rusya'nın geri kalanından ayrı kaldı.",
+   "say": "Bin dokuz yüz doksan birde Sovyetler Birliği dağılınca Litvanya, Letonya ve Belarus bağımsız oldu. Kaliningrad, Rusya'nın geri kalanından ayrı kaldı.",
+   "cam": [
+    27,
+    56,
+    1150
+   ],
+   "hl": {
+    "RUS": "red",
+    "LTU": "teal",
+    "LVA": "yellow",
+    "BLR": "purple"
+   },
+   "labels": [
+    [
+     "RUSYA",
+     33,
+     57.5,
+     "red"
+    ],
+    [
+     "BELARUS",
+     28,
+     53.6,
+     "purple"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1991"
+    }
+   ]
+  },
+  {
+   "text": "Rusya burayı neden bırakmıyor? Çünkü *Baltiysk*, Rusya'nın Baltık'ta kışın donmayan tek limanı.",
+   "say": "Rusya burayı neden bırakmıyor? Çünkü Baltiysk, Rusya'nın Baltık Denizi'nde kışın donmayan tek limanı.",
+   "cam": [
+    20.3,
+    54.75,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "red",
+     "t0": -1,
+     "t1": -0.5,
+     "to": "red"
+    },
+    {
+     "type": "point",
+     "at": [
+      19.92,
+      54.65
+     ],
+     "label": "BALTIYSK",
+     "color": "blue",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bölge yaklaşık *15 bin* kilometrekare. Türkiye bundan yaklaşık *50 kat* daha büyük.",
+   "say": "Bölge yaklaşık on beş bin kilometrekare. Türkiye ise bundan yaklaşık elli kat daha büyük.",
+   "cam": [
+    35,
+    39,
+    1900
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     41.6,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "src": [
+      21.2,
+      54.8
+     ],
+     "dst": [
+      35,
+      39
+     ],
+     "rotate": 0,
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Ama bu küçük toprakta yaklaşık *1 milyon* insan yaşıyor.",
+   "say": "Ama bu küçük toprakta yaklaşık bir milyon insan yaşıyor.",
+   "cam": [
+    21.3,
+    54.75,
+    7000
+   ],
+   "hl": {},
+   "labels": [
+    [
+     "KALİNİNGRAD",
+     20.3,
+     55.72,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19.3,
+      54.25,
+      22.95,
+      55.35
+     ],
+     "from": "red",
+     "t0": -1,
+     "t1": -0.5,
+     "to": "red"
+    },
+    {
+     "type": "badge",
+     "text": "~1.000.000"
+    }
+   ]
+  },
+  {
+   "text": "Sence dünyada ana ülkesinden kopuk başka hangi toprak var? *Yorumlara yaz!*",
+   "say": "Sence dünyada ana ülkesinden kopuk başka hangi toprak var? Yorumlara yaz!",
+   "cam": [
+    18,
+    52,
+    600
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    25,
+    50,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Rusya'nın Avrupa'nın ortasındaki kopuk parçası: Kaliningrad 🗺️ #shorts",
+  "description": "Polonya ile Litvanya arasında sıkışmış bu Rus toprağı nasıl ortaya çıktı? Königsberg'den Kaliningrad'a uzanan hikâye ve Rusya'nın burayı neden bırakmadığı.\n\nSence ana ülkesinden kopuk başka hangi toprak var? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#kaliningrad",
+   "#rusya",
+   "#bilgi",
+   "#shorts"
+  ]
+ }
+}

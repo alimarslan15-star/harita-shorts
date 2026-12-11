@@ -453,12 +453,13 @@ def region_geo(a3, bbox):
     return REGION_CACHE[key]
 
 SHAPE_CACHE = {}
-def shape_unit(a3, src):
-    key = (a3, tuple(src))
+def shape_unit(a3, src, bbox=None):
+    key = (a3, tuple(src), tuple(bbox) if bbox else None)
     if key not in SHAPE_CACHE:
         cam = Cam(src[0], src[1], 1.0)
         out = []
-        for ll, c, rad in world()["countries"][a3].items:
+        geo = region_geo(a3, bbox) if bbox else world()["countries"][a3]
+        for ll, c, rad in geo.items:
             xy, _ = cam.proj(ll); out.append(np.stack([xy[:, 0] - CX, xy[:, 1] - CY], 1))
         SHAPE_CACHE[key] = out
     return SHAPE_CACHE[key]
@@ -498,7 +499,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         ang = math.radians(lerp(0, fx.get("rotate", 0), ease(win(u, 0.1, 0.45))))
         slide = (1 - k) * 520
         path = skia.Path()
-        for r in shape_unit(fx["country"], fx["src"]):
+        for r in shape_unit(fx["country"], fx["src"], fx.get("bbox")):
             pts = r * cam.R
             rx = pts[:, 0] * math.cos(ang) - pts[:, 1] * math.sin(ang)
             ry = pts[:, 0] * math.sin(ang) + pts[:, 1] * math.cos(ang)
