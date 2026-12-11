@@ -1,0 +1,268 @@
+{
+ "id": "024-turkiye-saat",
+ "title": "Türkiye'nin doğusu ile batısı arasındaki gizli saat farkı",
+ "start_cam": [
+  30,
+  35,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'nin doğusu ile batısı arasında *kaç dakika* fark var?",
+   "say": "Türkiye'nin en doğusu ile en batısı arasında, güneşe göre kaç dakika fark var? Tahmin et.",
+   "cam": [
+    35,
+    39,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: Yaklaşık *76 dakika*!",
+   "say": "Cevap: yaklaşık yetmiş altı dakika!",
+   "cam": [
+    35,
+    39,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "76 DK"
+    }
+   ]
+  },
+  {
+   "text": "En batı ucumuz Gökçeada, en doğu ucumuz Iğdır'daki Dilucu.",
+   "say": "En batı ucumuz Gökçeada, en doğu ucumuz ise Iğdır'daki Dilucu.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      25.67,
+      40.13
+     ],
+     "name": "GÖKÇEADA",
+     "sub": "EN BATI",
+     "offset": [
+      40,
+      -180
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      44.82,
+      39.65
+     ],
+     "name": "DİLUCU",
+     "sub": "EN DOĞU",
+     "offset": [
+      -60,
+      -180
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Bu iki nokta arasında yaklaşık *19 boylam* var.",
+   "say": "Bu iki nokta arasında yaklaşık on dokuz boylam var.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25.67,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "white"
+    },
+    {
+     "type": "meridian",
+     "lon": 44.82,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Dünya her *4 dakikada* bir boylam döner. 19 kere 4, yaklaşık 76 dakika eder.",
+   "say": "Dünya her dört dakikada bir boylam döner. On dokuz kere dört, yaklaşık yetmiş altı dakika eder.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "bands",
+     "key": "trbands",
+     "country": "TUR",
+     "edges": [
+      25.6,
+      30,
+      35,
+      40,
+      44.9
+     ],
+     "numbers": false,
+     "label_lat": 43,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yani güneş Iğdır'da, Gökçeada'dan yaklaşık *bir saat 16 dakika* önce doğuyor.",
+   "say": "Yani güneş Iğdır'da, Gökçeada'dan yaklaşık bir saat on altı dakika önce doğuyor.",
+   "cam": [
+    44.5,
+    39.8,
+    6000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      44.05,
+      39.92
+     ],
+     "name": "IĞDIR",
+     "sub": "GÜNEŞ İLK BURADA DOĞAR",
+     "offset": [
+      -40,
+      -200
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Ama saatlerimiz aynı, çünkü tüm ülke *tek saat dilimi* kullanıyor.",
+   "say": "Ama saatlerimiz aynı, çünkü tüm ülke tek bir saat dilimi kullanıyor.",
+   "cam": [
+    35,
+    39,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Rusya'da ise tam *11 farklı* saat dilimi var.",
+   "say": "Rusya'da ise tam on bir farklı saat dilimi var.",
+   "cam": [
+    90,
+    55,
+    520
+   ],
+   "hl": {
+    "RUS": "red",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "bands",
+     "key": "bands",
+     "country": "RUS",
+     "edges": [
+      20,
+      35.5,
+      51,
+      66.5,
+      82,
+      97.5,
+      113,
+      128.5,
+      144,
+      159.5,
+      175,
+      190
+     ],
+     "numbers": true,
+     "label_lat": 63,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sen sabahları güneşin doğduğunu hangi saatte görüyorsun? *Yorumlara yaz!*",
+   "say": "Sen sabahları güneşin doğuşunu hangi saatte görüyorsun? Yorumlara yaz!",
+   "cam": [
+    35,
+    39,
+    900
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    36,
+    39,
+    900
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  }
+ ],
+ "hud": "Türkiye",
+ "youtube": {
+  "title": "Türkiye'nin doğusu ile batısı arasında 76 dakika fark! ⏰ #shorts",
+  "description": "Gökçeada ile Iğdır Dilucu arasında yaklaşık 19 boylam var. Bu da güneşe göre yaklaşık 76 dakikalık fark demek. Ama Türkiye tek saat dilimi kullanıyor.\n\nSen güneşin doğuşunu hangi saatte görüyorsun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#saat",
+   "#ığdır",
+   "#gökçeada"
+  ]
+ },
+ "hook": [
+  "TÜRKİYE'DE",
+  "*GİZLİ* SAAT FARKI"
+ ]
+}

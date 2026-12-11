@@ -1,0 +1,523 @@
+{
+ "id": "016-dingo-citi",
+ "title": "Dünyanın en uzun çiti",
+ "start_cam": [
+  100,
+  -10,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Dünyanın en uzun çiti *ne için* yapıldı?",
+   "say": "Dünyanın en uzun çiti Avustralya'da. Peki sence ne için yapıldı?",
+   "cam": [
+    134,
+    -26,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "AUS": "yellow"
+   }
+  },
+  {
+   "text": "Bu çit insanları değil, *dingoları* dışarıda tutmak için var.",
+   "cam": [
+    139,
+    -29,
+    1500
+   ],
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "fence",
+     "path": [
+      [
+       151.3,
+       -26.9
+      ],
+      [
+       148.5,
+       -26.2
+      ],
+      [
+       146.0,
+       -26.8
+      ],
+      [
+       144.0,
+       -28.0
+      ],
+      [
+       142.5,
+       -28.9
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       141.0,
+       -31.6
+      ],
+      [
+       139.6,
+       -31.3
+      ],
+      [
+       138.2,
+       -30.3
+      ],
+      [
+       136.5,
+       -29.9
+      ],
+      [
+       134.8,
+       -30.5
+      ],
+      [
+       133.6,
+       -31.4
+      ],
+      [
+       132.4,
+       -32.0
+      ]
+     ],
+     "color": "white",
+     "width": 6,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Dingo, Avustralya'nın yabani köpeği. Koyun sürülerine saldırıyor.",
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "fence",
+     "path": [
+      [
+       151.3,
+       -26.9
+      ],
+      [
+       148.5,
+       -26.2
+      ],
+      [
+       146.0,
+       -26.8
+      ],
+      [
+       144.0,
+       -28.0
+      ],
+      [
+       142.5,
+       -28.9
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       141.0,
+       -31.6
+      ],
+      [
+       139.6,
+       -31.3
+      ],
+      [
+       138.2,
+       -30.3
+      ],
+      [
+       136.5,
+       -29.9
+      ],
+      [
+       134.8,
+       -30.5
+      ],
+      [
+       133.6,
+       -31.4
+      ],
+      [
+       132.4,
+       -32.0
+      ]
+     ],
+     "color": "white",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Çitin uzunluğu tam *5.614 kilometre*.",
+   "say": "Çitin uzunluğu tam beş bin altı yüz on dört kilometre.",
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "fence",
+     "path": [
+      [
+       151.3,
+       -26.9
+      ],
+      [
+       148.5,
+       -26.2
+      ],
+      [
+       146.0,
+       -26.8
+      ],
+      [
+       144.0,
+       -28.0
+      ],
+      [
+       142.5,
+       -28.9
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       141.0,
+       -31.6
+      ],
+      [
+       139.6,
+       -31.3
+      ],
+      [
+       138.2,
+       -30.3
+      ],
+      [
+       136.5,
+       -29.9
+      ],
+      [
+       134.8,
+       -30.5
+      ],
+      [
+       133.6,
+       -31.4
+      ],
+      [
+       132.4,
+       -32.0
+      ]
+     ],
+     "color": "white",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "callout",
+     "at": [
+      141.0,
+      -30.5
+     ],
+     "title": "5.614 KM",
+     "sub": "DİNGO ÇİTİ",
+     "offset": [
+      0,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Kuzeyde dingolar serbest. Güneyde ise koyun çiftlikleri var.",
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "fence",
+     "path": [
+      [
+       151.3,
+       -26.9
+      ],
+      [
+       148.5,
+       -26.2
+      ],
+      [
+       146.0,
+       -26.8
+      ],
+      [
+       144.0,
+       -28.0
+      ],
+      [
+       142.5,
+       -28.9
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       141.0,
+       -31.6
+      ],
+      [
+       139.6,
+       -31.3
+      ],
+      [
+       138.2,
+       -30.3
+      ],
+      [
+       136.5,
+       -29.9
+      ],
+      [
+       134.8,
+       -30.5
+      ],
+      [
+       133.6,
+       -31.4
+      ],
+      [
+       132.4,
+       -32.0
+      ]
+     ],
+     "color": "white",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      137,
+      -24
+     ],
+     "name": "DİNGOLAR",
+     "sub": "ÇİTİN KUZEYİ",
+     "offset": [
+      40,
+      -170
+     ],
+     "size": 46
+    },
+    {
+     "type": "place",
+     "at": [
+      144,
+      -33
+     ],
+     "name": "KOYUNLAR",
+     "sub": "ÇİTİN GÜNEYİ",
+     "offset": [
+      -60,
+      190
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Çitin kökeni 1880'lerde *tavşanlara* karşı çekilen çitlere dayanıyor.",
+   "say": "Çitin kökeni, bin sekiz yüz seksenlerde tavşanlara karşı çekilen çitlere dayanıyor.",
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1880'LER"
+    }
+   ]
+  },
+  {
+   "text": "Bugünkü hâlini ise 1950'lerde, eski çitler birleştirilince aldı.",
+   "say": "Bugünkü hâlini ise bin dokuz yüz ellilerde, eski çitler birbirine bağlanınca aldı.",
+   "hl": {
+    "AUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1950'LER"
+    },
+    {
+     "type": "draw",
+     "key": "fence",
+     "path": [
+      [
+       151.3,
+       -26.9
+      ],
+      [
+       148.5,
+       -26.2
+      ],
+      [
+       146.0,
+       -26.8
+      ],
+      [
+       144.0,
+       -28.0
+      ],
+      [
+       142.5,
+       -28.9
+      ],
+      [
+       141.0,
+       -29.0
+      ],
+      [
+       141.0,
+       -31.6
+      ],
+      [
+       139.6,
+       -31.3
+      ],
+      [
+       138.2,
+       -30.3
+      ],
+      [
+       136.5,
+       -29.9
+      ],
+      [
+       134.8,
+       -30.5
+      ],
+      [
+       133.6,
+       -31.4
+      ],
+      [
+       132.4,
+       -32.0
+      ]
+     ],
+     "color": "white",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Bu çit, Türkiye'nin doğu-batı uzunluğunun *üç katından* fazla.",
+   "say": "Türkiye ile kıyaslarsak, bu çit Türkiye'nin doğudan batıya uzunluğunun üç katından da fazla.",
+   "cam": [
+    35,
+    39,
+    1100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "measure",
+     "from": [
+      25.7,
+      38.0
+     ],
+     "to": [
+      44.8,
+      38.0
+     ],
+     "value": 1565,
+     "unit": "km"
+    }
+   ]
+  },
+  {
+   "text": "Sence bu çit işe yarıyor mu? *Yorumlara yaz!*",
+   "say": "Sence bu çit gerçekten işe yarıyor mu? Yorumlara yaz!",
+   "cam": [
+    134,
+    -26,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "AUS": "yellow"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    138,
+    -26,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "AUS": "yellow"
+   }
+  }
+ ],
+ "hud": "Avustralya",
+ "youtube": {
+  "title": "Dünyanın en uzun çiti: 5.614 km 🐕 #shorts",
+  "description": "Avustralya'daki Dingo Çiti, dünyanın en uzun çiti. Neden yapıldı, ne kadar uzun?\n\nSence bu çit işe yarıyor mu? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#avustralya",
+   "#dingo"
+  ]
+ },
+ "hook": [
+  "5.614 KM'LİK",
+  "*ÇİT*"
+ ]
+}

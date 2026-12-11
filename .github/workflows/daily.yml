@@ -84,6 +84,10 @@ jobs:
         if: steps.pick.outputs.id == '' && steps.pick.outputs.skipped != '1'
         run: echo "::warning::Sırada yeni bölüm yok. episodes/ klasörüne yeni bölüm eklenmeli."
 
+      - name: Kalın başlık yazı tipi (Poppins Black, OFL)
+        continue-on-error: true
+        run: test -f fonts/Poppins-Black.ttf || curl -sfL --retry 3 -o fonts/Poppins-Black.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Black.ttf || rm -f fonts/Poppins-Black.ttf
+
       - name: Yüksek çözünürlüklü uydu görüntüsü
         if: steps.pick.outputs.id != ''
         continue-on-error: true

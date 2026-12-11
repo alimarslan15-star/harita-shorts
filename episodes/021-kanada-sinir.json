@@ -1,0 +1,281 @@
+{
+ "id": "021-kanada-sinir",
+ "title": "Kanadalıların %90'ı sınırda mı yaşıyor?",
+ "start_cam": [
+  -95,
+  50,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Kanadalıların *%90'ı* ABD sınırında mı yaşıyor?",
+   "say": "Sık duyulan bir iddia var: Kanadalıların yüzde doksanı ABD sınırının hemen yakınında yaşıyor. Efsane mi, gerçek mi?",
+   "cam": [
+    -95,
+    55,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "CAN": "red",
+    "USA": "blue"
+   }
+  },
+  {
+   "text": "Kanada dünyanın en büyük ikinci ülkesi. Ama haritanın büyük kısmı neredeyse bomboş.",
+   "cam": [
+    -98,
+    60,
+    700
+   ],
+   "hl": {
+    "CAN": "red"
+   },
+   "labels": [
+    [
+     "KANADA",
+     -105,
+     62,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Cevap: *Abartılı*. Ama tamamen yanlış da değil.",
+   "hl": {
+    "CAN": "red"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "ABARTILI"
+    }
+   ]
+  },
+  {
+   "text": "Kanada istatistik kurumuna göre nüfusun *üçte ikisi*, ABD sınırına 100 kilometre mesafede yaşıyor.",
+   "say": "Kanada istatistik kurumuna göre, nüfusun üçte ikisi ABD sınırına yüz kilometre mesafede yaşıyor.",
+   "cam": [
+    -82,
+    46,
+    1300
+   ],
+   "hl": {
+    "CAN": "red",
+    "USA": "blue"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "CAN",
+     "bbox": [
+      -125,
+      41.6,
+      -60,
+      46.8
+     ],
+     "from": "yellow",
+     "t0": 0.5,
+     "t1": 1.5
+    },
+    {
+     "type": "callout",
+     "at": [
+      -79.4,
+      43.7
+     ],
+     "title": "%66",
+     "sub": "SINIRA 100 KM İÇİNDE",
+     "offset": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yüzde 90 rakamı ise sınırdan çok daha geniş bir alan alınınca ortaya çıkıyor.",
+   "say": "Yüzde doksan rakamı ise, sınırdan çok daha geniş bir alan hesaba katılınca ortaya çıkıyor.",
+   "hl": {
+    "CAN": "red",
+    "USA": "blue"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "CAN",
+     "bbox": [
+      -125,
+      41.6,
+      -60,
+      46.8
+     ],
+     "from": "yellow",
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "En büyük şehirler *Toronto*, *Montreal* ve *Vancouver* sınırın hemen dibinde.",
+   "say": "En büyük şehirler Toronto, Montreal ve Vancouver sınırın hemen dibinde.",
+   "cam": [
+    -95,
+    47,
+    900
+   ],
+   "hl": {
+    "CAN": "red",
+    "USA": "blue"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -79.38,
+      43.65
+     ],
+     "name": "TORONTO",
+     "sub": "",
+     "offset": [
+      60,
+      160
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      -73.57,
+      45.5
+     ],
+     "name": "MONTREAL",
+     "sub": "",
+     "offset": [
+      40,
+      -170
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      -123.12,
+      49.28
+     ],
+     "name": "VANCOUVER",
+     "sub": "",
+     "offset": [
+      30,
+      -170
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Peki neden? Çünkü kuzeye çıktıkça iklim çok soğuk, toprak çoğu yerde donmuş.",
+   "cam": [
+    -98,
+    64,
+    750
+   ],
+   "hl": {
+    "CAN": "red"
+   },
+   "labels": [
+    [
+     "KUZEY KANADA",
+     -100,
+     66,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Kanada, Türkiye'den yaklaşık *13 kat* büyük.",
+   "say": "Türkiye ile kıyaslarsak, Kanada Türkiye'den yaklaşık on üç kat daha büyük.",
+   "cam": [
+    35,
+    39,
+    1100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Ama nüfusu Türkiye'nin yarısından bile az.",
+   "say": "Ama nüfusu, Türkiye'nin yarısından bile az.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Sen bu iddiayı daha önce duymuş muydun? *Yorumlara yaz!*",
+   "say": "Sen bu iddiayı daha önce duymuş muydun? Yorumlara yaz!",
+   "cam": [
+    -95,
+    55,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "CAN": "red"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    -90,
+    55,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "CAN": "red"
+   }
+  }
+ ],
+ "hud": "Kuzey Amerika",
+ "youtube": {
+  "title": "Kanadalıların %90'ı sınırda mı yaşıyor? Efsane mi gerçek mi? 🇨🇦 #shorts",
+  "description": "Sık duyulan iddia: Kanadalıların yüzde 90'ı ABD sınırının yakınında yaşıyor. Kanada istatistik kurumuna göre 2021'de nüfusun üçte ikisi sınıra 100 km mesafedeydi.\n\nSen bu iddiayı duymuş muydun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#kanada",
+   "#abd",
+   "#efsanemigerçekmi"
+  ]
+ },
+ "hook": [
+  "EFSANE Mİ",
+  "*GERÇEK Mİ?*"
+ ]
+}

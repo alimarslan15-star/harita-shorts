@@ -1,0 +1,272 @@
+{
+ "id": "015-gronland",
+ "title": "Haritalar Grönland konusunda yalan söylüyor",
+ "start_cam": [
+  -20,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Grönland gerçekten *Afrika kadar* büyük mü?",
+   "say": "Dünya haritasına bakınca Grönland neredeyse Afrika kadar büyük görünür. Peki gerçekten öyle mi?",
+   "cam": [
+    -30,
+    50,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "GRL": "white"
+   }
+  },
+  {
+   "text": "Grönland, Afrika'nın kaç katı küçük? Tahmin et.",
+   "hl": {
+    "GRL": "white"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: Afrika, Grönland'dan tam *14 kat* büyük.",
+   "say": "Cevap: Afrika, Grönland'dan tam on dört kat daha büyük.",
+   "cam": [
+    0,
+    25,
+    520
+   ],
+   "hl": {
+    "GRL": "white"
+   },
+   "labels": [
+    [
+     "GRÖNLAND",
+     -41,
+     74,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "14 KAT"
+    }
+   ]
+  },
+  {
+   "text": "Grönland'ı Afrika'nın üstüne taşıyalım. Gerçek boyutu bu.",
+   "cam": [
+    15,
+    15,
+    620
+   ],
+   "labels": [
+    [
+     "AFRİKA",
+     25,
+     -12,
+     "yellow"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "GRL",
+     "src": [
+      -41,
+      72
+     ],
+     "dst": [
+      18,
+      10
+     ],
+     "rotate": 0,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Peki haritalar neden yanıltıyor? Çünkü çoğu harita *Mercator* adlı bir çizim yöntemi kullanıyor.",
+   "say": "Peki haritalar neden bizi yanıltıyor? Çünkü çoğu harita, Mercator adlı bir çizim yöntemi kullanıyor.",
+   "cam": [
+    -30,
+    55,
+    600
+   ],
+   "hl": {
+    "GRL": "white"
+   },
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": -30,
+     "lat": [
+      -60,
+      80
+     ],
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Bu yöntem, kutuplara yaklaştıkça ülkeleri olduklarından *çok daha büyük* gösteriyor.",
+   "hl": {
+    "GRL": "white",
+    "CAN": "teal",
+    "RUS": "teal"
+   }
+  },
+  {
+   "text": "Gerçekte Grönland'ın yüzölçümü yaklaşık *2,2 milyon* kilometrekare.",
+   "say": "Gerçekte Grönland'ın yüzölçümü yaklaşık iki virgül iki milyon kilometrekare.",
+   "cam": [
+    -42,
+    72,
+    1300
+   ],
+   "hl": {
+    "GRL": "white"
+   },
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      -40,
+      72
+     ],
+     "title": "2,2 MİLYON KM²",
+     "sub": "GRÖNLAND",
+     "offset": [
+      -40,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Afrika'nınki ise yaklaşık *30 milyon* kilometrekare.",
+   "say": "Afrika'nınki ise yaklaşık otuz milyon kilometrekare.",
+   "cam": [
+    20,
+    2,
+    560
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      22,
+      0
+     ],
+     "title": "30 MİLYON KM²",
+     "sub": "AFRİKA",
+     "offset": [
+      0,
+      360
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Grönland, Türkiye'nin *neredeyse üç katı*.",
+   "say": "Türkiye ile kıyaslarsak, Grönland Türkiye'nin neredeyse üç katı büyüklüğünde.",
+   "cam": [
+    30,
+    45,
+    700
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "GRL",
+     "src": [
+      -41,
+      72
+     ],
+     "dst": [
+      33,
+      52
+     ],
+     "rotate": 0,
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Afrika ise Türkiye'den yaklaşık *39 kat* büyük.",
+   "say": "Afrika ise Türkiye'den yaklaşık otuz dokuz kat daha büyük.",
+   "cam": [
+    25,
+    15,
+    560
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Sen Grönland'ı kaç kat büyük sanıyordun? *Yorumlara yaz!*",
+   "say": "Sen Grönland'ı ne kadar büyük sanıyordun? Yorumlara yaz!",
+   "cam": [
+    -35,
+    60,
+    520
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "GRL": "white"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    -25,
+    55,
+    520
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "GRL": "white"
+   }
+  }
+ ],
+ "hud": "Kuzey Atlantik",
+ "youtube": {
+  "title": "Grönland gerçekten Afrika kadar büyük mü? 🌍 #shorts",
+  "description": "Haritalarda Afrika kadar görünen Grönland'ın gerçek boyutu. Mercator projeksiyonu haritaları nasıl yanıltıyor?\n\nSen Grönland'ı ne kadar büyük sanıyordun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#grönland",
+   "#afrika",
+   "#mercator"
+  ]
+ },
+ "hook": [
+  "HARİTALAR",
+  "*YALAN* SÖYLÜYOR"
+ ]
+}

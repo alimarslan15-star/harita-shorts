@@ -1,0 +1,261 @@
+{
+ "id": "022-endonezya",
+ "title": "Endonezya sandığından çok daha büyük",
+ "start_cam": [
+  110,
+  0,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Endonezya *ne kadar* uzun?",
+   "say": "Haritada küçük adalar gibi görünüyor. Ama Endonezya'nın bir ucundan öbür ucuna mesafe ne kadar, tahmin et.",
+   "cam": [
+    118,
+    -2,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "IDN": "red"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: Doğudan batıya yaklaşık *5.100 kilometre*!",
+   "say": "Cevap: doğudan batıya yaklaşık beş bin yüz kilometre!",
+   "cam": [
+    118,
+    -2,
+    900
+   ],
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "measure",
+     "from": [
+      95.3,
+      5.9
+     ],
+     "to": [
+      140.9,
+      -8.5
+     ],
+     "value": 5120,
+     "unit": "km"
+    }
+   ]
+  },
+  {
+   "text": "Batıdaki Sabang'dan doğudaki Merauke'ye kadar uzanıyor.",
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      95.32,
+      5.89
+     ],
+     "name": "SABANG",
+     "sub": "EN BATI",
+     "offset": [
+      40,
+      -170
+     ],
+     "size": 42
+    },
+    {
+     "type": "place",
+     "at": [
+      140.4,
+      -8.5
+     ],
+     "name": "MERAUKE",
+     "sub": "EN DOĞU",
+     "offset": [
+      -60,
+      170
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Ülke *17 binden fazla* adadan oluşuyor. Dünyanın en büyük takımada ülkesi.",
+   "say": "Ülke on yedi binden fazla adadan oluşuyor. Dünyanın en büyük takımada ülkesi.",
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      113,
+      -7.5
+     ],
+     "title": "17.000+",
+     "sub": "ADA",
+     "offset": [
+      0,
+      300
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ülkede üç ayrı saat dilimi kullanılıyor.",
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "bands",
+     "key": "idbands",
+     "country": "IDN",
+     "edges": [
+      94,
+      112.5,
+      127.5,
+      142
+     ],
+     "numbers": true,
+     "label_lat": 4,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Türkiye'yi bu ülkenin üstüne koyalım.",
+   "say": "Türkiye ile kıyaslarsak, gel Türkiye'yi bu ülkenin üstüne koyalım.",
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      118,
+      -2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Endonezya'nın doğu-batı uzunluğu, Türkiye'ninkinin *üç katından* fazla.",
+   "say": "Endonezya'nın doğudan batıya uzunluğu, Türkiye'ninkinin üç katından da fazla.",
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      118,
+      -2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Nüfusu da 280 milyonu aşıyor. Dünyanın en kalabalık dördüncü ülkesi.",
+   "say": "Nüfusu da iki yüz seksen milyonu aşıyor. Dünyanın en kalabalık dördüncü ülkesi.",
+   "cam": [
+    110,
+    -6.5,
+    2500
+   ],
+   "hl": {
+    "IDN": "red"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      106.85,
+      -6.2
+     ],
+     "name": "CAKARTA",
+     "sub": "BAŞKENT",
+     "offset": [
+      60,
+      -170
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? *Yorumlara yaz!*",
+   "say": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? Yorumlara yaz!",
+   "cam": [
+    118,
+    -2,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "IDN": "red"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    122,
+    -2,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "IDN": "red"
+   }
+  }
+ ],
+ "hud": "Güneydoğu Asya",
+ "youtube": {
+  "title": "Endonezya sandığından çok daha büyük! 🇮🇩 #shorts",
+  "description": "Endonezya doğudan batıya yaklaşık 5.120 km uzanıyor ve 17 binden fazla adadan oluşuyor. Türkiye ile karşılaştırınca fark çok şaşırtıcı.\n\nSen bu kadar büyük sanıyor muydun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#endonezya",
+   "#asya"
+  ]
+ },
+ "hook": [
+  "SANDIĞINDAN",
+  "*ÇOK BÜYÜK*"
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "id": "023-tarih-cizgisi",
+ "title": "Bir günü takvimden silen ülke",
+ "start_cam": [
+  -170,
+  0,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bir ülke takvimden *bir günü sildi*",
+   "say": "Bu ülkede, iki bin on bir yılının otuz Aralık günü hiç yaşanmadı. Nasıl mı?",
+   "cam": [
+    -172,
+    -14,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Pasifik'in ortasında, *tarih değiştirme çizgisi* denen hayali bir çizgi var.",
+   "say": "Pasifik Okyanusu'nun ortasında, tarih değiştirme çizgisi denen hayali bir çizgi var.",
+   "cam": [
+    -178,
+    5,
+    520
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Çizginin batısı, doğusundan *bir gün ileride*.",
+   "say": "Çizginin batısı, doğusundan bir gün ileride.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    }
+   ],
+   "labels": [
+    [
+     "CUMARTESİ",
+     165,
+     15,
+     "white"
+    ],
+    [
+     "CUMA",
+     -160,
+     15,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Ama çizgi dümdüz değil. Ülkelerin isteğine göre *zikzak* çiziyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "2011'de *Samoa*, çizginin öbür tarafına geçmeye karar verdi.",
+   "say": "İki bin on bir yılında Samoa, çizginin öbür tarafına geçmeye karar verdi.",
+   "cam": [
+    -172,
+    -13.8,
+    9000
+   ],
+   "hl": {
+    "WSM": "yellow"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -171.76,
+      -13.83
+     ],
+     "name": "APİA",
+     "sub": "SAMOA",
+     "offset": [
+      60,
+      -170
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Amaç, Avustralya ve Yeni Zelanda gibi ticaret ortaklarıyla aynı günü yaşamaktı.",
+   "cam": [
+    170,
+    -25,
+    700
+   ],
+   "hl": {
+    "WSM": "yellow",
+    "AUS": "teal",
+    "NZL": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Böylece 29 Aralık Perşembe'den doğrudan *31 Aralık Cumartesi*'ye geçildi.",
+   "say": "Böylece yirmi dokuz Aralık Perşembe gününden, doğrudan otuz bir Aralık Cumartesi gününe geçildi.",
+   "cam": [
+    -172,
+    -14,
+    3000
+   ],
+   "hl": {
+    "WSM": "yellow"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "30 ARALIK YOK"
+    }
+   ]
+  },
+  {
+   "text": "Yani Samoa'da 30 Aralık 2011 hiç yaşanmadı.",
+   "say": "Yani Samoa'da otuz Aralık iki bin on bir hiç yaşanmadı.",
+   "hl": {
+    "WSM": "yellow"
+   }
+  },
+  {
+   "text": "Türkiye'de ise böyle bir sorun yok: Tüm ülke *tek saat dilimi* kullanıyor.",
+   "say": "Türkiye'de ise böyle bir sorun yok. Tüm ülke tek bir saat dilimi kullanıyor.",
+   "cam": [
+    35,
+    39,
+    1100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? *Yorumlara yaz!*",
+   "say": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? Yorumlara yaz!",
+   "cam": [
+    -175,
+    -10,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "WSM": "yellow"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    -170,
+    -10,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "WSM": "yellow"
+   }
+  }
+ ],
+ "hud": "Pasifik Okyanusu",
+ "youtube": {
+  "title": "Bir günü takvimden silen ülke: Samoa 📅 #shorts",
+  "description": "Samoa, 2011'de tarih değiştirme çizgisinin öbür tarafına geçti ve 30 Aralık 2011 o ülkede hiç yaşanmadı.\n\nSenin doğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#samoa",
+   "#pasifik",
+   "#zaman"
+  ]
+ },
+ "hook": [
+  "30 ARALIK",
+  "*HİÇ YAŞANMADI*"
+ ]
+}

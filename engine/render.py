@@ -41,7 +41,8 @@ def P(color=None, stroke=0, blur=0, cap=False):
 FONTS = {}
 def font(kind, size):
     if kind not in FONTS:
-        fn = {"b": "Poppins-Bold.ttf", "m": "Poppins-Medium.ttf", "i": "Poppins-MediumItalic.ttf"}[kind]
+        fn = {"b": "Poppins-Bold.ttf", "m": "Poppins-Medium.ttf", "i": "Poppins-MediumItalic.ttf", "k": "Poppins-Black.ttf"}[kind]
+        if not os.path.exists(os.path.join(ROOT, "fonts", fn)): fn = "Poppins-Bold.ttf"   # Black is fetched by the workflow
         FONTS[kind] = skia.Typeface.MakeFromFile(os.path.join(ROOT, "fonts", fn))
     return skia.Font(FONTS[kind], size)
 
@@ -882,6 +883,32 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None):
             x += sp; wi += 1
     cv.restore()
 
+def draw_hook(cv, hook, t, end):
+    """Big thumbnail-style hook at the top of the first beat (visible from frame 0)."""
+    out = win(t, end - 0.25, end)
+    alpha = 1 - out
+    if alpha <= 0.01: return
+    pop = 1.0 if t < 0.05 else 1 + 0.06 * math.exp(-t * 5) * math.sin(t * 18)
+    lines = [hook] if isinstance(hook, str) else hook
+    y = 250
+    for i, line in enumerate(lines):
+        segs = [(w, i % 2 == 1) for i, w in enumerate(re.split(r"\*", line))]
+        segs = [x for x in segs if x[0]]
+        size = 132 if i == 0 else 116
+        f = font("k", size)
+        tw = sum(f.measureText(w) for w, _ in segs)
+        if tw > 930: size = int(size * 930 / tw); f = font("k", size); tw = sum(f.measureText(w) for w, _ in segs)
+        cv.save(); cv.translate(CX, y); cv.scale(pop, pop); cv.rotate(-2.0); cv.translate(-CX, -y)
+        x = CX - tw / 2
+        for w, hi in segs:
+            cv.drawString(w, x + 6, y + 8, f, P(hexc("#000000", 150 * alpha), blur=6))
+            cv.drawString(w, x, y, f, P(hexc("#000000", 255 * alpha), stroke=22))
+            cv.drawString(w, x, y, f, P(hexc(KEY if hi else "#ffffff", 255 * alpha)))
+            x += f.measureText(w)
+        cv.restore()
+        y += size * 1.02
+    return
+
 def draw_countdown(cv, b, t):
     n = int(b["countdown"]); el = t - b["voice_start"]
     if el < 0 or el >= n + 0.3: return
@@ -987,7 +1014,9 @@ class Scene:
             p = make_path(cam, geo)
             if p is not None: land.addPath(p)
         if sat:
-            cv.drawPath(land, P(hexc("#ffffff", 70), stroke=1.3))
+            # 1:50m borders drift by hundreds of metres: fade them out on very close shots
+            bal = 70 * clamp(1 - (cam.R - 25000) / 35000, 0, 1)
+            if bal > 1: cv.drawPath(land, P(hexc("#ffffff", bal), stroke=1.3))
         else:
             cv.drawPath(land, P(hexc(LAND)))
             cv.drawPath(land, P(hexc(BORDER), stroke=1.6))
@@ -1026,11 +1055,12 @@ class Scene:
             outlined(cv, "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX (Copernicus 2016)", 24, H - 24, 19, "#ffffff", 0.55, kind="m", align="l", stroke=4)
         for b in self.beats:
             if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
+        if self.ep.get("hook"): draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
         # captions
         for (a, e, s, top, spk) in self.caps:
-            if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top, spk)
+            if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top and not self.ep.get("hook"), spk)
         cv.drawRect(skia.Rect(0, 0, W * t / self.total, 10), P(hexc(KEY, 230)))
-        fa = min(win(t, 0, 0.3), 1 - win(t, self.total - 0.5, self.total))
+        fa = 1 - win(t, self.total - 0.5, self.total)   # no fade-in: frame 0 is the thumbnail
         if fa < 1: cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#000000", 255 * (1 - fa))))
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 

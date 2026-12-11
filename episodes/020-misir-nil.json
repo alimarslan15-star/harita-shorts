@@ -1,0 +1,272 @@
+{
+ "id": "020-misir-nil",
+ "title": "Mısırlıların neredeyse hepsi nehir kıyısında",
+ "start_cam": [
+  25,
+  20,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Mısırlıların neredeyse tamamı *tek bir nehrin* kıyısında yaşıyor",
+   "say": "Mısır, Türkiye'den bile büyük bir ülke. Ama halkının neredeyse tamamı tek bir nehrin kıyısında yaşıyor.",
+   "cam": [
+    30,
+    26,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "EGY": "yellow"
+   }
+  },
+  {
+   "text": "Bu nehir *Nil*. Mısır'ı güneyden kuzeye boydan boya geçiyor.",
+   "cam": [
+    30.5,
+    26.5,
+    2400
+   ],
+   "hl": {
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "text": "Nüfusun yaklaşık *yüzde 95'i*, Nil'e ve deltasına 20 kilometre mesafede yaşıyor.",
+   "say": "Nüfusun yaklaşık yüzde doksan beşi, Nil'e ve deltasına yirmi kilometre mesafede yaşıyor.",
+   "hl": {
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    },
+    {
+     "type": "callout",
+     "at": [
+      31.2,
+      27.5
+     ],
+     "title": "%95",
+     "sub": "NİL'İN 20 KM YAKININDA",
+     "offset": [
+      -60,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Peki geri kalan topraklar? Neredeyse tamamı *çöl*.",
+   "hl": {
+    "EGY": "yellow"
+   },
+   "labels": [
+    [
+     "BATI ÇÖLÜ",
+     27,
+     25,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "text": "Uzaydan bakınca Nil, çölün ortasında yeşil bir şerit gibi görünüyor.",
+   "cam": [
+    31.0,
+    29.5,
+    9000
+   ],
+   "hl": {
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      31.24,
+      30.04
+     ],
+     "name": "KAHİRE",
+     "sub": "BAŞKENT",
+     "offset": [
+      90,
+      170
+     ],
+     "size": 48
+    }
+   ]
+  },
+  {
+   "text": "Kuzeyde nehir kollara ayrılıp Akdeniz'e dökülüyor. Buraya *Nil Deltası* deniyor.",
+   "cam": [
+    31.0,
+    30.8,
+    12000
+   ],
+   "hl": {
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      31.0,
+      30.9
+     ],
+     "name": "NİL DELTASI",
+     "sub": "",
+     "offset": [
+      -40,
+      -200
+     ],
+     "size": 46
+    },
+    {
+     "type": "waves",
+     "at": [
+      30.8,
+      31.8
+     ],
+     "label": "AKDENİZ"
+    }
+   ]
+  },
+  {
+   "text": "Antik Mısır uygarlığı da tam olarak bu yeşil şeridin üzerinde kuruldu.",
+   "cam": [
+    31.5,
+    27,
+    3000
+   ],
+   "hl": {
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Mısır, Türkiye'den yaklaşık *1,3 kat* büyük.",
+   "say": "Türkiye ile kıyaslarsak, Mısır Türkiye'den yaklaşık bir virgül üç kat büyük.",
+   "cam": [
+    33,
+    33,
+    900
+   ],
+   "hl": {
+    "TUR": "teal",
+    "EGY": "yellow"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     42.6,
+     "teal"
+    ],
+    [
+     "MISIR",
+     29,
+     24,
+     "yellow"
+    ]
+   ]
+  },
+  {
+   "text": "Ama Mısırlıların gerçekten yaşadığı alan, bunun *çok küçük* bir parçası.",
+   "say": "Ama Mısırlıların gerçekten yaşadığı alan bunun çok küçük bir parçası.",
+   "hl": {
+    "TUR": "teal",
+    "EGY": "yellow"
+   },
+   "fx": [
+    {
+     "type": "river",
+     "key": "nile",
+     "name": "Nile",
+     "color": "blue",
+     "width": 9
+    }
+   ]
+  },
+  {
+   "text": "Nil olmasaydı Mısır olur muydu? *Yorumlara yaz!*",
+   "say": "Sence Nil olmasaydı Mısır olur muydu? Yorumlara yaz!",
+   "cam": [
+    30,
+    26,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "EGY": "yellow"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    32,
+    26,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "EGY": "yellow"
+   }
+  }
+ ],
+ "hud": "Kuzeydoğu Afrika",
+ "youtube": {
+  "title": "Mısırlıların %95'i tek bir nehrin kıyısında 🌊 #shorts",
+  "description": "Mısır nüfusunun yaklaşık yüzde 95'i Nil'e ve deltasına 20 km mesafede yaşıyor. Geri kalan topraklar neredeyse tamamen çöl.\n\nSence Nil olmasaydı Mısır olur muydu? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#mısır",
+   "#nil",
+   "#afrika"
+  ]
+ },
+ "hook": [
+  "TEK NEHİRDE",
+  "*100 MİLYON*"
+ ]
+}

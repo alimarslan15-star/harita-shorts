@@ -267,5 +267,9 @@
    "#sınırlar"
   ]
  },
- "hud": "Kuzey Afrika"
+ "hud": "Kuzey Afrika",
+ "hook": [
+  "*CETVELLE*",
+  "ÇİZİLEN KITA?"
+ ]
 }

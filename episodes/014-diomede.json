@@ -358,5 +358,9 @@
    "#zaman"
   ]
  },
- "hud": "Bering Boğazı"
+ "hud": "Bering Boğazı",
+ "hook": [
+  "DÜN VE",
+  "*YARIN* ADALARI"
+ ]
 }

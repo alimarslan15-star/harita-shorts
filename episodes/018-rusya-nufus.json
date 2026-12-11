@@ -1,0 +1,502 @@
+{
+ "id": "018-rusya-nufus",
+ "title": "Rusya'nın büyük kısmı neden boş?",
+ "start_cam": [
+  60,
+  50,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Rusyalıların çoğu *nerede* yaşıyor?",
+   "say": "Rusya dünyanın en büyük ülkesi. Ama halkının çoğu, ülkenin çok küçük bir kısmında yaşıyor. Neden?",
+   "cam": [
+    90,
+    55,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "RUS": "red"
+   }
+  },
+  {
+   "text": "Rusya'yı ikiye bölen bir çizgi var: *Ural Dağları*.",
+   "cam": [
+    75,
+    58,
+    800
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "ural",
+     "path": [
+      [
+       66.0,
+       69.0
+      ],
+      [
+       61.5,
+       67.5
+      ],
+      [
+       59.5,
+       64.0
+      ],
+      [
+       59.0,
+       61.0
+      ],
+      [
+       59.5,
+       58.0
+      ],
+      [
+       58.5,
+       55.0
+      ],
+      [
+       57.5,
+       52.0
+      ],
+      [
+       55.0,
+       51.3
+      ],
+      [
+       52.0,
+       50.5
+      ],
+      [
+       51.6,
+       47.5
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0.8
+    },
+    {
+     "type": "place",
+     "at": [
+      59.5,
+      61.5
+     ],
+     "name": "URAL DAĞLARI",
+     "sub": "AVRUPA – ASYA",
+     "offset": [
+      120,
+      -200
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Batısı Avrupa, doğusu Asya sayılıyor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "ural",
+     "path": [
+      [
+       66.0,
+       69.0
+      ],
+      [
+       61.5,
+       67.5
+      ],
+      [
+       59.5,
+       64.0
+      ],
+      [
+       59.0,
+       61.0
+      ],
+      [
+       59.5,
+       58.0
+      ],
+      [
+       58.5,
+       55.0
+      ],
+      [
+       57.5,
+       52.0
+      ],
+      [
+       55.0,
+       51.3
+      ],
+      [
+       52.0,
+       50.5
+      ],
+      [
+       51.6,
+       47.5
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19,
+      41,
+      59.5,
+      82
+     ],
+     "from": "blue",
+     "t0": 1,
+     "t1": 2
+    }
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     42,
+     58,
+     "white"
+    ],
+    [
+     "ASYA",
+     100,
+     62,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Avrupa kısmı, ülke topraklarının *dörtte birinden* bile az.",
+   "say": "Avrupa kısmı, ülke topraklarının dörtte birinden bile az.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "ural",
+     "path": [
+      [
+       66.0,
+       69.0
+      ],
+      [
+       61.5,
+       67.5
+      ],
+      [
+       59.5,
+       64.0
+      ],
+      [
+       59.0,
+       61.0
+      ],
+      [
+       59.5,
+       58.0
+      ],
+      [
+       58.5,
+       55.0
+      ],
+      [
+       57.5,
+       52.0
+      ],
+      [
+       55.0,
+       51.3
+      ],
+      [
+       52.0,
+       50.5
+      ],
+      [
+       51.6,
+       47.5
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19,
+      41,
+      59.5,
+      82
+     ],
+     "from": "blue",
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "callout",
+     "at": [
+      42,
+      56
+     ],
+     "title": "< %25",
+     "sub": "TOPRAKLARIN",
+     "offset": [
+      60,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ama nüfusun yaklaşık *dörtte üçü* burada yaşıyor.",
+   "say": "Ama nüfusun yaklaşık dörtte üçü burada yaşıyor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "ural",
+     "path": [
+      [
+       66.0,
+       69.0
+      ],
+      [
+       61.5,
+       67.5
+      ],
+      [
+       59.5,
+       64.0
+      ],
+      [
+       59.0,
+       61.0
+      ],
+      [
+       59.5,
+       58.0
+      ],
+      [
+       58.5,
+       55.0
+      ],
+      [
+       57.5,
+       52.0
+      ],
+      [
+       55.0,
+       51.3
+      ],
+      [
+       52.0,
+       50.5
+      ],
+      [
+       51.6,
+       47.5
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "RUS",
+     "bbox": [
+      19,
+      41,
+      59.5,
+      82
+     ],
+     "from": "blue",
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "callout",
+     "at": [
+      42,
+      56
+     ],
+     "title": "~%75",
+     "sub": "NÜFUSUN",
+     "offset": [
+      60,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Moskova ve St. Petersburg gibi en büyük şehirler de bu tarafta.",
+   "say": "Moskova ve Sankt Petersburg gibi en büyük şehirler de bu tarafta.",
+   "cam": [
+    40,
+    57,
+    1800
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      37.62,
+      55.75
+     ],
+     "name": "MOSKOVA",
+     "sub": "BAŞKENT",
+     "offset": [
+      80,
+      170
+     ],
+     "size": 46
+    },
+    {
+     "type": "place",
+     "at": [
+      30.3,
+      59.94
+     ],
+     "name": "ST. PETERSBURG",
+     "sub": "",
+     "offset": [
+      -60,
+      -170
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Peki doğu neden boş? Sibirya'nın büyük kısmında kışlar çok uzun ve sert.",
+   "cam": [
+    105,
+    62,
+    800
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "SİBİRYA",
+     105,
+     63,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Toprağın önemli bir kısmı *donmuş*. Tarım ve ulaşım çok zor.",
+   "hl": {
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "SİBİRYA",
+     105,
+     63,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Rusya, Türkiye'den yaklaşık *22 kat* büyük.",
+   "say": "Türkiye ile kıyaslarsak, Rusya Türkiye'den yaklaşık yirmi iki kat daha büyük.",
+   "cam": [
+    55,
+    50,
+    560
+   ],
+   "hl": {
+    "TUR": "teal",
+    "RUS": "red"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     38.5,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Sen Sibirya'da yaşayabilir miydin? *Yorumlara yaz!*",
+   "say": "Sen Sibirya'da yaşayabilir miydin? Yorumlara yaz!",
+   "cam": [
+    90,
+    58,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    80,
+    55,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "RUS": "red"
+   }
+  }
+ ],
+ "hud": "Rusya",
+ "youtube": {
+  "title": "Rusya'nın büyük kısmı neden boş? 🇷🇺 #shorts",
+  "description": "Rusya nüfusunun yaklaşık dörtte üçü, ülke topraklarının dörtte birinden azını oluşturan Avrupa kısmında yaşıyor. Peki neden?\n\nSen Sibirya'da yaşayabilir miydin? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#rusya",
+   "#sibirya",
+   "#nüfus"
+  ]
+ },
+ "hook": [
+  "RUSYA'NIN",
+  "*BOŞ* TOPRAKLARI"
+ ]
+}

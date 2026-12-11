@@ -59,12 +59,12 @@ def shots(ep):
     for lon, lat, R in cams:
         if R < MIN_R: continue
         R2 = R * 1.35                                    # slow push-in / drift
-        half_w = math.degrees((W / 2) / R) * 1.5 + 0.3   # margin for drift and transitions
-        half_h = math.degrees((H / 2) / R) * 1.4 + 0.3
+        half_w = math.degrees((W / 2) / R) * 1.6 + min(0.3, 300 / R)   # margin for drift and transitions
+        half_h = math.degrees((H / 2) / R) * 1.4 + min(0.3, 300 / R)
         half_wl = half_w / max(0.2, math.cos(math.radians(lat)))
         z = int(math.ceil(math.log2(360 * R2 / (256 * 57.2958) * 1.1)))
         out.append(dict(lon0=lon - half_wl, lon1=lon + half_wl,
-                        lat0=max(-84, lat - half_h), lat1=min(84, lat + half_h), z=max(5, min(12, z))))
+                        lat0=max(-84, lat - half_h), lat1=min(84, lat + half_h), z=max(5, min(14, z))))
     merged = []
     for s in out:   # drop shots fully covered by an existing patch at >= zoom
         if any(m["z"] >= s["z"] and m["lon0"] <= s["lon0"] and m["lon1"] >= s["lon1"]

@@ -442,5 +442,9 @@
    "#tarih"
   ]
  },
- "hud": "Orta Asya"
+ "hud": "Orta Asya",
+ "hook": [
+  "BU İNCE KOL",
+  "*NEDEN* VAR?"
+ ]
 }

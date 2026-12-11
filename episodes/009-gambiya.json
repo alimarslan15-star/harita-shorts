@@ -380,5 +380,9 @@
    "#afrika"
   ]
  },
- "hud": "Batı Afrika"
+ "hud": "Batı Afrika",
+ "hook": [
+  "TOP ATIŞIYLA",
+  "ÇİZİLEN *SINIR?*"
+ ]
 }

@@ -398,5 +398,9 @@
    "#türkiye"
   ]
  },
- "hud": "Kafkasya"
+ "hud": "Kafkasya",
+ "hook": [
+  "EN KISA",
+  "*SINIRIMIZ*"
+ ]
 }
