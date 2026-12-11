@@ -493,7 +493,7 @@ def fill_geo(cv, cam, geo, color, alpha, glow=0, border=None):
     cv.drawPath(path, P(hexc(color, 255 * alpha)))
     if border: cv.drawPath(path, P(hexc(border, 230 * alpha), stroke=2.5))
 
-def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0):
+def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0, fill=1.0):
     """Country that lifts off the globe: shadow, translucent raised fill, glowing traced border."""
     path = make_path(cam, geo)
     if path is None: return
@@ -503,7 +503,7 @@ def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0):
     sh = skia.Path(path); sh.offset(lift * 0.5, lift * 0.9)
     cv.drawPath(sh, P(hexc("#000000", 140 * alpha * min(1, lift / 6 + 0.01)), blur=10))
     up = skia.Path(path); up.offset(0, -lift)
-    cv.drawPath(up, P(hexc(color, (95 + 35 * trace) * alpha)))
+    cv.drawPath(up, P(hexc(color, (95 + 35 * trace) * alpha * fill)))
     glow = 10 + 24 * pulse
     paint = P(hexc(color, 255 * alpha), stroke=4, blur=0)
     if trace < 0.999:
@@ -986,7 +986,8 @@ class Scene:
                 pulse = 0
                 if any(f.get("type") == "pulse" and f.get("country") == a3 for b in bt if b["start"] <= t < b["end"] for f in b.get("fx", [])):
                     pulse = 0.5 + 0.5 * math.sin(t * 6)
-                raised(cv, cam, wd["countries"][a3], col, al, t, self.first_seen(a3, col), pulse)
+                raised(cv, cam, wd["countries"][a3], col, al, t, self.first_seen(a3, col), pulse,
+                       fill=0.4 if getattr(cam, "hires", False) else 1.0)   # let sharp imagery show through
         # region floods (inside globe clip)
         for key, al, b, fx in self.active_fx(t, only=("region",)):
             u = (t - b["start"]) / (b["end"] - b["start"])
