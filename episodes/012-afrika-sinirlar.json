@@ -1,0 +1,240 @@
+{
+ "id": "012-afrika-sinirlar",
+ "title": "Afrika'nın sınırları cetvelle mi çizildi?",
+ "start_cam": [
+  30,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Afrika'nın sınırları *Berlin'de cetvelle* mi çizildi?",
+   "say": "Afrika'nın sınırları Berlin'de bir masada, cetvelle mi çizildi? Efsane mi, gerçek mi?",
+   "cam": [
+    18,
+    8,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Haritaya bakınca bazı sınırlar gerçekten de *dümdüz*.",
+   "cam": [
+    20,
+    20,
+    1000
+   ],
+   "hl": {
+    "EGY": "sand",
+    "SDN": "orange",
+    "LBY": "yellow",
+    "DZA": "teal",
+    "MLI": "purple"
+   },
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25,
+     "lat": [
+      22,
+      31.5
+     ],
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Mesela Mısır ile Sudan arasındaki sınır, neredeyse tamamen düz bir çizgi.",
+   "cam": [
+    30,
+    22,
+    2200
+   ],
+   "hl": {
+    "EGY": "sand",
+    "SDN": "orange"
+   },
+   "labels": [
+    [
+     "MISIR",
+     30,
+     26,
+     "sand"
+    ],
+    [
+     "SUDAN",
+     30,
+     18.5,
+     "orange"
+    ]
+   ]
+  },
+  {
+   "text": "Pek çok kişi bunun sebebini *1884-1885 Berlin Konferansı*'na bağlıyor.",
+   "say": "Pek çok kişi bunun sebebini bin sekiz yüz seksen dört, bin sekiz yüz seksen beş Berlin Konferansı'na bağlıyor.",
+   "cam": [
+    13,
+    52,
+    2400
+   ],
+   "hl": {
+    "DEU": "white"
+   },
+   "labels": [
+    [
+     "BERLİN",
+     13.4,
+     52.9,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1884-1885"
+    }
+   ]
+  },
+  {
+   "text": "Peki sence sınırlar gerçekten orada mı çizildi?",
+   "cam": [
+    18,
+    8,
+    900
+   ]
+  },
+  {
+   "text": "Cevap: *Büyük ölçüde efsane*.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "EFSANE"
+    }
+   ]
+  },
+  {
+   "text": "Konferans, Avrupalı devletlerin Afrika'yı nasıl paylaşacağının kurallarını belirledi.",
+   "cam": [
+    18,
+    8,
+    900
+   ]
+  },
+  {
+   "text": "Ama sınırların çoğu, sonraki yıllarda ülkeler arasında yapılan *ayrı anlaşmalarla* çizildi.",
+   "cam": [
+    18,
+    8,
+    900
+   ],
+   "hl": {
+    "NGA": "teal",
+    "CMR": "purple",
+    "TCD": "yellow",
+    "NER": "orange"
+   }
+  },
+  {
+   "text": "Bir araştırmaya göre sınırların çoğunda en sık kullanılan ölçü, düz çizgi değil *nehirler ve göller*.",
+   "cam": [
+    18,
+    8,
+    900
+   ],
+   "fx": [
+    {
+     "type": "river",
+     "name": "Niger",
+     "color": "blue",
+     "width": 7
+    },
+    {
+     "type": "river",
+     "name": "Congo",
+     "color": "blue",
+     "width": 7
+    }
+   ]
+  },
+  {
+   "text": "Düz çizgiler ise çoğunlukla çöl gibi az nüfuslu bölgelerde kullanıldı.",
+   "cam": [
+    22,
+    22,
+    1300
+   ],
+   "hl": {
+    "EGY": "sand",
+    "LBY": "yellow",
+    "SDN": "orange"
+   }
+  },
+  {
+   "text": "Hatta Mısır ile Sudan arasındaki düz çizgi, *Bir Tavil* adında kimsenin istemediği bir toprak bıraktı.",
+   "say": "Hatta Mısır ile Sudan arasındaki düz çizgi, Bir Tavil adında kimsenin sahiplenmediği bir toprak parçası bıraktı.",
+   "cam": [
+    33.5,
+    21.8,
+    9000
+   ],
+   "hl": {
+    "EGY": "sand",
+    "SDN": "orange"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      33.7,
+      21.6
+     ],
+     "label": "BİR TAVİL",
+     "color": "red",
+     "offset": [
+      0,
+      -50
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz!*",
+   "say": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? Yorumlara yaz!",
+   "cam": [
+    20,
+    10,
+    600
+   ],
+   "drift": [
+    2,
+    0
+   ]
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    22,
+    8,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Afrika'nın sınırları Berlin'de cetvelle mi çizildi? 📏 #shorts",
+  "description": "Afrika'daki düz sınırların arkasındaki gerçek hikâye. Berlin Konferansı efsanesi ve kimsenin istemediği toprak: Bir Tavil.\n\nBir Tavil'in hikâyesini merak ediyor musun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#afrika",
+   "#tarih",
+   "#sınırlar"
+  ]
+ }
+}

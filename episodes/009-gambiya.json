@@ -1,0 +1,346 @@
+{
+ "id": "009-gambiya",
+ "title": "Gambiya ve top güllesi efsanesi",
+ "start_cam": [
+  -5,
+  20,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu ülkenin sınırları *top atışıyla* mı çizildi?",
+   "say": "Söylentiye göre bu ülkenin sınırları, bir geminin top atışlarıyla çizildi. Efsane mi, gerçek mi?",
+   "cam": [
+    -15,
+    13.5,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Ülkemiz *Gambiya*. Afrika anakarasının en küçük ülkesi.",
+   "cam": [
+    -15.3,
+    13.45,
+    7000
+   ],
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "GAMBİYA",
+     -15.6,
+     13.0,
+     "yellow"
+    ],
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Okyanus kıyısı dışında dört bir yanı Senegal ile çevrili.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "GAMBİYA",
+     -15.6,
+     13.0,
+     "yellow"
+    ],
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "waves",
+     "at": [
+      -17.6,
+      13.9
+     ],
+     "label": "ATLAS\nOKYANUSU"
+    }
+   ]
+  },
+  {
+   "text": "Genişliği en geniş yerinde bile *48 kilometreyi* bulmuyor.",
+   "say": "Genişliği en geniş yerinde bile kırk sekiz kilometreyi bulmuyor.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "bracket",
+     "from": [
+      -14.6,
+      13.18
+     ],
+     "to": [
+      -14.6,
+      13.62
+     ],
+     "label": "< 48 km"
+    },
+    {
+     "type": "point",
+     "key": "nehir",
+     "at": [
+      -15.2,
+      13.47
+     ],
+     "label": "GAMBİYA NEHRİ",
+     "color": "blue",
+     "offset": [
+      0,
+      -48
+     ],
+     "size": 34
+    }
+   ]
+  },
+  {
+   "text": "Ülke, adını aldığı *Gambiya Nehri* boyunca uzanıyor.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "key": "nehir",
+     "at": [
+      -15.2,
+      13.47
+     ],
+     "label": "GAMBİYA NEHRİ",
+     "color": "blue",
+     "offset": [
+      0,
+      -48
+     ],
+     "size": 34
+    }
+   ]
+  },
+  {
+   "text": "Anlatılan hikâye şu: Bir İngiliz gemisi nehirden yukarı çıkmış, iki yana top atmış.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      -16.5,
+      13.45
+     ],
+     "label": "TOP ATIŞI",
+     "color": "red",
+     "offset": [
+      0,
+      -50
+     ]
+    },
+    {
+     "type": "point",
+     "key": "nehir",
+     "at": [
+      -15.2,
+      13.47
+     ],
+     "label": "GAMBİYA NEHRİ",
+     "color": "blue",
+     "offset": [
+      0,
+      -48
+     ],
+     "size": 34
+    }
+   ]
+  },
+  {
+   "text": "Güllenin düştüğü yere kadar her yer İngilizlerin olmuş. Peki sence doğru mu?",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "key": "nehir",
+     "at": [
+      -15.2,
+      13.47
+     ],
+     "label": "GAMBİYA NEHRİ",
+     "color": "blue",
+     "offset": [
+      0,
+      -48
+     ],
+     "size": 34
+    }
+   ]
+  },
+  {
+   "text": "Cevap: *Efsane*. Bunu destekleyen tarihî bir kanıt yok.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "EFSANE"
+    }
+   ]
+  },
+  {
+   "text": "Gerçekte sınırlar *1889*'da İngiltere ve Fransa arasındaki bir anlaşmayla belirlendi.",
+   "say": "Gerçekte sınırlar bin sekiz yüz seksen dokuzda İngiltere ile Fransa arasındaki bir anlaşmayla belirlendi.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1889"
+    }
+   ]
+  },
+  {
+   "text": "Ve ortak bir komisyon, sınırı arazide ölçerek tek tek işaretledi.",
+   "hl": {
+    "GMB": "yellow",
+    "SEN": "teal"
+   },
+   "labels": [
+    [
+     "SENEGAL",
+     -15.0,
+     14.45,
+     "white"
+    ]
+   ]
+  },
+  {
+   "text": "Türkiye ile kıyaslarsak: Türkiye, Gambiya'dan yaklaşık *70 kat* büyük.",
+   "say": "Türkiye ile kıyaslarsak, Türkiye Gambiya'dan yaklaşık yetmiş kat daha büyük.",
+   "cam": [
+    30,
+    30,
+    950
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     35,
+     41.8,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "GMB",
+     "src": [
+      -15.3,
+      13.45
+     ],
+     "dst": [
+      35,
+      39
+     ],
+     "rotate": 0,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Sen bu efsaneyi daha önce duymuş muydun? *Yorumlara yaz!*",
+   "say": "Sen bu efsaneyi daha önce duymuş muydun? Yorumlara yaz!",
+   "cam": [
+    -10,
+    15,
+    560
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "GMB": "yellow"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    -5,
+    15,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "GMB": "yellow"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Gambiya'nın sınırları top atışıyla mı çizildi? 💥 #shorts",
+  "description": "Afrika anakarasının en küçük ülkesi Gambiya ve sınırları hakkındaki ünlü efsane. Efsane mi, gerçek mi?\n\nSen bu hikâyeyi duymuş muydun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gambiya",
+   "#afrika"
+  ]
+ }
+}

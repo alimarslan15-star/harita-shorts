@@ -1,0 +1,430 @@
+{
+ "id": "011-vahan",
+ "title": "Afganistan'ın Çin'e uzanan kolu: Vahan Koridoru",
+ "start_cam": [
+  35,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Afganistan'ın haritasında bu *ince kol* neden var?",
+   "say": "Afganistan'ın haritasına bak. Doğuya doğru uzanan bu ince kol neden var?",
+   "cam": [
+    68,
+    35,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Bu kolun adı *Vahan Koridoru*. Afganistan'ı Çin'e bağlıyor.",
+   "cam": [
+    69,
+    35,
+    1500
+   ],
+   "hl": {
+    "AFG": "orange"
+   },
+   "labels": [
+    [
+     "AFGANİSTAN",
+     66,
+     34,
+     "orange"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Kuzeyinde Tacikistan, güneyinde Pakistan, doğusunda ise Çin var.",
+   "cam": [
+    72.9,
+    37.0,
+    4200
+   ],
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "labels": [
+    [
+     "TACİKİSTAN",
+     72.3,
+     38.2,
+     "purple"
+    ],
+    [
+     "PAKİSTAN",
+     72.6,
+     35.7,
+     "teal"
+    ],
+    [
+     "ÇİN",
+     75.6,
+     37.3,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Bazı yerlerde genişliği sadece *13 kilometre*.",
+   "say": "Bazı yerlerde genişliği sadece on üç kilometre.",
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "labels": [
+    [
+     "TACİKİSTAN",
+     72.3,
+     38.2,
+     "purple"
+    ],
+    [
+     "PAKİSTAN",
+     72.6,
+     35.7,
+     "teal"
+    ],
+    [
+     "ÇİN",
+     75.6,
+     37.3,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "bracket",
+     "from": [
+      71.75,
+      36.72
+     ],
+     "to": [
+      71.75,
+      36.85
+     ],
+     "label": "~13 km"
+    }
+   ]
+  },
+  {
+   "text": "Peki bu tuhaf şekil nereden çıktı? Sence sebebi ne olabilir?",
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Cevap 19. yüzyıldaki bir rekabette saklı: *Büyük Oyun*.",
+   "say": "Cevap on dokuzuncu yüzyıldaki bir rekabette saklı: Büyük Oyun.",
+   "cam": [
+    70,
+    36,
+    1300
+   ],
+   "hl": {
+    "RUS": "red",
+    "IND": "teal",
+    "PAK": "teal"
+   },
+   "labels": [
+    [
+     "RUS İMPARATORLUĞU",
+     68,
+     44,
+     "red"
+    ],
+    [
+     "İNGİLİZ HİNDİSTANI",
+     75,
+     28,
+     "teal"
+    ]
+   ]
+  },
+  {
+   "text": "Orta Asya'da Rus İmparatorluğu, güneyde ise İngiliz Hindistanı vardı. İki dev, birbirine sınır olmak istemiyordu.",
+   "cam": [
+    70,
+    36,
+    1300
+   ],
+   "hl": {
+    "RUS": "red",
+    "IND": "teal",
+    "PAK": "teal",
+    "TJK": "red"
+   },
+   "labels": [
+    [
+     "RUS İMPARATORLUĞU",
+     68,
+     44,
+     "red"
+    ],
+    [
+     "İNGİLİZ HİNDİSTANI",
+     75,
+     28,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      70,
+      40.5
+     ],
+     "to": [
+      72.5,
+      37.6
+     ],
+     "color": "red",
+     "bend": 0.1
+    },
+    {
+     "type": "arrow",
+     "from": [
+      73,
+      32
+     ],
+     "to": [
+      72.8,
+      36.2
+     ],
+     "color": "teal",
+     "bend": -0.1
+    }
+   ]
+  },
+  {
+   "text": "Çözüm, araya Afganistan'a ait ince bir *tampon bölge* koymaktı.",
+   "cam": [
+    72.9,
+    37.0,
+    4200
+   ],
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "labels": [
+    [
+     "TACİKİSTAN",
+     72.3,
+     38.2,
+     "purple"
+    ],
+    [
+     "PAKİSTAN",
+     72.6,
+     35.7,
+     "teal"
+    ],
+    [
+     "ÇİN",
+     75.6,
+     37.3,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Koridorun sınırları 1893 ve 1895'teki anlaşmalarla çizildi.",
+   "say": "Koridorun sınırları bin sekiz yüz doksan üç ve bin sekiz yüz doksan beşteki anlaşmalarla çizildi.",
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "badge",
+     "text": "1893 · 1895"
+    }
+   ]
+  },
+  {
+   "text": "Yani bu ince kol, iki imparatorluğun birbirine değmemesi için çizildi.",
+   "hl": {
+    "TJK": "purple",
+    "PAK": "teal",
+    "CHN": "red"
+   },
+   "labels": [
+    [
+     "TACİKİSTAN",
+     72.3,
+     38.2,
+     "purple"
+    ],
+    [
+     "PAKİSTAN",
+     72.6,
+     35.7,
+     "teal"
+    ],
+    [
+     "ÇİN",
+     75.6,
+     37.3,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AFG",
+     "bbox": [
+      71.3,
+      36.35,
+      75.2,
+      37.65
+     ],
+     "from": "orange",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Sence başka hangi sınır, bir tampon bölge olarak çizilmiş olabilir? *Yorumlara yaz!*",
+   "say": "Sence başka hangi sınır, bir tampon bölge olarak çizilmiş olabilir? Yorumlara yaz!",
+   "cam": [
+    68,
+    35,
+    600
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "AFG": "orange"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    70,
+    35,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "AFG": "orange"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Afganistan'ın Çin'e uzanan ince kolu: Vahan Koridoru 🏔️ #shorts",
+  "description": "İki imparatorluk birbirine değmesin diye çizilen ince bir şerit: Vahan Koridoru ve Büyük Oyun.\n\nSence başka hangi sınır tampon bölge olarak çizilmiş olabilir? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#afganistan",
+   "#vahan",
+   "#tarih"
+  ]
+ }
+}

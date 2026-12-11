@@ -1,0 +1,383 @@
+{
+ "id": "010-nahcivan",
+ "title": "Nahçıvan: Azerbaycan'ın kopuk toprağı",
+ "start_cam": [
+  30,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'nin *en kısa* kara sınırı hangi ülkeyle?",
+   "say": "Türkiye'nin en kısa kara sınırı hangi ülkeyle? Bir tahmin et.",
+   "cam": [
+    40,
+    39.5,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Biraz düşün…",
+   "say": "Üç, iki, bir.",
+   "fx": [
+    {
+     "type": "badge",
+     "from": 3,
+     "to": 1,
+     "plain": true,
+     "t0": 0.0,
+     "t1": 0.9,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "text": "Cevap: *Azerbaycan*. Ama asıl ilginç olan, bu sınırın nerede olduğu.",
+   "cam": [
+    44,
+    40,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal",
+    "AZE": "blue"
+   },
+   "labels": [
+    [
+     "TÜRKİYE",
+     39,
+     39.5,
+     "teal"
+    ],
+    [
+     "AZERBAYCAN",
+     48,
+     40.6,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "Türkiye'nin komşusu olan bu parça *Nahçıvan*. Azerbaycan'ın ana topraklarından kopuk bir bölge.",
+   "cam": [
+    45.4,
+    39.4,
+    7500
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "labels": [
+    [
+     "NAHÇIVAN",
+     45.5,
+     39.25,
+     "blue"
+    ],
+    [
+     "ERMENİSTAN",
+     44.9,
+     40.45,
+     "purple"
+    ],
+    [
+     "İRAN",
+     46.4,
+     38.45,
+     "sand"
+    ],
+    [
+     "TÜRKİYE",
+     43.6,
+     39.55,
+     "teal"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Nahçıvan ile Azerbaycan'ın geri kalanı arasında *Ermenistan* toprakları var.",
+   "hl": {
+    "ARM": "purple",
+    "AZE": "blue",
+    "IRN": "sand",
+    "TUR": "teal"
+   },
+   "cam": [
+    46.3,
+    39.7,
+    5200
+   ],
+   "labels": [
+    [
+     "NAHÇIVAN",
+     45.4,
+     39.05,
+     "blue"
+    ],
+    [
+     "ERMENİSTAN",
+     45.0,
+     40.5,
+     "purple"
+    ],
+    [
+     "AZERBAYCAN",
+     48.6,
+     40.1,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "Türkiye ile Nahçıvan arasındaki sınır ise *20 kilometreden* bile kısa.",
+   "say": "Türkiye ile Nahçıvan arasındaki sınır ise yirmi kilometreden bile kısa.",
+   "cam": [
+    44.75,
+    39.68,
+    14000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "labels": [
+    [
+     "IĞDIR",
+     44.45,
+     39.95,
+     "teal"
+    ],
+    [
+     "NAHÇIVAN",
+     45.0,
+     39.5,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "point",
+     "at": [
+      44.81,
+      39.64
+     ],
+     "label": "DİLUCU",
+     "color": "yellow",
+     "offset": [
+      -110,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu kısacık sınır, 1921'de imzalanan *Kars Antlaşması* ile ortaya çıktı.",
+   "say": "Bu kısacık sınır, bin dokuz yüz yirmi birde imzalanan Kars Antlaşması ile ortaya çıktı.",
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "badge",
+     "text": "1921"
+    }
+   ]
+  },
+  {
+   "text": "Bugün iki tarafı birbirine *Dilucu Sınır Kapısı* bağlıyor. Kapı 1992'de açıldı.",
+   "say": "Bugün iki tarafı birbirine Dilucu Sınır Kapısı bağlıyor. Kapı bin dokuz yüz doksan ikide açıldı.",
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    },
+    {
+     "type": "point",
+     "at": [
+      44.81,
+      39.64
+     ],
+     "label": "DİLUCU",
+     "color": "yellow",
+     "offset": [
+      -110,
+      30
+     ]
+    },
+    {
+     "type": "badge",
+     "text": "1992"
+    }
+   ]
+  },
+  {
+   "text": "Nahçıvan yaklaşık *5.500* kilometrekare. Türkiye'deki Iğdır ilinden bile büyük.",
+   "say": "Nahçıvan yaklaşık beş bin beş yüz kilometrekare. Yani Türkiye'deki Iğdır ilinden bile büyük.",
+   "cam": [
+    45.4,
+    39.4,
+    7500
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Ve burada yaklaşık *460 bin* kişi yaşıyor.",
+   "say": "Ve burada yaklaşık dört yüz altmış bin kişi yaşıyor.",
+   "hl": {
+    "TUR": "teal",
+    "ARM": "purple",
+    "IRN": "sand"
+   },
+   "labels": [
+    [
+     "NAHÇIVAN",
+     45.5,
+     39.25,
+     "blue"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "region",
+     "country": "AZE",
+     "bbox": [
+      44.7,
+      38.7,
+      46.7,
+      39.85
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
+  },
+  {
+   "text": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? *Yorumlara yaz!*",
+   "say": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? Yorumlara yaz!",
+   "cam": [
+    38,
+    40,
+    620
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hl": {
+    "TUR": "teal",
+    "AZE": "blue"
+   }
+  },
+  {
+   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
+   "cam": [
+    40,
+    40,
+    560
+   ],
+   "drift": [
+    3,
+    0
+   ],
+   "hl": {
+    "TUR": "teal",
+    "AZE": "blue"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Türkiye'nin en kısa kara sınırı: Nahçıvan 🇹🇷🇦🇿 #shorts",
+  "description": "Azerbaycan'ın ana topraklarından kopuk Nahçıvan ve Türkiye ile olan kısacık sınırının hikâyesi.\n\nTürkiye'nin başka hangi komşusunu bilmiyordun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#nahçıvan",
+   "#azerbaycan",
+   "#türkiye"
+  ]
+ }
+}

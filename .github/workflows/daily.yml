@@ -13,6 +13,10 @@ on:
         description: "Bölüm id (boş bırakırsan sıradaki bölüm)"
         required: false
         default: ""
+      dry_run:
+        description: "Deneme: videoyu üret ama yayınlama (YouTube'a gitmez)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -84,8 +88,17 @@ jobs:
         if: steps.pick.outputs.id != ''
         run: python -m engine.render "${{ steps.pick.outputs.path }}" --out out
 
+      - name: Deneme sürümü (yayınlanmaz)
+        if: steps.pick.outputs.id != '' && github.event.inputs.dry_run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EID: ${{ steps.pick.outputs.id }}
+        run: |
+          gh release delete "test-$EID" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "test-$EID" "out/$EID.mp4" --title "DENEME: $EID" --notes "Deneme çıktısı, yayın listesine eklenmedi." --prerelease
+
       - name: Release olarak yayınla
-        if: steps.pick.outputs.id != ''
+        if: steps.pick.outputs.id != '' && github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           EID: ${{ steps.pick.outputs.id }}

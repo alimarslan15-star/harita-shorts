@@ -624,6 +624,18 @@ def draw_fx(cv, cam, fx, b, t, alpha):
             if fx.get("numbers"):
                 q = cam.pt((edges[i] + edges[i + 1]) / 2, fx.get("label_lat", 62))
                 outlined(cv, str(i + 1), q[0], q[1] + 16, 40, "#ffffff", alpha)
+    elif typ == "meridian":
+        k = ease(win(u, 0.0, 0.4))
+        la0, la1 = fx["lat"]
+        lls = np.radians(np.stack([np.full(60, float(fx["lon"])), np.linspace(la0, lerp(la0, la1, k), 60)], 1))
+        pts, _ = cam.proj(lls)
+        path = skia.Path(); path.addPoly([skia.Point(float(a), float(c)) for a, c in pts], False)
+        pa = P(hexc(col, 255 * alpha), stroke=6)
+        pa.setPathEffect(skia.DashPathEffect.Make([26, 16], -t * 40))
+        cv.drawPath(path, pa)
+        if fx.get("label"):
+            q = cam.pt(fx["lon"], fx.get("label_lat", la1))
+            pill(cv, fx["label"], q[0], q[1], col, alpha * k, 36)
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
 
