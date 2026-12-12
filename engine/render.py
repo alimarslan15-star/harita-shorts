@@ -343,6 +343,8 @@ def decode(path):
 # can never slip back in). Pattern -> replacement, regex, applied in order.
 SPEECH_FIXES = [
     (r"(?<![\w,])(Peki,? )?[Ee]fsane mi,? gerçek mi\?", "Peki bu bir efsane mi, yoksa gerçek mi?"),
+    # TTS stretches "kefali" into "kefaaale"; "kefal balığı" is read cleanly (measured with Whisper)
+    (r"\b([İi])nci kefali\b", lambda m: m.group(1) + "nci kefal balığı"),
 ]
 def speech_fix(s):
     for pat, rep in SPEECH_FIXES: s = re.sub(pat, rep, s)
