@@ -947,6 +947,146 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         cv.restore()
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
+    elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
+    elif typ == "stamp": draw_stamp(cv, fx, b, t, alpha)
+    elif typ == "boxes": draw_boxes(cv, fx, b, t, alpha)
+    elif typ == "extrude": draw_extrude(cv, fx, b, t, alpha)
+
+
+# ---------------------------------------------------------------- icons, stamps, counters, 3D shapes
+_ICONS = {}
+def icon_img(name, color="#ffffff", px=160):
+    """Tabler icon (MIT, assets/icons) rasterised in one colour."""
+    k = (name, color, px)
+    if k not in _ICONS:
+        img = None
+        for sub in ("outline", "filled"):
+            fp = os.path.join(ROOT, "assets", "icons", sub, name + ".svg")
+            if os.path.exists(fp):
+                svg = open(fp, encoding="utf-8").read().replace("currentColor", color)
+                dom = skia.SVGDOM.MakeFromStream(skia.MemoryStream.MakeCopy(svg.encode()))
+                if dom is not None:
+                    surf = skia.Surface(px, px); c = surf.getCanvas()
+                    c.scale(px / 24, px / 24); dom.setContainerSize(skia.Size(24, 24)); dom.render(c)
+                    img = surf.makeImageSnapshot()
+                break
+        _ICONS[k] = img
+    return _ICONS[k]
+
+def back_out(x):
+    x = clamp(x); c = 1.9
+    return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+def fx_pos(cam, fx):
+    if "xy" in fx: return fx["xy"]
+    xy, vis = cam.proj(np.radians(np.array([fx["at"]], float)))
+    return (float(xy[0, 0]), float(xy[0, 1])) if vis[0] else None
+
+def fx_clock(fx, b, t):
+    """Seconds since this element should appear (t0 = fraction of the beat)."""
+    return t - (b["start"] + fx.get("t0", 0.0) * (b["end"] - b["start"]))
+
+def draw_icon(cv, cam, fx, b, t, alpha):
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    pos = fx_pos(cam, fx)
+    if pos is None: return
+    x, y = pos; x += fx.get("offset", [0, 0])[0]; y += fx.get("offset", [0, 0])[1]
+    k = back_out(tt / 0.35); a = alpha * clamp(tt / 0.15)
+    r = fx.get("size", 140) / 2 * k
+    bob = 4 * math.sin(tt * 2.4 + x * 0.01)
+    y += bob
+    cv.drawCircle(x, y + 6, r + 8, P(hexc("#000000", 120 * a), blur=10))
+    cv.drawCircle(x, y, r + 6, P(hexc("#ffffff", 255 * a)))
+    cv.drawCircle(x, y, r, P(hexc(fx.get("bg", "#1f6feb"), 255 * a)))
+    img = icon_img(fx["icon"], "#ffffff")
+    if img is not None:
+        s = r * 1.15
+        cv.drawImageRect(img, skia.Rect(x - s / 2, y - s / 2, x + s / 2, y + s / 2), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=a))
+    if fx.get("crossed"):
+        d = r * 0.72
+        cv.drawLine(x - d, y + d, x + d, y - d, P(hexc("#ffffff", 255 * a), stroke=16, cap=True))
+        cv.drawLine(x - d, y + d, x + d, y - d, P(hexc("#e63946", 255 * a), stroke=9, cap=True))
+    if fx.get("label"):
+        outlined(cv, fx["label"], x, y + r + 52, 34, "#ffffff", a, kind="b", stroke=8)
+
+def draw_stamp(cv, fx, b, t, alpha):
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    k = clamp(tt / 0.22); sc = 1.7 - 0.7 * ease(k) + (0.04 * math.sin(tt * 40) * math.exp(-tt * 9) if k >= 1 else 0)
+    a = alpha * k
+    txt = fx["text"]; size = fx.get("size", 118); f = font("k", size)
+    lines = txt.split("\n"); y0 = fx.get("y", 430)
+    col = fx.get("color", "#e63946")
+    cv.save(); cv.translate(CX, y0); cv.rotate(fx.get("rot", -7)); cv.scale(sc, sc)
+    tw = max(f.measureText(l) for l in lines); lh = size * 0.98
+    if fx.get("box", True):
+        rr = skia.RRect.MakeRectXY(skia.Rect(-tw / 2 - 34, -size * 0.92, tw / 2 + 34, (len(lines) - 1) * lh + size * 0.3), 18, 18)
+        cv.drawRRect(rr, P(hexc(col, 255 * a), stroke=12))
+    for i, l in enumerate(lines):
+        w = f.measureText(l); yy = i * lh
+        cv.drawString(l, -w / 2, yy, f, P(hexc("#000000", 200 * a), stroke=16))
+        cv.drawString(l, -w / 2, yy, f, P(hexc(col, 255 * a)))
+    cv.restore()
+
+def draw_boxes(cv, fx, b, t, alpha):
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    n = int(fx["n"]); y = fx.get("y", 360); bw = min(84, 900 / n - 10); gap = 10
+    x0 = CX - (n * bw + (n - 1) * gap) / 2
+    fill = clamp(tt / max(0.6, fx.get("dur", 1.4))) * n
+    a = alpha * clamp(tt / 0.2)
+    if fx.get("label"):
+        lab = fx["label"]; f = font("k", 64); w = f.measureText(lab)
+        rr = skia.RRect.MakeRectXY(skia.Rect(CX - w / 2 - 22, y - 120, CX + w / 2 + 22, y - 40), 12, 12)
+        cv.drawRRect(rr, P(hexc(KEY, 255 * a)))
+        cv.drawString(lab, CX - w / 2, y - 57, f, P(hexc("#0b1020", 255 * a)))
+    rr = skia.RRect.MakeRectXY(skia.Rect(x0 - 14, y - 12, x0 + n * (bw + gap) - gap + 14, y + bw + 12), 16, 16)
+    cv.drawRRect(rr, P(hexc("#0b1020", 200 * a)))
+    f = font("b", int(bw * 0.5))
+    for i in range(n):
+        x = x0 + i * (bw + gap); on = clamp(fill - i)
+        cv.drawRect(skia.Rect(x, y, x + bw, y + bw), P(hexc("#2b3550", 255 * a)))
+        if on > 0:
+            h = bw * ease(on)
+            cv.drawRect(skia.Rect(x, y + bw - h, x + bw, y + bw), P(hexc("#f2a516", 255 * a)))
+        s = str(i + 1); w = f.measureText(s)
+        cv.drawString(s, x + (bw - w) / 2, y + bw * 0.68, f, P(hexc("#0b1020" if on > 0.5 else "#ffffff", 255 * a)))
+
+def draw_extrude(cv, fx, b, t, alpha):
+    """A country as a thick 3D slab on a blueprint grid (covers the map while shown)."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    a = alpha * clamp(tt / 0.3)
+    cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#0b3d91", 235 * a)))
+    for i in range(0, W, 54): cv.drawLine(i, 0, i, H, P(hexc("#ffffff", 26 * a), stroke=1.5))
+    for j in range(0, H, 54): cv.drawLine(0, j, W, j, P(hexc("#ffffff", 26 * a), stroke=1.5))
+    geo = world()["countries"][fx["country"]]
+    rings = [np.degrees(ll) for ll, _, _ in geo.items]
+    big = max(rings, key=len) if fx.get("main_only", True) else None
+    use = [big] if big is not None else rings
+    allp = np.concatenate(use)
+    lon0, lat0 = allp[:, 0].mean(), allp[:, 1].mean(); cl = math.cos(math.radians(lat0))
+    xs = (allp[:, 0] - lon0) * cl; ys = -(allp[:, 1] - lat0)
+    sc = min(fx.get("w", 820) / (xs.max() - xs.min() + 1e-9), fx.get("h", 560) / (ys.max() - ys.min() + 1e-9))
+    cy = fx.get("y", 760); rot = 0.35 * math.sin(tt * 0.8)
+    def path(dy):
+        p = skia.Path()
+        for r in use:
+            X = CX + (r[:, 0] - lon0) * cl * sc; Y = cy + (-(r[:, 1] - lat0)) * sc * 0.82 + dy
+            p.moveTo(X[0], Y[0])
+            for xx, yy in zip(X[1:], Y[1:]): p.lineTo(xx, yy)
+            p.close()
+        return p
+    k = back_out(tt / 0.6); depth = int(26 * k)
+    cv.save(); cv.translate(CX, cy); cv.rotate(rot); cv.translate(-CX, -cy)
+    cv.drawPath(path(depth + 18), P(hexc("#000000", 110 * a), blur=18))
+    for d in range(depth, 0, -2): cv.drawPath(path(d), P(hexc("#9aa4b5", 255 * a)))
+    cv.drawPath(path(0), P(hexc("#f4f6fb", 255 * a)))
+    cv.drawPath(path(0), P(hexc("#ffffff", 255 * a), stroke=3))
+    cv.restore()
+    if fx.get("label"):
+        outlined(cv, fx["label"], CX, cy + 380, 92, "#ffffff", a, kind="k", stroke=14)
 
 # ---------------------------------------------------------------- captions
 def layout(s, f, maxw):

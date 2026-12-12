@@ -1,47 +1,486 @@
 {
  "id": "011b-bermuda",
  "title": "Bermuda Şeytan Üçgeni: efsane mi, gerçek mi?",
- "hook": ["ŞEYTAN ÜÇGENİ", "*GERÇEK Mİ?*"],
- "hud": "Kuzey Atlantik",
- "start_cam": [-60, 30, 470],
- "beats": [
-  {"title": true, "text": "Bermuda Üçgeni'nde gemiler ve uçaklar *iz bırakmadan* mı kayboluyor?",
-   "say": "Bermuda Üçgeni'nde gemiler ve uçaklar iz bırakmadan kayboluyor deniyor. Efsane mi, gerçek mi?",
-   "cam": [-72, 26, 470], "hold": 0.3},
-  {"text": "Üçgenin köşeleri Miami, Bermuda ve Porto Riko'daki San Juan.",
-   "cam": [-72, 26, 1500],
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0.9},
-          {"type": "place", "at": [-80.19, 25.76], "name": "MİAMİ", "sub": "ABD", "offset": [-40, -190], "size": 40},
-          {"type": "place", "at": [-64.78, 32.30], "name": "BERMUDA", "sub": "", "offset": [-40, -170], "size": 40},
-          {"type": "place", "at": [-66.11, 18.47], "name": "SAN JUAN", "sub": "PORTO RİKO", "offset": [40, 170], "size": 40}]},
-  {"text": "Alanı yaklaşık *1,3 milyon* kilometrekare. Türkiye'nin yaklaşık *1,7 katı*.",
-   "say": "Alanı yaklaşık bir virgül üç milyon kilometrekare. Yani Türkiye'nin yaklaşık bir virgül yedi katı.",
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0},
-          {"type": "overlay", "country": "TUR", "src": [35, 39], "dst": [-67.5, 25.3], "rotate": 0, "color": "teal"}]},
-  {"text": "Efsanenin en ünlü hikâyesi: *1945*'te kaybolan beş ABD donanması uçağı, Uçuş 19.",
-   "say": "Efsanenin en ünlü hikâyesi, bin dokuz yüz kırk beşte kaybolan beş ABD donanması uçağı: Uçuş on dokuz.",
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0},
-          {"type": "route", "path": [[-80.14, 26.12], [-77.5, 26.6], [-76.2, 28.0], [-78.5, 29.6]], "icon": "plane", "color": "white"}]},
-  {"text": "Uçaklar rotadan çıktı, yakıtları bitti ve denize indi. Enkaz hiç bulunamadı.",
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0},
-          {"type": "route", "path": [[-80.14, 26.12], [-77.5, 26.6], [-76.2, 28.0], [-78.5, 29.6]], "icon": "plane", "color": "white", "t0": 0, "t1": 0}]},
-  {"text": "Cevap: *Efsane*. ABD Okyanus ve Atmosfer Dairesi'ne göre burada kaybolmalar *daha sık değil*.",
-   "say": "Cevap: efsane. ABD Okyanus ve Atmosfer Dairesi'ne göre, burada kaybolmalar diğer yoğun deniz bölgelerinden daha sık değil.",
-   "fx": [{"type": "badge", "text": "EFSANE", "spoiler": true},
-          {"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0}]},
-  {"text": "Dünyanın en büyük sigorta piyasası Lloyd's bile burayı özel olarak tehlikeli saymıyor.",
-   "say": "Dünyanın en büyük deniz sigortacılarından Lloyd's bile burayı özel olarak tehlikeli saymıyor.",
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0}]},
-  {"text": "Asıl sebepler sıradan: sık fırtınalar, güçlü *Gulf Stream* akıntısı ve çok yoğun deniz trafiği.",
-   "say": "Asıl sebepler sıradan: sık fırtınalar, güçlü Gulf Stream akıntısı ve çok yoğun deniz trafiği.",
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0},
-          {"type": "route", "path": [[-80.0, 24.5], [-79.8, 27.0], [-78.5, 30.5], [-75.5, 34.0]], "icon": "none", "color": "blue"}]},
-  {"text": "Sen Bermuda Üçgeni'nden geçer miydin? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Bermuda Üçgeni'nden geçer miydin? Yorumlara yaz, takip etmeyi unutma!",
-   "cam": [-72, 26, 900], "drift": [2, 0], "hold": 0.6,
-   "fx": [{"type": "draw", "key": "tri", "path": [[-80.19, 25.76], [-64.78, 32.30], [-66.11, 18.47], [-80.19, 25.76]], "color": "red", "width": 7, "t0": 0, "t1": 0}]}
+ "hook": [
+  "ŞEYTAN ÜÇGENİ",
+  "*GERÇEK Mİ?*"
  ],
- "youtube": {"title": "Bermuda Şeytan Üçgeni: efsane mi gerçek mi? 🔺 #shorts",
+ "hud": "Kuzey Atlantik",
+ "start_cam": [
+  -60,
+  30,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bermuda Üçgeni'nde gemiler ve uçaklar *iz bırakmadan* mı kayboluyor?",
+   "say": "Bermuda Üçgeni'nde gemiler ve uçaklar iz bırakmadan kayboluyor deniyor. Efsane mi, gerçek mi?",
+   "cam": [
+    -72,
+    26,
+    470
+   ],
+   "hold": 0.3,
+   "fx": []
+  },
+  {
+   "text": "Üçgenin köşeleri Miami, Bermuda ve Porto Riko'daki San Juan.",
+   "cam": [
+    -72,
+    26,
+    1500
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "place",
+     "at": [
+      -80.19,
+      25.76
+     ],
+     "name": "MİAMİ",
+     "sub": "ABD",
+     "offset": [
+      -40,
+      -190
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      -64.78,
+      32.3
+     ],
+     "name": "BERMUDA",
+     "sub": "",
+     "offset": [
+      -40,
+      -170
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      -66.11,
+      18.47
+     ],
+     "name": "SAN JUAN",
+     "sub": "PORTO RİKO",
+     "offset": [
+      40,
+      170
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Alanı yaklaşık *1,3 milyon* kilometrekare. Türkiye'nin yaklaşık *1,7 katı*.",
+   "say": "Alanı yaklaşık bir virgül üç milyon kilometrekare. Yani Türkiye'nin yaklaşık bir virgül yedi katı.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -67.5,
+      25.3
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Efsanenin en ünlü hikâyesi: *1945*'te kaybolan beş ABD donanması uçağı, Uçuş 19.",
+   "say": "Efsanenin en ünlü hikâyesi, bin dokuz yüz kırk beşte kaybolan beş ABD donanması uçağı: Uçuş on dokuz.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       -80.14,
+       26.12
+      ],
+      [
+       -77.5,
+       26.6
+      ],
+      [
+       -76.2,
+       28.0
+      ],
+      [
+       -78.5,
+       29.6
+      ]
+     ],
+     "icon": "plane",
+     "color": "white"
+    }
+   ]
+  },
+  {
+   "text": "Uçaklar rotadan çıktı, yakıtları bitti ve denize indi. Enkaz hiç bulunamadı.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       -80.14,
+       26.12
+      ],
+      [
+       -77.5,
+       26.6
+      ],
+      [
+       -76.2,
+       28.0
+      ],
+      [
+       -78.5,
+       29.6
+      ]
+     ],
+     "icon": "plane",
+     "color": "white",
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Cevap: *Efsane*. ABD Okyanus ve Atmosfer Dairesi'ne göre burada kaybolmalar *daha sık değil*.",
+   "say": "Cevap: efsane. ABD Okyanus ve Atmosfer Dairesi'ne göre, burada kaybolmalar diğer yoğun deniz bölgelerinden daha sık değil.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "EFSANE",
+     "spoiler": true
+    },
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Dünyanın en büyük sigorta piyasası Lloyd's bile burayı özel olarak tehlikeli saymıyor.",
+   "say": "Dünyanın en büyük deniz sigortacılarından Lloyd's bile burayı özel olarak tehlikeli saymıyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "icon",
+     "icon": "shield-check",
+     "xy": [
+      540,
+      560
+     ],
+     "t0": 0.2,
+     "bg": "#27ae60",
+     "label": "LLOYD'S"
+    }
+   ]
+  },
+  {
+   "text": "Asıl sebepler sıradan: sık fırtınalar, güçlü *Gulf Stream* akıntısı ve çok yoğun deniz trafiği.",
+   "say": "Asıl sebepler sıradan: sık fırtınalar, güçlü Gulf Stream akıntısı ve çok yoğun deniz trafiği.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       -80.0,
+       24.5
+      ],
+      [
+       -79.8,
+       27.0
+      ],
+      [
+       -78.5,
+       30.5
+      ],
+      [
+       -75.5,
+       34.0
+      ]
+     ],
+     "icon": "none",
+     "color": "blue"
+    },
+    {
+     "type": "icon",
+     "icon": "cloud-storm",
+     "xy": [
+      250,
+      560
+     ],
+     "t0": 0.1,
+     "bg": "#34495e",
+     "label": "FIRTINA"
+    },
+    {
+     "type": "icon",
+     "icon": "ripple",
+     "xy": [
+      540,
+      500
+     ],
+     "t0": 0.4,
+     "bg": "#1f6feb",
+     "label": "AKINTI"
+    },
+    {
+     "type": "icon",
+     "icon": "ship",
+     "xy": [
+      830,
+      560
+     ],
+     "t0": 0.65,
+     "bg": "#e67e22",
+     "label": "TRAFİK"
+    }
+   ]
+  },
+  {
+   "text": "Sen Bermuda Üçgeni'nden geçer miydin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Bermuda Üçgeni'nden geçer miydin? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    -72,
+    26,
+    900
+   ],
+   "drift": [
+    2,
+    0
+   ],
+   "hold": 0.6,
+   "fx": [
+    {
+     "type": "draw",
+     "key": "tri",
+     "path": [
+      [
+       -80.19,
+       25.76
+      ],
+      [
+       -64.78,
+       32.3
+      ],
+      [
+       -66.11,
+       18.47
+      ],
+      [
+       -80.19,
+       25.76
+      ]
+     ],
+     "color": "red",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Bermuda Şeytan Üçgeni: efsane mi gerçek mi? 🔺 #shorts",
   "description": "Miami, Bermuda ve San Juan arasındaki Bermuda Üçgeni'nde gerçekten daha fazla gemi ve uçak mı kayboluyor? NOAA'ya göre hayır. Lloyd's da bölgeyi özel olarak tehlikeli saymıyor.\n\nSen Bermuda Üçgeni'nden geçer miydin? Yorumlara yaz!",
-  "tags": ["#harita", "#coğrafya", "#bilgi", "#shorts", "#bermudaüçgeni", "#efsanemigerçekmi", "#gizem"]}
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#bermudaüçgeni",
+   "#efsanemigerçekmi",
+   "#gizem"
+  ]
+ }
 }

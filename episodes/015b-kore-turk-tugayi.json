@@ -332,6 +332,13 @@
      "color": "white",
      "t0": 0,
      "t1": 0
+    },
+    {
+     "type": "stamp",
+     "text": "KAN KARDEŞİ",
+     "y": 440,
+     "color": "#e63946",
+     "t0": 0.45
     }
    ]
   },

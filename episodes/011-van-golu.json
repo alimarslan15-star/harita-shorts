@@ -51,7 +51,32 @@
   },
   {
    "text": "Suyu hem tuzlu hem *sodalı*. Dünyanın en büyük sodalı gölü.",
-   "say": "Suyu hem tuzlu hem sodalı. Hatta dünyanın en büyük sodalı gölü."
+   "say": "Suyu hem tuzlu hem sodalı. Hatta dünyanın en büyük sodalı gölü.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "droplet",
+     "xy": [
+      330,
+      520
+     ],
+     "t0": 0.1,
+     "crossed": true,
+     "bg": "#1f6feb",
+     "label": "İÇİLEMEZ"
+    },
+    {
+     "type": "icon",
+     "icon": "flask",
+     "xy": [
+      750,
+      520
+     ],
+     "t0": 0.45,
+     "bg": "#8e44ad",
+     "label": "SODALI"
+    }
+   ]
   },
   {
    "text": "Cevap: *Efsane*. Bu suda yaşayabilen bir balık var: *inci kefali*.",
@@ -61,6 +86,17 @@
      "type": "badge",
      "text": "EFSANE",
      "spoiler": true
+    },
+    {
+     "type": "icon",
+     "icon": "fish",
+     "xy": [
+      540,
+      720
+     ],
+     "t0": 0.35,
+     "bg": "#e67e22",
+     "label": "İNCİ KEFALİ"
     }
    ]
   },
@@ -109,6 +145,13 @@
       -200
      ],
      "size": 46
+    },
+    {
+     "type": "stamp",
+     "text": "UÇAN BALIK",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.55
     }
    ]
   },

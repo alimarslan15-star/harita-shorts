@@ -110,6 +110,13 @@
       80
      ],
      "color": "white"
+    },
+    {
+     "type": "stamp",
+     "text": "MERCATOR",
+     "y": 440,
+     "color": "#ffd23f",
+     "t0": 0.5
     }
    ]
   },

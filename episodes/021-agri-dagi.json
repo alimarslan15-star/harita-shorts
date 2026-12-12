@@ -76,6 +76,17 @@
     {
      "type": "badge",
      "text": "1840"
+    },
+    {
+     "type": "icon",
+     "icon": "volcano",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.1,
+     "bg": "#c0392b",
+     "label": "VOLKAN"
     }
    ]
   },
