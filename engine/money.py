@@ -43,9 +43,8 @@ class MoneyScene:
         self.vmax = max(p[1] for p in self.series)
         self.caps = []
         for b in beats:
-            for (a, e, s) in R.caption_chunks(b):
-                s0 = max(a, b["voice_start"]); s1 = min(e, b["voice_start"] + b["voice_len"]) - 0.05
-                self.caps.append((a, e, s, False, (s0, max(s0 + 0.2, s1))))
+            for (a, e, s, ws) in R.caption_chunks(b):
+                self.caps.append((a, e, s, False, ws))
         # background (static) drawn once
         surf = skia.Surface(W, H); c = surf.getCanvas()
         g = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H)], [hexc(BG1), hexc(BG0)])
@@ -134,7 +133,7 @@ class MoneyScene:
         R.outlined(cv, self.ep.get("source", ""), 40, H - 30, 22, "#ffffff", 0.6, kind="m", align="l", stroke=4)
         if self.ep.get("hook"): R.draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
         for (a, e, s2, top, spk) in self.caps:
-            if a - 0.01 <= t < e: R.draw_caption(cv, s2, t, a, e, False, spk)
+            if a - 0.01 <= t < e: R.draw_caption(cv, s2, t, a, e, False, spk, style="plain")
         img = surf.makeImageSnapshot()
         return img.toarray(colorType=skia.kRGBA_8888_ColorType)
 

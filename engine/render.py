@@ -235,6 +235,63 @@ def make_path(cam, geo, closed=None):
 # ---------------------------------------------------------------- tts
 def strip_marks(s): return s.replace("*", "")
 
+_VOW = set("aeıioöuüâîûAEIİOÖUÜ")
+def _syl(w): return max(1, sum(ch in _VOW for ch in w)) + 0.4 * sum(ch.isdigit() for ch in w)
+
+def _norm(w):
+    w = w.replace("I", "ı").replace("İ", "i").lower()
+    w = w.split("'")[0].split("’")[0]
+    return "".join(ch for ch in w if ch.isalnum())
+
+_ASR = None
+def asr_words(clip):
+    """Real word timings for a voiced beat with faster-whisper (word_timestamps). None if unavailable."""
+    global _ASR
+    if len(clip) < SR * 0.4: return None
+    try:
+        if _ASR is None:
+            from faster_whisper import WhisperModel
+            _ASR = WhisperModel(os.environ.get("ASR_MODEL", "small"), device="cpu", compute_type="int8")
+        n16 = int(len(clip) * 16000 / SR)
+        a16 = np.interp(np.linspace(0, len(clip) - 1, n16), np.arange(len(clip)), clip).astype(np.float32)
+        segs, _ = _ASR.transcribe(a16, language="tr", word_timestamps=True, beam_size=1, vad_filter=False,
+                                  condition_on_previous_text=False)
+        out = [(w.start, w.end, w.word.strip()) for sg in segs for w in (sg.words or []) if w.word.strip()]
+        return out or None
+    except Exception as e:
+        print("::warning::kelime zamanlaması alınamadı:", e)
+        _ASR = False if _ASR is None else _ASR
+        return None
+
+def text_word_times(beat):
+    """Start time (relative to the beat's voice) of every word of the on-screen text.
+    Matches text words to spoken words; words that differ (numbers etc.) are spread between matched anchors."""
+    import difflib
+    tw = [strip_marks(w) for w in beat["text"].split()]
+    sp = beat.get("words") or []
+    L = beat["voice_len"]
+    if not tw: return []
+    a, b = [_norm(w) for w in tw], [_norm(x[2]) for x in sp]
+    times = [None] * len(tw)
+    for blk in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        for k in range(blk.size): times[blk.a + k] = sp[blk.b + k][0]
+    # anchors: start 0, end L
+    known = [(-1, 0.0)] + [(i, t) for i, t in enumerate(times) if t is not None] + [(len(tw), L)]
+    for (i0, t0), (i1, t1) in zip(known, known[1:]):
+        if i1 - i0 <= 1: continue
+        if i0 >= 0: t0 = t0 + (sp_end(sp, t0) - t0)   # unmatched run starts after the matched word ends
+        span = [_syl(tw[i]) + 0.35 for i in range(i0 + 1, i1)]; tot = sum(span) or 1; acc = 0.0
+        for k, i in enumerate(range(i0 + 1, i1)):
+            times[i] = t0 + (t1 - t0) * acc / tot; acc += span[k]
+    # monotonic
+    for i in range(1, len(times)): times[i] = max(times[i], times[i - 1])
+    return times
+
+def sp_end(sp, st):
+    for x in sp:
+        if abs(x[0] - st) < 1e-6: return x[1]
+    return st
+
 async def _tts(text, voice, rate, mp3):
     import edge_tts
     try:
@@ -327,9 +384,11 @@ def make_voice_yazgi(ep, work, says, engine="yazgi"):
     pieces, bounds, t = [], [], 0.0
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
-        ws = text.split(); tot = max(1, sum(len(w) + 1 for w in ws)); acc = 0; words = []
-        for w in ws:   # word timings spread by length (yazgı gives no word boundaries)
-            st = dur * acc / tot; acc += len(w) + 1; words.append((st, dur * acc / tot, w))
+        words = asr_words(a) if engine != "fake" else None
+        if not words:   # fallback: spread by syllables (Turkish vowels), a good proxy for speaking time
+            ws = text.split(); wt = [_syl(w) + 0.35 for w in ws]; tot = max(1e-6, sum(wt)); acc = 0.0; words = []
+            for w, k in zip(ws, wt):
+                st = dur * acc / tot; acc += k; words.append((st, dur * acc / tot, w))
         pause = BEAT_PAUSE if i < len(clips) - 1 else 0.0
         bounds.append((t, t + dur + pause, words))
         pieces += [a, np.zeros(int(pause * SR), np.float32)]
@@ -423,24 +482,16 @@ def caption_chunks(beat):
         n = sum(x.count("*") for x in c)
         open_ = n % 2 == 1
         if open_: c[-1] = c[-1] + "*"
-    # timing: proportional to characters across the voice length (word boundaries if they match)
-    total = sum(len(strip_marks(" ".join(c))) for c in chunks)
-    vb = beat["words"]
-    times = []
-    s = beat["voice_start"]; acc = 0
-    nwords = sum(len(c) for c in chunks)
-    use_wb = len(vb) == nwords and nwords > 0
-    wi = 0
+    # timing: each chunk starts when its first word is spoken; per-word starts drive the highlight
+    tt = text_word_times(beat); vs = beat["voice_start"]
+    out, wi = [], 0
+    starts = []
     for c in chunks:
-        if use_wb: st = beat["voice_start"] + vb[wi][0]; wi += len(c)
-        else: st = s + beat["voice_len"] * acc / max(1, total)
-        acc += len(strip_marks(" ".join(c)))
-        times.append(st)
-    out = []
+        starts.append([vs + tt[wi + k] for k in range(len(c))]); wi += len(c)
     for k, c in enumerate(chunks):
-        a = beat["start"] if k == 0 else times[k]
-        b = times[k + 1] if k + 1 < len(chunks) else beat["end"]
-        out.append((a, b, " ".join(c)))
+        a = beat["start"] if k == 0 else starts[k][0] - 0.08
+        b = starts[k + 1][0] - 0.08 if k + 1 < len(chunks) else beat["end"]
+        out.append((a, b, " ".join(c), starts[k]))
     return out
 
 # ---------------------------------------------------------------- scene state
@@ -887,13 +938,13 @@ def layout(s, f, maxw):
     if cur: lines.append((cur, cw))
     return lines, sp
 
-def draw_caption(cv, text, t, a, b, top=False, speak=None):
+def draw_caption(cv, text, t, a, b, top=False, speak=None, style=None):
     k = win(t, a, a + 0.16); out = win(t, b - 0.08, b)
     alpha = k * (1 - out)
     if alpha <= 0.01: return
     sc = 0.86 + 0.14 * (1 - (1 - k) ** 3)
-    size = 70 if top else 64
-    f = font("b", size)
+    size = 70 if top else (72 if style == "plain" else 64)
+    f = font("k" if style == "plain" else "b", size)
     lines, sp = layout(text, f, 920)
     lh = size * 1.25
     yc = 300 if top else 1540
@@ -903,25 +954,30 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None):
     allw = [ww for words, _ in lines for _, ww in words]
     cur = -1
     if speak and not top:
-        s0, s1 = speak
-        tot = sum(allw) or 1; acc = 0
-        for i, ww in enumerate(allw):
-            acc += ww
-            if t < s0 + (s1 - s0) * acc / tot: cur = i; break
-        else: cur = len(allw) - 1
+        if isinstance(speak, tuple):   # legacy (start, end) span: spread by width
+            s0, s1 = speak; tot = sum(allw) or 1; acc = 0
+            for i, ww in enumerate(allw):
+                acc += ww
+                if t < s0 + (s1 - s0) * acc / tot: cur = i; break
+            else: cur = len(allw) - 1
+        else:   # real per-word start times; highlight a hair early so it never trails the voice
+            for i, st in enumerate(speak[:len(allw)]):
+                if t >= st - 0.07: cur = i
     cv.save(); cv.translate(CX, yc); cv.scale(sc, sc); cv.translate(-CX, -yc)
     rr = skia.RRect.MakeRectXY(skia.Rect(CX - boxw / 2, y0 - size * 0.98, CX + boxw / 2, y0 - size * 0.98 + boxh), 30, 30)
-    cv.drawRRect(rr, P(hexc("#050a18", 150 * alpha)))
+    plain = style == "plain"   # subtitle look: no box, heavy outline, current word turns yellow
+    if not plain: cv.drawRRect(rr, P(hexc("#050a18", 150 * alpha)))
     wi = 0
     for i, (words, cw) in enumerate(lines):
         x = CX - cw / 2; y = y0 + i * lh
         for segs, ww in words:
-            if wi == cur:
+            if wi == cur and not plain:
                 hr = skia.RRect.MakeRectXY(skia.Rect(x - 10, y - size * 0.82, x + ww + 10, y + size * 0.22), 12, 12)
                 cv.drawRRect(hr, P(hexc("#e63946", 235 * alpha)))
             for w, h, in segs:
-                cv.drawString(w, x, y, f, P(hexc("#000000", 200 * alpha), stroke=8))
-                col = "#ffffff" if wi == cur else (KEY if h else "#ffffff")
+                cv.drawString(w, x, y, f, P(hexc("#000000", (235 if plain else 200) * alpha), stroke=14 if plain else 8))
+                if plain: col = KEY if wi == cur else "#ffffff"
+                else: col = "#ffffff" if wi == cur else (KEY if h else "#ffffff")
                 cv.drawString(w, x, y, f, P(hexc(col, 255 * alpha)))
                 x += f.measureText(w)
             x += sp; wi += 1
@@ -998,9 +1054,8 @@ class Scene:
         for b in beats:
             if b.get("countdown"): continue
             ch = caption_chunks(b)
-            for j, (a, e, s) in enumerate(ch):
-                s0 = max(a, b["voice_start"]); s1 = min(e, b["voice_start"] + b["voice_len"]) - 0.05
-                self.caps.append((a, e, s, bool(b.get("title")), (s0, max(s0 + 0.2, s1))))
+            for (a, e, s, ws) in ch:
+                self.caps.append((a, e, s, bool(b.get("title")), ws))
         # highlight keys
         self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()})
         self.lbl_keys = sorted({tuple(l[:4]) for b in beats for l in b.get("labels", [])}, key=str)
