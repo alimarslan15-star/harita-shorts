@@ -2,11 +2,16 @@ name: Günlük Short
 
 on:
   schedule:
-    # Günde 1 video. GitHub zamanlayıcısı gecikebildiği için yedek saatler var.
-    # Son 10 saat içinde yeni bölüm çıktıysa çalışma hiçbir şey yapmaz (aynı gün iki video çıkmaz).
+    # Günde 1 video. GitHub zamanlayıcısı bazen hiç tetiklemiyor, bu yüzden gün boyu yedek saatler var.
+    # O gün (Türkiye saatiyle) zaten bir bölüm yayınlandıysa çalışma birkaç saniyede biter.
     - cron: "17 5 * * *"    # 08:17 Türkiye
-    - cron: "47 7 * * *"    # 10:47 Türkiye (yedek)
-    - cron: "17 10 * * *"   # 13:17 Türkiye (yedek)
+    - cron: "47 6 * * *"    # 09:47
+    - cron: "17 8 * * *"    # 11:17
+    - cron: "47 9 * * *"    # 12:47
+    - cron: "17 11 * * *"   # 14:17
+    - cron: "47 13 * * *"   # 16:47
+    - cron: "17 16 * * *"   # 19:17
+    - cron: "47 18 * * *"   # 21:47
   workflow_dispatch:
     inputs:
       episode:
@@ -26,7 +31,31 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.today.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Bugün (Türkiye saatiyle) bölüm yayınlandı mı?
+        id: today
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, datetime
+          tr = datetime.timezone(datetime.timedelta(hours=3))
+          today = datetime.datetime.now(tr).date()
+          days = set()
+          if os.path.exists("published.json"):
+              days = {datetime.datetime.fromisoformat(v).astimezone(tr).date() for v in json.load(open("published.json")).values()}
+          print("skip=1" if today in days else "skip=0")
+          PY
+
   render:
+    needs: check
+    if: needs.check.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 110
     steps:
@@ -58,30 +87,15 @@ jobs:
             echo "::warning::VOICE_KEY yok, yazgı sesi kullanılacak"
           fi
 
-      - name: Son 10 saatte yeni bölüm çıktı mı?
-        id: today
-        if: github.event_name == 'schedule'
-        run: |
-          python - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os, datetime
-          p = "published.json"
-          if os.path.exists(p):
-              ts = [datetime.datetime.fromisoformat(v) for v in json.load(open(p)).values()]
-              if ts and (datetime.datetime.now(datetime.timezone.utc) - max(ts)).total_seconds() < 36000:
-                  print("skip=1")
-          PY
-
       - name: Sıradaki bölüm
         id: pick
         env:
           WANT: ${{ github.event.inputs.episode }}
-          SKIP: ${{ steps.today.outputs.skip }}
         run: |
-          if [ "$SKIP" = "1" ]; then echo "id=" >> "$GITHUB_OUTPUT"; echo "path=" >> "$GITHUB_OUTPUT"; echo "skipped=1" >> "$GITHUB_OUTPUT"
-          else python scripts/next_episode.py "$WANT" >> "$GITHUB_OUTPUT"; fi
+          python scripts/next_episode.py "$WANT" >> "$GITHUB_OUTPUT"
 
       - name: Bölüm kalmadı
-        if: steps.pick.outputs.id == '' && steps.pick.outputs.skipped != '1'
+        if: steps.pick.outputs.id == ''
         run: echo "::warning::Sırada yeni bölüm yok. episodes/ klasörüne yeni bölüm eklenmeli."
 
       - name: Kalın başlık yazı tipi (Poppins Black, OFL)
