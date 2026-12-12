@@ -339,7 +339,16 @@ def decode(path):
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
 
-def _say(b): return "" if b.get("countdown") else (b.get("say") or strip_marks(b["text"]))
+# Spoken-text fixes, applied to every episode automatically (so a phrase that sounded robotic once
+# can never slip back in). Pattern -> replacement, regex, applied in order.
+SPEECH_FIXES = [
+    (r"(?<![\w,])(Peki,? )?[Ee]fsane mi,? gerçek mi\?", "Peki bu bir efsane mi, yoksa gerçek mi?"),
+]
+def speech_fix(s):
+    for pat, rep in SPEECH_FIXES: s = re.sub(pat, rep, s)
+    return s
+
+def _say(b): return "" if b.get("countdown") else speech_fix(b.get("say") or strip_marks(b["text"]))
 def _silence(b): return float(b["countdown"]) + 0.35 if b.get("countdown") else 0.0
 
 BEAT_PAUSE = 0.32

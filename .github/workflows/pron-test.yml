@@ -1,0 +1,27 @@
+name: Telaffuz testi (şifreli)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 fontconfig && pip install -r requirements.txt && pip install chatterbox-tts
+      - name: Üret, ölç, şifrele
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
+          python scripts/pron_test.py scripts/pron_variants.json
+          rm -f voice/ref.wav
+          for f in samples/*.wav; do openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$f" -out "$f.enc" -pass file:/tmp/k; done
+          rm -f /tmp/k
+          gh release delete telaffuz --yes --cleanup-tag 2>/dev/null || true
+          gh release create telaffuz samples/*.enc samples/report.json --title "Telaffuz testi (şifreli)" --notes "Şifreli" --prerelease

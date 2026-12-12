@@ -1,0 +1,12 @@
+[
+ ["k1", "Bu zorlu suda yaşayabilen bir balık var: inci kefali.", "kef"],
+ ["k2", "Bu zorlu suda yaşayabilen bir balık var: inci kefâli.", "kef"],
+ ["k3", "Bu zorlu suda yaşayabilen bir balık var: inci kefalı.", "kef"],
+ ["k4", "Bu zorlu suda yaşayabilen bir balık var: inci kefal balığı.", "kef"],
+ ["k5", "Bu zorlu suda yaşayabilen bir balık var: inci kef-ali.", "kef"],
+ ["g1", "Her bahar üremek için göle dökülen derelere göç ediyor.", "göç"],
+ ["g2", "Her bahar üremek için göle dökülen derelere doğru göç ediyor.", "göç"],
+ ["g3", "Her bahar üremek için, göle dökülen derelere göçüyor.", "göç"],
+ ["g4", "Her bahar üremek için göle dökülen derelere yolculuk ediyor.", "yolcu"],
+ ["e1", "Van Gölü'nde hiç balık yaşamadığı söylenir. Peki bu bir efsane mi, yoksa gerçek mi?", "efsane"]
+]
