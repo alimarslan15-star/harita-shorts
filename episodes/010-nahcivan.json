@@ -249,8 +249,7 @@
    ]
   },
   {
-   "text": "Bugün iki tarafı birbirine *Dilucu Sınır Kapısı* bağlıyor. Kapı 1992'de açıldı.",
-   "say": "Bugün iki tarafı birbirine Dilucu Sınır Kapısı bağlıyor. Kapı bin dokuz yüz doksan ikide açıldı.",
+   "text": "Bugün iki tarafı *Dilucu Sınır Kapısı* bağlıyor.",
    "hl": {
     "TUR": "teal",
     "ARM": "purple",
@@ -269,10 +268,6 @@
      "from": "blue",
      "t0": 2,
      "t1": 3
-    },
-    {
-     "type": "badge",
-     "text": "1992"
     },
     {
      "type": "place",
@@ -320,40 +315,8 @@
    ]
   },
   {
-   "text": "Ve burada yaklaşık *460 bin* kişi yaşıyor.",
-   "say": "Ve burada yaklaşık dört yüz altmış bin kişi yaşıyor.",
-   "hl": {
-    "TUR": "teal",
-    "ARM": "purple",
-    "IRN": "sand"
-   },
-   "labels": [
-    [
-     "NAHÇIVAN",
-     45.5,
-     39.25,
-     "blue"
-    ]
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "AZE",
-     "bbox": [
-      44.7,
-      38.7,
-      46.7,
-      39.85
-     ],
-     "from": "blue",
-     "t0": 2,
-     "t1": 3
-    }
-   ]
-  },
-  {
-   "text": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? *Yorumlara yaz!*",
-   "say": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? Yorumlara yaz!",
+   "text": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Peki sen Türkiye'nin başka hangi komşusunu bilmiyordun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     38,
     40,
@@ -366,23 +329,8 @@
    "hl": {
     "TUR": "teal",
     "AZE": "blue"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    40,
-    40,
-    560
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "TUR": "teal",
-    "AZE": "blue"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "youtube": {

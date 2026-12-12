@@ -210,8 +210,8 @@
    ]
   },
   {
-   "text": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? *Yorumlara yaz!*",
-   "say": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? Yorumlara yaz!",
+   "text": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Endonezya'yı bu kadar büyük sanıyor muydun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     118,
     -2,
@@ -223,22 +223,8 @@
    ],
    "hl": {
     "IDN": "red"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    122,
-    -2,
-    560
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "IDN": "red"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Güneydoğu Asya",

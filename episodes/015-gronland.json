@@ -53,7 +53,8 @@
    "fx": [
     {
      "type": "badge",
-     "text": "14 KAT"
+     "text": "14 KAT",
+     "spoiler": true
     }
    ]
   },
@@ -220,8 +221,8 @@
    }
   },
   {
-   "text": "Sen Grönland'ı kaç kat büyük sanıyordun? *Yorumlara yaz!*",
-   "say": "Sen Grönland'ı ne kadar büyük sanıyordun? Yorumlara yaz!",
+   "text": "Sen Grönland'ı kaç kat büyük sanıyordun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Grönland'ı ne kadar büyük sanıyordun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     -35,
     60,
@@ -233,22 +234,8 @@
    ],
    "hl": {
     "GRL": "white"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    -25,
-    55,
-    520
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "GRL": "white"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Kuzey Atlantik",

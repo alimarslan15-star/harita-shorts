@@ -51,7 +51,8 @@
    "fx": [
     {
      "type": "badge",
-     "text": "85 M"
+     "text": "85 M",
+     "spoiler": true
     }
    ]
   },
@@ -209,8 +210,8 @@
    ]
   },
   {
-   "text": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? *Yorumlara yaz!*",
-   "say": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? Yorumlara yaz!",
+   "text": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     -4,
     36,
@@ -223,23 +224,8 @@
    "hl": {
     "ESP": "yellow",
     "MAR": "red"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    -3.5,
-    36,
-    2200
-   ],
-   "drift": [
-    0.6,
-    0
-   ],
-   "hl": {
-    "ESP": "yellow",
-    "MAR": "red"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Kuzey Afrika",

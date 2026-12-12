@@ -482,15 +482,53 @@ def presence(beats, i_has, t, fin=0.5, fout=0.4):
     return best
 
 # ---------------------------------------------------------------- drawing
-def pill(cv, s, x, y, color, alpha=1.0, size=40, fg=None):
+FLAG_OF = {"TÜRKİYE": "tr", "RUSYA": "ru", "FAS": "ma", "İSPANYA": "es", "GÜNEY KORE": "kr", "KUZEY KORE": "kp",
+           "KANADA": "ca", "MISIR": "eg", "GRÖNLAND": "gl", "SENEGAL": "sn", "GAMBİYA": "gm", "BELARUS": "by",
+           "AZERBAYCAN": "az", "ERMENİSTAN": "am", "İRAN": "ir", "NAHÇIVAN": "az", "AFGANİSTAN": "af", "PAKİSTAN": "pk",
+           "TACİKİSTAN": "tj", "ÇİN": "cn", "SUDAN": "sd", "BREZİLYA": "br", "SURİNAM": "sr", "FRANSIZ GUYANASI": "gf",
+           "ALASKA": "us", "ABD": "us", "AMERİKA": "us", "FRANSA": "fr", "ALMANYA": "de", "POLONYA": "pl", "LİTVANYA": "lt",
+           "AVUSTRALYA": "au", "ENDONEZYA": "id", "SAMOA": "ws", "YUNANİSTAN": "gr", "BULGARİSTAN": "bg", "GÜRCİSTAN": "ge",
+           "IRAK": "iq", "SURİYE": "sy", "JAPONYA": "jp", "HİNDİSTAN": "in", "İTALYA": "it", "İNGİLTERE": "gb", "UKRAYNA": "ua",
+           "BELÇİKA": "be", "HOLLANDA": "nl", "KAZAKİSTAN": "kz", "BOLİVYA": "bo", "ŞİLİ": "cl", "LESOTHO": "ls", "GÜNEY AFRİKA": "za"}
+_FLAGS = {}
+def flag_img(code, px=96):
+    """Circular-ready raster of a flag-icons 1x1 SVG (MIT, assets/flags)."""
+    k = (code, px)
+    if k not in _FLAGS:
+        fp = os.path.join(ROOT, "assets", "flags", code + ".svg")
+        img = None
+        if os.path.exists(fp):
+            dom = skia.SVGDOM.MakeFromStream(skia.Stream.MakeFromFile(fp))
+            if dom is not None:
+                surf = skia.Surface(px, px); c = surf.getCanvas()
+                dom.setContainerSize(skia.Size(px, px)); dom.render(c)
+                img = surf.makeImageSnapshot()
+        _FLAGS[k] = img
+    return _FLAGS[k]
+
+def draw_flag(cv, code, x, y, r, alpha=1.0):
+    img = flag_img(code)
+    if img is None or alpha <= 0.01: return
+    cv.drawCircle(x, y + 2, r + 5, P(hexc("#000000", 110 * alpha), blur=6))
+    cv.save(); p = skia.Path(); p.addCircle(x, y, r); cv.clipPath(p, doAntiAlias=True)
+    cv.drawImageRect(img, skia.Rect(x - r, y - r, x + r, y + r), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=alpha))
+    cv.restore()
+    cv.drawCircle(x, y, r, P(hexc("#ffffff", 240 * alpha), stroke=4))
+
+def pill(cv, s, x, y, color, alpha=1.0, size=40, fg=None, flag=None):
     if alpha <= 0.01: return
     f = font("b", size); w = f.measureText(s)
     if fg is None:
         fg = "#0b1020" if color in ("yellow", "white", "sand", "teal", "green", "orange") else "#ffffff"
+    flag = flag or FLAG_OF.get(s)
+    if flag and flag_img(flag) is None: flag = None
+    fr = size * 0.72
+    if flag: x += fr * 0.6   # make room on the left for the flag disc
     rr = skia.RRect.MakeRectXY(skia.Rect(x - w / 2 - 22, y - size * 0.92, x + w / 2 + 22, y + size * 0.38), 22, 22)
     cv.drawRRect(rr, P(hexc("#000000", 100 * alpha), blur=10))
     cv.drawRRect(rr, P(hexc(color, 255 * alpha)))
     cv.drawString(s, x - w / 2, y, f, P(hexc(fg, 255 * alpha)))
+    if flag: draw_flag(cv, flag, x - w / 2 - 22 - fr * 0.55, y - size * 0.27, fr, alpha)
 
 def outlined(cv, s, x, y, size, color="#ffffff", alpha=1.0, kind="b", align="c", stroke=8):
     f = font(kind, size); w = f.measureText(s)
@@ -670,12 +708,15 @@ def draw_fx(cv, cam, fx, b, t, alpha):
             v = lerp(fx["from"], fx["to"], ease(win(u, fx.get("t0", 0.2), fx.get("t1", 0.8))))
             s = fx.get("prefix", "") + (str(int(round(v))) if fx.get("plain") else fmt_num(v, fx.get("dec", 0))) + fx.get("suffix", "")
         else: s = fx["text"]
-        f = font("b", fx.get("size", 92)); w = f.measureText(s)
-        y0 = fx.get("y", 190)
-        rr = skia.RRect.MakeRectXY(skia.Rect(CX - w / 2 - 40, y0, CX + w / 2 + 40, y0 + 138), 36, 36)
+        # answer badges ("spoiler") are smaller, lower and arrive late so an auto-picked thumbnail rarely gives the answer away
+        sp = fx.get("spoiler", False)
+        if sp: alpha *= ease(win(u, 0.25, 0.4))
+        sz = fx.get("size", 64 if sp else 92); f = font("b", sz); w = f.measureText(s)
+        y0 = fx.get("y", 330 if sp else 190); bh = sz * 1.5
+        rr = skia.RRect.MakeRectXY(skia.Rect(CX - w / 2 - sz * .43, y0, CX + w / 2 + sz * .43, y0 + bh), bh * .26, bh * .26)
         cv.drawRRect(rr, P(hexc("#050a18", 210 * alpha)))
         cv.drawRRect(rr, P(hexc(KEY, 255 * alpha), stroke=4))
-        cv.drawString(s, CX - w / 2, y0 + 104, f, P(hexc(KEY, 255 * alpha)))
+        cv.drawString(s, CX - w / 2, y0 + bh * .754, f, P(hexc(KEY, 255 * alpha)))
     elif typ == "mountains":
         pts_ll = fx["path"]
         k = ease(win(u, 0.0, 0.5))
@@ -816,8 +857,11 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         hx, hy = xy[-1]; px, py = xy[max(0, len(xy) - 4)]
         ang = math.degrees(math.atan2(hy - py, hx - px)) if n > 3 else 0
         cv.save(); cv.translate(float(hx), float(hy))
-        if fx.get("icon", "plane") == "plane":
+        ic = fx.get("icon", "plane")
+        if ic == "plane":
             cv.rotate(ang); icon_plane(cv, fx.get("scale", 1.6), alpha)
+        elif ic == "none":
+            cv.drawCircle(0, 0, 11, P(hexc(fx.get("color", "yellow"), 255 * alpha)))
         else:
             if math.cos(math.radians(ang)) < 0: cv.scale(-1, 1)
             icon_ship(cv, fx.get("scale", 1.5), alpha)

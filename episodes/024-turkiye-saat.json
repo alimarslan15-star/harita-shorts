@@ -31,7 +31,7 @@
    "cam": [
     35,
     39,
-    1500
+    3200
    ],
    "hl": {
     "TUR": "teal"
@@ -39,7 +39,8 @@
    "fx": [
     {
      "type": "badge",
-     "text": "76 DK"
+     "text": "76 DK",
+     "spoiler": true
     }
    ]
   },
@@ -168,7 +169,7 @@
    "cam": [
     35,
     39,
-    1500
+    3200
    ],
    "hl": {
     "TUR": "teal"
@@ -215,8 +216,8 @@
    ]
   },
   {
-   "text": "Sen sabahları güneşin doğduğunu hangi saatte görüyorsun? *Yorumlara yaz!*",
-   "say": "Sen sabahları güneşin doğuşunu hangi saatte görüyorsun? Yorumlara yaz!",
+   "text": "Sen sabahları güneşin doğduğunu hangi saatte görüyorsun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen sabahları güneşin doğuşunu hangi saatte görüyorsun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     35,
     39,
@@ -228,22 +229,8 @@
    ],
    "hl": {
     "TUR": "teal"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    36,
-    39,
-    900
-   ],
-   "drift": [
-    1,
-    0
-   ],
-   "hl": {
-    "TUR": "teal"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Türkiye",

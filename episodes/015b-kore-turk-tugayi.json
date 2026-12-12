@@ -56,18 +56,6 @@
    ]
   },
   {
-   "text": "Birleşmiş Milletler'in çağrısıyla Türkiye de asker gönderme kararı alıyor.",
-   "cam": [
-    82,
-    26,
-    600
-   ],
-   "hl": {
-    "TUR": "red",
-    "KOR": "blue"
-   }
-  },
-  {
    "text": "Türk Tugayı İskenderun'dan gemiyle yola çıkıyor. Yolculuk yaklaşık *bir ay* sürüyor.",
    "say": "Türk Tugayı İskenderun'dan gemiyle yola çıkıyor. Yolculuk yaklaşık bir ay sürüyor.",
    "hl": {
@@ -245,8 +233,7 @@
    ]
   },
   {
-   "text": "Şehitlerimizin bir kısmı bugün Busan'daki Birleşmiş Milletler Anıt Mezarlığı'nda yatıyor.",
-   "say": "Şehitlerimizin bir kısmı bugün Busan'daki Birleşmiş Milletler Anıt Mezarlığı'nda yatıyor.",
+   "text": "Şehitlerimizin bir kısmı bugün *Busan*'da yatıyor.",
    "cam": [
     129.0,
     35.2,
@@ -349,8 +336,8 @@
    ]
   },
   {
-   "text": "Sen Kunuri'yi daha önce duymuş muydun? *Yorumlara yaz!*",
-   "say": "Sen Kunuri'yi daha önce duymuş muydun? Yorumlara yaz!",
+   "text": "Sen Kunuri'yi daha önce duymuş muydun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Kunuri'yi daha önce duymuş muydun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     110,
     36,
@@ -363,23 +350,8 @@
    "hl": {
     "TUR": "red",
     "KOR": "blue"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    100,
-    36,
-    520
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "TUR": "red",
-    "KOR": "blue"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Kore Yarımadası",

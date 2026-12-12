@@ -348,13 +348,6 @@
    ]
   },
   {
-   "text": "Yani Samoa'da 30 Aralık 2011 hiç yaşanmadı.",
-   "say": "Yani Samoa'da otuz Aralık iki bin on bir hiç yaşanmadı.",
-   "hl": {
-    "WSM": "yellow"
-   }
-  },
-  {
    "text": "Türkiye'de ise böyle bir sorun yok: Tüm ülke *tek saat dilimi* kullanıyor.",
    "say": "Türkiye'de ise böyle bir sorun yok. Tüm ülke tek bir saat dilimi kullanıyor.",
    "cam": [
@@ -375,8 +368,8 @@
    ]
   },
   {
-   "text": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? *Yorumlara yaz!*",
-   "say": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? Yorumlara yaz!",
+   "text": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Senin doğum günün bir yıl hiç gelmeseydi ne yapardın? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     -175,
     -10,
@@ -388,22 +381,8 @@
    ],
    "hl": {
     "WSM": "yellow"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    -170,
-    -10,
-    560
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "WSM": "yellow"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Pasifik Okyanusu",

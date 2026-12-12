@@ -472,8 +472,8 @@
    ]
   },
   {
-   "text": "Sence bu çit işe yarıyor mu? *Yorumlara yaz!*",
-   "say": "Sence bu çit gerçekten işe yarıyor mu? Yorumlara yaz!",
+   "text": "Sence bu çit işe yarıyor mu? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence bu çit gerçekten işe yarıyor mu? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     134,
     -26,
@@ -485,22 +485,8 @@
    ],
    "hl": {
     "AUS": "yellow"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    138,
-    -26,
-    560
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "AUS": "yellow"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "hud": "Avustralya",

@@ -9,8 +9,8 @@
  "beats": [
   {
    "title": true,
-   "text": "Aralarında *4 kilometre* var ama neredeyse *bir gün* fark var",
-   "say": "Bu iki ada arasında dört kilometreden az mesafe var. Ama aralarında neredeyse bir günlük zaman farkı var. Nasıl olabilir?",
+   "text": "Aralarında *4 km* bile yok, ama neredeyse *bir gün* fark var",
+   "say": "Bu iki ada arasında dört kilometre bile yok. Ama aralarında neredeyse bir gün fark var. Nasıl mı?",
    "cam": [
     -170,
     62,
@@ -232,16 +232,6 @@
    ]
   },
   {
-   "text": "Yaz aylarında bu fark 20 saate iniyor.",
-   "say": "Yaz aylarında bu fark yirmi saate iniyor.",
-   "fx": [
-    {
-     "type": "badge",
-     "text": "YAZIN 20 SAAT"
-    }
-   ]
-  },
-  {
    "text": "Bu yüzden Büyük Diomede'ye *Yarın Adası*, Küçük Diomede'ye *Dün Adası* deniyor.",
    "fx": [
     {
@@ -277,33 +267,6 @@
    ]
   },
   {
-   "text": "Büyük Diomede aynı zamanda Rusya'nın *en doğu* noktası.",
-   "cam": [
-    -169,
-    65.8,
-    4200
-   ],
-   "hl": {
-    "RUS": "red"
-   },
-   "fx": [
-    {
-     "type": "point",
-     "at": [
-      -169.07,
-      65.78
-     ],
-     "label": "RUSYA'NIN EN DOĞU NOKTASI",
-     "color": "red",
-     "offset": [
-      -40,
-      -60
-     ],
-     "size": 32
-    }
-   ]
-  },
-  {
    "text": "Kışın deniz donunca iki ada arasında *buzdan bir köprü* oluşabiliyor.",
    "cam": [
     -169.0,
@@ -312,8 +275,8 @@
    ]
   },
   {
-   "text": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? *Yorumlara yaz!*",
-   "say": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? Yorumlara yaz!",
+   "text": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     -170,
     60,
@@ -326,23 +289,8 @@
    "hl": {
     "RUS": "red",
     "USA": "blue"
-   }
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    -165,
-    58,
-    560
-   ],
-   "drift": [
-    3,
-    0
-   ],
-   "hl": {
-    "RUS": "red",
-    "USA": "blue"
-   }
+   },
+   "hold": 0.6
   }
  ],
  "youtube": {

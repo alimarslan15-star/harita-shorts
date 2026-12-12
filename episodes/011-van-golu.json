@@ -1,0 +1,169 @@
+{
+ "id": "011-van-golu",
+ "title": "Van Gölü'nde balık yaşamaz mı?",
+ "hook": [
+  "VAN GÖLÜ'NDE",
+  "*BALIK* YOK MU?"
+ ],
+ "start_cam": [
+  40,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Van Gölü'nde *hiç balık* yaşamaz mı?",
+   "say": "Van Gölü'nde hiç balık yaşamadığı söylenir. Efsane mi, gerçek mi?",
+   "cam": [
+    42.9,
+    38.7,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Van Gölü, Türkiye'nin *en büyük* gölü: yaklaşık 3.700 kilometrekare.",
+   "say": "Van Gölü, Türkiye'nin en büyük gölü. Yaklaşık üç bin yedi yüz kilometrekare.",
+   "cam": [
+    42.9,
+    38.65,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      42.9,
+      38.65
+     ],
+     "title": "3.713 KM²",
+     "sub": "TÜRKİYE'NİN EN BÜYÜK GÖLÜ",
+     "offset": [
+      0,
+      360
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Suyu hem tuzlu hem *sodalı*. Dünyanın en büyük sodalı gölü.",
+   "say": "Suyu hem tuzlu hem sodalı. Hatta dünyanın en büyük sodalı gölü."
+  },
+  {
+   "text": "Cevap: *Efsane*. Bu suda yaşayabilen bir balık var: *inci kefali*.",
+   "say": "Cevap: efsane. Bu zorlu suda yaşayabilen bir balık var: inci kefali.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "EFSANE",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "İnci kefali dünyada sadece *Van Gölü havzasında* yaşıyor.",
+   "say": "İnci kefali, dünyada sadece Van Gölü havzasında yaşıyor."
+  },
+  {
+   "text": "Her bahar üremek için göle dökülen derelere göç ediyor.",
+   "cam": [
+    43.36,
+    39.02,
+    60000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      43.36,
+      39.03
+     ],
+     "name": "ERCİŞ",
+     "sub": "GÖÇ NOKTASI",
+     "offset": [
+      60,
+      -200
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Akıntıya karşı yüzüyor, engelleri *zıplayarak* aşıyor. Bu yüzden adı *uçan balık*.",
+   "say": "Akıntıya karşı yüzüyor, engelleri zıplayarak aşıyor. Bu yüzden ona uçan balık da deniyor.",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      43.36,
+      39.03
+     ],
+     "name": "ERCİŞ",
+     "sub": "GÖÇ NOKTASI",
+     "offset": [
+      60,
+      -200
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Gölün en derin yeri ise *451 metre*.",
+   "say": "Gölün en derin yeri ise dört yüz elli bir metre.",
+   "cam": [
+    42.6,
+    38.6,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      42.55,
+      38.55
+     ],
+     "title": "451 M",
+     "sub": "EN DERİN NOKTA",
+     "offset": [
+      40,
+      360
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sen hiç inci kefali göçünü gördün mü? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen hiç inci kefali göçünü gördün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    42.9,
+    38.65,
+    9000
+   ],
+   "drift": [
+    0.3,
+    0
+   ],
+   "hold": 0.6
+  }
+ ],
+ "hud": "Van Gölü",
+ "youtube": {
+  "title": "Van Gölü'nde balık yaşamaz mı? Efsane mi gerçek mi? 🐟 #shorts",
+  "description": "Van Gölü Türkiye'nin en büyük ve dünyanın en büyük sodalı gölü. Ama bu suda yaşayabilen bir balık var: inci kefali.\n\nSen inci kefali göçünü gördün mü? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#vangölü",
+   "#incikefali",
+   "#efsanemigerçekmi"
+  ]
+ }
+}

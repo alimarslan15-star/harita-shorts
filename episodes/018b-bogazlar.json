@@ -239,8 +239,8 @@
    ]
   },
   {
-   "text": "Sence İstanbul Boğazı'nın en güzel yeri neresi? *Yorumlara yaz!*",
-   "say": "Sence İstanbul Boğazı'nın en güzel yeri neresi? Yorumlara yaz!",
+   "text": "Sence İstanbul Boğazı'nın en güzel yeri neresi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence İstanbul Boğazı'nın en güzel yeri neresi? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     29.05,
     41.1,
@@ -249,19 +249,8 @@
    "drift": [
     0.05,
     0
-   ]
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    29.0,
-    41.0,
-    7000
    ],
-   "drift": [
-    0.06,
-    0
-   ]
+   "hold": 0.6
   }
  ],
  "hud": "Türk Boğazları",

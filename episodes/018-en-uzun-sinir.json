@@ -1,0 +1,390 @@
+{
+ "id": "018-en-uzun-sinir",
+ "title": "Türkiye'nin en uzun sınırı",
+ "hook": [
+  "EN UZUN",
+  "*SINIRIMIZ*"
+ ],
+ "start_cam": [
+  35,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'nin *en uzun* kara sınırı hangi ülkeyle?",
+   "say": "Türkiye'nin sekiz kara komşusu var. Sence en uzun sınırımız hangi ülkeyle? Tahmin et.",
+   "cam": [
+    35,
+    39,
+    3200
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *Suriye*. Sınırın uzunluğu yaklaşık *911 kilometre*.",
+   "say": "Cevap: Suriye. Sınırın uzunluğu yaklaşık dokuz yüz on bir kilometre.",
+   "cam": [
+    38.8,
+    36.6,
+    4200
+   ],
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "labels": [
+    [
+     "SURİYE",
+     38.5,
+     35.0,
+     "red"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "sb",
+     "path": [
+      [
+       35.92,
+       35.93
+      ],
+      [
+       36.15,
+       35.81
+      ],
+      [
+       36.4,
+       36.2
+      ],
+      [
+       36.65,
+       36.83
+      ],
+      [
+       37.0,
+       36.65
+      ],
+      [
+       38.0,
+       36.85
+      ],
+      [
+       39.0,
+       36.7
+      ],
+      [
+       40.0,
+       37.0
+      ],
+      [
+       41.0,
+       37.07
+      ],
+      [
+       42.0,
+       37.2
+      ],
+      [
+       42.36,
+       37.1
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "badge",
+     "text": "911 KM",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "Sınır Akdeniz kıyısında, Hatay'da başlıyor ve Irak'a kadar uzanıyor.",
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "sb",
+     "path": [
+      [
+       35.92,
+       35.93
+      ],
+      [
+       36.15,
+       35.81
+      ],
+      [
+       36.4,
+       36.2
+      ],
+      [
+       36.65,
+       36.83
+      ],
+      [
+       37.0,
+       36.65
+      ],
+      [
+       38.0,
+       36.85
+      ],
+      [
+       39.0,
+       36.7
+      ],
+      [
+       40.0,
+       37.0
+      ],
+      [
+       41.0,
+       37.07
+      ],
+      [
+       42.0,
+       37.2
+      ],
+      [
+       42.36,
+       37.1
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      36.16,
+      36.2
+     ],
+     "name": "HATAY",
+     "sub": "",
+     "offset": [
+      -40,
+      -180
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Doğuya doğru yüzlerce kilometre boyunca neredeyse *dümdüz* ilerliyor.",
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "sb",
+     "path": [
+      [
+       35.92,
+       35.93
+      ],
+      [
+       36.15,
+       35.81
+      ],
+      [
+       36.4,
+       36.2
+      ],
+      [
+       36.65,
+       36.83
+      ],
+      [
+       37.0,
+       36.65
+      ],
+      [
+       38.0,
+       36.85
+      ],
+      [
+       39.0,
+       36.7
+      ],
+      [
+       40.0,
+       37.0
+      ],
+      [
+       41.0,
+       37.07
+      ],
+      [
+       42.0,
+       37.2
+      ],
+      [
+       42.36,
+       37.1
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Bu sınır ilk kez *1921* Ankara Antlaşması ile çizildi.",
+   "say": "Bu sınır ilk kez bin dokuz yüz yirmi bir yılında, Ankara Antlaşması ile çizildi.",
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1921"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'nin en çok sınır kapısı da bu sınırda.",
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "sb",
+     "path": [
+      [
+       35.92,
+       35.93
+      ],
+      [
+       36.15,
+       35.81
+      ],
+      [
+       36.4,
+       36.2
+      ],
+      [
+       36.65,
+       36.83
+      ],
+      [
+       37.0,
+       36.65
+      ],
+      [
+       38.0,
+       36.85
+      ],
+      [
+       39.0,
+       36.7
+      ],
+      [
+       40.0,
+       37.0
+      ],
+      [
+       41.0,
+       37.07
+      ],
+      [
+       42.0,
+       37.2
+      ],
+      [
+       42.36,
+       37.1
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    }
+   ],
+   "cam": [
+    33,
+    39.5,
+    2200
+   ]
+  },
+  {
+   "text": "Kıyaslarsak: Yunanistan sınırımız sadece *206 km*. Suriye sınırı bunun *dört katından* uzun.",
+   "say": "Kıyaslarsak, Yunanistan ile sınırımız sadece iki yüz altı kilometre. Suriye sınırı bunun dört katından da uzun.",
+   "cam": [
+    33,
+    39,
+    1100
+   ],
+   "hl": {
+    "TUR": "teal",
+    "GRC": "blue",
+    "SYR": "red"
+   },
+   "labels": [
+    [
+     "YUNANİSTAN",
+     22.5,
+     39.5,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "En kısa sınırımız hangisi, biliyor musun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Peki en kısa sınırımız hangisi, biliyor musun? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    35.5,
+    39,
+    3000
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.6
+  }
+ ],
+ "hud": "Türkiye",
+ "youtube": {
+  "title": "Türkiye'nin en uzun kara sınırı hangi ülkeyle? 🇹🇷 #shorts",
+  "description": "Türkiye'nin en uzun kara sınırı Suriye ile: yaklaşık 911 km. Sınır ilk kez 1921 Ankara Antlaşması ile çizildi.\n\nEn kısa sınırımız hangisi, biliyor musun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#sınır",
+   "#suriye"
+  ]
+ }
+}

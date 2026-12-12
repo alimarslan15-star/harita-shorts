@@ -1,0 +1,190 @@
+{
+ "id": "021-agri-dagi",
+ "title": "Türkiye'nin en yüksek dağı aslında bir volkan",
+ "hook": [
+  "EN YÜKSEK DAĞIMIZ",
+  "*BİR VOLKAN*"
+ ],
+ "start_cam": [
+  40,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'nin en yüksek dağı aslında *bir volkan*",
+   "say": "Türkiye'nin en yüksek dağı aslında bir volkan. Üstelik son patlaması çok da eski değil.",
+   "cam": [
+    44.3,
+    39.7,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Burası *Ağrı Dağı*. Yüksekliği *5.137 metre*.",
+   "say": "Burası Ağrı Dağı. Yüksekliği beş bin yüz otuz yedi metre.",
+   "cam": [
+    44.3,
+    39.7,
+    30000
+   ],
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      44.3,
+      39.7
+     ],
+     "title": "5.137 M",
+     "sub": "BÜYÜK AĞRI",
+     "offset": [
+      -40,
+      360
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yanındaki daha küçük koni ise *Küçük Ağrı*: 3.896 metre.",
+   "say": "Yanındaki daha küçük koni ise Küçük Ağrı. Yüksekliği üç bin sekiz yüz doksan altı metre.",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      44.4,
+      39.65
+     ],
+     "name": "KÜÇÜK AĞRI",
+     "sub": "3.896 M",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "İkisi de birer *volkan*. Son büyük hareket *1840*'ta, güçlü bir depremle birlikte yaşandı.",
+   "say": "İkisi de birer volkan. Son büyük hareket bin sekiz yüz kırkta, güçlü bir depremle birlikte yaşandı.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "1840"
+    }
+   ]
+  },
+  {
+   "text": "Zirvesi yıl boyunca *karla* kaplı. Ama buzulları her yıl küçülüyor.",
+   "say": "Zirvesi yıl boyunca karla kaplı. Ama buzulları her yıl biraz daha küçülüyor."
+  },
+  {
+   "text": "Dağ; İran, Ermenistan ve Nahçıvan sınırlarına çok yakın.",
+   "cam": [
+    44.6,
+    39.5,
+    6000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "IRN": "orange",
+    "ARM": "purple"
+   },
+   "labels": [
+    [
+     "İRAN",
+     44.9,
+     38.9,
+     "orange"
+    ],
+    [
+     "ERMENİSTAN",
+     44.6,
+     40.3,
+     "purple"
+    ],
+    [
+     "NAHÇIVAN",
+     45.4,
+     39.3,
+     "blue"
+    ]
+   ]
+  },
+  {
+   "text": "Kıyaslarsak: Ağrı Dağı, Uludağ'ın *iki katından* bile yüksek.",
+   "say": "Kıyaslarsak, Ağrı Dağı Uludağ'ın iki katından bile yüksek.",
+   "cam": [
+    36.7,
+    39.3,
+    3100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      29.12,
+      40.07
+     ],
+     "name": "ULUDAĞ",
+     "sub": "2.543 M",
+     "offset": [
+      60,
+      -200
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      44.3,
+      39.7
+     ],
+     "name": "AĞRI DAĞI",
+     "sub": "5.137 M",
+     "offset": [
+      -60,
+      -200
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Sen hiç Ağrı Dağı'nı gördün mü? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen hiç Ağrı Dağı'nı kendi gözünle gördün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    44.3,
+    39.7,
+    12000
+   ],
+   "drift": [
+    0.3,
+    0
+   ],
+   "hold": 0.6
+  }
+ ],
+ "hud": "Doğu Anadolu",
+ "youtube": {
+  "title": "Türkiye'nin en yüksek dağı aslında bir volkan 🌋 #shorts",
+  "description": "Ağrı Dağı 5.137 metreyle Türkiye'nin en yüksek dağı ve bir stratovolkan. Son büyük hareketi 1840'ta yaşandı.\n\nSen Ağrı Dağı'nı gördün mü? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#ağrıdağı",
+   "#volkan"
+  ]
+ }
+}

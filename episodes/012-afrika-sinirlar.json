@@ -99,8 +99,8 @@
    ]
   },
   {
-   "text": "Pek çok kişi bunun sebebini *1884-1885 Berlin Konferansı*'na bağlıyor.",
-   "say": "Pek çok kişi bunun sebebini bin sekiz yüz seksen dört, bin sekiz yüz seksen beş Berlin Konferansı'na bağlıyor.",
+   "text": "Pek çok kişi bunu *1884*'teki Berlin Konferansı'na bağlıyor.",
+   "say": "Pek çok kişi bunu, bin sekiz yüz seksen dörtteki Berlin Konferansı'na bağlıyor.",
    "cam": [
     13,
     52,
@@ -125,28 +125,13 @@
    ]
   },
   {
-   "text": "Peki sence sınırlar gerçekten orada mı çizildi?",
-   "cam": [
-    18,
-    8,
-    900
-   ]
-  },
-  {
    "text": "Cevap: *Büyük ölçüde efsane*.",
    "fx": [
     {
      "type": "badge",
-     "text": "EFSANE"
+     "text": "EFSANE",
+     "spoiler": true
     }
-   ]
-  },
-  {
-   "text": "Konferans, Avrupalı devletlerin Afrika'yı nasıl paylaşacağının kurallarını belirledi.",
-   "cam": [
-    18,
-    8,
-    900
    ]
   },
   {
@@ -186,19 +171,6 @@
    ]
   },
   {
-   "text": "Düz çizgiler ise çoğunlukla çöl gibi az nüfuslu bölgelerde kullanıldı.",
-   "cam": [
-    22,
-    22,
-    1300
-   ],
-   "hl": {
-    "EGY": "sand",
-    "LBY": "yellow",
-    "SDN": "orange"
-   }
-  },
-  {
    "text": "Hatta Mısır ile Sudan arasındaki düz çizgi, *Bir Tavil* adında kimsenin istemediği bir toprak bıraktı.",
    "say": "Hatta Mısır ile Sudan arasındaki düz çizgi, Bir Tavil adında kimsenin sahiplenmediği bir toprak parçası bıraktı.",
    "cam": [
@@ -229,8 +201,8 @@
    ]
   },
   {
-   "text": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz!*",
-   "say": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? Yorumlara yaz!",
+   "text": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz*, takip etmeyi unutma!",
    "cam": [
     20,
     10,
@@ -239,19 +211,8 @@
    "drift": [
     2,
     0
-   ]
-  },
-  {
-   "text": "Haritalardaki bu tür sırlar için *takip etmeyi* unutma!",
-   "cam": [
-    22,
-    8,
-    560
    ],
-   "drift": [
-    3,
-    0
-   ]
+   "hold": 0.6
   }
  ],
  "youtube": {

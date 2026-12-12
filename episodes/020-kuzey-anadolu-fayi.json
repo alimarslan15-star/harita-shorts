@@ -1,0 +1,732 @@
+{
+ "id": "020-kuzey-anadolu-fayi",
+ "title": "Türkiye'yi boydan boya kesen çizgi",
+ "hook": [
+  "TÜRKİYE'Yİ KESEN",
+  "*1.200 KM*"
+ ],
+ "start_cam": [
+  33,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'yi boydan boya kesen *görünmez bir çizgi* var",
+   "say": "Türkiye'nin kuzeyini boydan boya kesen görünmez bir çizgi var. Nedir bu çizgi?",
+   "cam": [
+    34.5,
+    39.6,
+    3300
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Bu, *Kuzey Anadolu Fay Hattı*. Doğuda Bingöl Karlıova'dan Kuzey Ege'ye uzanıyor.",
+   "say": "Bu, Kuzey Anadolu Fay Hattı. Doğuda Bingöl Karlıova'dan, batıda Kuzey Ege'ye kadar uzanıyor.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Uzunluğu yaklaşık *1.200 kilometre*.",
+   "say": "Uzunluğu yaklaşık bin iki yüz kilometre.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "callout",
+     "at": [
+      34.0,
+      41.0
+     ],
+     "title": "~1.200 KM",
+     "sub": "KUZEY ANADOLU FAYI",
+     "offset": [
+      0,
+      360
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Fayın iki yakası her yıl birbirine göre yaklaşık *2 santimetre* kayıyor.",
+   "say": "Fayın iki yakası, her yıl birbirine göre yaklaşık iki santimetre kayıyor.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "*1939*'da Erzincan'da büyük bir depremle kırıldı.",
+   "say": "Bin dokuz yüz otuz dokuzda, Erzincan'da büyük bir depremle kırıldı.",
+   "cam": [
+    39.5,
+    39.75,
+    6000
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      39.49,
+      39.75
+     ],
+     "name": "ERZİNCAN",
+     "sub": "1939",
+     "offset": [
+      60,
+      -190
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Sonraki 60 yılda büyük depremler hat boyunca *batıya doğru* ilerledi.",
+   "say": "Sonraki altmış yılda büyük depremler, hat boyunca adım adım batıya doğru ilerledi.",
+   "cam": [
+    34.5,
+    39.8,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       39.5,
+       39.75
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       29.9,
+       40.72
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow"
+    },
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "*1999*'da sıra Marmara'ya geldi: Gölcük ve Düzce depremleri.",
+   "say": "Bin dokuz yüz doksan dokuzda sıra Marmara'ya geldi: Gölcük ve Düzce depremleri.",
+   "cam": [
+    30.3,
+    40.75,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      29.77,
+      40.72
+     ],
+     "name": "GÖLCÜK",
+     "sub": "17 AĞUSTOS 1999",
+     "offset": [
+      -60,
+      -200
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Fay, Marmara Denizi'nin altından da geçiyor.",
+   "cam": [
+    28.5,
+    40.8,
+    6000
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Sen deprem çantanı hazırladın mı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen deprem çantanı hazırladın mı? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    34.5,
+    39.6,
+    3300
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.6,
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  }
+ ],
+ "hud": "Kuzey Anadolu",
+ "youtube": {
+  "title": "Türkiye'yi boydan boya kesen 1.200 km'lik çizgi 🗺️ #shorts",
+  "description": "Kuzey Anadolu Fay Hattı, Karlıova'dan Kuzey Ege'ye yaklaşık 1.200 km uzanıyor. 1939 Erzincan'dan 1999 Marmara'ya kadar büyük depremler hat boyunca batıya ilerledi.\n\nDeprem çantanı hazırladın mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#deprem",
+   "#fayhattı",
+   "#kuzeyanadolufayı"
+  ]
+ }
+}
