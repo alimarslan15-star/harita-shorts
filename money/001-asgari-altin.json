@@ -1,0 +1,28 @@
+{
+ "id": "001-asgari-altin",
+ "hud": "PARA · VERİ",
+ "hook": ["ASGARİ ÜCRET", "*KAÇ GRAM ALTIN?*"],
+ "source": "Veri: TCMB verileriyle hesaplama (Cumhuriyet, Aralık 2026) · dönem ortalaması, tam gram",
+ "series": [[2002.0,10],[2002.5,12],[2003.0,12],[2004.0,15],[2004.5,16],[2005.0,18],[2006.0,13],[2007.0,13],[2007.5,14],[2008.0,13],[2008.5,13],[2009.0,10],[2009.5,11],[2010.0,9],[2010.5,10],[2011.0,7],[2011.5,7],[2012.0,7],[2012.5,7],[2013.0,8],[2013.5,9],[2014.0,9],[2014.5,9],[2015.0,9],[2015.5,9],[2016.0,10],[2017.0,9],[2018.0,8],[2019.0,7],[2020.0,5],[2021.0,5],[2022.0,4],[2022.5,5],[2023.0,5],[2023.5,7],[2024.0,6],[2025.0,4],[2026.0,3]],
+ "beats": [
+  {"title": true, "text": "Asgari ücretle kaç gram altın alınabiliyor?",
+   "say": "Bir aylık asgari ücretle kaç gram altın alınabiliyor? Son yirmi dört yılda nasıl değişti, birlikte bakalım.",
+   "show": [2002.0, 10], "show_label": "2002"},
+  {"text": "2002'de bir aylık net asgari ücretle *10 gram* altın alınabiliyordu.",
+   "say": "İki bin ikide, bir aylık net asgari ücretle on gram altın alınabiliyordu.", "show": [2002.0, 10], "show_label": "2002"},
+  {"text": "2005'te bu rakam *18 grama* çıktı. Tüm dönemin zirvesi.",
+   "say": "İki bin beşte bu rakam on sekiz grama çıktı. Tüm dönemin zirvesi.", "show": [2005.0, 18], "show_label": "2005"},
+  {"text": "2010'da *9 grama* indi.", "say": "İki bin onda dokuz grama indi.", "show": [2010.0, 9], "show_label": "2010"},
+  {"text": "2016'da yeniden *10 gram*.", "say": "İki bin on altıda yeniden on gram.", "show": [2016.0, 10], "show_label": "2016"},
+  {"text": "2020'de ise sadece *5 gram*.", "say": "İki bin yirmide ise sadece beş gram.", "show": [2020.0, 5], "show_label": "2020"},
+  {"text": "2025'te *4 gram*.", "say": "İki bin yirmi beşte dört gram.", "show": [2025.0, 4], "show_label": "2025"},
+  {"text": "2026'nın ilk beş ayında ise sadece *3 gram*.", "say": "İki bin yirmi altının ilk beş ayında ise sadece üç gram.",
+   "show": [2026.0, 3], "show_label": "2026", "show_sub": "OCAK – MAYIS ORTALAMASIYLA"},
+  {"text": "Yani 2005'e göre *altı kat* daha az.", "say": "Yani iki bin beşe göre tam altı kat daha az.", "show": [2026.0, 3], "show_label": "18'DEN 3'E", "show_sub": "2005'TEN 2026'YA"},
+  {"text": "Sence bu tablo neden bu kadar değişti? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence bu tablo neden bu kadar değişti? Yorumlara yaz, takip etmeyi unutma!", "show": [2026.0, 3], "show_label": "2026", "hold": 0.6}
+ ],
+ "youtube": {"title": "Asgari ücretle kaç gram altın alınıyor? 2002–2026 🪙 #shorts",
+  "description": "2005'te bir aylık net asgari ücretle 18 gram altın alınabiliyordu, 2026'nın ilk beş ayında 3 gram. Veri: TCMB verileriyle yapılan hesaplama (Cumhuriyet). Dönem ortalaması, tam gram. Yatırım tavsiyesi değildir.",
+  "tags": ["#asgariücret", "#altın", "#ekonomi", "#shorts"]}
+}

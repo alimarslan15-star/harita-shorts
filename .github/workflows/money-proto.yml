@@ -1,0 +1,44 @@
+name: Para kanalı prototipi
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "money/ altındaki bölüm id"
+        default: "001-asgari-altin"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libegl1 libgl1 fontconfig
+      - run: |
+          pip install -r requirements.txt
+          pip install "yazgi-tts[hub] @ https://huggingface.co/erkamk/yazgi-tts-1/resolve/main/dist/yazgi_tts-0.1.0-py3-none-any.whl"
+          pip install chatterbox-tts
+      - name: Kalın yazı tipi
+        continue-on-error: true
+        run: test -f fonts/Poppins-Black.ttf || curl -sfL --retry 3 -o fonts/Poppins-Black.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Black.ttf || rm -f fonts/Poppins-Black.ttf
+      - name: Ses referansı
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+        run: |
+          printf '%s' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
+          rm -f /tmp/k
+      - name: Videoyu üret
+        run: python -m engine.money "money/${{ github.event.inputs.episode }}.json" --out out
+      - name: Yükle (deneme, yayınlanmaz)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EID: ${{ github.event.inputs.episode }}
+        run: |
+          rm -f voice/ref.wav
+          gh release delete "para-$EID" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "para-$EID" out/*.mp4 --title "Para prototipi: $EID" --notes "Deneme, yayınlanmaz" --prerelease
