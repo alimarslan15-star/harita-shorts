@@ -161,6 +161,32 @@ def hires_blend(c, lon, lat, R):
         used = True
     return used
 
+_DEM = None
+def dem():
+    global _DEM
+    if _DEM is None:
+        _DEM = []
+        mp = os.path.join(ROOT, "data", "dem", "patches.json")
+        if os.path.exists(mp):
+            for m in json.load(open(mp)):
+                _DEM.append((m, np.load(os.path.join(ROOT, "data", "dem", m["file"])).astype(np.float32)))
+    return _DEM
+
+def flood_blend(c, lon, lat, level, al):
+    """Paints land between 0 m and `level` m as sea (soft shoreline)."""
+    import cv2
+    lond = np.degrees(lon); latd = np.degrees(lat)
+    water = np.array([28, 78, 128], np.float32)
+    for m, e in dem():
+        ph, pw = e.shape
+        fx = ((lond - m["lon0"]) / (m["lon1"] - m["lon0"]) * pw - 0.5).astype(np.float32)
+        fy = ((m["lat1"] - latd) / (m["lat1"] - m["lat0"]) * ph - 0.5).astype(np.float32)
+        h = cv2.remap(e, fx, fy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=-9999)
+        w = np.clip((level - h) / 4.0, 0, 1) * (h > 0) * al
+        if w.max() <= 0: continue
+        w3 = w[..., None].astype(np.float32)
+        c[:] = (c * (1 - 0.88 * w3) + water * 0.88 * w3).astype(np.uint8)
+
 def globe_image(cam):
     """Orthographic render of the satellite texture, RGBA uint8 W x H (transparent outside the disk)."""
     import cv2
@@ -182,6 +208,8 @@ def globe_image(cam):
     v = ((0.5 - lat / math.pi) * th - 0.5).astype(np.float32)
     c = _remap(tex, u, v, cv2.BORDER_WRAP)
     if hires(): cam.hires = hires_blend(c, lon, lat, R) or getattr(cam, "hires", False)
+    fl = getattr(cam, "flood", None)
+    if fl and fl[0] > 0 and dem(): flood_blend(c, lon, lat, fl[0], fl[1])
     # soft lighting: limb darkening + light from upper-left
     light = np.clip(0.62 + 0.38 * Z + 0.10 * (-X * 0.5 + Y * 0.6), 0.35, 1.15).astype(np.float32)
     c = cv2.multiply(c, cv2.merge([light, light, light]), dtype=cv2.CV_8U)
@@ -1098,6 +1126,10 @@ class Scene:
         cam = cam_at(self.beats, t, self.ep)
         wd = world()
         cv.drawCircle(CX, CY, cam.R + 14, P(hexc("#4a90ff", 150), blur=46))
+        for _k, fal, fb, ffx in self.active_fx(t, only=("flood",)):
+            fu = win(t, fb["start"], fb["end"])
+            lvl = lerp(ffx.get("from", 0), ffx.get("to", 0), ease(win(fu, ffx.get("t0", 0), ffx.get("t1", 1))))
+            cam.flood = (lvl, fal); self._flood = lvl
         sat = texture() is not False and self.ep.get("style", "satellite") == "satellite"
         if sat:
             img = skia.Image.fromarray(globe_image(cam), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
@@ -1154,6 +1186,8 @@ class Scene:
             outlined(cv, "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX (Copernicus 2016)", 24, H - 24, 19, "#ffffff", 0.55, kind="m", align="l", stroke=4)
         for b in self.beats:
             if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
+        if getattr(cam, "flood", None) and cam.flood[0] > 0.5:
+            outlined(cv, f"DENİZ +{int(round(cam.flood[0]))} M", CX, 1290, 74, KEY, cam.flood[1], kind="b", align="c", stroke=12)
         if self.ep.get("hook"): draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
         # captions
         for (a, e, s, top, spk) in self.caps:
@@ -1274,7 +1308,7 @@ def main():
     nfr = int(total * FPS)
     step = max(60, nfr // (a.jobs * 2) + 1)
     jobs = [(i, f0, min(nfr, f0 + step), os.path.join(work, f"c{i:03d}.mp4")) for i, f0 in enumerate(range(0, nfr, step))]
-    texture(); hires(); world()   # load once before forking: workers share these pages (copy-on-write)
+    texture(); hires(); world(); dem()   # load once before forking: workers share these pages (copy-on-write)
     with Pool(a.jobs) as pool: parts = pool.map(_render_chunk, jobs)
     lst = os.path.join(work, "list.txt")
     with open(lst, "w") as f:

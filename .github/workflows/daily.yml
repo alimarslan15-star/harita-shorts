@@ -102,6 +102,12 @@ jobs:
         continue-on-error: true
         run: test -f fonts/Poppins-Black.ttf || curl -sfL --retry 3 -o fonts/Poppins-Black.ttf https://github.com/google/fonts/raw/main/ofl/poppins/Poppins-Black.ttf || rm -f fonts/Poppins-Black.ttf
 
+      - name: Yükselti verisi (deniz seviyesi bölümleri)
+        if: steps.pick.outputs.id != ''
+        continue-on-error: true
+        timeout-minutes: 10
+        run: python scripts/dem.py "${{ steps.pick.outputs.path }}"
+
       - name: Yüksek çözünürlüklü uydu görüntüsü
         if: steps.pick.outputs.id != ''
         continue-on-error: true

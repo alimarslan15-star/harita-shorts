@@ -4,3 +4,4 @@ __pycache__/
 voice/*.wav
 data/hires/
 fonts/Poppins-Black.ttf
+data/dem/
