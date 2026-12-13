@@ -1,0 +1,184 @@
+{
+ "id": "041-en-cok-komsu",
+ "title": "En çok komşusu olan ülke hangisi?",
+ "hook": [
+  "EN ÇOK KOMŞUSU",
+  "*OLAN ÜLKE?*"
+ ],
+ "start_cam": [
+  70,
+  45,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Dünyada en çok kara komşusu olan ülke *hangisi*?",
+   "say": "Dünyada en çok kara komşusu olan ülke hangisi? Deniz komşuları sayılmıyor. Tahmin et.",
+   "cam": [
+    70,
+    42,
+    560
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *Çin* ve *Rusya*. İkisinin de *14* kara komşusu var.",
+   "say": "Cevap: Çin ve Rusya. İkisinin de tam on dört kara komşusu var.",
+   "cam": [
+    85,
+    48,
+    540
+   ],
+   "hl": {
+    "CHN": "red",
+    "RUS": "yellow"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "14 KOMŞU",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "İkisi de dev ve kıtanın ortasında. Çin'in komşuları *Hindistan'dan Kazakistan'a*, Rusya'nınkiler *Norveç'ten Kuzey Kore'ye* uzanıyor.",
+   "say": "İkisi de dev ve kıtanın ortasında. Çin'in komşuları Hindistan'dan Kazakistan'a, Rusya'nınkiler ise Norveç'ten Kuzey Kore'ye kadar uzanıyor.",
+   "cam": [
+    92,
+    36,
+    800
+   ],
+   "hl": {
+    "CHN": "red",
+    "AFG": "orange",
+    "BTN": "orange",
+    "IND": "orange",
+    "KAZ": "orange",
+    "PRK": "orange",
+    "KGZ": "orange",
+    "LAO": "orange",
+    "MNG": "orange",
+    "MMR": "orange",
+    "NPL": "orange",
+    "PAK": "orange",
+    "TJK": "orange",
+    "VNM": "orange",
+    "RUS": "orange"
+   }
+  },
+  {
+   "text": "Rusya'nın listesinde *Polonya* ve *Litvanya* da var. Sebebi Avrupa'nın ortasındaki kopuk Rus toprağı *Kaliningrad*.",
+   "say": "Rusya'nın listesinde Polonya ve Litvanya da var. Sebebi, Avrupa'nın ortasındaki kopuk Rus toprağı Kaliningrad.",
+   "cam": [
+    22,
+    54.5,
+    5200
+   ],
+   "hl": {
+    "RUS": "yellow",
+    "POL": "orange",
+    "LTU": "orange"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      20.5,
+      54.7
+     ],
+     "name": "KALİNİNGRAD",
+     "sub": "RUSYA",
+     "offset": [
+      80,
+      -280
+     ],
+     "size": 52
+    }
+   ]
+  },
+  {
+   "text": "Peki *Türkiye*'nin kaç kara komşusu var?",
+   "say": "Peki Türkiye'nin kaç kara komşusu var? Sen de tahmin et.",
+   "cam": [
+    37,
+    39,
+    3000
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *8*. Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak ve Suriye. Azerbaycan'la sınır *Nahçıvan* üzerinden.",
+   "say": "Cevap: sekiz. Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak ve Suriye. Azerbaycan'la sınırımız ise Nahçıvan üzerinden.",
+   "cam": [
+    37,
+    38.5,
+    2700
+   ],
+   "hl": {
+    "TUR": "teal",
+    "GRC": "yellow",
+    "BGR": "yellow",
+    "GEO": "yellow",
+    "ARM": "yellow",
+    "AZE": "yellow",
+    "IRN": "yellow",
+    "IRQ": "yellow",
+    "SYR": "yellow"
+   },
+   "fx": [
+    {
+     "type": "boxes",
+     "n": 8,
+     "y": 330,
+     "t0": 0.25,
+     "dur": 2.5
+    }
+   ]
+  },
+  {
+   "text": "Senin şehrine en yakın komşu ülke hangisi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Senin şehrine en yakın komşu ülke hangisi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    37,
+    39,
+    2700
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  }
+ ],
+ "hud": "Komşular",
+ "youtube": {
+  "title": "Dünyada en çok komşusu olan ülke hangisi? 🌍 #shorts",
+  "description": "Çin ve Rusya'nın 14'er kara komşusu var. Rusya'nın Polonya ve Litvanya ile sınırı Kaliningrad sayesinde. Türkiye'nin ise 8 kara komşusu var: Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan (Nahçıvan), İran, Irak ve Suriye.\n\nSenin şehrine en yakın komşu hangisi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#komşu",
+   "#sınır",
+   "#çin",
+   "#rusya",
+   "#türkiye"
+  ]
+ }
+}

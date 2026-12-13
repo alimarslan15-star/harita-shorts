@@ -1,0 +1,289 @@
+{
+ "id": "042-baskent-ankara",
+ "title": "Başkent neden Ankara?",
+ "hook": [
+  "BAŞKENT NEDEN",
+  "*ANKARA?*"
+ ],
+ "start_cam": [
+  33,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "En büyük şehir İstanbul. Peki başkent neden *Ankara*?",
+   "say": "Türkiye'nin en büyük şehri İstanbul. Ama başkent Ankara. Peki neden?",
+   "cam": [
+    31,
+    40,
+    3100
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      28.98,
+      41.01
+     ],
+     "name": "İSTANBUL",
+     "offset": [
+      -60,
+      -200
+     ],
+     "size": 48
+    },
+    {
+     "type": "place",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "name": "ANKARA",
+     "offset": [
+      60,
+      200
+     ],
+     "size": 48
+    }
+   ]
+  },
+  {
+   "text": "Hikaye Kurtuluş Savaşı yıllarında başlıyor. *16 Mart 1920*'de İstanbul, İtilaf Devletleri tarafından resmen işgal edildi.",
+   "say": "Hikaye, Kurtuluş Savaşı yıllarında başlıyor. On altı Mart bin dokuz yüz yirmide İstanbul, İtilaf Devletleri tarafından resmen işgal edildi.",
+   "cam": [
+    29.0,
+    41.05,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      28.98,
+      41.01
+     ],
+     "name": "İSTANBUL",
+     "offset": [
+      80,
+      200
+     ],
+     "size": 52
+    },
+    {
+     "type": "stamp",
+     "text": "İŞGAL",
+     "y": 430,
+     "color": "#e63946",
+     "t0": 0.45
+    }
+   ]
+  },
+  {
+   "text": "Kısa süre sonra, *23 Nisan 1920*'de Meclis Ankara'da açıldı. Savaş artık buradan yönetiliyordu.",
+   "say": "Kısa süre sonra, yirmi üç Nisan bin dokuz yüz yirmide, Meclis Ankara'da açıldı. Savaş artık buradan yönetiliyordu.",
+   "cam": [
+    32.85,
+    39.93,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "name": "ANKARA",
+     "offset": [
+      80,
+      200
+     ],
+     "size": 52
+    },
+    {
+     "type": "icon",
+     "icon": "building-bank",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#c0392b",
+     "label": "MECLİS"
+    }
+   ]
+  },
+  {
+   "text": "Ankara *Anadolu'nun ortasındaydı*, batı cephesine yakındı ve *savunması kolaydı*.",
+   "say": "Ankara, Anadolu'nun ortasındaydı. Batı cephesine yakındı ve savunması kolaydı.",
+   "cam": [
+    34,
+    39,
+    3100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "name": "ANKARA",
+     "sub": "ANADOLU'NUN ORTASI",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 52
+    }
+   ]
+  },
+  {
+   "text": "Üstelik *demiryoluyla* İstanbul'a bağlıydı.",
+   "say": "Üstelik demiryoluyla İstanbul'a bağlıydı.",
+   "cam": [
+    31,
+    40.3,
+    6500
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       29.03,
+       40.99
+      ],
+      [
+       29.9,
+       40.77
+      ],
+      [
+       30.4,
+       40.4
+      ],
+      [
+       30.52,
+       39.78
+      ],
+      [
+       31.4,
+       39.75
+      ],
+      [
+       32.0,
+       39.8
+      ],
+      [
+       32.85,
+       39.93
+      ]
+     ],
+     "icon": "none",
+     "color": "white"
+    },
+    {
+     "type": "icon",
+     "icon": "train",
+     "xy": [
+      540,
+      500
+     ],
+     "t0": 0.3,
+     "bg": "#1f6feb",
+     "label": "DEMİRYOLU"
+    }
+   ]
+  },
+  {
+   "text": "*13 Ekim 1923*'te Meclis, Ankara'yı resmen *başkent* ilan etti.",
+   "say": "On üç Ekim bin dokuz yüz yirmi üçte Meclis, Ankara'yı resmen başkent ilan etti.",
+   "cam": [
+    32.85,
+    39.93,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "13 EKİM 1923"
+    },
+    {
+     "type": "stamp",
+     "text": "BAŞKENT",
+     "y": 560,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Bugün Ankara, yaklaşık *5,9 milyon* nüfusla Türkiye'nin en kalabalık *ikinci* ili.",
+   "say": "Bugün Ankara, yaklaşık beş milyon dokuz yüz bin nüfusla, Türkiye'nin en kalabalık ikinci ili.",
+   "cam": [
+    33,
+    39.5,
+    3100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "title": "~5,9 MİLYON",
+     "sub": "ANKARA NÜFUSU",
+     "offset": [
+      0,
+      -330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sen hangi şehirdensin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen hangi şehirdensin? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    34,
+    39,
+    3100
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  }
+ ],
+ "hud": "Başkent Ankara",
+ "youtube": {
+  "title": "İstanbul varken başkent neden Ankara? 🇹🇷 #shorts",
+  "description": "İstanbul 16 Mart 1920'de İtilaf Devletleri tarafından resmen işgal edildi; Meclis 23 Nisan 1920'de Ankara'da açıldı. Anadolu'nun ortasında olan, cepheye yakın ve İstanbul'a demiryoluyla bağlı Ankara, 13 Ekim 1923'te başkent ilan edildi. Bugün yaklaşık 5,9 milyon nüfusla (TÜİK 2025) en kalabalık ikinci il.\n\nSen hangi şehirdensin? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#ankara",
+   "#başkent",
+   "#tarih",
+   "#türkiye"
+  ]
+ }
+}

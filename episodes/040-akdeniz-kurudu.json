@@ -1,0 +1,217 @@
+{
+ "id": "040-akdeniz-kurudu",
+ "title": "Akdeniz bir zamanlar kurudu mu?",
+ "hook": [
+  "AKDENİZ",
+  "*KURUDU MU?*"
+ ],
+ "start_cam": [
+  18,
+  37,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Akdeniz bir zamanlar *kurudu* mu?",
+   "say": "Akdeniz'in bir zamanlar kuruduğu söylenir. Peki bu bir efsane mi, yoksa gerçek mi?",
+   "cam": [
+    16,
+    37.5,
+    950
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Cevap: Büyük ölçüde *gerçek*.",
+   "say": "Cevap: Büyük ölçüde gerçek.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "GERÇEK",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "*Mesiniyen Tuzluluk Krizi*: Yaklaşık *6 milyon yıl önce* Akdeniz'in Atlas Okyanusu ile bağlantısı kesildi.",
+   "say": "Bilim insanları buna Mesiniyen Tuzluluk Krizi diyor. Yaklaşık altı milyon yıl önce, Akdeniz'in Atlas Okyanusu ile bağlantısı kesildi.",
+   "cam": [
+    -5.5,
+    36.0,
+    7000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -5.6,
+      35.95
+     ],
+     "name": "CEBELİTARIK",
+     "sub": "OKYANUSA AÇILAN KAPI",
+     "offset": [
+      -60,
+      -260
+     ],
+     "size": 52
+    }
+   ]
+  },
+  {
+   "text": "Buharlaşan suyun yerine yenisi gelmedi. Akdeniz, suyunun *yüzde 70*'ine kadarını kaybetti.",
+   "say": "Buharlaşan suyun yerine yenisi gelmedi. Akdeniz, suyunun yüzde yetmişine kadarını kaybetti.",
+   "cam": [
+    28,
+    35.5,
+    1700
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      20.0,
+      30.0,
+      37.0,
+      40.2
+     ],
+     "from": 0,
+     "to": -1500,
+     "t0": 0.05,
+     "t1": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'nin güneyinde, Doğu Akdeniz'de su seviyesi *1,5 kilometreden* fazla düştü.",
+   "say": "Türkiye'nin güneyinde, Doğu Akdeniz'de su seviyesi bir buçuk kilometreden fazla düştü.",
+   "cam": [
+    30,
+    36,
+    2400
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      20.0,
+      30.0,
+      37.0,
+      40.2
+     ],
+     "from": -1500,
+     "to": -1500,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Geriye tuzlu göller ve dev *tuz katmanları* kaldı. Yer yer *3 kilometre* kalınlığında.",
+   "say": "Geriye tuzlu göller ve dev tuz katmanları kaldı. Bu tuz, yer yer üç kilometre kalınlığa ulaşıyor.",
+   "cam": [
+    28,
+    35.5,
+    1700
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      20.0,
+      30.0,
+      37.0,
+      40.2
+     ],
+     "from": -1500,
+     "to": -1500,
+     "t0": 0.0,
+     "t1": 0.9
+    },
+    {
+     "type": "icon",
+     "icon": "salt",
+     "at": [
+      24.5,
+      34.0
+     ],
+     "t0": 0.2,
+     "bg": "#e67e22",
+     "label": "TUZ"
+    }
+   ]
+  },
+  {
+   "text": "Yaklaşık *5,3 milyon yıl önce* okyanus geri geldi ve Akdeniz yeniden doldu.",
+   "say": "Yaklaşık beş milyon üç yüz bin yıl önce, okyanus Cebelitarık'tan geri geldi ve Akdeniz yeniden doldu.",
+   "cam": [
+    16,
+    37.5,
+    950
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      20.0,
+      30.0,
+      37.0,
+      40.2
+     ],
+     "from": -1500,
+     "to": 0,
+     "t0": 0.15,
+     "t1": 0.95
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -14,
+      36
+     ],
+     "to": [
+      -2,
+      36.3
+     ],
+     "color": "blue",
+     "bend": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Sence bu bir gün yeniden olabilir mi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence bu bir gün yeniden olabilir mi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    20,
+    37.5,
+    1000
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Akdeniz",
+ "youtube": {
+  "title": "Akdeniz bir zamanlar kurudu mu? Efsane mi gerçek mi? 🌊 #shorts",
+  "description": "Yaklaşık 6 milyon yıl önce Akdeniz'in Atlas Okyanusu ile bağlantısı kesildi (Mesiniyen Tuzluluk Krizi). Akdeniz suyunun %70'ine kadarını kaybetti, Doğu Akdeniz'de seviye 1,5 km'den fazla düştü ve geriye yer yer 3 km kalınlığında tuz kaldı. Yaklaşık 5,3 milyon yıl önce okyanus geri geldi.\n\nSence bu yeniden olabilir mi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#akdeniz",
+   "#jeoloji",
+   "#efsanemigerçekmi"
+  ]
+ }
+}
