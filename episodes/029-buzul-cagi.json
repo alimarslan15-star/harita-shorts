@@ -1,0 +1,211 @@
+{
+ "id": "029-buzul-cagi",
+ "title": "Buzul Çağı'nda Türkiye haritası",
+ "hook": [
+  "BUZUL ÇAĞINDA",
+  "*TÜRKİYE*"
+ ],
+ "start_cam": [
+  30,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "20 bin yıl önce *Türkiye'nin haritası* nasıl görünüyordu?",
+   "say": "Yirmi bin yıl önce, Türkiye'nin haritası nasıl görünüyordu?",
+   "cam": [
+    32,
+    40,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "O dönem son Buzul Çağı'nın en soğuk zamanıydı. Suyun büyük kısmı buzullarda hapsolmuştu.",
+   "cam": [
+    30,
+    41,
+    2800
+   ],
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "snowflake",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#5dade2",
+     "label": "BUZUL ÇAĞI"
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden deniz seviyesi bugünkünden yaklaşık *120 metre* aşağıdaydı.",
+   "say": "Bu yüzden deniz seviyesi, bugünkünden yaklaşık yüz yirmi metre aşağıdaydı.",
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": 0,
+     "to": -120,
+     "t0": 0.1,
+     "t1": 0.95
+    }
+   ]
+  },
+  {
+   "text": "*Marmara Denizi* okyanustan koptu ve bir göle dönüştü.",
+   "cam": [
+    28.0,
+    40.6,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": -120,
+     "to": -120,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "*Karadeniz* de dünya denizlerinden ayrılıp kocaman bir göl oldu.",
+   "cam": [
+    34,
+    43,
+    1800
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": -120,
+     "to": -120,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Ege'de bugün ayrı ayrı olan bazı adalar birleşip tek bir büyük kara parçası oluşturdu.",
+   "cam": [
+    25.3,
+    37.2,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": -120,
+     "to": -120,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Yani o dönemde Ege'nin bir kısmında, bugün deniz olan yerlerde yürüyebilirdin.",
+   "cam": [
+    26.0,
+    38.5,
+    4200
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": -120,
+     "to": -120,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Sence 20 bin yıl sonra harita nasıl olacak? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence 20 bin yıl sonra harita nasıl olacak? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    30,
+    40.5,
+    2600
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      22.0,
+      35.0,
+      42.0,
+      46.8
+     ],
+     "from": -120,
+     "to": -120,
+     "t0": 0.0,
+     "t1": 0.9
+    }
+   ]
+  }
+ ],
+ "hud": "Ya olsaydı?",
+ "youtube": {
+  "title": "Buzul Çağı'nda Türkiye haritası nasıl görünüyordu? 🧊 #shorts",
+  "description": "Son Buzul Çağı'nın en soğuk döneminde deniz seviyesi bugünkünden yaklaşık 120 metre aşağıdaydı. Marmara ve Karadeniz göle dönüştü, Ege'de bazı adalar birleşti.\n\nYükselti verisi: Terrain Tiles (Mapzen/AWS Open Data); SRTM ve GMTED2010 verileri U.S. Geological Survey.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#buzulçağı",
+   "#yaolsaydı",
+   "#karadeniz",
+   "#marmara"
+  ]
+ }
+}

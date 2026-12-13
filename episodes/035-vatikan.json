@@ -1,0 +1,139 @@
+{
+ "id": "035-vatikan",
+ "title": "Dünyanın en küçük ülkesi",
+ "hook": [
+  "BİR ÜLKE",
+  "*BU KADAR KÜÇÜK OLUR MU?*"
+ ],
+ "start_cam": [
+  12.5,
+  41.9,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu ülkenin çevresini *bir saatten kısa* sürede yürüyebilirsin",
+   "say": "Bu ülkenin çevresini, bir saatten kısa sürede yürüyebilirsin.",
+   "cam": [
+    12.5,
+    42.0,
+    520
+   ],
+   "hold": 0.3,
+   "hl": {
+    "ITA": "teal"
+   },
+   "fx": []
+  },
+  {
+   "text": "Burası *Vatikan*. Dünyanın *en küçük* ülkesi.",
+   "say": "Burası Vatikan. Dünyanın en küçük ülkesi.",
+   "cam": [
+    12.453,
+    41.903,
+    120000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      12.453,
+      41.903
+     ],
+     "name": "VATİKAN",
+     "sub": "ROMA'NIN İÇİNDE",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Yüzölçümü sadece yaklaşık *0,44 kilometrekare*.",
+   "say": "Yüzölçümü sadece yaklaşık sıfır virgül kırk dört kilometrekare.",
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      12.453,
+      41.903
+     ],
+     "title": "0,44 KM²",
+     "sub": "VATİKAN",
+     "offset": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu, yaklaşık *60 futbol sahası* kadar.",
+   "say": "Bu, yaklaşık altmış futbol sahası kadar.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "≈60 SAHA",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Tamamen *Roma*'nın içinde. Yani bir şehrin içinde başka bir ülke var.",
+   "say": "Tamamen Roma'nın içinde. Yani bir şehrin ortasında başka bir ülke var.",
+   "fx": []
+  },
+  {
+   "text": "Nüfusu da yaklaşık *800 kişi*. Ülkenin başında *Papa* var.",
+   "say": "Nüfusu da yaklaşık sekiz yüz kişi. Ülkenin başında ise Papa var.",
+   "fx": []
+  },
+  {
+   "text": "Kıyaslarsak: İstanbul'un *Fatih* ilçesi bile Vatikan'dan yaklaşık *35 kat* büyük.",
+   "say": "Kıyaslarsak, İstanbul'un Fatih ilçesi bile Vatikan'dan yaklaşık otuz beş kat büyük.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "FATİH > VATİKAN",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Sence en küçük ikinci ülke hangisi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence en küçük ikinci ülke hangisi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    12.453,
+    41.903,
+    60000
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "fx": []
+  }
+ ],
+ "hud": "Vatikan",
+ "youtube": {
+  "title": "Dünyanın en küçük ülkesi: Vatikan 🇻🇦 #shorts",
+  "description": "Vatikan yaklaşık 0,44 km² ile dünyanın en küçük ülkesi; tamamen Roma'nın içinde.\n\nSence en küçük ikinci ülke hangisi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#vatikan",
+   "#roma",
+   "#ülkeler"
+  ]
+ }
+}

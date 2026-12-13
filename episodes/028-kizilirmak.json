@@ -1,0 +1,517 @@
+{
+ "id": "028-kizilirmak",
+ "title": "Doğduğu yere geri dönen nehir",
+ "hook": [
+  "1.355 KM'LİK",
+  "*KOCAMAN BİR YAY*"
+ ],
+ "start_cam": [
+  35,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'nin *en uzun nehri* neden kocaman bir yay çiziyor?",
+   "say": "Türkiye'nin en uzun nehri, haritada neden kocaman bir yay çiziyor?",
+   "cam": [
+    35.5,
+    39.8,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Bu nehir *Kızılırmak*. Uzunluğu *1.355 kilometre*.",
+   "say": "Bu nehir Kızılırmak. Uzunluğu bin üç yüz elli beş kilometre.",
+   "cam": [
+    35.8,
+    39.9,
+    5200
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Sivas'ın İmranlı ilçesinde, Kızıldağ'ın yamaçlarından doğuyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      38.1,
+      39.88
+     ],
+     "name": "İMRANLI",
+     "sub": "SİVAS",
+     "offset": [
+      -40,
+      -200
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Önce güneybatıya akıyor, sonra İç Anadolu'da kocaman bir yay çizip kuzeye dönüyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Baştan sona *tamamı Türkiye'de* akan en uzun nehir.",
+   "say": "Ve baştan sona tamamı Türkiye topraklarında akan en uzun nehir.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "stamp",
+     "text": "1.355 KM",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Sonunda Samsun'da, *Bafra Burnu*'ndan Karadeniz'e dökülüyor.",
+   "cam": [
+    35.9,
+    41.6,
+    20000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      35.95,
+      41.72
+     ],
+     "name": "BAFRA BURNU",
+     "sub": "SAMSUN",
+     "offset": [
+      -60,
+      220
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Adını da *kırmızımsı* renginden alıyor: Taşıdığı kızıl renkli toprak suyu boyuyor.",
+   "say": "Adını da kırmızımsı renginden alıyor. Taşıdığı kızıl renkli toprak, suyu boyuyor.",
+   "cam": [
+    35.8,
+    39.9,
+    5200
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Kızılırmak senin şehrinden geçiyor mu? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Kızılırmak senin şehrinden geçiyor mu? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    35.6,
+    39.9,
+    4200
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kz",
+     "path": [
+      [
+       38.1,
+       39.88
+      ],
+      [
+       37.0,
+       39.75
+      ],
+      [
+       36.0,
+       39.2
+      ],
+      [
+       35.5,
+       38.95
+      ],
+      [
+       34.85,
+       38.72
+      ],
+      [
+       34.1,
+       39.1
+      ],
+      [
+       33.5,
+       39.85
+      ],
+      [
+       33.9,
+       40.6
+      ],
+      [
+       34.8,
+       40.98
+      ],
+      [
+       35.4,
+       41.3
+      ],
+      [
+       35.9,
+       41.72
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  }
+ ],
+ "hud": "Kızılırmak",
+ "youtube": {
+  "title": "Türkiye'nin en uzun nehri neden kocaman bir yay çiziyor? 🏞️ #shorts",
+  "description": "Kızılırmak, Sivas İmranlı'dan doğup 9 ilden geçerek Bafra Burnu'ndan Karadeniz'e dökülüyor: 1.355 km.\n\nKızılırmak senin şehrinden geçiyor mu? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#kızılırmak",
+   "#nehir",
+   "#türkiye"
+  ]
+ }
+}

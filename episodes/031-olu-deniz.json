@@ -1,0 +1,146 @@
+{
+ "id": "031-olu-deniz",
+ "title": "Bu denizde batamazsın",
+ "hook": [
+  "BU DENİZDE",
+  "*BATAMAZSIN*"
+ ],
+ "start_cam": [
+  35,
+  31,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu denizde yüzme bilmesen bile *batamazsın*",
+   "say": "Bu denizde yüzme bilmesen bile batamazsın. Neden mi?",
+   "cam": [
+    35.5,
+    31.5,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Burası *Ölü Deniz*. İsrail, Batı Şeria ve Ürdün arasında.",
+   "cam": [
+    35.5,
+    31.5,
+    14000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      35.5,
+      31.5
+     ],
+     "name": "ÖLÜ DENİZ",
+     "sub": "",
+     "offset": [
+      80,
+      -200
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Suyu okyanustan yaklaşık *10 kat* daha tuzlu.",
+   "say": "Suyu, okyanustan yaklaşık on kat daha tuzlu.",
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      35.5,
+      31.5
+     ],
+     "title": "~10 KAT",
+     "sub": "DAHA TUZLU",
+     "offset": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu kadar tuzlu su çok *yoğun*. İnsan vücudu suyun üstünde kalıyor.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "ripple",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#1f6feb",
+     "label": "YÜZÜYORSUN"
+    }
+   ]
+  },
+  {
+   "text": "Tuz yüzünden balık yaşayamıyor. Adı da buradan geliyor: *Ölü Deniz*.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "fish",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "crossed": true,
+     "bg": "#e67e22",
+     "label": "BALIK YOK"
+    }
+   ]
+  },
+  {
+   "text": "Kıyısı, karadaki *en alçak nokta*: deniz seviyesinin yaklaşık *430 metre* altında.",
+   "say": "Kıyısı, karadaki en alçak nokta. Deniz seviyesinin yaklaşık dört yüz otuz metre altında.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "-430 M",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Ama Ölü Deniz her yıl küçülüyor. Su seviyesi her yıl yaklaşık *bir metre* düşüyor.",
+   "say": "Ama Ölü Deniz her yıl küçülüyor. Su seviyesi her yıl yaklaşık bir metre düşüyor."
+  },
+  {
+   "text": "Sen Ölü Deniz'de yüzmek ister miydin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Ölü Deniz'de yüzmek ister miydin? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    35.5,
+    31.5,
+    9000
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Ölü Deniz",
+ "youtube": {
+  "title": "Bu denizde yüzme bilmesen bile batamazsın 🌊 #shorts",
+  "description": "Ölü Deniz'in suyu okyanustan yaklaşık 10 kat tuzlu. Kıyısı, deniz seviyesinin yaklaşık 430 metre altında; karadaki en alçak nokta.\n\nSen burada yüzmek ister miydin? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#ölüdeniz",
+   "#tuz"
+  ]
+ }
+}

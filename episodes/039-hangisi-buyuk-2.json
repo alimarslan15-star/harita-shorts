@@ -1,0 +1,170 @@
+{
+ "id": "039-hangisi-buyuk-2",
+ "title": "Japonya mı büyük, Türkiye mi?",
+ "hook": [
+  "JAPONYA MI",
+  "*TÜRKİYE Mİ?*"
+ ],
+ "start_cam": [
+  80,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Japonya mı büyük, *Türkiye* mi?",
+   "say": "Japonya mı daha büyük, yoksa Türkiye mi? Tahmin et.",
+   "cam": [
+    85,
+    38,
+    520
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal",
+    "JPN": "yellow"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: Türkiye, Japonya'nın yaklaşık *iki katı*.",
+   "say": "Cevap: Türkiye, Japonya'nın yaklaşık iki katı büyüklüğünde.",
+   "cam": [
+    35,
+    39,
+    2600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "JPN",
+     "src": [
+      137.5,
+      36.5
+     ],
+     "dst": [
+      34.5,
+      39
+     ],
+     "rotate": 55,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Japonya yaklaşık *378 bin*, Türkiye *784 bin* kilometrekare. Ama Japonya'nın nüfusu daha fazla.",
+   "say": "Japonya yaklaşık üç yüz yetmiş sekiz bin, Türkiye ise yedi yüz seksen dört bin kilometrekare. Ama Japonya'nın nüfusu daha fazla.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "JPN",
+     "src": [
+      137.5,
+      36.5
+     ],
+     "dst": [
+      34.5,
+      39
+     ],
+     "rotate": 55,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Peki Türkiye mi büyük, *Karadeniz* mi?",
+   "say": "Peki Türkiye mi daha büyük, yoksa Karadeniz mi?",
+   "cam": [
+    34,
+    41.5,
+    1800
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *Türkiye*. Karadeniz yaklaşık *436 bin* kilometrekare.",
+   "say": "Cevap: Türkiye. Karadeniz yaklaşık dört yüz otuz altı bin kilometrekare.",
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      34.5,
+      43.2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Karadeniz'e koysak *kıyılardan taşar*.",
+   "say": "Türkiye'yi Karadeniz'in üstüne koysak, kıyılardan taşar.",
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      34.5,
+      43.2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    36,
+    40,
+    2600
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  }
+ ],
+ "hud": "Hangisi büyük?",
+ "youtube": {
+  "title": "Japonya mı büyük, Türkiye mi? Karadeniz mi? 🤔 #shorts",
+  "description": "Türkiye yaklaşık 784 bin km² ile Japonya'nın (yaklaşık 378 bin km²) iki katı, Karadeniz'den (yaklaşık 436 bin km²) de büyük.\n\nSıradaki karşılaştırma ne olsun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#hangisidahabüyük",
+   "#türkiye",
+   "#japonya",
+   "#karadeniz"
+  ]
+ }
+}

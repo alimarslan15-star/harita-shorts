@@ -1,0 +1,123 @@
+{
+ "id": "034-tuz-golu",
+ "title": "Türkiye'nin tuzu nereden geliyor?",
+ "hook": [
+  "SOFRANDAKİ TUZ",
+  "*NEREDEN GELİYOR?*"
+ ],
+ "start_cam": [
+  33,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Sofrandaki tuz büyük ihtimalle *bu gölden* geliyor",
+   "say": "Sofrandaki tuz, büyük ihtimalle bu gölden geliyor.",
+   "cam": [
+    33.4,
+    38.75,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Burası *Tuz Gölü*. Türkiye'nin *ikinci büyük* gölü.",
+   "say": "Burası Tuz Gölü. Van Gölü'nden sonra Türkiye'nin ikinci büyük gölü.",
+   "cam": [
+    33.4,
+    38.75,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      33.4,
+      38.75
+     ],
+     "name": "TUZ GÖLÜ",
+     "sub": "ANKARA · KONYA · AKSARAY",
+     "offset": [
+      80,
+      -220
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Ama derinliği çoğu yerde *bir metreyi* bile bulmuyor.",
+   "say": "Ama derinliği, çoğu yerde bir metreyi bile bulmuyor."
+  },
+  {
+   "text": "Yazın suyu buharlaşıyor ve geriye *bembeyaz bir tuz tabakası* kalıyor.",
+   "say": "Yazın suyu buharlaşıyor ve geriye bembeyaz bir tuz tabakası kalıyor.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "sun",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#e67e22",
+     "label": "BUHARLAŞMA"
+    }
+   ]
+  },
+  {
+   "text": "Bu tuz toplanıyor. Türkiye'nin tuz ihtiyacının *büyük bölümü* buradan karşılanıyor.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "TUZ DEPOSU",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Yazın göl kuruyunca üzerinde *yürüyebiliyorsun*.",
+   "say": "Yazın göl kuruyunca, üzerinde yürüyebiliyorsun."
+  },
+  {
+   "text": "Ama göl tehdit altında. Kuraklık ve yeraltı suyu kullanımı yüzünden *küçülüyor*.",
+   "say": "Ama göl tehdit altında. Kuraklık ve yeraltı suyu kullanımı yüzünden küçülüyor."
+  },
+  {
+   "text": "Sen Tuz Gölü'nde yürüdün mü? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Tuz Gölü'nde yürüdün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    33.4,
+    38.75,
+    6000
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Tuz Gölü",
+ "youtube": {
+  "title": "Sofrandaki tuz büyük ihtimalle bu gölden geliyor 🧂 #shorts",
+  "description": "Tuz Gölü, Van Gölü'nden sonra Türkiye'nin ikinci büyük gölü. Yazın buharlaşan suyun ardından kalan tuz, Türkiye'nin tuz ihtiyacının büyük bölümünü karşılıyor.\n\nSen Tuz Gölü'nde yürüdün mü? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#tuzgölü",
+   "#türkiye",
+   "#göl"
+  ]
+ }
+}

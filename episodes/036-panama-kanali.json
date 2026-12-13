@@ -1,0 +1,315 @@
+{
+ "id": "036-panama-kanali",
+ "title": "Gemiler dağa nasıl tırmanıyor?",
+ "hook": [
+  "GEMİLER",
+  "*DAĞA TIRMANIYOR*"
+ ],
+ "start_cam": [
+  -80,
+  9,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu kanalda gemiler *26 metre yukarı* çıkıyor",
+   "say": "Bu kanalda, dev gemiler yirmi altı metre yukarı çıkıyor. Nasıl mı?",
+   "cam": [
+    -80,
+    9,
+    520
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Burası *Panama Kanalı*. Atlas Okyanusu'nu Pasifik'e bağlıyor.",
+   "say": "Burası Panama Kanalı. Atlas Okyanusu'nu Pasifik Okyanusu'na bağlıyor.",
+   "cam": [
+    -79.75,
+    9.15,
+    40000
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "pc",
+     "path": [
+      [
+       -79.92,
+       9.37
+      ],
+      [
+       -79.9,
+       9.27
+      ],
+      [
+       -79.78,
+       9.13
+      ],
+      [
+       -79.68,
+       9.05
+      ],
+      [
+       -79.57,
+       8.95
+      ]
+     ],
+     "color": "yellow",
+     "width": 10,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Uzunluğu yaklaşık *82 kilometre*. İstanbul Boğazı'nın iki buçuk katından fazla.",
+   "say": "Uzunluğu yaklaşık seksen iki kilometre. İstanbul Boğazı'nın iki buçuk katından da fazla.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "pc",
+     "path": [
+      [
+       -79.92,
+       9.37
+      ],
+      [
+       -79.9,
+       9.27
+      ],
+      [
+       -79.78,
+       9.13
+      ],
+      [
+       -79.68,
+       9.05
+      ],
+      [
+       -79.57,
+       8.95
+      ]
+     ],
+     "color": "yellow",
+     "width": 10,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Arada bir tepe var. Gemiler *kilit* denen havuzlarla, su doldurularak yükseltiliyor.",
+   "say": "Arada yüksek bir arazi var. Gemiler, kilit denen havuzlara su doldurularak yukarı kaldırılıyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "pc",
+     "path": [
+      [
+       -79.92,
+       9.37
+      ],
+      [
+       -79.9,
+       9.27
+      ],
+      [
+       -79.78,
+       9.13
+      ],
+      [
+       -79.68,
+       9.05
+      ],
+      [
+       -79.57,
+       8.95
+      ]
+     ],
+     "color": "yellow",
+     "width": 10,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "stamp",
+     "text": "+26 M",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Yukarıda yapay bir göl var. Gemi gölü geçip öbür tarafta aynı şekilde *iniyor*.",
+   "say": "Yukarıda yapay bir göl var. Gemi bu gölü geçiyor, sonra öbür tarafta aynı şekilde iniyor.",
+   "fx": [
+    {
+     "type": "draw",
+     "key": "pc",
+     "path": [
+      [
+       -79.92,
+       9.37
+      ],
+      [
+       -79.9,
+       9.27
+      ],
+      [
+       -79.78,
+       9.13
+      ],
+      [
+       -79.68,
+       9.05
+      ],
+      [
+       -79.57,
+       8.95
+      ]
+     ],
+     "color": "yellow",
+     "width": 10,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "icon",
+     "icon": "ship",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#1f6feb",
+     "label": "KİLİT SİSTEMİ"
+    }
+   ]
+  },
+  {
+   "text": "Kanal *1914*'te açıldı. Gemiler Güney Amerika'nın etrafını dolaşmaktan kurtuldu.",
+   "say": "Kanal bin dokuz yüz on dörtte açıldı. Gemiler, Güney Amerika'nın etrafını dolaşmaktan kurtuldu.",
+   "cam": [
+    -70,
+    -10,
+    470
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       -79.5,
+       9.5
+      ],
+      [
+       -82,
+       0
+      ],
+      [
+       -78,
+       -20
+      ],
+      [
+       -75,
+       -45
+      ],
+      [
+       -68,
+       -56
+      ],
+      [
+       -62,
+       -45
+      ],
+      [
+       -45,
+       -23
+      ],
+      [
+       -35,
+       -7
+      ],
+      [
+       -50,
+       5
+      ],
+      [
+       -75,
+       12
+      ],
+      [
+       -79.5,
+       9.5
+      ]
+     ],
+     "icon": "none",
+     "color": "red"
+    }
+   ]
+  },
+  {
+   "text": "Sence dünyanın en önemli kanalı hangisi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence dünyanın en önemli kanalı hangisi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    -79.75,
+    9.15,
+    40000
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "pc",
+     "path": [
+      [
+       -79.92,
+       9.37
+      ],
+      [
+       -79.9,
+       9.27
+      ],
+      [
+       -79.78,
+       9.13
+      ],
+      [
+       -79.68,
+       9.05
+      ],
+      [
+       -79.57,
+       8.95
+      ]
+     ],
+     "color": "yellow",
+     "width": 10,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  }
+ ],
+ "hud": "Panama Kanalı",
+ "youtube": {
+  "title": "Panama Kanalı'nda gemiler 26 metre yukarı çıkıyor 🚢 #shorts",
+  "description": "Panama Kanalı yaklaşık 82 km uzunluğunda ve 1914'te açıldı. Gemiler kilitlerle yaklaşık 26 metre yükseltilip yapay bir gölü geçiyor.\n\nSence en önemli kanal hangisi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#panamakanalı",
+   "#gemi",
+   "#okyanus"
+  ]
+ }
+}

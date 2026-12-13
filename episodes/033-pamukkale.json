@@ -1,0 +1,152 @@
+{
+ "id": "033-pamukkale",
+ "title": "Pamukkale kar mı, pamuk mu?",
+ "hook": [
+  "BU BEYAZLIK",
+  "*KAR DEĞİL*"
+ ],
+ "start_cam": [
+  29,
+  38,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Denizli'deki bu *bembeyaz tepe* kar değil. Peki ne?",
+   "say": "Denizli'deki bu bembeyaz tepe kar değil. Peki ne?",
+   "cam": [
+    29.12,
+    37.92,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Burası *Pamukkale*. Bu beyazlık, sudan çökelen *kireç*.",
+   "say": "Burası Pamukkale. Bu beyazlık, sudan çökelen kireç.",
+   "cam": [
+    29.12,
+    37.92,
+    60000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      29.12,
+      37.92
+     ],
+     "name": "PAMUKKALE",
+     "sub": "DENİZLİ",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Yerin altından gelen *sıcak su*, içinde bol miktarda kalsiyum taşıyor.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "droplet",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#e67e22",
+     "label": "SICAK SU"
+    }
+   ]
+  },
+  {
+   "text": "Su yüzeye çıkıp soğudukça kireç taşa dönüşüyor ve beyaz *traverten* basamakları oluşturuyor.",
+   "say": "Su yüzeye çıkıp soğudukça, kireç taşa dönüşüyor ve beyaz traverten basamakları oluşturuyor.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "TRAVERTEN",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Bu süreç *binlerce yıldır* devam ediyor.",
+   "say": "Bu süreç binlerce yıldır devam ediyor."
+  },
+  {
+   "text": "Hemen yanında, antik *Hierapolis* şehri var. Romalılar buraya şifa için geliyordu.",
+   "say": "Hemen yanında, antik Hierapolis şehri var. Romalılar buraya şifa için geliyordu.",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      29.125,
+      37.925
+     ],
+     "name": "HİERAPOLİS",
+     "sub": "ANTİK KENT",
+     "offset": [
+      -60,
+      220
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "1988'den beri *UNESCO Dünya Mirası* listesinde.",
+   "say": "Bin dokuz yüz seksen sekizden beri UNESCO Dünya Mirası listesinde.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "shield-check",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#1f6feb",
+     "label": "UNESCO"
+    }
+   ]
+  },
+  {
+   "text": "Sen Pamukkale'ye gittin mi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Pamukkale'ye gittin mi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    29.12,
+    37.92,
+    9000
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Pamukkale",
+ "youtube": {
+  "title": "Pamukkale'deki bu beyazlık kar değil! ⛰️ #shorts",
+  "description": "Pamukkale'nin beyaz basamakları, sıcak sudan çökelen kireçle oluşan travertenler. 1988'den beri UNESCO Dünya Mirası listesinde.\n\nSen gittin mi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#pamukkale",
+   "#denizli",
+   "#türkiye"
+  ]
+ }
+}

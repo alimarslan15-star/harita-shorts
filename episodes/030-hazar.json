@@ -1,0 +1,140 @@
+{
+ "id": "030-hazar",
+ "title": "Dünyanın en büyük gölü deniz mi?",
+ "hook": [
+  "DENİZ Mİ",
+  "*GÖL MÜ?*"
+ ],
+ "start_cam": [
+  50,
+  40,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Adı deniz ama aslında *dünyanın en büyük gölü*",
+   "say": "Adı deniz, ama aslında dünyanın en büyük gölü. Hangisi mi?",
+   "cam": [
+    51,
+    41.5,
+    470
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Bu, *Hazar Denizi*. Hiçbir okyanusa bağlantısı yok.",
+   "say": "Bu, Hazar Denizi. Hiçbir okyanusa bağlantısı yok.",
+   "cam": [
+    51,
+    41.5,
+    2200
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "AZE"
+    }
+   ]
+  },
+  {
+   "text": "Yüzölçümü yaklaşık *371 bin* kilometrekare. Türkiye'nin neredeyse *yarısı* kadar.",
+   "say": "Yüzölçümü yaklaşık üç yüz yetmiş bir bin kilometrekare. Türkiye'nin neredeyse yarısı kadar.",
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      51,
+      42
+     ],
+     "title": "371.000 KM²",
+     "sub": "HAZAR",
+     "offset": [
+      0,
+      330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yüzeyi, okyanus seviyesinin yaklaşık *28 metre* altında.",
+   "say": "Yüzeyi, okyanus seviyesinin yaklaşık yirmi sekiz metre altında."
+  },
+  {
+   "text": "Suyu tuzlu ama okyanusun yaklaşık *üçte biri* kadar.",
+   "say": "Suyu tuzlu, ama tuzluluğu okyanusun yaklaşık üçte biri kadar.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "droplet",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#1f6feb",
+     "label": "AZ TUZLU"
+    }
+   ]
+  },
+  {
+   "text": "Kıyısında *5 ülke* var: Rusya, Kazakistan, Türkmenistan, İran ve Azerbaycan.",
+   "say": "Kıyısında beş ülke var: Rusya, Kazakistan, Türkmenistan, İran ve Azerbaycan.",
+   "hl": {
+    "RUS": "red",
+    "KAZ": "blue",
+    "TKM": "green",
+    "IRN": "orange",
+    "AZE": "purple"
+   }
+  },
+  {
+   "text": "Peki deniz mi, göl mü? Bu ülkeler 2018'de imzaladıkları anlaşmayla Hazar'a *özel bir statü* verdi.",
+   "say": "Peki deniz mi, göl mü? Bu ülkeler iki bin on sekizde imzaladıkları anlaşmayla, Hazar'a özel bir statü verdi.",
+   "hl": {
+    "RUS": "red",
+    "KAZ": "blue",
+    "TKM": "green",
+    "IRN": "orange",
+    "AZE": "purple"
+   },
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "ÖZEL STATÜ",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Sence Hazar deniz mi, göl mü? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence Hazar deniz mi, göl mü? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    51,
+    41.5,
+    1800
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Hazar",
+ "youtube": {
+  "title": "Hazar: deniz mi, dünyanın en büyük gölü mü? 🌊 #shorts",
+  "description": "Hazar Denizi okyanusa bağlı değil, yaklaşık 371 bin km² ile dünyanın en büyük gölü. Kıyısındaki 5 ülke 2018'de ona özel bir statü verdi.\n\nSence deniz mi, göl mü? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#hazar",
+   "#göl",
+   "#deniz"
+  ]
+ }
+}

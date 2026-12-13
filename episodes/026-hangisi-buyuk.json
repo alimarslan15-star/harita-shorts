@@ -1,0 +1,170 @@
+{
+ "id": "026-hangisi-buyuk",
+ "title": "Hangisi daha büyük?",
+ "hook": [
+  "HANGİSİ DAHA",
+  "*BÜYÜK?*"
+ ],
+ "start_cam": [
+  20,
+  45,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye mi büyük, *Almanya* mı?",
+   "say": "Türkiye mi daha büyük, yoksa Almanya mı? Tahmin et.",
+   "cam": [
+    24,
+    46,
+    900
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal",
+    "DEU": "yellow"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: Türkiye, Almanya'nın *iki katından* büyük.",
+   "say": "Cevap: Türkiye, Almanya'nın iki katından da büyük.",
+   "cam": [
+    35,
+    39,
+    2600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "DEU",
+     "src": [
+      10.4,
+      51.1
+     ],
+     "dst": [
+      33.5,
+      39.2
+     ],
+     "rotate": 0,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye yaklaşık *784 bin*, Almanya *357 bin* kilometrekare.",
+   "say": "Türkiye yaklaşık yedi yüz seksen dört bin, Almanya ise üç yüz elli yedi bin kilometrekare.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "DEU",
+     "src": [
+      10.4,
+      51.1
+     ],
+     "dst": [
+      33.5,
+      39.2
+     ],
+     "rotate": 0,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Peki Van Gölü mü büyük, *Lüksemburg* mu?",
+   "say": "Peki Van Gölü mü daha büyük, yoksa Lüksemburg mu?",
+   "cam": [
+    42.9,
+    38.65,
+    14000
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *Van Gölü*. Lüksemburg'un tamamı gölün içine sığıyor.",
+   "say": "Cevap: Van Gölü. Lüksemburg'un tamamı gölün içine sığıyor.",
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "LUX",
+     "src": [
+      6.13,
+      49.78
+     ],
+     "dst": [
+      42.98,
+      38.64
+     ],
+     "rotate": 0,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Van Gölü yaklaşık *3.700*, Lüksemburg yaklaşık *2.600* kilometrekare.",
+   "say": "Van Gölü yaklaşık üç bin yedi yüz, Lüksemburg ise yaklaşık iki bin altı yüz kilometrekare.",
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "LUX",
+     "src": [
+      6.13,
+      49.78
+     ],
+     "dst": [
+      42.98,
+      38.64
+     ],
+     "rotate": 0,
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    36,
+    39,
+    2600
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  }
+ ],
+ "hud": "Hangisi büyük?",
+ "youtube": {
+  "title": "Türkiye mi büyük, Almanya mı? Van Gölü mü, Lüksemburg mu? 🤔 #shorts",
+  "description": "İki karşılaştırma: Türkiye mi Almanya mı, Van Gölü mü Lüksemburg mu? Gerçek boyutlarıyla üst üste koyduk.\n\nSıradaki karşılaştırma ne olsun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#hangisidahabüyük",
+   "#türkiye",
+   "#almanya",
+   "#vangölü"
+  ]
+ }
+}

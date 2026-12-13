@@ -1,0 +1,189 @@
+{
+ "id": "032-alaska",
+ "title": "Rusya Alaska'yı kaça sattı?",
+ "hook": [
+  "ALASKA'YI",
+  "*KAÇA SATTILAR?*"
+ ],
+ "start_cam": [
+  -150,
+  62,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Rusya, Alaska'yı ABD'ye *kaç dolara* sattı?",
+   "say": "Rusya, Alaska'yı ABD'ye kaç dolara sattı? Tahmin et.",
+   "cam": [
+    -160,
+    63,
+    520
+   ],
+   "hold": 0.3,
+   "hl": {
+    "USA": "blue",
+    "RUS": "red"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *7,2 milyon* dolar. Yıl *1867*.",
+   "say": "Cevap: yedi virgül iki milyon dolar. Yıl bin sekiz yüz altmış yedi.",
+   "cam": [
+    -150,
+    63,
+    1300
+   ],
+   "fx": [
+    {
+     "type": "badge",
+     "text": "7,2 MİLYON $",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "Bu, kilometrekare başına yaklaşık *4 dolar* demek.",
+   "say": "Bu, kilometrekare başına yaklaşık dört dolar demek.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "4 $ / KM²",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Rusya için bu topraklar çok uzaktı ve korunması zordu.",
+   "cam": [
+    -175,
+    62,
+    700
+   ],
+   "hl": {
+    "RUS": "red"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -168.9,
+      65.75
+     ],
+     "name": "BERİNG BOĞAZI",
+     "sub": "",
+     "offset": [
+      -60,
+      -200
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "O dönem ABD'de pek çok kişi, *buz dolu bir arazi* aldıkları için dalga geçti.",
+   "say": "O dönem ABD'de pek çok kişi, bu alımla buz dolu bir arazi aldıkları için dalga geçti.",
+   "cam": [
+    -150,
+    63,
+    1300
+   ],
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "snowflake",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#5dade2",
+     "label": "BUZ DOLU"
+    }
+   ]
+  },
+  {
+   "text": "Sonra Alaska'da *altın*, 1968'de de büyük *petrol* yatakları bulundu.",
+   "say": "Sonra Alaska'da altın, bin dokuz yüz altmış sekizde de büyük petrol yatakları bulundu.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "coin",
+     "xy": [
+      330,
+      520
+     ],
+     "t0": 0.1,
+     "bg": "#f2a516",
+     "label": "ALTIN"
+    },
+    {
+     "type": "icon",
+     "icon": "droplet",
+     "xy": [
+      750,
+      520
+     ],
+     "t0": 0.5,
+     "bg": "#2c3e50",
+     "label": "PETROL"
+    }
+   ]
+  },
+  {
+   "text": "Kıyaslarsak: Alaska, Türkiye'nin yaklaşık *2,2 katı* büyüklüğünde.",
+   "say": "Kıyaslarsak, Alaska Türkiye'nin yaklaşık iki virgül iki katı büyüklüğünde.",
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -152,
+      64
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Sence bu satış iyi bir karar mıydı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence bu satış iyi bir karar mıydı? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    -152,
+    63,
+    1300
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Alaska",
+ "youtube": {
+  "title": "Rusya Alaska'yı kaça sattı? 💵 #shorts",
+  "description": "Rusya, 1867'de Alaska'yı ABD'ye 7,2 milyon dolara sattı. Sonradan bölgede altın ve büyük petrol yatakları bulundu.\n\nSence iyi bir karar mıydı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#alaska",
+   "#rusya",
+   "#abd",
+   "#tarih"
+  ]
+ }
+}

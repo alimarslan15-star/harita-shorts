@@ -1,0 +1,141 @@
+{
+ "id": "037-mariana",
+ "title": "Everest bu çukura sığar mı?",
+ "hook": [
+  "EVEREST",
+  "*BURAYA SIĞAR MI?*"
+ ],
+ "start_cam": [
+  142,
+  12,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Everest'i okyanusun en derin yerine koysak *zirvesi görünür mü*?",
+   "say": "Everest'i okyanusun en derin yerine koysak, zirvesi su üstünde görünür mü?",
+   "cam": [
+    142.2,
+    11.35,
+    520
+   ],
+   "hold": 0.3
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 3
+  },
+  {
+   "text": "Cevap: *Hayır.* Zirvenin üstünde 2 kilometreden fazla su kalır.",
+   "say": "Cevap: Hayır. Zirvenin üstünde iki kilometreden fazla su kalır.",
+   "fx": [
+    {
+     "type": "badge",
+     "text": "SIĞAR",
+     "spoiler": true
+    }
+   ]
+  },
+  {
+   "text": "Burası *Mariana Çukuru*. En derin noktası yaklaşık *10.935 metre*.",
+   "say": "Burası Mariana Çukuru. En derin noktası yaklaşık on bin dokuz yüz otuz beş metre.",
+   "cam": [
+    142.2,
+    11.35,
+    2600
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      142.2,
+      11.35
+     ],
+     "name": "MARİANA ÇUKURU",
+     "sub": "PASİFİK",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Everest ise yaklaşık *8.849 metre*.",
+   "say": "Everest ise yaklaşık sekiz bin sekiz yüz kırk dokuz metre.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "mountain",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#5d6d7e",
+     "label": "EVEREST"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'nin en yüksek dağı *Ağrı Dağı* yaklaşık 5.137 metre. O ise çukurda neredeyse 6 kilometre su altında kalırdı.",
+   "say": "Türkiye'nin en yüksek dağı Ağrı Dağı, yaklaşık beş bin yüz otuz yedi metre. O ise neredeyse altı kilometre su altında kalırdı.",
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "volcano",
+     "xy": [
+      540,
+      520
+     ],
+     "t0": 0.2,
+     "bg": "#c0392b",
+     "label": "AĞRI DAĞI"
+    }
+   ]
+  },
+  {
+   "text": "Bu derinliğe bugüne kadar sadece *birkaç düzine* insan inebildi.",
+   "say": "Bu derinliğe, bugüne kadar sadece birkaç düzine insan inebildi.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "-10.935 M",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Sen bu derinliğe inmek ister miydin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen bu derinliğe inmek ister miydin? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    142.2,
+    11.35,
+    1300
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Mariana Çukuru",
+ "youtube": {
+  "title": "Everest okyanusun en derin yerine sığar mı? 🌊 #shorts",
+  "description": "Mariana Çukuru'nun en derin noktası yaklaşık 10.935 metre, Everest yaklaşık 8.849 metre. Everest'i oraya koysak zirvesi 2 km'den fazla su altında kalırdı.\n\nSen bu derinliğe inmek ister miydin? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#everest",
+   "#marianaçukuru",
+   "#okyanus"
+  ]
+ }
+}

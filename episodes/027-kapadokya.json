@@ -1,0 +1,183 @@
+{
+ "id": "027-kapadokya",
+ "title": "Peri bacaları nasıl oluştu?",
+ "hook": [
+  "PERİ BACALARINI",
+  "*KİM YAPTI?*"
+ ],
+ "start_cam": [
+  34,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Kapadokya'daki *peri bacalarını* kim yaptı?",
+   "say": "Kapadokya'daki peri bacalarını kim yaptı sence?",
+   "cam": [
+    34.8,
+    38.65,
+    470
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Cevap: *Volkanlar* ve milyonlarca yıllık *erozyon*.",
+   "say": "Cevap: Volkanlar ve milyonlarca yıllık erozyon.",
+   "cam": [
+    34.9,
+    38.55,
+    9000
+   ],
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "volcano",
+     "xy": [
+      330,
+      520
+     ],
+     "t0": 0.1,
+     "bg": "#c0392b",
+     "label": "VOLKAN"
+    },
+    {
+     "type": "icon",
+     "icon": "droplet",
+     "xy": [
+      750,
+      520
+     ],
+     "t0": 0.45,
+     "bg": "#1f6feb",
+     "label": "YAĞMUR VE RÜZGÂR"
+    }
+   ]
+  },
+  {
+   "text": "Bölgedeki Erciyes ve Hasandağı gibi volkanlar, bölgeyi kalın bir *kül* tabakasıyla örttü.",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      35.45,
+      38.53
+     ],
+     "name": "ERCİYES",
+     "sub": "VOLKAN",
+     "offset": [
+      60,
+      -200
+     ],
+     "size": 42
+    },
+    {
+     "type": "place",
+     "at": [
+      34.17,
+      38.13
+     ],
+     "name": "HASANDAĞI",
+     "sub": "VOLKAN",
+     "offset": [
+      -40,
+      200
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Bu kül sertleşerek *tüf* denen yumuşak bir kayaya dönüştü.",
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "TÜF",
+     "y": 430,
+     "color": "#ffd23f",
+     "t0": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Yağmur ve rüzgâr yumuşak tüfü aşındırdı. Üstteki *sert kaya* ise şapka gibi altını korudu.",
+   "say": "Yağmur ve rüzgâr yumuşak tüfü aşındırdı. Üstteki sert kaya ise bir şapka gibi altını korudu."
+  },
+  {
+   "text": "Böylece başında şapkası olan bu kuleler ortaya çıktı: *peri bacaları*.",
+   "say": "Böylece başında şapkası olan bu kuleler ortaya çıktı: peri bacaları.",
+   "cam": [
+    34.83,
+    38.64,
+    60000
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      34.83,
+      38.64
+     ],
+     "name": "GÖREME",
+     "sub": "UNESCO",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "İnsanlar da yumuşak tüfü oyarak evler, kiliseler, hatta *yeraltı şehirleri* yaptı.",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      34.73,
+      38.37
+     ],
+     "name": "DERİNKUYU",
+     "sub": "YERALTI ŞEHRİ",
+     "offset": [
+      60,
+      220
+     ],
+     "size": 42
+    }
+   ]
+  },
+  {
+   "text": "Sen Kapadokya'ya gittin mi? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sen Kapadokya'ya gittin mi? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    34.83,
+    38.62,
+    9000
+   ],
+   "drift": [
+    1,
+    0
+   ]
+  }
+ ],
+ "hud": "Kapadokya",
+ "youtube": {
+  "title": "Kapadokya'daki peri bacalarını kim yaptı? 🎈 #shorts",
+  "description": "Kapadokya'nın peri bacaları volkanik kül, tüf ve milyonlarca yıllık erozyonla oluştu.\n\nSen Kapadokya'ya gittin mi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#kapadokya",
+   "#peribacaları",
+   "#türkiye"
+  ]
+ }
+}
