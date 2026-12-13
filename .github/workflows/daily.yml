@@ -2,16 +2,15 @@ name: Günlük Short
 
 on:
   schedule:
-    # Günde 1 video, öğlen yayın. Üretim ~35 dk sürdüğü için 11:17'de başlar, ~12:00'de yayında olur.
-    # GitHub zamanlayıcısı bazen gecikiyor/atlıyor: gün boyu yedek saatler var.
-    # O gün (Türkiye saatiyle) zaten bir bölüm yayınlandıysa çalışma birkaç saniyede biter.
-    - cron: "17 8 * * *"    # 11:17 Türkiye
-    - cron: "47 9 * * *"    # 12:47
-    - cron: "17 11 * * *"   # 14:17
-    - cron: "47 12 * * *"   # 15:47
-    - cron: "17 14 * * *"   # 17:17
-    - cron: "47 15 * * *"   # 18:47
-    - cron: "17 17 * * *"   # 20:17
+    # Yayın ritmi: bir gün 2 video (12:00 ve ~19:00), ertesi gün 1 video (12:00). Üretim ~35 dk sürer.
+    # GitHub zamanlayıcısı bazen gecikiyor/atlıyor: yedek saatler var. Kota dolduysa çalışma birkaç saniyede biter.
+    - cron: "17 8 * * *"    # 11:17 Türkiye  (öğlen videosu)
+    - cron: "47 9 * * *"    # 12:47 yedek
+    - cron: "17 11 * * *"   # 14:17 yedek
+    - cron: "47 12 * * *"   # 15:47 yedek
+    - cron: "17 15 * * *"   # 18:17 Türkiye  (akşam videosu, 2'li günlerde)
+    - cron: "47 16 * * *"   # 19:47 yedek
+    - cron: "17 18 * * *"   # 21:17 yedek
   workflow_dispatch:
     inputs:
       episode:
@@ -46,11 +45,13 @@ jobs:
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os, datetime
           tr = datetime.timezone(datetime.timedelta(hours=3))
-          today = datetime.datetime.now(tr).date()
-          days = set()
+          now = datetime.datetime.now(tr); today = now.date()
+          n = 0
           if os.path.exists("published.json"):
-              days = {datetime.datetime.fromisoformat(v).astimezone(tr).date() for v in json.load(open("published.json")).values()}
-          print("skip=1" if today in days else "skip=0")
+              n = sum(datetime.datetime.fromisoformat(v).astimezone(tr).date() == today for v in json.load(open("published.json")).values())
+          quota = 2 if today.toordinal() % 2 == 0 else 1     # alternate: 2 videos one day, 1 the next
+          skip = n >= quota or (n == 1 and now.hour < 18)     # second video only in the evening
+          print("skip=1" if skip else "skip=0")
           PY
 
   render:
