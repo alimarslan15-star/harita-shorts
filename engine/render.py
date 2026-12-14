@@ -18,7 +18,7 @@ SR = 44100
 
 # ---------------------------------------------------------------- style
 PALETTE = {
-    "red": "#ff5a3c", "teal": "#2ec4b6", "yellow": "#f4c542", "purple": "#a77bff",
+    "red": "#ff5a3c", "teal": "#3be3a6", "yellow": "#f4c542", "purple": "#a77bff",
     "green": "#4cd37a", "blue": "#4ea8ff", "orange": "#ff9f1c", "white": "#e8eef8",
     "pink": "#ff6fb1", "sand": "#d9b26f", "gray": "#8a9bb8",
 }
@@ -102,6 +102,21 @@ def world():
     return WORLD
 
 # ---------------------------------------------------------------- satellite texture
+def grade(im):
+    """Map-style colour grade (in place, row blocks to keep memory low): water -> calm teal,
+    land -> slightly warmer and punchier, so highlights and captions pop."""
+    im = np.ascontiguousarray(im)
+    for y in range(0, im.shape[0], 256):
+        blk = im[y:y + 256].astype(np.float32)
+        r, g, b = blk[..., 0], blk[..., 1], blk[..., 2]
+        w = (np.clip((b - r - 12) / 30.0, 0, 1) * (b >= g - 6))[..., None]
+        sea = np.stack([r * 0.55 + 6, g * 0.62 + b * 0.42 + 8, b * 0.72 + g * 0.12 + 6], -1)
+        lum = (0.3 * r + 0.59 * g + 0.11 * b)[..., None]
+        land = (lum + (blk - lum) * 1.18) * np.array([1.03, 0.98, 0.90], np.float32)
+        land = (land - 128) * 1.06 + 122
+        im[y:y + 256] = (sea * w + land * (1 - w)).clip(0, 255).astype(np.uint8)
+    return im
+
 TEX = None
 def texture():
     global TEX
@@ -111,10 +126,8 @@ def texture():
         for name in ("bathy_10800.jpg", "plain_10800.jpg", "earth_day_4096.jpg"):
             p = os.path.join(ROOT, "data", "tex", name)
             if os.path.exists(p):
-                im = np.asarray(Image.open(p).convert("RGB"))
-                # slightly cooler, darker grade so highlights and captions pop
-                im = (im.astype(np.float32) * np.array([0.82, 0.88, 0.98], np.float32)).clip(0, 255).astype(np.uint8)
-                TEX = im; break
+                im = np.array(Image.open(p).convert("RGB"))
+                TEX = grade(im); break
         else:
             TEX = False
     return TEX
@@ -132,7 +145,7 @@ def hires():
             for m in sorted(json.load(open(mp)), key=lambda m: m["z"]):
                 import cv2
                 im = np.ascontiguousarray(np.asarray(Image.open(os.path.join(ROOT, "data", "hires", m["file"])).convert("RGB")))
-                im = cv2.multiply(im, (0.80, 0.86, 0.96, 0), dtype=cv2.CV_8U)   # same grade as base, no float copy
+                im = grade(im)   # same grade as the base texture
                 HIRES.append((m, im))
     return HIRES
 
@@ -505,14 +518,14 @@ def build_timeline(ep, voice):
 def caption_chunks(beat):
     """Split caption into chunks of <= ~26 chars per line / 2 lines, timed to the voice."""
     words = beat["text"].split()
-    lim = 70 if beat.get("title") else 54
+    lim = 24   # short one-line chunks: fast, punchy subtitles
     chunks, cur = [], []
     for w in words:
         test = " ".join(cur + [w])
         if cur and len(strip_marks(test)) > lim: chunks.append(cur); cur = [w]
         else:
             cur.append(w)
-            if len(strip_marks(test)) >= 26 and strip_marks(w)[-1:] in ".:!?;" and w is not words[-1]:
+            if len(strip_marks(test)) >= 10 and strip_marks(w)[-1:] in ".,:!?;" and w is not words[-1]:
                 chunks.append(cur); cur = []
     if cur: chunks.append(cur)
     if len(chunks) > 1 and len(chunks[-1]) == 1:   # never leave a lone word on screen
@@ -557,7 +570,7 @@ def cam_at(beats, t, ep):
     drift = seg_b.get("drift", [0, 0])
     since = max(0.0, t - seg_start - dur)
     lon += drift[0] * since; lat += drift[1] * since
-    R *= 1 + 0.012 * since  # slow push-in keeps the frame alive
+    R *= 1 + 0.025 * since  # steady push-in keeps the frame alive
     return Cam(lon, lat, R)
 
 def presence(beats, i_has, t, fin=0.5, fout=0.4):
@@ -648,7 +661,7 @@ def raised(cv, cam, geo, color, alpha, t, since, pulse=0.0, fill=1.0):
     sh = skia.Path(path); sh.offset(lift * 0.5, lift * 0.9)
     cv.drawPath(sh, P(hexc("#000000", 140 * alpha * min(1, lift / 6 + 0.01)), blur=10))
     up = skia.Path(path); up.offset(0, -lift)
-    cv.drawPath(up, P(hexc(color, (95 + 35 * trace) * alpha * fill)))
+    cv.drawPath(up, P(hexc(color, (135 + 45 * trace) * alpha * fill)))
     glow = 10 + 24 * pulse
     paint = P(hexc(color, 255 * alpha), stroke=4, blur=0)
     if trace < 0.999:
@@ -1120,16 +1133,16 @@ def layout(s, f, maxw):
     if cur: lines.append((cur, cw))
     return lines, sp
 
-def draw_caption(cv, text, t, a, b, top=False, speak=None, style=None):
+def draw_caption(cv, text, t, a, b, top=False, speak=None, style="plain"):
     k = win(t, a, a + 0.16); out = win(t, b - 0.08, b)
     alpha = k * (1 - out)
     if alpha <= 0.01: return
     sc = 0.86 + 0.14 * (1 - (1 - k) ** 3)
-    size = 70 if top else (72 if style == "plain" else 64)
+    size = 70 if top else (86 if style == "plain" else 64)
     f = font("k" if style == "plain" else "b", size)
     lines, sp = layout(text, f, 920)
     lh = size * 1.25
-    yc = 300 if top else 1540
+    yc = 300 if top else 1330   # above YouTube's title/channel overlay
     y0 = yc - (len(lines) - 1) * lh / 2
     boxw = max(cw for _, cw in lines) + 72; boxh = len(lines) * lh + 42
     # which word is being spoken (spread by length across the chunk)
@@ -1158,7 +1171,7 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None, style=None):
                 cv.drawRRect(hr, P(hexc("#e63946", 235 * alpha)))
             for w, h, in segs:
                 cv.drawString(w, x, y, f, P(hexc("#000000", (235 if plain else 200) * alpha), stroke=14 if plain else 8))
-                if plain: col = KEY if wi == cur else "#ffffff"
+                if plain: col = KEY if (wi == cur or h) else "#ffffff"
                 else: col = "#ffffff" if wi == cur else (KEY if h else "#ffffff")
                 cv.drawString(w, x, y, f, P(hexc(col, 255 * alpha)))
                 x += f.measureText(w)
@@ -1217,12 +1230,7 @@ def draw_hud(cv, cam, ep, beat, t):
     f1, f2 = font("m", 30), font("b", 30)
     right = f"{abs(lat):.2f}° {'K' if lat >= 0 else 'G'}  {abs(lon):.2f}° {'D' if lon >= 0 else 'B'}"
     r2 = f"İRTİFA {fmt_num(alt)} KM"
-    for i, txt in enumerate((right, r2)):
-        w = f1.measureText(txt)
-        cv.drawString(txt, W - 40 - w, 80 + i * 38, f1, P(hexc("#ffffff", 200 * al)))
-    for i in range(12):
-        x = W - 40 - i * 14; h = 12 if i % 4 == 0 else 7
-        cv.drawLine(x, 146, x, 146 + h, P(hexc("#ffffff", 150 * al), stroke=2))
+    # coordinates/altitude removed: clutter, and YouTube's own buttons cover that corner
     tag = (beat.get("hud") if beat else None) or ep.get("hud")
     if tag:
         cv.drawRect(skia.Rect(40, 64, 46, 98), P(hexc("#e63946", 255 * al)))

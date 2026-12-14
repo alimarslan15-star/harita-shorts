@@ -16,9 +16,11 @@ jobs:
         run: |
           mkdir -p tex && cd tex
           get() { curl -sSfL --retry 2 --connect-timeout 20 --max-time 420 -o "$1" "$2" && echo "OK $2 $(stat -c%s "$1")" || { echo "FAIL $2"; rm -f "$1"; }; }
-          get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x21600x10800.jpg"
-          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/december/world.topo.bathy.200412.3x5400x2700.jpg"
-          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://neo.gsfc.nasa.gov/archive/bluemarble/bmng/world_500m/world.topo.bathy.200412.3x21600x10800.jpg"
+          # Temmuz mozaiği: kar örtüsü yok (Aralık dokusunda Doğu Anadolu bembeyazdı)
+          get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x21600x10800.jpg"
+          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/july/world.topo.bathy.200407.3x5400x2700.jpg"
+          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://neo.gsfc.nasa.gov/archive/bluemarble/bmng/world_500m/world.topo.bathy.200407.3x21600x10800.jpg"
+          [ -s bm_bathy.jpg ] || get bm_bathy.jpg "https://eoimages.gsfc.nasa.gov/images/imagerecords/74000/74092/world.200407.3x21600x10800.jpg"
           get ne1.zip "https://naciscdn.org/naturalearth/50m/raster/NE1_50M_SR_W.zip"
           [ -s ne1.zip ] && unzip -o -q ne1.zip || true
           ls -la . */ 2>/dev/null | head -30
