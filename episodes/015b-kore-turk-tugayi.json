@@ -2,34 +2,21 @@
  "id": "015b-kore-turk-tugayi",
  "title": "Kore neden Türkiye'ye kardeş diyor?",
  "start_cam": [
-  90,
-  30,
-  470
+  127.5,
+  37.5,
+  2600
  ],
  "beats": [
   {
    "title": true,
-   "text": "Güney Kore neden Türkiye'ye *kardeş ülke* diyor?",
-   "say": "Binlerce kilometre uzaktaki Güney Kore'de, Türkiye için sık sık kardeş ülke ifadesi kullanılır. Peki neden?",
-   "cam": [
-    128,
-    37,
-    470
-   ],
-   "hold": 0.3,
-   "hl": {
-    "KOR": "blue",
-    "TUR": "red"
-   }
-  },
-  {
-   "text": "Hikâye *1950*'de başlıyor. Kuzey Kore, Güney Kore'ye saldırıyor.",
-   "say": "Hikâye bin dokuz yüz ellide başlıyor. Kuzey Kore, Güney Kore'ye saldırıyor.",
+   "text": "Güney Kore neden Türkiye'ye *kardeş* diyor?",
+   "say": "Güney Kore'de Türkiye için sık sık kardeş ülke denir. Peki neden?",
    "cam": [
     127.5,
-    38,
+    37.5,
     2600
    ],
+   "hold": 0.2,
    "hl": {
     "KOR": "blue",
     "PRK": "red"
@@ -50,14 +37,19 @@
    ],
    "fx": [
     {
-     "type": "badge",
-     "text": "1950"
+     "type": "pulse",
+     "country": "KOR"
     }
    ]
   },
   {
-   "text": "Türk Tugayı İskenderun'dan gemiyle yola çıkıyor. Yolculuk yaklaşık *bir ay* sürüyor.",
-   "say": "Türk Tugayı İskenderun'dan gemiyle yola çıkıyor. Yolculuk yaklaşık bir ay sürüyor.",
+   "text": "*1950*'de Kore Savaşı başladı. Türk Tugayı İskenderun'dan gemiyle yola çıktı.",
+   "say": "Bin dokuz yüz ellide Kore Savaşı başladı. Türk Tugayı İskenderun'dan gemiyle yola çıktı.",
+   "cam": [
+    85,
+    30,
+    520
+   ],
    "hl": {
     "TUR": "red",
     "KOR": "blue"
@@ -121,26 +113,12 @@
      ],
      "icon": "ship",
      "color": "white"
-    },
-    {
-     "type": "place",
-     "at": [
-      36.17,
-      36.59
-     ],
-     "name": "İSKENDERUN",
-     "sub": "",
-     "offset": [
-      70,
-      -150
-     ],
-     "size": 36
     }
    ]
   },
   {
-   "text": "Kasım 1950'de Türk askerleri *Kunuri*'de çok güçlü bir orduyla karşılaşıyor.",
-   "say": "Kasım bin dokuz yüz ellide, Türk askerleri Kunuri'de çok kalabalık bir orduyla karşılaşıyor.",
+   "text": "Kasım 1950'de *Kunuri*'de çok kalabalık bir orduyla karşılaştı.",
+   "say": "Kasım bin dokuz yüz ellide, Kunuri'de çok kalabalık bir orduyla karşılaştı.",
    "cam": [
     126.5,
     39.4,
@@ -167,7 +145,8 @@
    ]
   },
   {
-   "text": "Tugay, geri çekilen müttefik birliklerine zaman kazandırmak için direniyor.",
+   "text": "Müttefiklere zaman kazandırmak için direndi. Sadece burada *218 şehit* verdi.",
+   "say": "Geri çekilen müttefiklere zaman kazandırmak için direndi. Sadece burada iki yüz on sekiz şehit verdi.",
    "hl": {
     "PRK": "red"
    },
@@ -176,29 +155,6 @@
      "type": "pulse",
      "country": "PRK"
     },
-    {
-     "type": "place",
-     "at": [
-      125.9,
-      39.6
-     ],
-     "name": "KUNURİ",
-     "sub": "KUZEY KORE",
-     "offset": [
-      70,
-      -180
-     ],
-     "size": 48
-    }
-   ]
-  },
-  {
-   "text": "Sadece Kunuri'de *218 Türk askeri* şehit düşüyor.",
-   "say": "Sadece Kunuri'de iki yüz on sekiz Türk askeri şehit düşüyor.",
-   "hl": {
-    "PRK": "red"
-   },
-   "fx": [
     {
      "type": "callout",
      "at": [
@@ -215,8 +171,8 @@
    ]
   },
   {
-   "text": "Savaş boyunca Kore'ye *21 binden fazla* Türk askeri gidiyor.",
-   "say": "Savaş boyunca Kore'ye yirmi bir binden fazla Türk askeri gidiyor.",
+   "text": "Savaş boyunca *21 binden fazla* Türk askeri Kore'ye gitti. Bu yüzden Türkiye'ye *kan kardeşi* deniyor.",
+   "say": "Savaş boyunca yirmi bir binden fazla Türk askeri Kore'ye gitti. Bu yüzden Kore'de Türkiye'ye kan kardeşi deniyor.",
    "cam": [
     127.8,
     37.0,
@@ -229,141 +185,38 @@
     {
      "type": "badge",
      "text": "21.000+"
-    }
-   ]
-  },
-  {
-   "text": "Şehitlerimizin bir kısmı bugün *Busan*'da yatıyor.",
-   "cam": [
-    129.0,
-    35.2,
-    12000
-   ],
-   "hl": {
-    "KOR": "blue"
-   },
-   "fx": [
-    {
-     "type": "place",
-     "at": [
-      129.1,
-      35.13
-     ],
-     "name": "BUSAN",
-     "sub": "BM ANIT MEZARLIĞI",
-     "offset": [
-      -60,
-      -190
-     ],
-     "size": 46
-    }
-   ]
-  },
-  {
-   "text": "İşte bu yüzden Kore'de Türkiye'ye *kan kardeşi* deniyor.",
-   "say": "İşte bu yüzden Kore'de, Türkiye için kan kardeşi ifadesi kullanılıyor.",
-   "cam": [
-    85,
-    35,
-    520
-   ],
-   "hl": {
-    "TUR": "red",
-    "KOR": "blue"
-   },
-   "fx": [
-    {
-     "type": "route",
-     "path": [
-      [
-       36.17,
-       36.59
-      ],
-      [
-       32.3,
-       31.3
-      ],
-      [
-       32.55,
-       29.95
-      ],
-      [
-       38.0,
-       21.0
-      ],
-      [
-       43.4,
-       12.6
-      ],
-      [
-       52.0,
-       12.0
-      ],
-      [
-       80.0,
-       6.0
-      ],
-      [
-       95.0,
-       5.5
-      ],
-      [
-       103.8,
-       1.3
-      ],
-      [
-       109.0,
-       10.0
-      ],
-      [
-       118.0,
-       20.0
-      ],
-      [
-       124.0,
-       28.0
-      ],
-      [
-       129.04,
-       35.1
-      ]
-     ],
-     "icon": "ship",
-     "color": "white",
-     "t0": 0,
-     "t1": 0
     },
     {
      "type": "stamp",
      "text": "KAN KARDEŞİ",
-     "y": 440,
+     "y": 560,
      "color": "#e63946",
-     "t0": 0.45
+     "t0": 0.5
     }
    ]
   },
   {
-   "text": "Sen Kunuri'yi daha önce duymuş muydun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Kunuri'yi daha önce duymuş muydun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Sen Kunuri'yi duymuş muydun? *Yorumlara yaz*, takip et!",
+   "say": "Sen Kunuri'yi duymuş muydun? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
     110,
     36,
     520
    ],
    "drift": [
-    2,
+    0.5,
     0
    ],
    "hl": {
     "TUR": "red",
     "KOR": "blue"
-   },
-   "hold": 0.6
+   }
   }
  ],
- "hud": "Kore Yarımadası",
+ "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Kore neden Türkiye'ye kardeş diyor? 🇹🇷🇰🇷 #shorts",
+  "title": "Haritanın Sırrı: Kore neden Türkiye'ye kardeş diyor? 🇹🇷🇰🇷 #shorts",
   "description": "1950'de Kore'ye giden Türk Tugayı, Kunuri'de 218 şehit verdi. Savaş boyunca 21 binden fazla Türk askeri Kore'de görev yaptı.\n\nSen Kunuri'yi duymuş muydun? Yorumlara yaz!",
   "tags": [
    "#harita",

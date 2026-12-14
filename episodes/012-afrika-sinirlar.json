@@ -3,54 +3,20 @@
  "title": "Afrika'nın sınırları cetvelle mi çizildi?",
  "start_cam": [
   30,
-  38,
-  470
+  22,
+  2200
  ],
  "beats": [
   {
    "title": true,
    "text": "Afrika'nın sınırları *Berlin'de cetvelle* mi çizildi?",
-   "say": "Afrika'nın sınırları Berlin'de bir masada, cetvelle mi çizildi? Peki bu bir efsane mi, yoksa gerçek mi?",
-   "cam": [
-    18,
-    8,
-    470
-   ],
-   "hold": 0.3
-  },
-  {
-   "text": "Haritaya bakınca bazı sınırlar gerçekten de *dümdüz*.",
-   "cam": [
-    20,
-    20,
-    1000
-   ],
-   "hl": {
-    "EGY": "sand",
-    "SDN": "orange",
-    "LBY": "yellow",
-    "DZA": "teal",
-    "MLI": "purple"
-   },
-   "fx": [
-    {
-     "type": "meridian",
-     "lon": 25,
-     "lat": [
-      22,
-      31.5
-     ],
-     "color": "white"
-    }
-   ]
-  },
-  {
-   "text": "Mesela Mısır ile Sudan arasındaki sınır, neredeyse tamamen düz bir çizgi.",
+   "say": "Afrika'nın sınırları Berlin'de cetvelle çizildi deniyor. Peki bu bir efsane mi, yoksa gerçek mi?",
    "cam": [
     30,
     22,
     2200
    ],
+   "hold": 0.2,
    "hl": {
     "EGY": "sand",
     "SDN": "orange"
@@ -92,32 +58,37 @@
       ]
      ],
      "color": "yellow",
-     "t0": 0.1,
-     "t1": 0.8,
+     "t0": 0.0,
+     "t1": 0.5,
      "width": 6
     }
    ]
   },
   {
-   "text": "Pek çok kişi bunu *1884*'teki Berlin Konferansı'na bağlıyor.",
-   "say": "Pek çok kişi bunu, bin sekiz yüz seksen dörtteki Berlin Konferansı'na bağlıyor.",
+   "text": "Bazı sınırlar gerçekten *dümdüz*. Çoğu kişi *1884* Berlin Konferansı'nı suçluyor.",
+   "say": "Bazı sınırlar gerçekten dümdüz. Çoğu kişi bunu, bin sekiz yüz seksen dörtteki Berlin Konferansı'na bağlıyor.",
    "cam": [
-    13,
-    52,
-    2400
+    20,
+    20,
+    1000
    ],
    "hl": {
-    "DEU": "white"
+    "EGY": "sand",
+    "SDN": "orange",
+    "LBY": "yellow",
+    "DZA": "teal",
+    "MLI": "purple"
    },
-   "labels": [
-    [
-     "BERLİN",
-     13.4,
-     52.9,
-     "red"
-    ]
-   ],
    "fx": [
+    {
+     "type": "meridian",
+     "lon": 25,
+     "lat": [
+      22,
+      31.5
+     ],
+     "color": "white"
+    },
     {
      "type": "badge",
      "text": "1884-1885"
@@ -135,21 +106,8 @@
    ]
   },
   {
-   "text": "Ama sınırların çoğu, sonraki yıllarda ülkeler arasında yapılan *ayrı anlaşmalarla* çizildi.",
-   "cam": [
-    18,
-    8,
-    900
-   ],
-   "hl": {
-    "NGA": "teal",
-    "CMR": "purple",
-    "TCD": "yellow",
-    "NER": "orange"
-   }
-  },
-  {
-   "text": "Bir araştırmaya göre sınırların çoğunda en sık kullanılan ölçü, düz çizgi değil *nehirler ve göller*.",
+   "text": "Sınırların çoğu sonra *ayrı anlaşmalarla* çizildi. En sık ölçü ise *nehirler ve göller*.",
+   "say": "Sınırların çoğu, sonraki yıllarda ayrı anlaşmalarla çizildi. En sık kullanılan ölçü de düz çizgi değil, nehirler ve göller.",
    "cam": [
     18,
     8,
@@ -171,8 +129,8 @@
    ]
   },
   {
-   "text": "Hatta Mısır ile Sudan arasındaki düz çizgi, *Bir Tavil* adında kimsenin istemediği bir toprak bıraktı.",
-   "say": "Hatta Mısır ile Sudan arasındaki düz çizgi, Bir Tavil adında kimsenin sahiplenmediği bir toprak parçası bıraktı.",
+   "text": "Mısır ile Sudan arasındaki düz çizgi ise *Bir Tavil* adında sahipsiz bir toprak bıraktı.",
+   "say": "Mısır ile Sudan arasındaki düz çizgi ise, Bir Tavil adında kimsenin sahiplenmediği bir toprak bıraktı.",
    "cam": [
     33.5,
     21.8,
@@ -190,9 +148,9 @@
       21.6
      ],
      "name": "BİR TAVİL",
-     "sub": "KİMSENİN SAHİPLENMEDİĞİ TOPRAK",
+     "sub": "SAHİPSİZ TOPRAK",
      "offset": [
-      -60,
+      60,
       -230
      ],
      "size": 56,
@@ -201,22 +159,26 @@
    ]
   },
   {
-   "text": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Bu kimsesiz toprağın hikâyesini merak ediyor musun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Bu sahipsiz toprağı duymuş muydun? *Yorumlara yaz*, takip et!",
+   "say": "Bu sahipsiz toprağı duymuş muydun? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
-    20,
-    10,
-    600
+    33.5,
+    21.8,
+    6000
    ],
    "drift": [
-    2,
+    0.5,
     0
    ],
-   "hold": 0.6
+   "hl": {
+    "EGY": "sand",
+    "SDN": "orange"
+   }
   }
  ],
  "youtube": {
-  "title": "Afrika'nın sınırları Berlin'de cetvelle mi çizildi? 📏 #shorts",
+  "title": "Efsane mi Gerçek mi? Afrika'nın sınırları cetvelle mi çizildi? 📏 #shorts",
   "description": "Afrika'daki düz sınırların arkasındaki gerçek hikâye. Berlin Konferansı efsanesi ve kimsenin istemediği toprak: Bir Tavil.\n\nBir Tavil'in hikâyesini merak ediyor musun? Yorumlara yaz!",
   "tags": [
    "#harita",
@@ -228,7 +190,7 @@
    "#sınırlar"
   ]
  },
- "hud": "Kuzey Afrika",
+ "hud": "Efsane mi Gerçek mi",
  "hook": [
   "*CETVELLE*",
   "ÇİZİLEN KITA?"

@@ -2,55 +2,21 @@
  "id": "014-diomede",
  "title": "Dün ve Yarın Adaları",
  "start_cam": [
-  30,
-  45,
-  470
+  -169.0,
+  65.8,
+  26000
  ],
  "beats": [
   {
    "title": true,
    "text": "Aralarında *4 km* bile yok, ama neredeyse *bir gün* fark var",
-   "say": "Bu iki ada arasında dört kilometre bile yok. Ama aralarında neredeyse bir gün fark var. Nasıl mı?",
-   "cam": [
-    -170,
-    62,
-    470
-   ],
-   "hold": 0.3
-  },
-  {
-   "text": "Burası *Bering Boğazı*. Bir yanda Rusya, diğer yanda Amerika'nın Alaska eyaleti.",
-   "cam": [
-    -169,
-    65.8,
-    4200
-   ],
-   "hl": {
-    "RUS": "red",
-    "USA": "blue"
-   },
-   "labels": [
-    [
-     "RUSYA",
-     -173.5,
-     66.6,
-     "red"
-    ],
-    [
-     "ALASKA",
-     -163.5,
-     65.4,
-     "blue"
-    ]
-   ]
-  },
-  {
-   "text": "Boğazın ortasında iki ada var: *Büyük Diomede* ve *Küçük Diomede*.",
+   "say": "Bu iki ada arasında dört kilometre bile yok. Ama aralarında neredeyse bir gün fark var.",
    "cam": [
     -169.0,
     65.8,
     26000
    ],
+   "hold": 0.2,
    "fx": [
     {
      "type": "point",
@@ -62,8 +28,8 @@
      "label": "BÜYÜK DİOMEDE",
      "color": "red",
      "offset": [
-      -60,
-      -60
+      -110,
+      40
      ],
      "size": 34
     },
@@ -77,44 +43,8 @@
      "label": "KÜÇÜK DİOMEDE",
      "color": "blue",
      "offset": [
-      70,
-      60
-     ],
-     "size": 34
-    }
-   ]
-  },
-  {
-   "text": "Büyük olan Rusya'nın, küçük olan ise Amerika'nın. Aralarında yaklaşık *3,8 kilometre* var.",
-   "say": "Büyük olan Rusya'nın, küçük olan ise Amerika'nın. Aralarında yaklaşık üç virgül sekiz kilometre var.",
-   "fx": [
-    {
-     "type": "point",
-     "key": "bd",
-     "at": [
-      -169.07,
-      65.78
-     ],
-     "label": "BÜYÜK DİOMEDE",
-     "color": "red",
-     "offset": [
-      -60,
-      -60
-     ],
-     "size": 34
-    },
-    {
-     "type": "point",
-     "key": "ld",
-     "at": [
-      -168.93,
-      65.75
-     ],
-     "label": "KÜÇÜK DİOMEDE",
-     "color": "blue",
-     "offset": [
-      70,
-      60
+      110,
+      90
      ],
      "size": 34
     },
@@ -133,7 +63,8 @@
    ]
   },
   {
-   "text": "Ama iki adanın arasından *Uluslararası Tarih Değiştirme Çizgisi* geçiyor.",
+   "text": "Büyük olan *Rusya*'nın, küçük olan *Amerika*'nın. Aradan *Tarih Değiştirme Çizgisi* geçiyor.",
+   "say": "Büyük olan Rusya'nın, küçük olan Amerika'nın. Aralarından da Tarih Değiştirme Çizgisi geçiyor.",
    "fx": [
     {
      "type": "point",
@@ -145,8 +76,8 @@
      "label": "BÜYÜK DİOMEDE",
      "color": "red",
      "offset": [
-      -60,
-      -60
+      -110,
+      40
      ],
      "size": 34
     },
@@ -160,8 +91,8 @@
      "label": "KÜÇÜK DİOMEDE",
      "color": "blue",
      "offset": [
-      70,
-      60
+      110,
+      90
      ],
      "size": 34
     },
@@ -180,7 +111,7 @@
    ]
   },
   {
-   "text": "Sence aralarında kaç saat fark vardır?",
+   "text": "Sence kaç saat fark var?",
    "fx": [
     {
      "type": "meridian",
@@ -198,12 +129,24 @@
   },
   {
    "text": "Düşün…",
-   "countdown": 3
+   "countdown": 2
   },
   {
-   "text": "Cevap: *21 saat*! Büyük Diomede, komşusundan 21 saat ileride.",
-   "say": "Cevap: yirmi bir saat! Büyük Diomede, komşusundan yirmi bir saat ileride.",
+   "text": "Cevap: *21 saat*! Bu yüzden adları *Yarın Adası* ve *Dün Adası*.",
+   "say": "Cevap: yirmi bir saat! Bu yüzden büyüğüne Yarın Adası, küçüğüne Dün Adası deniyor.",
    "fx": [
+    {
+     "type": "meridian",
+     "key": "idl",
+     "lon": -168.977,
+     "lat": [
+      65.55,
+      66.0
+     ],
+     "color": "yellow",
+     "label": "TARİH ÇİZGİSİ",
+     "label_lat": 65.97
+    },
     {
      "type": "callout",
      "at": [
@@ -218,23 +161,6 @@
      ]
     },
     {
-     "type": "meridian",
-     "key": "idl",
-     "lon": -168.977,
-     "lat": [
-      65.55,
-      66.0
-     ],
-     "color": "yellow",
-     "label": "TARİH ÇİZGİSİ",
-     "label_lat": 65.97
-    }
-   ]
-  },
-  {
-   "text": "Bu yüzden Büyük Diomede'ye *Yarın Adası*, Küçük Diomede'ye *Dün Adası* deniyor.",
-   "fx": [
-    {
      "type": "point",
      "key": "bd",
      "at": [
@@ -244,8 +170,8 @@
      "label": "YARIN ADASI",
      "color": "red",
      "offset": [
-      -60,
-      -60
+      -110,
+      40
      ],
      "size": 34
     },
@@ -259,42 +185,80 @@
      "label": "DÜN ADASI",
      "color": "blue",
      "offset": [
-      70,
-      60
+      110,
+      90
      ],
      "size": 34
     }
    ]
   },
   {
-   "text": "Kışın deniz donunca iki ada arasında *buzdan bir köprü* oluşabiliyor.",
-   "cam": [
-    -169.0,
-    65.8,
-    26000
+   "text": "Kışın deniz donunca aralarında *buzdan bir köprü* oluşabiliyor.",
+   "say": "Kışın deniz donunca, iki ada arasında buzdan bir köprü oluşabiliyor.",
+   "fx": [
+    {
+     "type": "point",
+     "key": "bd",
+     "at": [
+      -169.07,
+      65.78
+     ],
+     "label": "YARIN ADASI",
+     "color": "red",
+     "offset": [
+      -110,
+      40
+     ],
+     "size": 34
+    },
+    {
+     "type": "point",
+     "key": "ld",
+     "at": [
+      -168.93,
+      65.75
+     ],
+     "label": "DÜN ADASI",
+     "color": "blue",
+     "offset": [
+      110,
+      90
+     ],
+     "size": 34
+    }
    ]
   },
   {
-   "text": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen olsan hangi adada yaşamak isterdin, dünde mi yarında mı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Sen hangisinde yaşardın, dünde mi yarında mı? *Yorumlara yaz*, takip et!",
+   "say": "Sen hangisinde yaşardın, dünde mi yarında mı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
-    -170,
-    60,
-    560
+    -169.0,
+    65.8,
+    20000
    ],
    "drift": [
-    2,
+    0.5,
     0
    ],
-   "hl": {
-    "RUS": "red",
-    "USA": "blue"
-   },
-   "hold": 0.6
+   "fx": [
+    {
+     "type": "meridian",
+     "key": "idl",
+     "lon": -168.977,
+     "lat": [
+      65.55,
+      66.0
+     ],
+     "color": "yellow",
+     "label": "TARİH ÇİZGİSİ",
+     "label_lat": 65.97
+    }
+   ]
   }
  ],
  "youtube": {
-  "title": "4 km uzaklık, 21 saat fark: Dün ve Yarın Adaları ⏰ #shorts",
+  "title": "Haritanın Sırrı: 4 km uzaklık, 21 saat fark ⏰ #shorts",
   "description": "Bering Boğazı'ndaki Büyük ve Küçük Diomede adaları arasından tarih değiştirme çizgisi geçiyor.\n\nSen olsan hangi adada yaşardın? Yorumlara yaz!",
   "tags": [
    "#harita",
@@ -306,7 +270,7 @@
    "#zaman"
   ]
  },
- "hud": "Bering Boğazı",
+ "hud": "Haritanın Sırrı",
  "hook": [
   "DÜN VE",
   "*YARIN* ADALARI"

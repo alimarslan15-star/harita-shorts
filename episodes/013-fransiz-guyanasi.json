@@ -2,119 +2,39 @@
  "id": "013-fransiz-guyanasi",
  "title": "Avrupa Birliği'nin Güney Amerika'daki toprağı",
  "start_cam": [
-  0,
-  40,
-  470
+  3,
+  46.5,
+  2400
  ],
  "beats": [
   {
    "title": true,
    "text": "Fransa'nın *en uzun kara sınırı* hangi ülkeyle?",
-   "say": "Fransa'nın en uzun kara sınırı hangi ülkeyle? Almanya mı, İspanya mı? Tahmin et.",
+   "say": "Fransa'nın en uzun kara sınırı hangi ülkeyle? Almanya mı, İspanya mı?",
    "cam": [
-    -20,
-    25,
-    470
+    3,
+    46.5,
+    2400
    ],
-   "hold": 0.3
+   "hold": 0.2,
+   "hl": {
+    "FRA": "blue",
+    "DEU": "yellow",
+    "ESP": "orange"
+   }
   },
   {
    "text": "Düşün…",
-   "countdown": 3
+   "countdown": 2
   },
   {
-   "text": "Cevap: *Brezilya*. Evet, Güney Amerika'daki Brezilya.",
+   "text": "Cevap: *Brezilya*! Güney Amerika'da Fransa'ya ait bir toprak var: *Fransız Guyanası*.",
+   "say": "Cevap: Brezilya! Çünkü Güney Amerika'da Fransa'ya ait bir toprak var: Fransız Guyanası.",
    "cam": [
-    -55,
-    2,
-    1300
+    -53.3,
+    4.0,
+    4800
    ],
-   "hl": {
-    "BRA": "green"
-   },
-   "labels": [
-    [
-     "BREZİLYA",
-     -52,
-     -8,
-     "green"
-    ]
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "FRA",
-     "bbox": [
-      -54.7,
-      2.0,
-      -51.5,
-      5.9
-     ],
-     "from": "blue",
-     "t0": 2,
-     "t1": 3
-    }
-   ]
-  },
-  {
-   "text": "Çünkü Güney Amerika'nın kuzeyinde Fransa'ya ait bir toprak var: *Fransız Guyanası*.",
-   "cam": [
-    -28,
-    30,
-    560
-   ],
-   "hl": {
-    "FRA": "blue",
-    "BRA": "green"
-   },
-   "labels": [],
-   "fx": [
-    {
-     "type": "route",
-     "path": [
-      [
-       2.35,
-       48.85
-      ],
-      [
-       -10,
-       42
-      ],
-      [
-       -25,
-       30
-      ],
-      [
-       -40,
-       16
-      ],
-      [
-       -52.33,
-       4.92
-      ]
-     ],
-     "icon": "plane",
-     "color": "white",
-     "t0": 0.05,
-     "t1": 0.9
-    },
-    {
-     "type": "place",
-     "at": [
-      2.35,
-      48.85
-     ],
-     "name": "PARİS",
-     "offset": [
-      120,
-      -110
-     ],
-     "size": 46
-    }
-   ]
-  },
-  {
-   "text": "Burası bir sömürge değil, Fransa'nın *tam bir parçası*.",
    "hl": {
     "BRA": "green",
     "SUR": "yellow"
@@ -131,12 +51,6 @@
      -52.3,
      1.4,
      "green"
-    ],
-    [
-     "SURİNAM",
-     -56.0,
-     4.6,
-     "yellow"
     ]
    ],
    "fx": [
@@ -152,10 +66,6 @@
      "from": "blue",
      "t0": 2,
      "t1": 3
-    },
-    {
-     "type": "badge",
-     "text": "1946"
     },
     {
      "type": "draw",
@@ -170,62 +80,21 @@
      "color": "white",
      "t0": 0.0,
      "t1": 0.6
-    }
-   ],
-   "cam": [
-    -53.3,
-    4.0,
-    4800
-   ]
-  },
-  {
-   "text": "Bu yüzden burası aynı zamanda *Avrupa Birliği* toprağı ve parası da *euro*.",
-   "say": "Bu yüzden burası aynı zamanda Avrupa Birliği toprağı ve kullanılan para da euro.",
-   "hl": {
-    "BRA": "green",
-    "SUR": "yellow"
-   },
-   "fx": [
-    {
-     "type": "region",
-     "country": "FRA",
-     "bbox": [
-      -54.7,
-      2.0,
-      -51.5,
-      5.9
-     ],
-     "from": "blue",
-     "t0": 2,
-     "t1": 3
     },
     {
      "type": "badge",
-     "text": "€ · AB"
+     "text": "BREZİLYA",
+     "spoiler": true
     }
    ]
   },
   {
-   "text": "Brezilya ile olan sınırı yaklaşık *730 kilometre*. Fransa'nın en uzun kara sınırı bu.",
-   "say": "Brezilya ile olan sınırı yaklaşık yedi yüz otuz kilometre. Fransa'nın en uzun kara sınırı bu.",
+   "text": "Sınır yaklaşık *730 km*. Burası sömürge değil, Fransa'nın *tam bir parçası*. Parası da *euro*.",
+   "say": "Brezilya ile sınırı yaklaşık yedi yüz otuz kilometre. Burası sömürge değil, Fransa'nın tam bir parçası. Parası da euro.",
    "hl": {
     "BRA": "green",
     "SUR": "yellow"
    },
-   "labels": [
-    [
-     "BREZİLYA",
-     -52.3,
-     1.4,
-     "green"
-    ],
-    [
-     "SURİNAM",
-     -56.0,
-     4.6,
-     "yellow"
-    ]
-   ],
    "fx": [
     {
      "type": "region",
@@ -256,29 +125,7 @@
    ]
   },
   {
-   "text": "Peki Avrupa burayı neden önemsiyor? Çünkü burada Avrupa'nın ana uzay üssü var.",
-   "hl": {
-    "BRA": "green",
-    "SUR": "yellow"
-   },
-   "fx": [
-    {
-     "type": "region",
-     "country": "FRA",
-     "bbox": [
-      -54.7,
-      2.0,
-      -51.5,
-      5.9
-     ],
-     "from": "blue",
-     "t0": 2,
-     "t1": 3
-    }
-   ]
-  },
-  {
-   "text": "Avrupa roketleri, Kourou'daki bu üsten fırlatılıyor.",
+   "text": "Avrupa'nın roketleri de buradan, *Kourou* üssünden fırlatılıyor.",
    "cam": [
     -52.8,
     5.0,
@@ -316,24 +163,16 @@
    ]
   },
   {
-   "text": "Türkiye ile kıyaslarsak: Fransız Guyanası, Türkiye'nin yaklaşık *onda biri* kadar.",
-   "say": "Türkiye ile kıyaslarsak, Fransız Guyanası Türkiye'nin yaklaşık onda biri kadar.",
+   "text": "Büyüklüğü ise Türkiye'nin yaklaşık *onda biri*.",
+   "say": "Büyüklüğü ise Türkiye'nin yaklaşık onda biri kadar.",
    "cam": [
     35,
     39,
-    1500
+    3000
    ],
    "hl": {
     "TUR": "teal"
    },
-   "labels": [
-    [
-     "TÜRKİYE",
-     35,
-     42.6,
-     "teal"
-    ]
-   ],
    "fx": [
     {
      "type": "overlay",
@@ -358,25 +197,41 @@
    ]
   },
   {
-   "text": "Sence başka hangi Avrupa ülkesinin uzak kıtalarda toprağı var? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sence başka hangi Avrupa ülkesinin uzak kıtalarda toprağı var? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Başka hangi ülkenin uzakta toprağı var? *Yorumlara yaz*, takip et!",
+   "say": "Başka hangi ülkenin uzakta toprağı var? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
-    -30,
-    15,
-    560
+    -53.3,
+    4.0,
+    4800
    ],
    "drift": [
-    2,
+    0.5,
     0
    ],
    "hl": {
-    "FRA": "blue"
+    "BRA": "green",
+    "SUR": "yellow"
    },
-   "hold": 0.6
+   "fx": [
+    {
+     "type": "region",
+     "country": "FRA",
+     "bbox": [
+      -54.7,
+      2.0,
+      -51.5,
+      5.9
+     ],
+     "from": "blue",
+     "t0": 2,
+     "t1": 3
+    }
+   ]
   }
  ],
  "youtube": {
-  "title": "Fransa'nın en uzun kara sınırı Brezilya ile! 🇫🇷🇧🇷 #shorts",
+  "title": "Haritanın Sırrı: Fransa'nın en uzun sınırı Brezilya ile! 🇫🇷🇧🇷 #shorts",
   "description": "Güney Amerika'da Avrupa Birliği toprağı: Fransız Guyanası, euro ve Avrupa'nın uzay üssü Kourou.\n\nBaşka hangi Avrupa ülkesinin uzak kıtalarda toprağı var? Yorumlara yaz!",
   "tags": [
    "#harita",
@@ -388,7 +243,7 @@
    "#avrupabirliği"
   ]
  },
- "hud": "Güney Amerika",
+ "hud": "Haritanın Sırrı",
  "hook": [
   "FRANSA'NIN",
   "EN UZUN *SINIRI*"

@@ -6,46 +6,38 @@
   "*BALIK* YOK MU?"
  ],
  "start_cam": [
-  40,
-  38,
-  470
+  42.9,
+  38.65,
+  14000
  ],
  "beats": [
   {
    "title": true,
    "text": "Van Gölü'nde *hiç balık* yaşamaz mı?",
-   "say": "Van Gölü'nde hiç balık yaşamadığı söylenir. Peki bu bir efsane mi, yoksa gerçek mi?",
-   "cam": [
-    42.9,
-    38.7,
-    470
-   ],
-   "hold": 0.3,
-   "hl": {
-    "TUR": "teal"
-   }
-  },
-  {
-   "text": "Van Gölü, Türkiye'nin *en büyük* gölü: yaklaşık 3.700 kilometrekare.",
-   "say": "Van Gölü, Türkiye'nin en büyük gölü. Yaklaşık üç bin yedi yüz kilometrekare.",
+   "say": "Van Gölü'nde hiç balık yaşamaz. Peki bu bir efsane mi, yoksa gerçek mi?",
    "cam": [
     42.9,
     38.65,
     14000
    ],
+   "hold": 0.2,
    "fx": [
     {
-     "type": "callout",
-     "at": [
-      42.9,
-      38.65
+     "type": "lake",
+     "name": "Lake Van",
+     "color": "blue"
+    },
+    {
+     "type": "icon",
+     "icon": "fish",
+     "xy": [
+      540,
+      560
      ],
-     "title": "3.713 KM²",
-     "sub": "TÜRKİYE'NİN EN BÜYÜK GÖLÜ",
-     "offset": [
-      0,
-      360
-     ]
+     "t0": 0.0,
+     "crossed": true,
+     "bg": "#e67e22",
+     "label": "BALIK YOK?"
     }
    ]
   },
@@ -79,7 +71,7 @@
    ]
   },
   {
-   "text": "Cevap: *Efsane*. Bu suda yaşayabilen bir balık var: *inci kefali*.",
+   "text": "Cevap: *Efsane*. Bu suda yaşayan bir balık var: *inci kefali*.",
    "say": "Cevap: efsane. Bu zorlu suda yaşayabilen bir balık var: inci kefali.",
    "fx": [
     {
@@ -101,15 +93,12 @@
    ]
   },
   {
-   "text": "İnci kefali dünyada sadece *Van Gölü havzasında* yaşıyor.",
-   "say": "İnci kefali, dünyada sadece Van Gölü havzasında yaşıyor."
-  },
-  {
-   "text": "Her bahar üremek için göle dökülen derelere göç ediyor.",
+   "text": "Dünyada sadece *Van Gölü havzasında* yaşıyor. Her bahar derelere göç ediyor.",
+   "say": "Dünyada sadece Van Gölü havzasında yaşıyor. Her bahar üremek için derelere göç ediyor.",
    "cam": [
-    43.36,
-    39.02,
-    60000
+    43.2,
+    38.95,
+    30000
    ],
    "fx": [
     {
@@ -126,12 +115,11 @@
      ],
      "size": 46
     }
-   ],
-   "say": "Her bahar üremek için, göle dökülen derelere doğru göç ediyor."
+   ]
   },
   {
-   "text": "Akıntıya karşı yüzüyor, engelleri *zıplayarak* aşıyor. Bu yüzden adı *uçan balık*.",
-   "say": "Akıntıya karşı yüzüyor, engelleri zıplayarak aşıyor. Bu yüzden ona uçan balık da deniyor.",
+   "text": "Engelleri *zıplayarak* aşıyor. Bu yüzden ona *uçan balık* deniyor.",
+   "say": "Akıntıya karşı engelleri zıplayarak aşıyor. Bu yüzden ona uçan balık da deniyor.",
    "fx": [
     {
      "type": "place",
@@ -152,52 +140,28 @@
      "text": "UÇAN BALIK",
      "y": 430,
      "color": "#ffd23f",
-     "t0": 0.55
+     "t0": 0.5
     }
    ]
   },
   {
-   "text": "Gölün en derin yeri ise *451 metre*.",
-   "say": "Gölün en derin yeri ise dört yüz elli bir metre.",
-   "cam": [
-    42.6,
-    38.6,
-    14000
-   ],
-   "fx": [
-    {
-     "type": "callout",
-     "at": [
-      42.55,
-      38.55
-     ],
-     "title": "451 M",
-     "sub": "EN DERİN NOKTA",
-     "offset": [
-      40,
-      360
-     ]
-    }
-   ]
-  },
-  {
-   "text": "Sen hiç inci kefali göçünü gördün mü? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen hiç inci kefali göçünü gördün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen inci kefali göçünü gördün mü? *Yorumlara yaz*, takip et!",
+   "say": "Sen inci kefali göçünü gördün mü? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
     42.9,
     38.65,
     9000
    ],
    "drift": [
-    0.3,
+    0.5,
     0
-   ],
-   "hold": 0.6
+   ]
   }
  ],
- "hud": "Van Gölü",
+ "hud": "Efsane mi Gerçek mi",
  "youtube": {
-  "title": "Van Gölü'nde balık yaşamaz mı? Efsane mi gerçek mi? 🐟 #shorts",
+  "title": "Efsane mi Gerçek mi? Van Gölü'nde balık yaşamaz mı? 🐟 #shorts",
   "description": "Van Gölü Türkiye'nin en büyük ve dünyanın en büyük sodalı gölü. Ama bu suda yaşayabilen bir balık var: inci kefali.\n\nSen inci kefali göçünü gördün mü? Yorumlara yaz!",
   "tags": [
    "#harita",
