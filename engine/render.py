@@ -102,7 +102,7 @@ def world():
     return WORLD
 
 # ---------------------------------------------------------------- satellite texture
-def grade(im):
+def grade(im, land_sat=1.18, warm=(1.03, 0.98, 0.90), contrast=1.06):
     """Map-style colour grade (in place, row blocks to keep memory low): water -> calm teal,
     land -> slightly warmer and punchier, so highlights and captions pop."""
     im = np.array(im, dtype=np.uint8, order="C", copy=True) if not (im.flags.writeable and im.flags.c_contiguous) else im
@@ -113,8 +113,8 @@ def grade(im):
                        np.clip((50 - np.maximum(np.maximum(r, g), b)) / 15.0, 0, 1) * (b >= r - 2) * (g <= b + 8))[..., None]   # very dark lakes too
         sea = np.stack([r * 0.55 + 6, g * 0.62 + b * 0.42 + 8, b * 0.72 + g * 0.12 + 6], -1)
         lum = (0.3 * r + 0.59 * g + 0.11 * b)[..., None]
-        land = (lum + (blk - lum) * 1.18) * np.array([1.03, 0.98, 0.90], np.float32)
-        land = (land - 128) * 1.06 + 122
+        land = (lum + (blk - lum) * land_sat) * np.array(warm, np.float32)
+        land = (land - 128) * contrast + 122
         im[y:y + 256] = (sea * w + land * (1 - w)).clip(0, 255).astype(np.uint8)
     return im
 
@@ -146,7 +146,7 @@ def hires():
             for m in sorted(json.load(open(mp)), key=lambda m: m["z"]):
                 import cv2
                 im = np.ascontiguousarray(np.asarray(Image.open(os.path.join(ROOT, "data", "hires", m["file"])).convert("RGB")))
-                im = grade(im)   # same grade as the base texture
+                im = grade(im, land_sat=0.92, warm=(1.0, 1.0, 0.97), contrast=1.0)   # Sentinel is already vivid: only the teal water, no extra warmth
                 HIRES.append((m, im))
     return HIRES
 
@@ -410,11 +410,30 @@ def _sentences(text):
             out.append(x)
     return out
 
+def _fix_chatterbox_cutoff():
+    """chatterbox-tts (all versions up to 0.1.7) forces end-of-speech whenever two identical speech tokens follow
+    each other, even mid-sentence (the `self.complete and` guard is commented out upstream). That cuts sentences
+    short and makes words sound clipped. Re-enable the guard so the check only applies after the text is finished."""
+    try:
+        import inspect, textwrap
+        from chatterbox.models.t3.inference import alignment_stream_analyzer as asa
+        cls = asa.AlignmentStreamAnalyzer
+        if getattr(cls, "_hs_fixed", False): return
+        src = textwrap.dedent(inspect.getsource(cls.step))
+        if "# self.complete and" not in src: return
+        ns = {}
+        exec(compile(src.replace("# self.complete and", "self.complete and"), asa.__file__, "exec"), asa.__dict__, ns)
+        cls.step = ns["step"]; cls._hs_fixed = True
+        print("chatterbox: erken kesme düzeltmesi uygulandı", file=sys.stderr, flush=True)
+    except Exception as e:
+        print(f"::warning::chatterbox düzeltmesi uygulanamadı: {e}", file=sys.stderr)
+
 def clips_clone(ep, work, says):
     """Owner's cloned voice (Chatterbox Multilingual, MIT). Reference is decrypted into voice/ref.wav by the workflow."""
     import re, gc, torch, torchaudio
     from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     ref = os.path.join(ROOT, "voice", "ref.wav")
+    _fix_chatterbox_cutoff()
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     ex, cfg = ep.get("clone_exaggeration", 0.7), ep.get("clone_cfg", 0.35)   # "B" setting, chosen by owner
     clips = []
@@ -423,9 +442,19 @@ def clips_clone(ep, work, says):
             clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         parts = []
         for sent in _sentences(text):
-            w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
-            w = torchaudio.functional.resample(w, m.sr, SR)[0].numpy().astype(np.float32)
-            parts += [_trim(w), np.zeros(int(0.16 * SR), np.float32)]
+            # length sanity check: a sentence that comes out far too short was cut off, far too long has a
+            # hallucinated tail -> regenerate (max 3 takes) and keep the take closest to the expected length
+            exp = 0.20 * sum(_syl(x) for x in sent.split())   # ~0.2 s per syllable for this voice (measured)
+            best = None
+            for take in range(3):
+                w = m.generate(sent, language_id="tr", audio_prompt_path=ref, exaggeration=ex, cfg_weight=cfg)
+                w = _trim(torchaudio.functional.resample(w, m.sr, SR)[0].numpy().astype(np.float32))
+                r = (len(w) / SR) / max(0.3, exp)
+                score = abs(math.log(max(r, 1e-3)))
+                if best is None or score < best[0]: best = (score, w)
+                if 0.65 <= r <= 1.6: break
+                print(f"::warning::ses uzunluğu şüpheli (oran {r:.2f}), yeniden: {sent[:40]}", file=sys.stderr, flush=True)
+            parts += [best[1], np.zeros(int(0.16 * SR), np.float32)]
         clips.append(_liven(np.concatenate(parts[:-1]), ep.get("clone_speed", 1.07)))
         print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
     del m; gc.collect()
