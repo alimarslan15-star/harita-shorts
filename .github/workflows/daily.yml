@@ -51,6 +51,7 @@ jobs:
               n = sum(datetime.datetime.fromisoformat(v).astimezone(tr).date() == today for v in json.load(open("published.json")).values())
           quota = 2 if today.toordinal() % 2 == 0 else 1     # alternate: 2 videos one day, 1 the next
           skip = n >= quota or (n == 1 and now.hour < 18)     # second video only in the evening
+          if now.hour < 11: skip = True                       # GitHub bazen saatlerce gecikiyor: gece/sabah erken yayın yapma
           print("skip=1" if skip else "skip=0")
           PY
 
