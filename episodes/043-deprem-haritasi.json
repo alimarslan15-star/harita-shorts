@@ -1,0 +1,618 @@
+{
+ "id": "043-deprem-haritasi",
+ "title": "Türkiye'nin deprem haritası neden böyle?",
+ "hook": [
+  "DEPREMLER NEDEN",
+  "*HEP BURADA?*"
+ ],
+ "start_cam": [
+  35,
+  39,
+  470
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'de büyük depremler neden hep *belli çizgilerde* oluyor?",
+   "say": "Türkiye'de büyük depremler, neden hep belli çizgiler boyunca oluyor? Cevap haritada saklı.",
+   "cam": [
+    35,
+    39,
+    3100
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Sebep güneydeki *Arap levhası*. Bu dev kara parçası *kuzeye* ilerliyor.",
+   "say": "Sebep, Türkiye'nin güneyindeki Arap levhası. Bu dev kara parçası, kuzeye doğru ilerliyor.",
+   "cam": [
+    39,
+    36,
+    1800
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      44,
+      27
+     ],
+     "to": [
+      40.5,
+      35.5
+     ],
+     "color": "orange",
+     "bend": 0.0,
+     "label": "ARAP LEVHASI",
+     "label_at": [
+      45,
+      30
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Kuzeyde ise *Avrasya levhası* var. Anadolu ikisinin arasında *sıkışıyor*.",
+   "say": "Kuzeyde ise Avrasya levhası var. Anadolu, ikisinin arasında sıkışıyor.",
+   "cam": [
+    37,
+    40,
+    1800
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      40.5,
+      31
+     ],
+     "to": [
+      39.5,
+      36.5
+     ],
+     "color": "orange",
+     "bend": 0.0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      37,
+      50
+     ],
+     "to": [
+      37,
+      43.5
+     ],
+     "color": "blue",
+     "bend": 0.0,
+     "label": "AVRASYA",
+     "label_at": [
+      41,
+      48
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Parmak arasında sıkışan bir çekirdek gibi, Anadolu *batıya* itiliyor.",
+   "say": "Parmak arasında sıkışan bir çekirdek gibi, Anadolu batıya doğru itiliyor.",
+   "cam": [
+    35,
+    39,
+    3100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      40,
+      39
+     ],
+     "to": [
+      30,
+      39
+     ],
+     "color": "yellow",
+     "bend": 0.0,
+     "label": "BATIYA KAYMA",
+     "label_at": [
+      35,
+      37.6
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bu kaymanın kuzey sınırı *Kuzey Anadolu Fayı*.",
+   "say": "Bu kaymanın kuzey sınırı, Kuzey Anadolu Fayı.",
+   "cam": [
+    35,
+    39.5,
+    3100
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "place",
+     "at": [
+      34.0,
+      41.0
+     ],
+     "name": "KUZEY ANADOLU FAYI",
+     "offset": [
+      60,
+      -220
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Güneydoğu sınırı *Doğu Anadolu Fayı*. *6 Şubat 2023*'teki Kahramanmaraş depremi bu fayın bir bölümünü kırdı.",
+   "say": "Güneydoğu sınırı ise Doğu Anadolu Fayı. Altı Şubat iki bin yirmi üçteki büyük Kahramanmaraş depremi, bu fayın bir bölümünü kırdı.",
+   "cam": [
+    37.5,
+    38.3,
+    4200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "daf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       40.5,
+       38.85
+      ],
+      [
+       39.6,
+       38.6
+      ],
+      [
+       39.3,
+       38.5
+      ],
+      [
+       38.9,
+       38.2
+      ],
+      [
+       38.25,
+       38.0
+      ],
+      [
+       37.6,
+       37.78
+      ],
+      [
+       36.85,
+       37.35
+      ],
+      [
+       36.6,
+       37.0
+      ],
+      [
+       36.2,
+       36.25
+      ]
+     ],
+     "color": "orange",
+     "width": 8,
+     "t0": 0,
+     "t1": 0.6
+    },
+    {
+     "type": "place",
+     "at": [
+      37.6,
+      37.78
+     ],
+     "name": "DOĞU ANADOLU FAYI",
+     "offset": [
+      -60,
+      230
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Batıda ise kara *gerilip yarılıyor*. Gediz ve Büyük Menderes ovaları böyle oluştu.",
+   "say": "Batıda ise kara parçası gerilip yarılıyor. Gediz ve Büyük Menderes ovaları bu yüzden çökerek oluştu.",
+   "cam": [
+    28.25,
+    38.2,
+    15000
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "ged",
+     "path": [
+      [
+       27.3,
+       38.6
+      ],
+      [
+       27.8,
+       38.55
+      ],
+      [
+       28.2,
+       38.5
+      ],
+      [
+       28.6,
+       38.4
+      ],
+      [
+       28.9,
+       38.3
+      ]
+     ],
+     "color": "yellow",
+     "width": 8,
+     "t0": 0.1,
+     "t1": 0.6
+    },
+    {
+     "type": "draw",
+     "key": "bmg",
+     "path": [
+      [
+       27.3,
+       37.85
+      ],
+      [
+       27.85,
+       37.85
+      ],
+      [
+       28.35,
+       37.92
+      ],
+      [
+       28.8,
+       37.95
+      ],
+      [
+       29.2,
+       37.85
+      ]
+     ],
+     "color": "yellow",
+     "width": 8,
+     "t0": 0.3,
+     "t1": 0.8
+    },
+    {
+     "type": "place",
+     "at": [
+      28.2,
+      38.5
+     ],
+     "name": "GEDİZ",
+     "offset": [
+      60,
+      -200
+     ],
+     "size": 44
+    },
+    {
+     "type": "place",
+     "at": [
+      28.35,
+      37.92
+     ],
+     "name": "BÜYÜK MENDERES",
+     "offset": [
+      -60,
+      220
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Senin şehrin hangi fay hattına yakın? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Senin şehrin hangi fay hattına yakın? Yorumlara yaz, takip etmeyi unutma!",
+   "hold": 0.6,
+   "cam": [
+    35,
+    39,
+    3100
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "daf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       40.5,
+       38.85
+      ],
+      [
+       39.6,
+       38.6
+      ],
+      [
+       39.3,
+       38.5
+      ],
+      [
+       38.9,
+       38.2
+      ],
+      [
+       38.25,
+       38.0
+      ],
+      [
+       37.6,
+       37.78
+      ],
+      [
+       36.85,
+       37.35
+      ],
+      [
+       36.6,
+       37.0
+      ],
+      [
+       36.2,
+       36.25
+      ]
+     ],
+     "color": "orange",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  }
+ ],
+ "hud": "Deprem haritası",
+ "youtube": {
+  "title": "Türkiye'de depremler neden hep aynı çizgilerde? 🗺️ #shorts",
+  "description": "Kuzeye ilerleyen Arap levhası ile Avrasya levhası arasında sıkışan Anadolu, batıya doğru itiliyor. Bu hareketin kuzey sınırı Kuzey Anadolu Fayı, güneydoğu sınırı Doğu Anadolu Fayı. 6 Şubat 2023 Kahramanmaraş depremi Doğu Anadolu Fayı'nın bir bölümünü kırdı. Batı Anadolu'da ise kabuk gerilerek Gediz ve Büyük Menderes gibi çöküntü ovaları oluştu.\n\nSenin şehrin hangi fay hattına yakın? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#deprem",
+   "#fayhattı",
+   "#türkiye",
+   "#levha"
+  ]
+ }
+}
