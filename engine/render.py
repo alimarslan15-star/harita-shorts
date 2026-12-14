@@ -105,7 +105,7 @@ def world():
 def grade(im):
     """Map-style colour grade (in place, row blocks to keep memory low): water -> calm teal,
     land -> slightly warmer and punchier, so highlights and captions pop."""
-    im = np.ascontiguousarray(im)
+    im = np.array(im, dtype=np.uint8, order="C", copy=True) if not (im.flags.writeable and im.flags.c_contiguous) else im
     for y in range(0, im.shape[0], 256):
         blk = im[y:y + 256].astype(np.float32)
         r, g, b = blk[..., 0], blk[..., 1], blk[..., 2]
