@@ -109,7 +109,8 @@ def grade(im):
     for y in range(0, im.shape[0], 256):
         blk = im[y:y + 256].astype(np.float32)
         r, g, b = blk[..., 0], blk[..., 1], blk[..., 2]
-        w = (np.clip((b - r - 12) / 30.0, 0, 1) * (b >= g - 6))[..., None]
+        w = np.maximum(np.clip((b - r - 12) / 30.0, 0, 1) * (b >= g - 6),
+                       np.clip((50 - np.maximum(np.maximum(r, g), b)) / 15.0, 0, 1) * (b >= r - 2) * (g <= b + 8))[..., None]   # very dark lakes too
         sea = np.stack([r * 0.55 + 6, g * 0.62 + b * 0.42 + 8, b * 0.72 + g * 0.12 + 6], -1)
         lum = (0.3 * r + 0.59 * g + 0.11 * b)[..., None]
         land = (lum + (blk - lum) * 1.18) * np.array([1.03, 0.98, 0.90], np.float32)
@@ -522,11 +523,11 @@ def caption_chunks(beat):
     chunks, cur = [], []
     for w in words:
         test = " ".join(cur + [w])
-        if cur and len(strip_marks(test)) > lim: chunks.append(cur); cur = [w]
-        else:
-            cur.append(w)
-            if len(strip_marks(test)) >= 10 and strip_marks(w)[-1:] in ".,:!?;" and w is not words[-1]:
-                chunks.append(cur); cur = []
+        if cur and len(strip_marks(test)) > lim: chunks.append(cur); cur = []
+        cur.append(w)
+        end = strip_marks(w)[-1:]
+        if w is not words[-1] and (end in ".:!?;" or (end == "," and len(strip_marks(" ".join(cur))) >= 10)):
+            chunks.append(cur); cur = []
     if cur: chunks.append(cur)
     if len(chunks) > 1 and len(chunks[-1]) == 1:   # never leave a lone word on screen
         lone = chunks.pop(); chunks[-1] += lone
@@ -1142,7 +1143,7 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None, style="plain"):
     f = font("k" if style == "plain" else "b", size)
     lines, sp = layout(text, f, 920)
     lh = size * 1.25
-    yc = 300 if top else 1330   # above YouTube's title/channel overlay
+    yc = 300 if top else 1400   # above YouTube's title/channel overlay
     y0 = yc - (len(lines) - 1) * lh / 2
     boxw = max(cw for _, cw in lines) + 72; boxh = len(lines) * lh + 42
     # which word is being spoken (spread by length across the chunk)
