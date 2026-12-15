@@ -10,3 +10,4 @@
 010-nahcivan
 010b-buzullar-erirse
 011-van-golu
+011b-bermuda
