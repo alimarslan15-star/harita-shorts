@@ -372,9 +372,34 @@ def _silence(b): return float(b["countdown"]) + 0.35 if b.get("countdown") else 
 
 BEAT_PAUSE = 0.32
 
+def _rms(a, win=0.02):
+    m = max(1, int(win * SR)); k = len(a) // m
+    return np.sqrt((a[:k * m].reshape(k, m) ** 2).mean(1) + 1e-12), m
+
 def _trim(a):
-    nz = np.nonzero(np.abs(a) > 0.01)[0]          # trim leading/trailing silence
-    return a[max(0, nz[0] - int(0.03 * SR)): nz[-1] + int(0.08 * SR)] if len(nz) else a
+    """Trim leading/trailing silence and quiet murmur (TTS 'long tails'): threshold relative to the loudest part."""
+    if len(a) < SR * 0.1: return a
+    r, m = _rms(a)
+    thr = max(0.008, float(np.percentile(r, 95)) * 0.10)    # ~ -20 dB under the speech level
+    on = np.nonzero(r > thr)[0]
+    if not len(on): return a
+    return a[max(0, on[0] * m - int(0.04 * SR)): min(len(a), (on[-1] + 1) * m + int(0.10 * SR))]
+
+def _squash(a, keep=0.28, longest=0.45):
+    """Shorten silent gaps inside a take to `keep` seconds when they are longer than `longest`."""
+    if len(a) < SR * 0.5: return a
+    r, m = _rms(a)
+    thr = max(0.006, float(np.percentile(r, 95)) * 0.06)
+    quiet = r < thr; out = []; i = 0; n = len(r)
+    while i < n:
+        j = i
+        while j < n and quiet[j] == quiet[i]: j += 1
+        seg = a[i * m:j * m]
+        if quiet[i] and (j - i) * m / SR > longest and i > 0 and j < n:
+            h = int(keep * SR / 2); seg = np.concatenate([seg[:h], seg[-h:]])
+        out.append(seg); i = j
+    out.append(a[n * m:])
+    return np.concatenate(out)
 
 def clips_yazgi(ep, work, says):
     """yazgı-tts (Apache-2.0, Turkish-only)."""
@@ -455,7 +480,7 @@ def clips_clone(ep, work, says):
                 if 0.65 <= r <= 1.6: break
                 print(f"::warning::ses uzunluğu şüpheli (oran {r:.2f}), yeniden: {sent[:40]}", file=sys.stderr, flush=True)
             parts += [best[1], np.zeros(int(0.16 * SR), np.float32)]
-        clips.append(_liven(np.concatenate(parts[:-1]), ep.get("clone_speed", 1.07)))
+        clips.append(_liven(_squash(np.concatenate(parts[:-1])), ep.get("clone_speed", 1.07)))
         print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
     del m; gc.collect()
     return clips
@@ -470,6 +495,8 @@ def make_voice_yazgi(ep, work, says, engine="yazgi"):
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
         words = asr_words(a) if engine != "fake" else None
+        if words and dur - words[-1][1] > 0.6:   # trailing murmur after the last word: cut it
+            a = a[:int((words[-1][1] + 0.25) * SR)]; dur = len(a) / SR
         if not words:   # fallback: spread by syllables (Turkish vowels), a good proxy for speaking time
             ws = text.split(); wt = [_syl(w) + 0.35 for w in ws]; tot = max(1e-6, sum(wt)); acc = 0.0; words = []
             for w, k in zip(ws, wt):
@@ -589,7 +616,7 @@ def cam_at(beats, t, ep):
             prev, cur, seg_start, seg_b = cur, b["cam"], b["start"], b
     if seg_start is None:
         lon, lat, R = first
-        return Cam(lon, lat, R)
+        return Cam(lon, lat, R * _punch(ep, 0.0, t))
     dur = min(1.8, max(0.8, 0.45 * (seg_b["end"] - seg_b["start"])))
     k = eio((t - seg_start) / dur)
     lon = lerp(prev[0], cur[0], k); lat = lerp(prev[1], cur[1], k)
@@ -601,7 +628,14 @@ def cam_at(beats, t, ep):
     since = max(0.0, t - seg_start - dur)
     lon += drift[0] * since; lat += drift[1] * since
     R *= 1 + 0.025 * since  # steady push-in keeps the frame alive
-    return Cam(lon, lat, R)
+    return Cam(lon, lat, R * _punch(ep, seg_start + dur, t))
+
+def _punch(ep, since, t):
+    """Quick 3% zoom step at each new subtitle chunk after the camera settled: gives the frame a cut-like rhythm."""
+    k = 1.0
+    for s0 in ep.get("_punch", ()):
+        if since < s0 <= t: k *= 1 + 0.03 * eio(min(1.0, (t - s0) / 0.22))
+    return min(k, 1.16)
 
 def presence(beats, i_has, t, fin=0.5, fout=0.4):
     """Alpha for an item that exists in beats where i_has(i) is True."""
@@ -1172,7 +1206,7 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None, style="plain"):
     f = font("k" if style == "plain" else "b", size)
     lines, sp = layout(text, f, 920)
     lh = size * 1.25
-    yc = 300 if top else 1400   # above YouTube's title/channel overlay
+    yc = 300 if top else 1180   # above YouTube's title/channel overlay
     y0 = yc - (len(lines) - 1) * lh / 2
     boxw = max(cw for _, cw in lines) + 72; boxh = len(lines) * lh + 42
     # which word is being spoken (spread by length across the chunk)
@@ -1276,6 +1310,7 @@ class Scene:
             ch = caption_chunks(b)
             for (a, e, s, ws) in ch:
                 self.caps.append((a, e, s, bool(b.get("title")), ws))
+        ep["_punch"] = [a for (a, e, s, top, ws) in self.caps if not any(abs(a - b["start"]) < 0.3 for b in beats)]
         # highlight keys
         self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()})
         self.lbl_keys = sorted({tuple(l[:4]) for b in beats for l in b.get("labels", [])}, key=str)
@@ -1425,6 +1460,14 @@ def music(total, seed=1):
         s += seg; i += 1
     return out
 
+def pop(buf, at, amp=0.16):
+    a = int(at * SR); m = min(int(0.09 * SR), len(buf) - a)
+    if m <= 0 or amp <= 0: return
+    k = np.arange(m) / SR
+    f = 950 * np.exp(-k * 18) + 320                       # quick downward chirp
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    buf[a:a + m] += (amp * np.sin(ph) * np.exp(-k * 38)).astype(np.float32)
+
 def whoosh(buf, at, dur=1.1, amp=0.18, seed=0):
     rng = np.random.default_rng(seed)
     a = int(at * SR); m = min(int(dur * SR), len(buf) - a)
@@ -1449,6 +1492,13 @@ def mix(beats, voice_track, total, path):
             for k in range(int(b["countdown"])):
                 a0 = int((b["voice_start"] + k) * SR); m = int(0.09 * SR); kk = np.arange(m) / SR
                 fx[a0:a0 + m] += (0.22 * np.sin(2 * np.pi * 1250 * kk) * np.exp(-kk * 55)).astype(np.float32)[: max(0, n - a0)]
+    # soft "pop" when labels, badges, stamps and icons appear (keeps the ear engaged; max one per 0.35 s)
+    last = -1.0
+    pops = sorted(b["start"] + (f.get("t0", 0.3 if f.get("spoiler") else 0.0)) * (b["end"] - b["start"])
+                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place"))
+    for at in pops:
+        if at - last < 0.35: continue
+        last = at; pop(fx, at + 0.03, amp=0.16 if at > 0.5 else 0.0)
     out = voice * 1.0 + mus * duck * 0.9 + fx
     tt = np.arange(n) / SR
     out *= np.minimum(1, np.minimum(tt / 0.3, np.clip((total - tt) / 0.8, 0, 1)))
