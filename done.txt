@@ -12,3 +12,4 @@
 011-van-golu
 011b-bermuda
 013-fransiz-guyanasi
+014-diomede
