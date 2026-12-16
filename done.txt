@@ -11,3 +11,4 @@
 010b-buzullar-erirse
 011-van-golu
 011b-bermuda
+013-fransiz-guyanasi
