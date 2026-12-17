@@ -658,7 +658,7 @@ FLAG_OF = {"TÜRKİYE": "tr", "RUSYA": "ru", "FAS": "ma", "İSPANYA": "es", "GÜ
            "TACİKİSTAN": "tj", "ÇİN": "cn", "SUDAN": "sd", "BREZİLYA": "br", "SURİNAM": "sr", "FRANSIZ GUYANASI": "gf",
            "ALASKA": "us", "ABD": "us", "AMERİKA": "us", "FRANSA": "fr", "ALMANYA": "de", "POLONYA": "pl", "LİTVANYA": "lt",
            "AVUSTRALYA": "au", "ENDONEZYA": "id", "SAMOA": "ws", "YUNANİSTAN": "gr", "BULGARİSTAN": "bg", "GÜRCİSTAN": "ge",
-           "IRAK": "iq", "SURİYE": "sy", "JAPONYA": "jp", "HİNDİSTAN": "in", "İTALYA": "it", "İNGİLTERE": "gb", "UKRAYNA": "ua",
+           "IRAK": "iq", "JAPONYA": "jp", "HİNDİSTAN": "in", "İTALYA": "it", "İNGİLTERE": "gb", "UKRAYNA": "ua",
            "BELÇİKA": "be", "HOLLANDA": "nl", "KAZAKİSTAN": "kz", "BOLİVYA": "bo", "ŞİLİ": "cl", "LESOTHO": "ls", "GÜNEY AFRİKA": "za"}
 _FLAGS = {}
 def flag_img(code, px=96):
@@ -1039,6 +1039,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
+    elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
     elif typ == "stamp": draw_stamp(cv, fx, b, t, alpha)
     elif typ == "boxes": draw_boxes(cv, fx, b, t, alpha)
     elif typ == "extrude": draw_extrude(cv, fx, b, t, alpha)
@@ -1100,6 +1101,39 @@ def draw_icon(cv, cam, fx, b, t, alpha):
         cv.drawLine(x - d, y + d, x + d, y - d, P(hexc("#e63946", 255 * a), stroke=9, cap=True))
     if fx.get("label"):
         outlined(cv, fx["label"], x, y + r + 52, 34, "#ffffff", a, kind="b", stroke=8)
+
+def draw_flagpole(cv, cam, fx, b, t, alpha):
+    """A waving flag on a pole planted at lon/lat (pops up when it appears)."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    xy, vis = cam.proj(np.radians(np.array([fx["at"]], float)))
+    if not vis[0]: return
+    x, y = float(xy[0, 0]), float(xy[0, 1])
+    k = back_out(tt / 0.4); a = alpha * clamp(tt / 0.15)
+    s = fx.get("size", 100) * k
+    if s < 2: return
+    img = flag_img(fx["code"], 192)
+    ph, fw, fh = s * 1.7, s * 1.33, s
+    top = y - ph
+    cv.drawOval(skia.Rect(x - 16, y - 6, x + 16, y + 6), P(hexc("#000000", 110 * a), blur=4))
+    cv.drawLine(x, y, x, top, P(hexc("#3a3a3a", 255 * a), stroke=7, cap=True))
+    cv.drawLine(x - 1.5, y, x - 1.5, top, P(hexc("#d9d9d9", 255 * a), stroke=3, cap=True))
+    cv.drawCircle(x, top, 7, P(hexc(KEY, 255 * a)))
+    if img is None: return
+    n = 16; sw = fw / n; iw = img.width()
+    side = -1 if fx.get("left") else 1
+    for i in range(n):
+        u0, u1 = i / n, (i + 1) / n
+        wave = math.sin(tt * 6 - u0 * 5.5) * fh * 0.09 * u0
+        shade = 0.82 + 0.18 * math.cos(tt * 6 - u0 * 5.5)
+        x0 = x + side * (u0 * fw); x1 = x + side * (u1 * fw + 0.6)
+        dst = skia.Rect(min(x0, x1), top + 4 + wave, max(x0, x1), top + 4 + wave + fh)
+        srcx = (u0 if side > 0 else 1 - u1) * iw
+        cv.drawImageRect(img, skia.Rect(srcx, 0, srcx + iw / n, img.height()), dst,
+                         skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=a * 1.0, ColorFilter=skia.ColorFilters.Matrix(
+                             [shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0])))
+    cv.drawRect(skia.Rect(min(x, x + side * fw), top + 4, max(x, x + side * fw), top + 4 + fh),
+                P(hexc("#000000", 60 * a), stroke=2))
 
 def draw_stamp(cv, fx, b, t, alpha):
     tt = fx_clock(fx, b, t)
@@ -1300,6 +1334,37 @@ def draw_hud(cv, cam, ep, beat, t):
         cv.drawRect(skia.Rect(40, 64, 46, 98), P(hexc("#e63946", 255 * al)))
         cv.drawString(tag.upper(), 60, 92, f2, P(hexc("#ffffff", 230 * al)))
 
+# ---------------------------------------------------------------- 2.5D tilt
+TILTED_FX = {"draw", "route", "river", "overlay", "lake", "measure", "meridian", "arrow", "waves", "mountains", "bands", "bracket"}
+
+def tilt_amount(R, ep):
+    """Perspective strength: 0 for whole-globe views, full once the map fills the frame."""
+    base = float(ep.get("tilt", 0.13))
+    x = clamp((R - 900) / 900.0)
+    return base * x * x * (3 - 2 * x)
+
+def tilt_matrix(k):
+    """Looks at the map from a low angle: far (top) edge narrower, near (bottom) edge wider."""
+    m = skia.Matrix()
+    src = [skia.Point(0, 0), skia.Point(W, 0), skia.Point(W, H), skia.Point(0, H)]
+    f = k / 0.13; et, eb = 0.04 * f, 0.62 * f     # top edge a bit wider than the screen, bottom much wider: no empty corners
+    dst = [skia.Point(-W * et / 2, 0), skia.Point(W * (1 + et / 2), 0),
+           skia.Point(W * (1 + eb / 2), H), skia.Point(-W * eb / 2, H)]
+    m.setPolyToPoly(src, dst)
+    return m
+
+class TiltCam:
+    """Wraps a Cam so screen positions (labels, pins, flags) land on the tilted map while text stays upright."""
+    def __init__(self, cam, M, dy=0.0):
+        self.__dict__.update(cam.__dict__); self._cam, self._M, self._dy = cam, M, dy
+    def proj(self, ll):
+        xy, vis = self._cam.proj(ll)
+        pts = self._M.mapPoints([skia.Point(float(a), float(b) + self._dy) for a, b in xy])
+        return np.array([[p.x(), p.y()] for p in pts], np.float64).reshape(-1, 2), vis
+    def pt(self, lon, lat):
+        p, _ = self.proj(np.radians(np.array([[lon, lat]], dtype=float))); return float(p[0, 0]), float(p[0, 1])
+    def __getattr__(self, n): return getattr(self._cam, n)
+
 # ---------------------------------------------------------------- frame
 class Scene:
     def __init__(self, ep, beats, total):
@@ -1346,11 +1411,22 @@ class Scene:
             yield key, al, b, fx
 
     def frame(self, t):
-        surf = skia.Surface(W, H); cv = surf.getCanvas()
+        surf = skia.Surface(W, H); out = surf.getCanvas()
         sh = skia.GradientShader.MakeRadial(skia.Point(CX, 820), 1300, [hexc(BG1), hexc(BG2)])
-        cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
+        out.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
         self._t = t
         cam = cam_at(self.beats, t, self.ep)
+        tk = tilt_amount(cam.R, self.ep)
+        if tk > 0.002:   # map geometry goes to its own layer and is drawn in perspective
+            # the perspective enlarges the middle of the frame ~1.3x: render the map that much wider to keep the framing
+            cam = Cam(math.degrees(cam.l0), math.degrees(cam.p0), cam.R / (1 + 2.3 * tk))
+            M = tilt_matrix(tk); inv = skia.Matrix(); M.invert(inv)
+            tdy = inv.mapXY(CX, CY).y() - CY            # draw the map lower so its centre lands back on CY after tilting
+            globals()["CY"] = CY + tdy
+            msurf = skia.Surface(W, H); cv = msurf.getCanvas()
+            cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=sh))
+        else:
+            msurf, cv = None, out
         wd = world()
         cv.drawCircle(CX, CY, cam.R + 14, P(hexc("#4a90ff", 150), blur=46))
         for _k, fal, fb, ffx in self.active_fx(t, only=("flood",)):
@@ -1396,9 +1472,19 @@ class Scene:
             fill_geo(cv, cam, g, fx["from"], al * (1 - k), border="#ffffff")
             if fx.get("to"): fill_geo(cv, cam, g, fx["to"], al * k)
         cv.restore()
-        # effects
+        # effects: map geometry (lines, shapes) is tilted with the map; text-like items stay upright
         for key, al, b, fx in self.active_fx(t, skip=("region", "pulse")):
-            draw_fx(cv, cam, fx, b, t, al)
+            if fx["type"] in TILTED_FX: draw_fx(cv, cam, fx, b, t, al)
+        if msurf is not None:
+            globals()["CY"] = CY - tdy
+            out.save(); out.concat(M); out.drawImage(msurf.makeImageSnapshot(), 0, 0); out.restore()
+            haze = skia.GradientShader.MakeLinear([skia.Point(0, 0), skia.Point(0, H * 0.42)],
+                                                  [hexc("#06131c", int(170 * min(1, tk / 0.13))), hexc("#06131c", 0)])
+            out.drawRect(skia.Rect(0, 0, W, H * 0.42), skia.Paint(Shader=haze))
+            cam = TiltCam(cam, M, tdy)
+        cv = out
+        for key, al, b, fx in self.active_fx(t, skip=("region", "pulse")):
+            if fx["type"] not in TILTED_FX: draw_fx(cv, cam, fx, b, t, al)
         # labels
         for key in self.lbl_keys:
             al = presence(bt, lambda i: key in {tuple(l[:4]) for l in bt[i].get("labels", [])}, t)
@@ -1495,7 +1581,7 @@ def mix(beats, voice_track, total, path):
     # soft "pop" when labels, badges, stamps and icons appear (keeps the ear engaged; max one per 0.35 s)
     last = -1.0
     pops = sorted(b["start"] + (f.get("t0", 0.3 if f.get("spoiler") else 0.0)) * (b["end"] - b["start"])
-                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place"))
+                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place", "flag"))
     for at in pops:
         if at - last < 0.35: continue
         last = at; pop(fx, at + 0.03, amp=0.16 if at > 0.5 else 0.0)
