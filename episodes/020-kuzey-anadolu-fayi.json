@@ -6,28 +6,21 @@
   "*1.200 KM*"
  ],
  "start_cam": [
-  33,
-  39,
-  470
+  34.5,
+  39.6,
+  3200
  ],
  "beats": [
   {
    "title": true,
-   "text": "Türkiye'yi boydan boya kesen *görünmez bir çizgi* var",
-   "say": "Türkiye'nin kuzeyini boydan boya kesen görünmez bir çizgi var. Nedir bu çizgi?",
+   "text": "Türkiye'yi boydan boya kesen *görünmez bir çizgi* var.",
+   "say": "Türkiye'yi boydan boya kesen görünmez bir çizgi var.",
    "cam": [
     34.5,
     39.6,
-    3300
+    3200
    ],
-   "hold": 0.3,
-   "hl": {
-    "TUR": "teal"
-   }
-  },
-  {
-   "text": "Bu, *Kuzey Anadolu Fay Hattı*. Doğuda Bingöl Karlıova'dan Kuzey Ege'ye uzanıyor.",
-   "say": "Bu, Kuzey Anadolu Fay Hattı. Doğuda Bingöl Karlıova'dan, batıda Kuzey Ege'ye kadar uzanıyor.",
+   "hold": 0.1,
    "hl": {
     "TUR": "teal"
    },
@@ -96,13 +89,13 @@
      "color": "red",
      "width": 8,
      "t0": 0,
-     "t1": 0.9
+     "t1": 0.8
     }
    ]
   },
   {
-   "text": "Uzunluğu yaklaşık *1.200 kilometre*.",
-   "say": "Uzunluğu yaklaşık bin iki yüz kilometre.",
+   "text": "Bu, *Kuzey Anadolu Fayı*. Uzunluğu yaklaşık *1.200 km*.",
+   "say": "Bu, Kuzey Anadolu Fayı. Uzunluğu yaklaşık bin iki yüz kilometre.",
    "hl": {
     "TUR": "teal"
    },
@@ -183,14 +176,14 @@
      "sub": "KUZEY ANADOLU FAYI",
      "offset": [
       0,
-      360
+      -300
      ]
     }
    ]
   },
   {
-   "text": "Fayın iki yakası her yıl birbirine göre yaklaşık *2 santimetre* kayıyor.",
-   "say": "Fayın iki yakası, her yıl birbirine göre yaklaşık iki santimetre kayıyor.",
+   "text": "İki yakası her yıl birbirine göre yaklaşık *2 santimetre* kayıyor.",
+   "say": "İki yakası, her yıl birbirine göre yaklaşık iki santimetre kayıyor.",
    "hl": {
     "TUR": "teal"
    },
@@ -260,6 +253,10 @@
      "width": 8,
      "t0": 0,
      "t1": 0
+    },
+    {
+     "type": "pulse",
+     "country": "TUR"
     }
    ]
   },
@@ -355,44 +352,17 @@
    ]
   },
   {
-   "text": "Sonraki 60 yılda büyük depremler hat boyunca *batıya doğru* ilerledi.",
-   "say": "Sonraki altmış yılda büyük depremler, hat boyunca adım adım batıya doğru ilerledi.",
+   "text": "Sonraki 60 yılda depremler *batıya doğru* adım adım ilerledi.",
+   "say": "Sonraki altmış yılda büyük depremler, batıya doğru adım adım ilerledi.",
    "cam": [
     34.5,
     39.8,
-    3300
+    3200
    ],
    "hl": {
     "TUR": "teal"
    },
    "fx": [
-    {
-     "type": "route",
-     "path": [
-      [
-       39.5,
-       39.75
-      ],
-      [
-       36.97,
-       40.6
-      ],
-      [
-       34.0,
-       41.0
-      ],
-      [
-       32.2,
-       40.8
-      ],
-      [
-       29.9,
-       40.72
-      ]
-     ],
-     "icon": "none",
-     "color": "yellow"
-    },
     {
      "type": "draw",
      "key": "kaf",
@@ -458,17 +428,47 @@
      "width": 8,
      "t0": 0,
      "t1": 0
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       39.5,
+       39.75
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       29.9,
+       40.72
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow"
     }
    ]
   },
   {
-   "text": "*1999*'da sıra Marmara'ya geldi: Gölcük ve Düzce depremleri.",
+   "text": "*1999*'da sıra Marmara'ya geldi: Gölcük ve Düzce.",
    "say": "Bin dokuz yüz doksan dokuzda sıra Marmara'ya geldi: Gölcük ve Düzce depremleri.",
    "cam": [
     30.3,
     40.75,
     9000
    ],
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
      "type": "draw",
@@ -553,12 +553,16 @@
    ]
   },
   {
-   "text": "Fay, Marmara Denizi'nin altından da geçiyor.",
+   "text": "Bonus: Bu fay *Marmara Denizi'nin altından* da geçiyor.",
+   "say": "Bonus: bu fay, Marmara Denizi'nin altından da geçiyor.",
    "cam": [
     28.5,
     40.8,
     6000
    ],
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
      "type": "draw",
@@ -629,21 +633,21 @@
    ]
   },
   {
-   "text": "Sen deprem çantanı hazırladın mı? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen deprem çantanı hazırladın mı? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Deprem çantan hazır mı? *Yorumlara yaz*, takip et!",
+   "say": "Deprem çantan hazır mı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
     34.5,
     39.6,
-    3300
+    3200
    ],
    "drift": [
-    1,
+    0.5,
     0
    ],
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.6,
    "fx": [
     {
      "type": "draw",
@@ -714,9 +718,9 @@
    ]
   }
  ],
- "hud": "Kuzey Anadolu",
+ "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Türkiye'yi boydan boya kesen 1.200 km'lik çizgi 🗺️ #shorts",
+  "title": "Haritanın Sırrı: Türkiye'yi boydan boya kesen 1.200 km'lik çizgi 🗺️ #shorts",
   "description": "Kuzey Anadolu Fay Hattı, Karlıova'dan Kuzey Ege'ye yaklaşık 1.200 km uzanıyor. 1939 Erzincan'dan 1999 Marmara'ya kadar büyük depremler hat boyunca batıya ilerledi.\n\nDeprem çantanı hazırladın mı? Yorumlara yaz!",
   "tags": [
    "#harita",

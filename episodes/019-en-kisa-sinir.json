@@ -2,34 +2,21 @@
  "id": "019-en-kisa-sinir",
  "title": "Dünyanın en kısa kara sınırı",
  "start_cam": [
-  -5,
-  38,
-  470
+  -4.5,
+  35.5,
+  9000
  ],
  "beats": [
   {
    "title": true,
    "text": "Dünyanın *en kısa* kara sınırı kaç metre?",
-   "say": "Dünyanın en kısa kara sınırı kaç metre sence? Tahmin et.",
-   "cam": [
-    -4,
-    36,
-    470
-   ],
-   "hold": 0.3
-  },
-  {
-   "text": "Düşün…",
-   "countdown": 3
-  },
-  {
-   "text": "Cevap: Sadece *85 metre*!",
-   "say": "Cevap: sadece seksen beş metre!",
+   "say": "Dünyanın en kısa kara sınırı kaç metre? Tahmin et.",
    "cam": [
     -4.5,
     35.5,
     9000
    ],
+   "hold": 0.1,
    "hl": {
     "ESP": "yellow",
     "MAR": "red"
@@ -47,17 +34,10 @@
      34.5,
      "red"
     ]
-   ],
-   "fx": [
-    {
-     "type": "badge",
-     "text": "85 M",
-     "spoiler": true
-    }
    ]
   },
   {
-   "text": "Bu sınır İspanya ile Fas arasında, Afrika kıyısında.",
+   "text": "İpucu: İspanya ile *Fas* arasında, Afrika kıyısında.",
    "hl": {
     "ESP": "yellow",
     "MAR": "red"
@@ -88,12 +68,12 @@
    ]
   },
   {
-   "text": "Bu kaya, *Peñón de Vélez de la Gomera*. Yüzyıllardır İspanya'ya ait.",
-   "say": "Bu kayalık, Peñón de Vélez de la Gomera. Yüzyıllardır İspanya'ya ait.",
+   "text": "Burada bir kayalık var: *Peñón de Vélez*. Yüzyıllardır İspanya'ya ait.",
+   "say": "Burada bir kayalık var: Peñón de Vélez de la Gomera. Yüzyıllardır İspanya'ya ait.",
    "cam": [
     -4.3,
     35.172,
-    700000
+    150000
    ],
    "fx": [
     {
@@ -113,7 +93,7 @@
    ]
   },
   {
-   "text": "Eskiden bir adaydı. 1930'daki bir depremden sonra kumla karaya bağlandı.",
+   "text": "Eskiden adaydı. *1930*'daki bir depremden sonra kumla karaya bağlandı.",
    "say": "Eskiden bir adaydı. Bin dokuz yüz otuzdaki bir depremden sonra, kumla karaya bağlandı.",
    "fx": [
     {
@@ -133,26 +113,12 @@
    ]
   },
   {
-   "text": "O kum şeridi bugün iki ülke arasındaki sınır: *85 metre*.",
-   "say": "O kum şeridi, bugün iki ülke arasındaki sınır. Uzunluğu seksen beş metre.",
-   "fx": [
-    {
-     "type": "callout",
-     "at": [
-      -4.3,
-      35.1712
-     ],
-     "title": "85 M",
-     "sub": "KARA SINIRI",
-     "offset": [
-      0,
-      300
-     ]
-    }
-   ]
+   "text": "Düşün…",
+   "countdown": 2
   },
   {
-   "text": "Kayada sadece nöbet tutan İspanyol askerleri bulunuyor.",
+   "text": "Cevap: O kum şeridi sadece *85 metre*!",
+   "say": "Cevap: o kum şeridi, sadece seksen beş metre!",
    "fx": [
     {
      "type": "place",
@@ -167,18 +133,30 @@
       -230
      ],
      "size": 46
+    },
+    {
+     "type": "callout",
+     "at": [
+      -4.3,
+      35.1712
+     ],
+     "title": "85 M",
+     "sub": "KARA SINIRI",
+     "offset": [
+      0,
+      -380
+     ]
     }
    ]
   },
   {
-   "text": "Türkiye ile kıyaslarsak: 15 Temmuz Şehitler Köprüsü'nün iki ayağı arası bile bu sınırın *12 katından* fazla.",
-   "say": "Türkiye ile kıyaslarsak, On Beş Temmuz Şehitler Köprüsü'nün iki ayağı arasındaki mesafe bile bu sınırın on iki katından fazla.",
+   "text": "Bonus: 15 Temmuz Şehitler Köprüsü'nün ana açıklığı bile bunun *12 katından* uzun.",
+   "say": "Bonus: On Beş Temmuz Şehitler Köprüsü'nün ana açıklığı bile, bunun on iki katından uzun.",
    "cam": [
     29.035,
     41.045,
-    300000
+    150000
    ],
-   "labels": [],
    "fx": [
     {
      "type": "place",
@@ -187,31 +165,19 @@
       41.045
      ],
      "name": "15 TEMMUZ KÖPRÜSÜ",
-     "sub": "İSTANBUL",
+     "sub": "1.074 M AÇIKLIK",
      "offset": [
       60,
       -230
      ],
      "size": 40
-    },
-    {
-     "type": "callout",
-     "at": [
-      29.035,
-      41.045
-     ],
-     "title": "1.074 M",
-     "sub": "ANA AÇIKLIK",
-     "offset": [
-      0,
-      330
-     ]
     }
    ]
   },
   {
-   "text": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen bu kadar kısa bir sınır olacağını tahmin etmiş miydin? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Bu kadar kısa olacağını tahmin etmiş miydin? *Yorumlara yaz*, takip et!",
+   "say": "Bu kadar kısa olacağını tahmin etmiş miydin? Yorumlara yaz, takip et!",
+   "hold": 0.5,
    "cam": [
     -4,
     36,
@@ -224,13 +190,12 @@
    "hl": {
     "ESP": "yellow",
     "MAR": "red"
-   },
-   "hold": 0.6
+   }
   }
  ],
- "hud": "Kuzey Afrika",
+ "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Dünyanın en kısa kara sınırı sadece 85 metre! 📏 #shorts",
+  "title": "Haritanın Sırrı: Dünyanın en kısa kara sınırı sadece 85 metre! 📏 #shorts",
   "description": "İspanya ile Fas arasındaki Peñón de Vélez de la Gomera sınırı, dünyanın en kısa kara sınırı: 85 metre.\n\nSen tahmin etmiş miydin? Yorumlara yaz!",
   "tags": [
    "#harita",
