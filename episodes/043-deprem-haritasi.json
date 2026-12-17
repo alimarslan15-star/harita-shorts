@@ -361,7 +361,7 @@
      "name": "DOĞU ANADOLU FAYI",
      "offset": [
       -60,
-      230
+      -230
      ],
      "size": 40
     }
@@ -457,10 +457,10 @@
      ],
      "name": "BÜYÜK MENDERES",
      "offset": [
-      -60,
-      220
+      50,
+      70
      ],
-     "size": 44
+     "size": 36
     }
    ]
   },

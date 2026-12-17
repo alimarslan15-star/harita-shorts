@@ -1249,14 +1249,14 @@ def draw_hook(cv, hook, t, end):
     if alpha <= 0.01: return
     pop = 1.0 if t < 0.05 else 1 + 0.06 * math.exp(-t * 5) * math.sin(t * 18)
     lines = [hook] if isinstance(hook, str) else hook
-    y = 250
+    y = 330   # below YouTube's top bar (back arrow, search) on phones
     for i, line in enumerate(lines):
         segs = [(w, i % 2 == 1) for i, w in enumerate(re.split(r"\*", line))]
         segs = [x for x in segs if x[0]]
         size = 132 if i == 0 else 116
         f = font("k", size)
         tw = sum(f.measureText(w) for w, _ in segs)
-        if tw > 930: size = int(size * 930 / tw); f = font("k", size); tw = sum(f.measureText(w) for w, _ in segs)
+        if tw > 840: size = int(size * 840 / tw); f = font("k", size); tw = sum(f.measureText(w) for w, _ in segs)
         cv.save(); cv.translate(CX, y); cv.scale(pop, pop); cv.rotate(-2.0); cv.translate(-CX, -y)
         x = CX - tw / 2
         for w, hi in segs:
@@ -1408,7 +1408,7 @@ class Scene:
         vg = skia.GradientShader.MakeRadial(skia.Point(CX, CY), 1250, [hexc("#000000", 0), hexc("#000000", 0), hexc("#000000", 150)], [0, 0.6, 1.0])
         cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Shader=vg))
         cur_b = next((b for b in self.beats if b["start"] <= t < b["end"]), self.beats[-1])
-        if self.ep.get("hud", True): draw_hud(cv, cam, self.ep, cur_b, t)
+        if self.ep.get("show_hud"): draw_hud(cv, cam, self.ep, cur_b, t)   # hidden under YouTube's top bar anyway
         if getattr(cam, "hires", False):
             outlined(cv, "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX (Copernicus 2016)", 24, H - 24, 19, "#ffffff", 0.55, kind="m", align="l", stroke=4)
         for b in self.beats:
