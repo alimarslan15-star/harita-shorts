@@ -13,3 +13,4 @@
 011b-bermuda
 013-fransiz-guyanasi
 014-diomede
+015-gronland
