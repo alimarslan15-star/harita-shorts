@@ -1,0 +1,178 @@
+{
+ "id": "030b-gercek-boyut-hindistan",
+ "title": "Hindistan kaç Türkiye?",
+ "hook": [
+  "HİNDİSTAN KAÇ",
+  "*TÜRKİYE?*"
+ ],
+ "start_cam": [
+  57,
+  30,
+  1000
+ ],
+ "hud": "Gerçek Boyut",
+ "beats": [
+  {
+   "title": true,
+   "text": "Haritada Hindistan, Türkiye'nin *3 katı* bile görünmez.",
+   "say": "Haritada Hindistan, Türkiye'nin üç katı bile görünmez. Sence kaç Türkiye?",
+   "cam": [
+    57,
+    30,
+    1000
+   ],
+   "hold": 0.1,
+   "hl": {
+    "IND": "orange",
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Haritalarda Hindistan yaklaşık *2,9 Türkiye*.",
+   "say": "Çoğu haritada Hindistan, yaklaşık iki virgül dokuz Türkiye gibi duruyor.",
+   "hl": {
+    "IND": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*2,9 TÜRKİYE*"
+   ]
+  },
+  {
+   "text": "Çünkü Hindistan ekvatora daha yakın, Türkiye daha *kuzeyde*.",
+   "say": "Çünkü Hindistan ekvatora daha yakın. Türkiye ise daha kuzeyde.",
+   "hl": {
+    "IND": "orange",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "code": "tr",
+     "size": 80,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Hindistan'ın üstüne taşıyalım.",
+   "cam": [
+    79,
+    22,
+    2000
+   ],
+   "hl": {
+    "IND": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      78,
+      23
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "Cevap: Hindistan yaklaşık *4 Türkiye*!",
+   "say": "Cevap: Hindistan, yaklaşık dört Türkiye!",
+   "hl": {
+    "IND": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*4 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      78,
+      23
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ],
+   "head_t0": 0.45
+  },
+  {
+   "text": "Bonus: Nüfusu ise Türkiye'nin *16 katından* fazla.",
+   "say": "Bonus: nüfusu ise, Türkiye'nin on altı katından fazla.",
+   "hl": {
+    "IND": "orange"
+   },
+   "fx": [
+    {
+     "type": "icon",
+     "icon": "users",
+     "xy": [
+      540,
+      640
+     ],
+     "t0": 0.15,
+     "bg": "#e67e22",
+     "label": "NÜFUS"
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
+   "cam": [
+    57,
+    30,
+    1000
+   ],
+   "drift": [
+    0.5,
+    0
+   ],
+   "hl": {
+    "IND": "orange",
+    "TUR": "teal"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Hindistan kaç Türkiye? 🇮🇳🇹🇷 #shorts",
+  "description": "Haritada küçük görünen Hindistan, gerçekte kaç Türkiye? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#hindistan"
+  ]
+ }
+}

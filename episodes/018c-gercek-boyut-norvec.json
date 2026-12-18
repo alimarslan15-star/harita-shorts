@@ -1,0 +1,178 @@
+{
+ "id": "018c-gercek-boyut-norvec",
+ "title": "Norveç kaç Türkiye?",
+ "hook": [
+  "NORVEÇ KAÇ",
+  "*TÜRKİYE?*"
+ ],
+ "start_cam": [
+  22,
+  53,
+  1250
+ ],
+ "hud": "Gerçek Boyut",
+ "beats": [
+  {
+   "title": true,
+   "text": "Haritada Norveç, Türkiye'den *büyük* görünür.",
+   "say": "Haritada Norveç, Türkiye'den büyük görünür. Sence kaç Türkiye?",
+   "cam": [
+    22,
+    53,
+    1250
+   ],
+   "hold": 0.1,
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Haritalarda Norveç yaklaşık *2,7 Türkiye* gibi duruyor.",
+   "say": "Çoğu haritada Norveç, yaklaşık iki virgül yedi Türkiye gibi duruyor.",
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*2,7 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      10.75,
+      59.91
+     ],
+     "code": "no",
+     "size": 85,
+     "t0": 0.2,
+     "left": true
+    }
+   ]
+  },
+  {
+   "text": "Ama bu haritalar kuzeye çıktıkça ülkeleri *şişirir*.",
+   "say": "Ama bu haritalar, kuzeye çıktıkça ülkeleri şişirir.",
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "MERCATOR",
+     "y": 780,
+     "color": "#ffd23f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Norveç'in üstüne taşıyalım. Ama cevap şaşırtıcı.",
+   "cam": [
+    15,
+    64,
+    2200
+   ],
+   "hl": {
+    "NOR": "purple"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      14.5,
+      64.5
+     ],
+     "rotate": 62,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Cevap: Norveç, Türkiye'nin *yarısından küçük*!",
+   "say": "Cevap: Norveç, Türkiye'nin yarısından bile küçük!",
+   "hl": {
+    "NOR": "purple"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*0,5 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      14.5,
+      64.5
+     ],
+     "rotate": 62,
+     "color": "teal"
+    }
+   ],
+   "head_t0": 0.45
+  },
+  {
+   "text": "Bonus: Ekvatora yakın ülkeler ise haritada olduğundan *küçük* görünür.",
+   "say": "Bonus: ekvatora yakın ülkeler ise, haritada olduğundan küçük görünür.",
+   "cam": [
+    20,
+    10,
+    900
+   ],
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal",
+    "COD": "orange"
+   }
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
+   "cam": [
+    22,
+    53,
+    1250
+   ],
+   "drift": [
+    0.5,
+    0
+   ],
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Norveç kaç Türkiye? 🇳🇴🇹🇷 #shorts",
+  "description": "Haritada Türkiye'den büyük görünen Norveç, gerçekte kaç Türkiye? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#norveç"
+  ]
+ }
+}

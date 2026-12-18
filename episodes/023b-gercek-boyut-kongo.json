@@ -1,0 +1,212 @@
+{
+ "id": "023b-gercek-boyut-kongo",
+ "title": "Kongo kaç Türkiye?",
+ "hook": [
+  "KONGO KAÇ",
+  "*TÜRKİYE?*"
+ ],
+ "start_cam": [
+  28,
+  18,
+  950
+ ],
+ "hud": "Gerçek Boyut",
+ "beats": [
+  {
+   "title": true,
+   "text": "Haritada Kongo, Türkiye'nin *iki katı* bile görünmez.",
+   "say": "Haritada Kongo, Türkiye'nin iki katı bile görünmez. Sence kaç Türkiye?",
+   "cam": [
+    28,
+    18,
+    950
+   ],
+   "hold": 0.1,
+   "hl": {
+    "COD": "orange",
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Kongo Demokratik Cumhuriyeti, haritalarda yaklaşık *1,8 Türkiye*.",
+   "say": "Kongo Demokratik Cumhuriyeti, çoğu haritada yaklaşık bir virgül sekiz Türkiye gibi duruyor.",
+   "hl": {
+    "COD": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*1,8 TÜRKİYE*"
+   ]
+  },
+  {
+   "text": "Çünkü ekvatordaki ülkeler haritada *küçülür*.",
+   "say": "Çünkü ekvatordaki ülkeler, bu haritalarda küçülür.",
+   "cam": [
+    22,
+    2,
+    1500
+   ],
+   "hl": {
+    "COD": "orange",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       -20,
+       0
+      ],
+      [
+       10,
+       0
+      ],
+      [
+       40,
+       0
+      ],
+      [
+       60,
+       0
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow"
+    },
+    {
+     "type": "place",
+     "at": [
+      -8,
+      0
+     ],
+     "name": "EKVATOR",
+     "offset": [
+      60,
+      -160
+     ],
+     "size": 40
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Kongo'nun üstüne taşıyalım. Ama cevap şaşırtıcı.",
+   "cam": [
+    23,
+    -3,
+    2200
+   ],
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      23,
+      -2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Cevap: Kongo neredeyse tam *3 Türkiye*!",
+   "say": "Cevap: Kongo, neredeyse tam üç Türkiye!",
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*3 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      23,
+      -2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ],
+   "head_t0": 0.45
+  },
+  {
+   "text": "Bonus: Kongo, Afrika'nın en büyük *ikinci* ülkesi.",
+   "say": "Bonus: Kongo, Afrika'nın en büyük ikinci ülkesi.",
+   "cam": [
+    20,
+    2,
+    1100
+   ],
+   "hl": {
+    "COD": "orange",
+    "DZA": "yellow"
+   },
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      15.3,
+      -4.3
+     ],
+     "code": "cd",
+     "size": 85,
+     "t0": 0.2,
+     "left": true
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
+   "cam": [
+    28,
+    18,
+    950
+   ],
+   "drift": [
+    0.5,
+    0
+   ],
+   "hl": {
+    "COD": "orange",
+    "TUR": "teal"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Kongo kaç Türkiye? 🇨🇩🇹🇷 #shorts",
+  "description": "Haritada küçük görünen Kongo Demokratik Cumhuriyeti, gerçekte kaç Türkiye? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#kongo",
+   "#afrika"
+  ]
+ }
+}

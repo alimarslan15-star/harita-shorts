@@ -1276,6 +1276,30 @@ def draw_caption(cv, text, t, a, b, top=False, speak=None, style="plain"):
             x += sp; wi += 1
     cv.restore()
 
+def draw_head(cv, lines, t, since):
+    """Top headline: small white line + big yellow number; pops when it changes."""
+    lines = [lines] if isinstance(lines, str) else lines
+    el = t - since
+    k = clamp(el / 0.12); pop = 1 + 0.18 * math.exp(-el * 9) * (1 if el > 0.05 else 0)
+    y = 290
+    for i, line in enumerate(lines):
+        segs = [(w, j % 2 == 1) for j, w in enumerate(re.split(r"\*", line))]
+        segs = [x for x in segs if x[0]]
+        size = 64 if (i == 0 and len(lines) > 1) else 132
+        if i > 0: y += size * 0.95
+        f = font("k", size); tw = sum(f.measureText(w) for w, _ in segs)
+        if tw > 860: size = int(size * 860 / tw); f = font("k", size); tw = sum(f.measureText(w) for w, _ in segs)
+        cv.save(); cv.translate(CX, y); cv.scale(pop, pop); cv.translate(-CX, -y)
+        x = CX - tw / 2
+        for w, hi in segs:
+            cv.drawString(w, x + 5, y + 7, f, P(hexc("#000000", 150 * k), blur=6))
+            cv.drawString(w, x, y, f, P(hexc("#000000", 255 * k), stroke=20 if size > 90 else 12))
+            cv.drawString(w, x, y, f, P(hexc(KEY if hi else "#ffffff", 255 * k)))
+            x += f.measureText(w)
+        cv.restore()
+        y += 14
+    return
+
 def draw_hook(cv, hook, t, end):
     """Big thumbnail-style hook at the top of the first beat (visible from frame 0)."""
     out = win(t, end - 0.25, end)
@@ -1502,6 +1526,14 @@ class Scene:
         if getattr(cam, "flood", None) and abs(cam.flood[0]) > 0.5:
             outlined(cv, f"DENİZ {'+' if cam.flood[0] > 0 else '-'}{int(round(abs(cam.flood[0])))} M", CX, 1290, 74, KEY, cam.flood[1], kind="b", align="c", stroke=12)
         if self.ep.get("hook"): draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
+        # persistent headline ("head": ["HARİTADA", "*2,7 TÜRKİYE*"]) that stays on screen and changes with the story
+        hd, since = None, 0.0
+        for i, b in enumerate(self.beats):
+            if b["start"] > t: break
+            at = b["start"] + b.get("head_t0", 0.0) * (b["end"] - b["start"])   # e.g. reveal the answer number a bit later
+            if "head" in b and t >= at: hd, since = b["head"], at
+        if hd and not (self.ep.get("hook") and t < self.beats[0]["end"]):
+            draw_head(cv, hd, t, since)
         # captions
         for (a, e, s, top, spk) in self.caps:
             if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top and not self.ep.get("hook"), spk)

@@ -1,0 +1,193 @@
+{
+ "id": "027b-gercek-boyut-kanada",
+ "title": "Kanada kaç Türkiye?",
+ "hook": [
+  "KANADA KAÇ",
+  "*TÜRKİYE?*"
+ ],
+ "start_cam": [
+  -98,
+  60,
+  1150
+ ],
+ "hud": "Gerçek Boyut",
+ "beats": [
+  {
+   "title": true,
+   "text": "Kanada'ya kaç *Türkiye* sığar?",
+   "say": "Kanada'ya kaç Türkiye sığar? Tahmin et.",
+   "cam": [
+    -98,
+    60,
+    1150
+   ],
+   "hold": 0.1,
+   "hl": {
+    "CAN": "red"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Haritalarda Kanada yaklaşık *39 Türkiye* gibi görünüyor.",
+   "say": "Çoğu haritada Kanada, yaklaşık otuz dokuz Türkiye gibi görünüyor.",
+   "hl": {
+    "CAN": "red"
+   },
+   "head": [
+    "HARİTADA",
+    "*39 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Ama bu haritalar kuzeye çıktıkça her şeyi *şişirir*.",
+   "say": "Ama bu haritalar, kuzeye çıktıkça her şeyi şişirir.",
+   "hl": {
+    "CAN": "red"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "stamp",
+     "text": "MERCATOR",
+     "y": 780,
+     "color": "#ffd23f",
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Peki gerçekte kaç Türkiye?",
+   "hl": {
+    "CAN": "red"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "Cevap: Kanada aslında yaklaşık *13 Türkiye*.",
+   "say": "Cevap: Kanada aslında yaklaşık on üç Türkiye.",
+   "hl": {
+    "CAN": "red"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*13 TÜRKİYE*"
+   ],
+   "head_t0": 0.45
+  },
+  {
+   "text": "Yani harita onu neredeyse *üç kat* büyük gösteriyor.",
+   "say": "Yani harita, onu neredeyse üç kat büyük gösteriyor.",
+   "hl": {
+    "CAN": "red"
+   },
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      -75.7,
+      45.4
+     ],
+     "code": "ca",
+     "size": 85,
+     "t0": 0.2,
+     "left": true
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Kanada yine de dünyanın en büyük *ikinci* ülkesi.",
+   "say": "Bonus: Kanada, yine de dünyanın en büyük ikinci ülkesi.",
+   "cam": [
+    -60,
+    55,
+    700
+   ],
+   "hl": {
+    "CAN": "red",
+    "RUS": "orange"
+   }
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "hold": 0.5,
+   "cam": [
+    -98,
+    60,
+    1150
+   ],
+   "drift": [
+    0.5,
+    0
+   ],
+   "hl": {
+    "CAN": "red"
+   }
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Kanada kaç Türkiye? 🇨🇦🇹🇷 #shorts",
+  "description": "Haritada dev görünen Kanada'ya gerçekte kaç Türkiye sığar? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#kanada"
+  ]
+ }
+}
