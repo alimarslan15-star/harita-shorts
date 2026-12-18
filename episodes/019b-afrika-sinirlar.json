@@ -219,8 +219,8 @@
    ]
   },
   {
-   "text": "Duymuş muydun? *Yorumlara yaz*, takip et!",
-   "say": "Duymuş muydun? Yorumlara yaz, takip et!",
+   "text": "Bu sahipsiz toprağı sen alır mıydın? *Yorumlara yaz*, takip et!",
+   "say": "Bu sahipsiz toprağı sen alır mıydın? Yorumlara yaz, takip et!",
    "hold": 0.5,
    "cam": [
     31,
