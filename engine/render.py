@@ -555,7 +555,7 @@ def make_voice(ep, work, fake):
     return audio, bounds
 
 # ---------------------------------------------------------------- timeline
-LEAD, TAIL = 0.45, 1.4
+LEAD, TAIL = 0.12, 1.4   # voice starts almost immediately: viewers decide in the first second
 
 def build_timeline(ep, voice):
     """Cuts the single take at beat boundaries and inserts optional 'hold' pauses."""
@@ -616,7 +616,7 @@ def cam_at(beats, t, ep):
             prev, cur, seg_start, seg_b = cur, b["cam"], b["start"], b
     if seg_start is None:
         lon, lat, R = first
-        return Cam(lon, lat, R * _punch(ep, 0.0, t))
+        return Cam(lon, lat, R * _punch(ep, 0.0, t) * _opening(t))
     dur = min(1.8, max(0.8, 0.45 * (seg_b["end"] - seg_b["start"])))
     k = eio((t - seg_start) / dur)
     lon = lerp(prev[0], cur[0], k); lat = lerp(prev[1], cur[1], k)
@@ -628,7 +628,11 @@ def cam_at(beats, t, ep):
     since = max(0.0, t - seg_start - dur)
     lon += drift[0] * since; lat += drift[1] * since
     R *= 1 + 0.025 * since  # steady push-in keeps the frame alive
-    return Cam(lon, lat, R * _punch(ep, seg_start + dur, t))
+    return Cam(lon, lat, R * _punch(ep, seg_start + dur, t) * _opening(t))
+
+def _opening(t):
+    """Fast push-in over the first 0.7 s so the very first frames already move."""
+    return 1 - 0.16 * (1 - eio(min(1.0, max(0.0, t) / 0.7)))
 
 def _punch(ep, since, t):
     """Quick 3% zoom step at each new subtitle chunk after the camera settled: gives the frame a cut-like rhythm."""
@@ -1579,6 +1583,14 @@ def music(total, seed=1):
         s += seg; i += 1
     return out
 
+def impact(buf, amp=0.32):
+    """Short low 'boom' + airy hiss at the very start."""
+    m = min(int(0.5 * SR), len(buf)); k = np.arange(m) / SR
+    f = 110 * np.exp(-k * 6) + 45
+    boom = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-k * 7)
+    hiss = np.random.default_rng(7).normal(0, 1, m) * np.exp(-k * 22) * 0.25
+    buf[:m] += (amp * (boom + hiss)).astype(np.float32)
+
 def pop(buf, at, amp=0.16):
     a = int(at * SR); m = min(int(0.09 * SR), len(buf) - a)
     if m <= 0 or amp <= 0: return
@@ -1605,6 +1617,7 @@ def mix(beats, voice_track, total, path):
     env = np.convolve((np.abs(voice) > 0.01).astype(np.float32), np.ones(SR // 5) / (SR // 5), "same")
     duck = 1 - 0.55 * np.clip(env * 3, 0, 1)
     fx = np.zeros(n, np.float32)
+    impact(fx)   # hit on frame 0 together with the opening push-in
     for i, b in enumerate(beats):
         if i and "cam" in b: whoosh(fx, max(0, b["start"] - 0.25), seed=i)
         if b.get("countdown"):
@@ -1646,7 +1659,7 @@ def make_loop(ep):
     flows into the first and replays count as extra watch time."""
     if not ep.get("loop", True) or len(ep["beats"]) < 3: return
     b0, last = ep["beats"][0], ep["beats"][-1]
-    last["cam"] = list(ep.get("start_cam") or b0["cam"]); last.pop("drift", None)
+    c = list(ep.get("start_cam") or b0["cam"]); last["cam"] = [c[0], c[1], c[2] * 0.84]; last.pop("drift", None)   # = frame 0 (see _opening)
     if b0.get("hl"): last["hl"] = dict(b0["hl"])
     last["fx"] = [f for f in last.get("fx", []) if f.get("type") in ("draw", "route", "river", "lake")]
     last["fx"] += [dict(f, t0=0, t1=0) if f.get("type") in ("draw", "route") else f for f in b0.get("fx", [])
