@@ -645,8 +645,8 @@ def presence(beats, i_has, t, fin=0.5, fout=0.4):
         if not i_has(i): continue
         ph = i > 0 and i_has(i - 1); nh = i < n - 1 and i_has(i + 1)
         a, e = b["start"], b["end"]
-        if t < a - 0.01 or t > e + fout: continue
-        vin = (1.0 if t >= a else 0.0) if ph else win(t, a, a + fin)
+        if (t < a - 0.01 and i != 0) or t > e + fout: continue
+        vin = (1.0 if t >= a else 0.0) if ph else (1.0 if i == 0 else win(t, a, a + fin))   # opening items are there from frame 0 (thumbnail + loop)
         vout = (1.0 if t <= e else 0.0) if nh else 1 - win(t, e, e + fout)
         best = max(best, min(vin, vout))
     return best
@@ -1538,8 +1538,9 @@ class Scene:
         for (a, e, s, top, spk) in self.caps:
             if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top and not self.ep.get("hook"), spk)
         cv.drawRect(skia.Rect(0, 0, W * t / self.total, 10), P(hexc(KEY, 230)))
-        fa = 1 - win(t, self.total - 0.5, self.total)   # no fade-in: frame 0 is the thumbnail
-        if fa < 1: cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#000000", 255 * (1 - fa))))
+        if not self.ep.get("loop", True):   # looping videos end on the opening shot instead of fading to black
+            fa = 1 - win(t, self.total - 0.5, self.total)
+            if fa < 1: cv.drawRect(skia.Rect(0, 0, W, H), P(hexc("#000000", 255 * (1 - fa))))
         return surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)
 
     def frame_mb(self, t):
@@ -1619,7 +1620,7 @@ def mix(beats, voice_track, total, path):
         last = at; pop(fx, at + 0.03, amp=0.16 if at > 0.5 else 0.0)
     out = voice * 1.0 + mus * duck * 0.9 + fx
     tt = np.arange(n) / SR
-    out *= np.minimum(1, np.minimum(tt / 0.3, np.clip((total - tt) / 0.8, 0, 1)))
+    out *= np.minimum(1, np.minimum(tt / 0.3, np.clip((total - tt) / 0.25, 0, 1)))   # short tail: the video loops
     out = out[: int(total * SR)]
     out = out / max(1e-6, np.abs(out).max()) * 0.89
     pcm = (np.stack([out, out], 1) * 32767).astype(np.int16)
@@ -1640,6 +1641,17 @@ def _render_chunk(args):
     os.replace(tmp, fin)
     return fin
 
+def make_loop(ep):
+    """Seamless loop: the closing beat flies back to the opening shot (same camera + highlights), so the last frame
+    flows into the first and replays count as extra watch time."""
+    if not ep.get("loop", True) or len(ep["beats"]) < 3: return
+    b0, last = ep["beats"][0], ep["beats"][-1]
+    last["cam"] = list(ep.get("start_cam") or b0["cam"]); last.pop("drift", None)
+    if b0.get("hl"): last["hl"] = dict(b0["hl"])
+    last["fx"] = [f for f in last.get("fx", []) if f.get("type") in ("draw", "route", "river", "lake")]
+    last["fx"] += [dict(f, t0=0, t1=0) if f.get("type") in ("draw", "route") else f for f in b0.get("fx", [])
+                   if f.get("type") in ("draw", "route", "river", "lake", "overlay")]
+
 def main():
     global _SCENE
     ap = argparse.ArgumentParser()
@@ -1648,6 +1660,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=os.cpu_count() or 2)
     a = ap.parse_args()
     ep = json.load(open(a.episode, encoding="utf-8"))
+    make_loop(ep)
     os.makedirs(a.out, exist_ok=True)
     work = tempfile.mkdtemp(prefix="hs_")
     world()
