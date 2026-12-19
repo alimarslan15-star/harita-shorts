@@ -630,6 +630,41 @@ def cam_at(beats, t, ep):
     R *= 1 + 0.025 * since  # steady push-in keeps the frame alive
     return Cam(lon, lat, R * _punch(ep, seg_start + dur, t) * _opening(t))
 
+_CLOUDS = []
+def cloud_layers():
+    """Two procedural cloud sheets (RGBA, half resolution) used for fly-through transitions."""
+    if not _CLOUDS:
+        import cv2
+        for seed in (3, 11):
+            rng = np.random.default_rng(seed); h, w = H // 2, W // 2
+            d = np.zeros((h, w), np.float32)
+            for o, amp in ((4, 1.0), (8, 0.5), (16, 0.25), (32, 0.12)):
+                g = rng.random((o * 2, o)).astype(np.float32)
+                d += amp * cv2.resize(g, (w, h), interpolation=cv2.INTER_CUBIC)
+            d = (d - d.min()) / (d.max() - d.min())
+            al = np.clip((d - 0.30) / 0.30, 0, 1); al = al * al * (3 - 2 * al)
+            shade = 0.80 + 0.20 * np.clip((d - 0.3) / 0.6, 0, 1)
+            rgb = np.stack([shade * 255, shade * 252, shade * 248], -1)
+            img = np.dstack([rgb * al[..., None], al * 255]).astype(np.uint8)   # premultiplied
+            _CLOUDS.append(skia.Image.fromarray(np.ascontiguousarray(img), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType))
+    return _CLOUDS
+
+def draw_clouds(cv, beats, t):
+    """Beat option "clouds": true -> fly through a cloud bank while the camera travels to this beat."""
+    for b in beats:
+        if not b.get("clouds"): continue
+        dur = min(1.8, max(0.8, 0.45 * (b["end"] - b["start"])))
+        t0, t1 = b["start"] - 0.25, b["start"] + dur
+        if not (t0 <= t < t1): continue
+        k = (t - t0) / (t1 - t0)
+        a = clamp(math.sin(math.pi * k) * 1.5)
+        for i, img in enumerate(cloud_layers()):
+            sc = 2 * (1.15 + (0.9 + 0.5 * i) * k)        # zooming in = flying through
+            w, h = W / 2 * sc, H / 2 * sc
+            ox = CX - w / 2 + (i - 0.5) * 140 * k; oy = CY - h / 2
+            cv.drawImageRect(img, skia.Rect(ox, oy, ox + w, oy + h), skia.SamplingOptions(skia.FilterMode.kLinear),
+                             skia.Paint(Alphaf=float(a * (0.95 if i == 0 else 0.8))))
+
 def _opening(t):
     """Fast push-in over the first 0.7 s so the very first frames already move."""
     return 1 - 0.16 * (1 - eio(min(1.0, max(0.0, t) / 0.7)))
@@ -1044,6 +1079,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
     elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
+    elif typ == "pin": draw_pin(cv, cam, fx, b, t, alpha)
     elif typ == "stamp": draw_stamp(cv, fx, b, t, alpha)
     elif typ == "boxes": draw_boxes(cv, fx, b, t, alpha)
     elif typ == "extrude": draw_extrude(cv, fx, b, t, alpha)
@@ -1105,6 +1141,33 @@ def draw_icon(cv, cam, fx, b, t, alpha):
         cv.drawLine(x - d, y + d, x + d, y - d, P(hexc("#e63946", 255 * a), stroke=9, cap=True))
     if fx.get("label"):
         outlined(cv, fx["label"], x, y + r + 52, 34, "#ffffff", a, kind="b", stroke=8)
+
+def draw_pin(cv, cam, fx, b, t, alpha):
+    """Map pin that drops from above, bounces once and casts a shadow; optional label pill."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    pos = fx_pos(cam, fx)
+    if pos is None: return
+    x, y = pos
+    D = 0.32                                          # fall time
+    if tt < D: dy = -340 * (1 - (tt / D) ** 2)        # accelerate down
+    else:
+        u = tt - D; dy = -34 * abs(math.sin(u * 9)) * math.exp(-u * 7)   # small decaying bounces
+    a = alpha * clamp(tt / 0.08)
+    s = fx.get("size", 1.0); r = 26 * s
+    sh = clamp(1 + dy / 340)                          # shadow grows as the pin lands
+    cv.drawOval(skia.Rect(x - r * sh, y - r * 0.32 * sh, x + r * sh, y + r * 0.32 * sh), P(hexc("#000000", 110 * a * sh), blur=6))
+    py = y + dy; col = hexc(fx.get("color", "#e63946"), 255 * a)
+    cy = py - 2.3 * r
+    tip = skia.Path()
+    tip.addPoly([skia.Point(x - r * 0.78, cy + r * 0.62), skia.Point(x, py), skia.Point(x + r * 0.78, cy + r * 0.62)], True)
+    cv.drawCircle(x, cy, r + 4, P(hexc("#ffffff", 255 * a)))
+    cv.drawPath(tip, P(hexc("#ffffff", 255 * a), stroke=8))
+    cv.drawPath(tip, P(col)); cv.drawCircle(x, cy, r, P(col))
+    cv.drawCircle(x, cy, r * 0.38, P(hexc("#ffffff", 255 * a)))
+    if fx.get("label") and tt > D:
+        dx, ddy = fx.get("offset", [0, -110 * s])
+        pill(cv, fx["label"], x + dx, py + ddy, fx.get("label_color", "red"), a * clamp((tt - D) / 0.15), fx.get("label_size", 40))
 
 def draw_flagpole(cv, cam, fx, b, t, alpha):
     """A waving flag on a pole planted at lon/lat (pops up when it appears)."""
@@ -1527,6 +1590,7 @@ class Scene:
             outlined(cv, "Uydu: Sentinel-2 cloudless – s2maps.eu, EOX (Copernicus 2016)", 24, H - 24, 19, "#ffffff", 0.55, kind="m", align="l", stroke=4)
         for b in self.beats:
             if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
+        draw_clouds(cv, self.beats, t)
         if getattr(cam, "flood", None) and abs(cam.flood[0]) > 0.5:
             outlined(cv, f"DENİZ {'+' if cam.flood[0] > 0 else '-'}{int(round(abs(cam.flood[0])))} M", CX, 1440, 74, KEY, cam.flood[1], kind="b", align="c", stroke=12)
         if self.ep.get("hook"): draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
@@ -1626,8 +1690,8 @@ def mix(beats, voice_track, total, path):
                 fx[a0:a0 + m] += (0.22 * np.sin(2 * np.pi * 1250 * kk) * np.exp(-kk * 55)).astype(np.float32)[: max(0, n - a0)]
     # soft "pop" when labels, badges, stamps and icons appear (keeps the ear engaged; max one per 0.35 s)
     last = -1.0
-    pops = sorted(b["start"] + (f.get("t0", 0.3 if f.get("spoiler") else 0.0)) * (b["end"] - b["start"])
-                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place", "flag"))
+    pops = sorted(b["start"] + (f.get("t0", 0.3 if f.get("spoiler") else 0.0)) * (b["end"] - b["start"]) + (0.3 if f.get("type") == "pin" else 0.0)
+                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place", "flag", "pin"))
     for at in pops:
         if at - last < 0.35: continue
         last = at; pop(fx, at + 0.03, amp=0.16 if at > 0.5 else 0.0)

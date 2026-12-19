@@ -1,36 +1,30 @@
 {
  "id": "018-en-uzun-sinir",
- "title": "Türkiye'nin en uzun sınırı",
+ "title": "En uzun sınırımız 911 km. Dünyanın en kısa sınırı kaç metre?",
  "hook": [
-  "EN UZUN",
-  "*SINIRIMIZ*"
+  "EN KISA SINIR",
+  "*KAÇ METRE?*"
  ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
-  35.5,
-  39,
-  3100
+  38.8,
+  36.9,
+  3600
  ],
  "beats": [
   {
    "title": true,
-   "text": "Türkiye'nin *en uzun* kara sınırı hangi ülkeyle?",
-   "say": "Türkiye'nin sekiz kara komşusu var. Sence en uzun sınırımız hangisiyle?",
+   "text": "En uzun sınırımız ile dünyanın *en kısa* sınırı arasında kaç kat fark var?",
+   "say": "En uzun sınırımız ile dünyanın en kısa sınırı arasında, kaç kat fark var?",
    "cam": [
-    35.5,
-    39,
-    3100
+    38.8,
+    36.9,
+    3600
    ],
    "hold": 0.2,
    "hl": {
     "TUR": "teal",
-    "GRC": "yellow",
-    "BGR": "yellow",
-    "GEO": "yellow",
-    "ARM": "yellow",
-    "AZE": "yellow",
-    "IRN": "yellow",
-    "IRQ": "yellow",
-    "SYR": "yellow"
+    "SYR": "red"
    },
    "fx": [
     {
@@ -40,23 +34,14 @@
       39.93
      ],
      "code": "tr",
-     "size": 95,
+     "size": 85,
      "t0": 0.1
     }
    ]
   },
   {
-   "text": "Düşün…",
-   "countdown": 2
-  },
-  {
-   "text": "Cevap: *Suriye*. Sınır yaklaşık *911 kilometre*.",
-   "say": "Cevap: Suriye. Sınırın uzunluğu yaklaşık dokuz yüz on bir kilometre.",
-   "cam": [
-    38.8,
-    36.6,
-    4200
-   ],
+   "text": "En uzun kara sınırımız *Suriye* ile: yaklaşık *911 kilometre*.",
+   "say": "En uzun kara sınırımız Suriye ile. Yaklaşık dokuz yüz on bir kilometre.",
    "hl": {
     "TUR": "teal",
     "SYR": "red"
@@ -126,18 +111,25 @@
     },
     {
      "type": "badge",
-     "text": "911 KM",
-     "spoiler": true
+     "text": "911 KM"
     }
    ]
   },
   {
-   "text": "Hatay'da Akdeniz kıyısında başlıyor, Irak'a kadar neredeyse *dümdüz* ilerliyor.",
-   "say": "Hatay'da, Akdeniz kıyısında başlıyor ve Irak'a kadar uzun bölümlerde neredeyse dümdüz ilerliyor.",
+   "text": "Hatay'da Akdeniz kıyısında başlıyor, Irak'a kadar uzanıyor.",
+   "say": "Hatay'da, Akdeniz kıyısında başlıyor ve Irak'a kadar uzanıyor.",
    "hl": {
     "TUR": "teal",
     "SYR": "red"
    },
+   "labels": [
+    [
+     "SURİYE",
+     38.5,
+     35.0,
+     "red"
+    ]
+   ],
    "fx": [
     {
      "type": "draw",
@@ -209,8 +201,109 @@
    ]
   },
   {
-   "text": "Bu sınır ilk kez *1921* Ankara Antlaşması ile çizildi.",
-   "say": "Bu sınır ilk kez bin dokuz yüz yirmi bir yılında, Ankara Antlaşması ile çizildi.",
+   "text": "Peki dünyanın en kısa kara sınırı? İspanya ile *Fas* arasında.",
+   "say": "Peki dünyanın en kısa kara sınırı? İspanya ile Fas arasında.",
+   "cam": [
+    -4.5,
+    35.5,
+    9000
+   ],
+   "clouds": true,
+   "hl": {
+    "ESP": "yellow",
+    "MAR": "red"
+   },
+   "labels": [
+    [
+     "İSPANYA",
+     -4.0,
+     37.4,
+     "yellow"
+    ],
+    [
+     "FAS",
+     -5.0,
+     34.5,
+     "red"
+    ]
+   ]
+  },
+  {
+   "text": "Bu kayalık İspanya'ya ait. *1930*'daki bir depremden sonra kumla karaya bağlandı.",
+   "say": "Bu kayalık İspanya'ya ait. Bin dokuz yüz otuzdaki bir depremden sonra, kumla karaya bağlandı.",
+   "cam": [
+    -4.3,
+    35.172,
+    150000
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -4.3,
+      35.172
+     ],
+     "t0": 0.3,
+     "size": 0.9
+    },
+    {
+     "type": "place",
+     "at": [
+      -4.3,
+      35.172
+     ],
+     "name": "PEÑÓN DE VÉLEZ",
+     "sub": "İSPANYA",
+     "offset": [
+      60,
+      -230
+     ],
+     "size": 46
+    }
+   ]
+  },
+  {
+   "text": "Ve o kum şeridi, sadece *85 metre*!",
+   "say": "Ve o kum şeridi, sadece seksen beş metre!",
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -4.3,
+      35.172
+     ],
+     "name": "PEÑÓN DE VÉLEZ",
+     "sub": "İSPANYA",
+     "offset": [
+      60,
+      -230
+     ],
+     "size": 46
+    },
+    {
+     "type": "callout",
+     "at": [
+      -4.3,
+      35.1712
+     ],
+     "title": "85 M",
+     "sub": "KARA SINIRI",
+     "offset": [
+      0,
+      -380
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Yani Suriye sınırımıza bu sınırdan *10 binden fazla* sığar!",
+   "say": "Yani Suriye sınırımıza, bu sınırdan on binden fazla sığar!",
+   "cam": [
+    38.8,
+    36.9,
+    3600
+   ],
+   "clouds": true,
    "hl": {
     "TUR": "teal",
     "SYR": "red"
@@ -268,66 +361,35 @@
      "color": "yellow",
      "width": 7,
      "t0": 0,
-     "t1": 0
+     "t1": 0.9
     },
     {
      "type": "badge",
-     "text": "1921"
+     "text": "10.000+ KAT"
     }
    ]
   },
   {
-   "text": "Yunanistan sınırımız ise sadece *206 km*. Suriye sınırı bunun *dört katından* uzun.",
-   "say": "Yunanistan ile sınırımız ise sadece iki yüz altı kilometre. Suriye sınırı bunun dört katından da uzun.",
-   "cam": [
-    33,
-    39,
-    1600
-   ],
-   "hl": {
-    "TUR": "teal",
-    "GRC": "blue",
-    "SYR": "red"
-   },
-   "labels": [
-    [
-     "YUNANİSTAN",
-     22.5,
-     39.5,
-     "blue"
-    ]
-   ]
-  },
-  {
-   "text": "Peki en kısa sınırımız hangisi? *Yorumlara yaz*, takip et!",
-   "say": "Peki en kısa sınırımız hangisi? Yorumlara yaz, takip et!",
+   "text": "Sence en kısa sınırımız hangi komşumuzla? *Yorumlara yaz*, takip et!",
+   "say": "Sence en kısa sınırımız hangi komşumuzla? Yorumlara yaz, takip et!",
    "hold": 0.5,
-   "cam": [
-    35.5,
-    39,
-    3000
-   ],
-   "drift": [
-    0.5,
-    0
-   ],
    "hl": {
     "TUR": "teal"
    }
   }
  ],
- "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Haritanın Sırrı: Türkiye'nin en uzun kara sınırı hangi ülkeyle? 🇹🇷 #shorts",
-  "description": "Türkiye'nin 8 kara komşusu var. Sence en uzun sınırımız hangisiyle? Önce tahmin et, cevap videoda.\n\nEn kısa sınırımız hangisi, biliyor musun? Yorumlara yaz!",
+  "title": "En uzun sınırımız 911 km. Dünyanın en kısa sınırı kaç metre? 🌍 #shorts",
+  "description": "En uzun kara sınırımız 911 kilometre. Peki dünyanın en kısa kara sınırı kaç metre? Önce tahmin et, cevap videoda.\n\nSence en kısa sınırımız hangi komşumuzla? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
    "#bilgi",
    "#shorts",
-   "#türkiye",
    "#sınır",
-   "#suriye"
+   "#türkiye",
+   "#ispanya",
+   "#fas"
   ]
  }
 }
