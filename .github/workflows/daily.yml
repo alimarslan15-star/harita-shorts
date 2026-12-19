@@ -2,10 +2,12 @@ name: Günlük Short
 
 on:
   schedule:
-    # Yayın ritmi: bir gün 2 video (12:00 ve ~16:30-19:00), ertesi gün 1 video (12:00). Üretim ~35 dk sürer.
+    # Yayın ritmi: bir gün 2 video (~10:00 ve ~16:30-19:00), ertesi gün 1 video (~10:00). Üretim ~35 dk sürer.
     # Akşam saatleri öne çekildi: GitHub akşam çalışmalarını 3-4 saat geciktirip videoyu gece 22:00 sonrasına itiyordu.
     # GitHub zamanlayıcısı bazen gecikiyor/atlıyor: yedek saatler var. Kota dolduysa çalışma birkaç saniyede biter.
-    - cron: "17 8 * * *"    # 11:17 Türkiye  (öğlen videosu)
+    - cron: "17 6 * * *"    # 09:17 Türkiye  (sabah videosu, ~10:00'da yayında)
+    - cron: "47 6 * * *"    # 09:47 yedek
+    - cron: "17 8 * * *"    # 11:17 yedek
     - cron: "47 9 * * *"    # 12:47 yedek
     - cron: "17 11 * * *"   # 14:17 yedek
     - cron: "47 12 * * *"   # 15:47 yedek
@@ -54,7 +56,7 @@ jobs:
           last = max((datetime.datetime.fromisoformat(v).astimezone(tr) for v in json.load(open("published.json")).values()), default=None) if os.path.exists("published.json") else None
           recent = last is not None and (now - last).total_seconds() < 3 * 3600
           skip = n >= quota or (n == 1 and now.hour < 16) or recent   # second video in the afternoon/evening, >= 3 h after the first
-          if now.hour < 11 or now.hour >= 21: skip = True     # GitHub bazen saatlerce gecikiyor: gece/sabah yayın yapma
+          if now.hour < 9 or now.hour >= 21: skip = True     # GitHub bazen saatlerce gecikiyor: gece/sabah yayın yapma
           print("skip=1" if skip else "skip=0")
           PY
 
