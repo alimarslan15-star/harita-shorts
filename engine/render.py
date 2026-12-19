@@ -1654,6 +1654,34 @@ def _render_chunk(args):
     os.replace(tmp, fin)
     return fin
 
+def cta_next(ep, path):
+    """Closing line gives a reason to follow, decided at render time from the real queue (so it is never stale):
+    'Gerçek Boyut' episodes name the next country of the series; others promise a daily map secret."""
+    if ep.get("cta_next") is False or not ep.get("beats"): return
+    last = ep["beats"][-1]
+    txt = strip_marks(last.get("say") or last["text"])
+    if "takip" not in txt: return
+    q = re.split(r"\s*Yorumlara yaz", txt)[0].strip()
+    if not q or q == txt: return
+    nxt = None
+    if "gercek-boyut" in ep["id"]:
+        d = os.path.dirname(os.path.abspath(path)); done = set()
+        dp = os.path.join(ROOT, "done.txt")
+        if os.path.exists(dp): done = {l.strip() for l in open(dp, encoding="utf-8") if l.strip()}
+        for f in sorted(os.listdir(d)):
+            eid = f[:-5]
+            if f.endswith(".json") and "gercek-boyut" in eid and eid > ep["id"] and eid not in done:
+                try: nxt = json.load(open(os.path.join(d, f), encoding="utf-8"))["title"].split(" kaç")[0].strip()
+                except Exception: nxt = None
+                break
+    if nxt:
+        last["say"] = f"{q} Yorumlara yaz! Sıradaki ülke {nxt}, kaçırmamak için takip et!"
+        last["text"] = f"{q} *Yorumlara yaz!* Sıradaki ülke *{nxt}*, takip et!"
+        last["head"] = ["SIRADAKİ ÜLKE", "*" + nxt.replace("i", "İ").replace("ı", "I").upper() + "*"]; last["head_t0"] = 0.4
+    else:
+        last["say"] = f"{q} Yorumlara yaz! Her gün yeni bir harita sırrı için takip et!"
+        last["text"] = f"{q} *Yorumlara yaz!* Her gün yeni harita sırrı için *takip et!*"
+
 def make_loop(ep):
     """Seamless loop: the closing beat flies back to the opening shot (same camera + highlights), so the last frame
     flows into the first and replays count as extra watch time."""
@@ -1674,6 +1702,7 @@ def main():
     a = ap.parse_args()
     ep = json.load(open(a.episode, encoding="utf-8"))
     make_loop(ep)
+    cta_next(ep, a.episode)
     os.makedirs(a.out, exist_ok=True)
     work = tempfile.mkdtemp(prefix="hs_")
     world()
