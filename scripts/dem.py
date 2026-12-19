@@ -44,6 +44,10 @@ def build(bbox, z, idx):
     lats = A1 - (np.arange(ph) + 0.5) / ph * (A1 - A0); r = np.radians(lats)
     rows = np.clip(np.round(((1 - np.log(np.tan(r) + 1 / np.cos(r)) / math.pi) / 2 * n - y0) * 256 - 0.5).astype(int), 0, mos.shape[0] - 1)
     eq = np.clip(mos[rows], -12000, 9000).astype(np.int16)
+    # tiles overhang the bbox: blank everything outside it so floods stay inside the requested box
+    lons = L0 + (np.arange(eq.shape[1]) + 0.5) / eq.shape[1] * (L1 - L0)
+    eq[(lats < lat0) | (lats > lat1), :] = -9999
+    eq[:, (lons < lon0) | (lons > lon1)] = -9999
     np.save(os.path.join(OUT, f"{idx}.npy"), eq)
     print(f"dem {idx}: z={z} {eq.shape}")
     return dict(file=f"{idx}.npy", lon0=L0, lon1=L1, lat0=A0, lat1=A1)
@@ -54,8 +58,9 @@ def main():
     boxes = []
     for b in ep["beats"]:
         for fx in b.get("fx", []):
-            if fx["type"] == "flood" and fx.get("bbox") and fx["bbox"] not in [x[0] for x in boxes]:
-                boxes.append((fx["bbox"], fx.get("zoom", 8)))
+            if fx["type"] != "flood": continue
+            for bb in fx.get("bboxes") or ([fx["bbox"]] if fx.get("bbox") else []):
+                if bb not in [x[0] for x in boxes]: boxes.append((bb, fx.get("zoom", 8)))
     meta = [build(bb, z, i) for i, (bb, z) in enumerate(boxes)]
     json.dump(meta, open(os.path.join(OUT, "patches.json"), "w"))
 

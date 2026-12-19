@@ -1,0 +1,403 @@
+{
+ "id": "018d-karadeniz-kurusa",
+ "title": "Karadeniz kurusa haritamız nasıl değişirdi?",
+ "hook": [
+  "KARADENİZ",
+  "*KURUSA?*"
+ ],
+ "hud": "Ya olsaydı?",
+ "start_cam": [
+  35,
+  42.5,
+  2200
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Karadeniz bir gün *kurusa* haritamız nasıl değişirdi?",
+   "say": "Karadeniz bir gün kurusa, haritamız nasıl değişirdi?",
+   "cam": [
+    35,
+    43.3,
+    4200
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Su *100 metre* çekilse, kuzeydeki geniş sığlık karaya dönerdi.",
+   "say": "Su yüz metre çekilse, kuzeydeki geniş sığlık karaya dönerdi.",
+   "cam": [
+    33.5,
+    44.3,
+    5400
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": 0,
+     "to": -100,
+     "t0": 0.05,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Bizim kıyılarımızda ise sığlık nadiren *20 kilometreyi* geçer.",
+   "say": "Bizim kıyılarımızda ise sığlık, nadiren yirmi kilometreyi geçer.",
+   "cam": [
+    35,
+    43.3,
+    5200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -100,
+     "to": -100,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Su *1.000 metre* çekilse bile ortada koca bir göl kalırdı.",
+   "say": "Su bin metre çekilse bile, ortada koca bir göl kalırdı.",
+   "cam": [
+    34.5,
+    43.3,
+    5200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -100,
+     "to": -1000,
+     "t0": 0.05,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Çünkü Karadeniz'in en derin yeri *2.212 metre*.",
+   "say": "Çünkü Karadeniz'in en derin yeri, iki bin iki yüz on iki metre.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -1000,
+     "to": -2250,
+     "t0": 0.05,
+     "t1": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Tamamen kurusa, *2 kilometre* derinliğinde dev bir çukur kalırdı. Kırım'a *yürüyerek* gidebilirdik!",
+   "say": "Tamamen kurusa, iki kilometre derinliğinde dev bir çukur kalırdı. Kırım'a yürüyerek gidebilirdik!",
+   "cam": [
+    34,
+    43.3,
+    5000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "KARADENİZ",
+    "*KURUDU*"
+   ],
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -2250,
+     "to": -2250,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       33.35,
+       42.0
+      ],
+      [
+       33.5,
+       43.2
+      ],
+      [
+       33.73,
+       44.39
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow",
+     "t0": 0.45,
+     "t1": 0.95
+    }
+   ]
+  },
+  {
+   "text": "Ama dipte bir sürpriz beklerdi: Derin sular *oksijensiz*.",
+   "say": "Ama dipte bir sürpriz beklerdi. Derin sular oksijensiz.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -2250,
+     "to": -2250,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden *2.400 yıllık* bir Antik Yunan gemisi neredeyse bozulmadan bulundu.",
+   "say": "Bu yüzden iki bin dört yüz yıllık bir Antik Yunan gemisi, neredeyse bozulmadan bulundu.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -2250,
+     "to": -2250,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "stamp",
+     "text": "2.400 YIL",
+     "y": 700,
+     "color": "#ffd23f",
+     "t0": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Sence dipte başka neler çıkardı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Sence dipte başka neler çıkardı? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    35,
+    43.3,
+    4600
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hold": 0.6,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flood",
+     "key": "flood",
+     "bbox": [
+      29.3,
+      40.85,
+      42.0,
+      47.4
+     ],
+     "bboxes": [
+      [
+       27.3,
+       41.15,
+       29.3,
+       47.4
+      ],
+      [
+       29.3,
+       40.85,
+       42.0,
+       47.4
+      ]
+     ],
+     "from": -2250,
+     "to": -2250,
+     "t0": 0,
+     "t1": 0.9
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Karadeniz kurusa haritamız nasıl değişirdi? 🌊 #shorts",
+  "description": "Karadeniz bir gün kurusa haritamız nasıl değişirdi? Dipte bizi ne beklerdi? Cevap videoda.\n\nSence dipte başka neler çıkardı? Yorumlara yaz!\n\nYükselti verisi: Terrain Tiles (Mapzen/AWS Open Data); SRTM ve GMTED2010 verileri U.S. Geological Survey.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#karadeniz",
+   "#yaolsaydı",
+   "#türkiye",
+   "#batık"
+  ]
+ },
+ "tilt": 0
+}

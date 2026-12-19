@@ -1,0 +1,577 @@
+{
+ "id": "020b-anadolu-ada",
+ "title": "Anadolu bir ada olsaydı haritamız nasıl görünürdü?",
+ "hook": [
+  "ANADOLU",
+  "*ADA OLSAYDI?*"
+ ],
+ "hud": "Ya olsaydı?",
+ "start_cam": [
+  35,
+  39,
+  1800
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Anadolu bir *ada* olsaydı haritamız nasıl görünürdü?",
+   "say": "Anadolu bir ada olsaydı, haritamız nasıl görünürdü?",
+   "cam": [
+    34.5,
+    39,
+    3000
+   ],
+   "hold": 0.3,
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "Anadolu aslında dev bir *yarımada*.",
+   "say": "Anadolu aslında dev bir yarımada. Üç yanı denizlerle çevrili.",
+   "cam": [
+    33,
+    39,
+    2800
+   ],
+   "hl": {
+    "TUR": "teal"
+   }
+  },
+  {
+   "text": "En dar yeri: *Ordu* ile *İskenderun Körfezi* arası.",
+   "say": "Karadeniz ile Akdeniz arasındaki en dar yer, Ordu ile İskenderun Körfezi arası.",
+   "cam": [
+    37,
+    38.8,
+    4200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      37.88,
+      40.98
+     ],
+     "name": "ORDU",
+     "sub": "KARADENİZ",
+     "offset": [
+      90,
+      -160
+     ],
+     "size": 50
+    },
+    {
+     "type": "place",
+     "at": [
+      36.17,
+      36.59
+     ],
+     "name": "İSKENDERUN",
+     "sub": "AKDENİZ",
+     "offset": [
+      -90,
+      -200
+     ],
+     "size": 50
+    }
+   ]
+  },
+  {
+   "text": "Arası yaklaşık *480 kilometre*.",
+   "say": "Arası yaklaşık dört yüz seksen kilometre.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "measure",
+     "from": [
+      37.88,
+      40.98
+     ],
+     "to": [
+      36.1,
+      36.93
+     ],
+     "value": 480,
+     "unit": "km",
+     "side": "left"
+    }
+   ]
+  },
+  {
+   "text": "Buraya bir *boğaz* açılsa, Anadolu kocaman bir adaya dönüşürdü.",
+   "say": "Buraya bir boğaz açılsa, Anadolu kocaman bir adaya dönüşürdü.",
+   "cam": [
+    34.5,
+    39,
+    3200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "ANADOLU",
+    "*ADASI*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "teal",
+     "to": "orange",
+     "t0": 0.35,
+     "t1": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Bu ada, Büyük Britanya'nın *iki katından* büyük olurdu. Dünyanın en büyük *10 adası* arasına girerdi!",
+   "say": "Bu ada, Büyük Britanya'nın iki katından büyük olurdu. Dünyanın en büyük on adası arasına girerdi!",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Ankara, İzmir ve Konya adada kalırdı. Trabzon, Erzurum ve Van ise karşı kıyıda.",
+   "say": "Ankara, İzmir ve Konya adada kalırdı. Trabzon, Erzurum ve Van ise karşı kıyıda.",
+   "cam": [
+    35,
+    39,
+    3200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    },
+    {
+     "type": "point",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "label": "ANKARA",
+     "color": "orange",
+     "size": 34
+    },
+    {
+     "type": "point",
+     "at": [
+      27.14,
+      38.42
+     ],
+     "label": "İZMİR",
+     "color": "orange",
+     "size": 34
+    },
+    {
+     "type": "point",
+     "at": [
+      32.49,
+      37.87
+     ],
+     "label": "KONYA",
+     "color": "orange",
+     "size": 34
+    },
+    {
+     "type": "point",
+     "at": [
+      39.72,
+      41.0
+     ],
+     "label": "TRABZON",
+     "color": "teal",
+     "size": 34
+    },
+    {
+     "type": "point",
+     "at": [
+      41.27,
+      39.9
+     ],
+     "label": "ERZURUM",
+     "color": "teal",
+     "size": 34
+    },
+    {
+     "type": "point",
+     "at": [
+      43.38,
+      38.5
+     ],
+     "label": "VAN",
+     "color": "teal",
+     "size": 34
+    }
+   ]
+  },
+  {
+   "text": "Senin şehrin adada mı kalırdı, karşı kıyıda mı? *Yorumlara yaz*, takip etmeyi unutma!",
+   "say": "Senin şehrin adada mı kalırdı, karşı kıyıda mı? Yorumlara yaz, takip etmeyi unutma!",
+   "cam": [
+    34.5,
+    39,
+    3200
+   ],
+   "drift": [
+    1,
+    0
+   ],
+   "hold": 0.6,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0.5
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Anadolu bir ada olsaydı haritamız nasıl görünürdü? 🏝️ #shorts",
+  "description": "Anadolu bir ada olsaydı haritamız nasıl görünürdü? Hangi şehirlerimiz adada kalırdı? Cevap videoda.\n\nSenin şehrin adada mı kalırdı, karşı kıyıda mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#anadolu",
+   "#yaolsaydı",
+   "#türkiye",
+   "#ada"
+  ]
+ }
+}

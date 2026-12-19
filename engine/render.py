@@ -810,13 +810,13 @@ def fmt_num(v, dec=0):
 
 REGION_CACHE = {}
 def region_geo(a3, bbox):
-    key = (a3, tuple(bbox))
+    key = (a3, json.dumps(bbox))
     if key not in REGION_CACHE:
         from shapely.geometry import Polygon, box
-        w, s, e, n = bbox
+        clip = Polygon(bbox) if isinstance(bbox[0], (list, tuple)) else box(*bbox)   # rectangle or [[lon,lat],...] polygon
         rings = []
         for r in world()["raw"]["countries"][a3]["rings"]:
-            g = Polygon(r).buffer(0).intersection(box(w, s, e, n))
+            g = Polygon(r).buffer(0).intersection(clip)
             polys = [g] if g.geom_type == "Polygon" else [p for p in getattr(g, "geoms", []) if p.geom_type == "Polygon"]
             rings += [list(p.exterior.coords) for p in polys if not p.is_empty]
         REGION_CACHE[key] = Geo(rings)
@@ -1419,7 +1419,7 @@ class Scene:
 
     @staticmethod
     def fx_key(fx):
-        if fx["type"] == "region": return ("region", fx["country"], tuple(fx["bbox"]))
+        if fx["type"] == "region": return ("region", fx["country"], json.dumps(fx["bbox"]))
         if fx["type"] == "badge": return ("badge",)
         return fx.get("key") or json.dumps(fx, sort_keys=True)
 
@@ -1528,7 +1528,7 @@ class Scene:
         for b in self.beats:
             if b.get("countdown") and b["start"] <= t < b["end"]: draw_countdown(cv, b, t)
         if getattr(cam, "flood", None) and abs(cam.flood[0]) > 0.5:
-            outlined(cv, f"DENİZ {'+' if cam.flood[0] > 0 else '-'}{int(round(abs(cam.flood[0])))} M", CX, 1290, 74, KEY, cam.flood[1], kind="b", align="c", stroke=12)
+            outlined(cv, f"DENİZ {'+' if cam.flood[0] > 0 else '-'}{int(round(abs(cam.flood[0])))} M", CX, 1440, 74, KEY, cam.flood[1], kind="b", align="c", stroke=12)
         if self.ep.get("hook"): draw_hook(cv, self.ep["hook"], t, self.beats[0]["end"])
         # persistent headline ("head": ["HARİTADA", "*2,7 TÜRKİYE*"]) that stays on screen and changes with the story
         hd, since = None, 0.0
