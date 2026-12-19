@@ -69,48 +69,6 @@
    ]
   },
   {
-   "text": "Bizim kıyılarımızda ise sığlık nadiren *20 kilometreyi* geçer.",
-   "say": "Bizim kıyılarımızda ise sığlık, nadiren yirmi kilometreyi geçer.",
-   "cam": [
-    35,
-    43.3,
-    5200
-   ],
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
-    {
-     "type": "flood",
-     "key": "flood",
-     "bbox": [
-      29.3,
-      40.85,
-      42.0,
-      47.4
-     ],
-     "bboxes": [
-      [
-       27.3,
-       41.15,
-       29.3,
-       47.4
-      ],
-      [
-       29.3,
-       40.85,
-       42.0,
-       47.4
-      ]
-     ],
-     "from": -100,
-     "to": -100,
-     "t0": 0,
-     "t1": 0.9
-    }
-   ]
-  },
-  {
    "text": "Su *1.000 metre* çekilse bile ortada koca bir göl kalırdı.",
    "say": "Su bin metre çekilse bile, ortada koca bir göl kalırdı.",
    "cam": [
@@ -253,6 +211,18 @@
      "color": "yellow",
      "t0": 0.45,
      "t1": 0.95
+    },
+    {
+     "type": "icon",
+     "icon": "walk",
+     "at": [
+      33.6,
+      43.4
+     ],
+     "bg": "#e67e22",
+     "size": 120,
+     "t0": 0.55,
+     "label": "KIRIM'A YÜRÜYÜŞ"
     }
    ]
   },

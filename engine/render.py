@@ -1689,6 +1689,7 @@ def make_loop(ep):
     b0, last = ep["beats"][0], ep["beats"][-1]
     c = list(ep.get("start_cam") or b0["cam"]); last["cam"] = [c[0], c[1], c[2] * 0.84]; last.pop("drift", None)   # = frame 0 (see _opening)
     if b0.get("hl"): last["hl"] = dict(b0["hl"])
+    last.setdefault("head", [])   # back on the opening shot: drop the story headline
     last["fx"] = [f for f in last.get("fx", []) if f.get("type") in ("draw", "route", "river", "lake")]
     last["fx"] += [dict(f, t0=0, t1=0) if f.get("type") in ("draw", "route") else f for f in b0.get("fx", [])
                    if f.get("type") in ("draw", "route", "river", "lake", "overlay")]
