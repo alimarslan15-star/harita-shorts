@@ -56,7 +56,8 @@ jobs:
           last = max((datetime.datetime.fromisoformat(v).astimezone(tr) for v in json.load(open("published.json")).values()), default=None) if os.path.exists("published.json") else None
           recent = last is not None and (now - last).total_seconds() < 3 * 3600
           skip = n >= quota or (n == 1 and now.hour < 16) or recent   # second video in the afternoon/evening, >= 3 h after the first
-          if now.hour < 9 or now.hour >= 21: skip = True     # GitHub bazen saatlerce gecikiyor: gece/sabah yayın yapma
+          if now.hour < 9 or now.hour >= 21: skip = True
+          if today < datetime.date(2026, 12, 24): skip = True   # ara: 21-23 Aralık yükleme yok (kanal dinlensin)     # GitHub bazen saatlerce gecikiyor: gece/sabah yayın yapma
           print("skip=1" if skip else "skip=0")
           PY
 
