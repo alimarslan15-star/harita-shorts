@@ -52,7 +52,7 @@ jobs:
           n = 0
           if os.path.exists("published.json"):
               n = sum(datetime.datetime.fromisoformat(v).astimezone(tr).date() == today for v in json.load(open("published.json")).values())
-          quota = 2 if today.toordinal() % 2 == 0 else 1     # alternate: 2 videos one day, 1 the next
+          quota = 1     # deneme: günde 1 video (eskiden 2/1 dönüşümlü)
           last = max((datetime.datetime.fromisoformat(v).astimezone(tr) for v in json.load(open("published.json")).values()), default=None) if os.path.exists("published.json") else None
           recent = last is not None and (now - last).total_seconds() < 3 * 3600
           skip = n >= quota or (n == 1 and now.hour < 16) or recent   # second video in the afternoon/evening, >= 3 h after the first
