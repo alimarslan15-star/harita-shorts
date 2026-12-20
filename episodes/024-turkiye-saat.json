@@ -1,36 +1,23 @@
 {
  "id": "024-turkiye-saat",
  "title": "Türkiye'nin doğusu ile batısı arasındaki gizli saat farkı",
+ "hook": [
+  "IĞDIR'DA SABAH",
+  "*GÖKÇEADA'DA GECE*"
+ ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
-  30,
   35,
-  470
+  39.2,
+  3200
  ],
  "beats": [
   {
    "title": true,
-   "text": "Türkiye'nin doğusu ile batısı arasında *kaç dakika* fark var?",
-   "say": "Türkiye'nin en doğusu ile en batısı arasında, güneşe göre kaç dakika fark var? Tahmin et.",
+   "text": "Iğdır'da güneş doğarken, Gökçeada hâlâ *karanlık*.",
    "cam": [
     35,
-    39,
-    470
-   ],
-   "hold": 0.3,
-   "hl": {
-    "TUR": "teal"
-   }
-  },
-  {
-   "text": "Düşün…",
-   "countdown": 3
-  },
-  {
-   "text": "Cevap: Yaklaşık *76 dakika*!",
-   "say": "Cevap: yaklaşık yetmiş altı dakika!",
-   "cam": [
-    35,
-    39,
+    39.2,
     3200
    ],
    "hl": {
@@ -38,55 +25,40 @@
    },
    "fx": [
     {
-     "type": "badge",
-     "text": "76 DK",
-     "spoiler": true
-    }
-   ]
-  },
-  {
-   "text": "En batı ucumuz Gökçeada, en doğu ucumuz Iğdır'daki Dilucu.",
-   "say": "En batı ucumuz Gökçeada, en doğu ucumuz ise Iğdır'daki Dilucu.",
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
-    {
-     "type": "place",
+     "type": "sticker",
+     "emoji": "🌞",
      "at": [
-      25.67,
-      40.13
+      43.3,
+      39.3
      ],
-     "name": "GÖKÇEADA",
-     "sub": "EN BATI",
-     "offset": [
-      40,
-      -180
-     ],
-     "size": 40
+     "size": 220,
+     "t0": 0,
+     "rot": 0
     },
     {
-     "type": "place",
+     "type": "sticker",
+     "emoji": "🌛",
      "at": [
-      44.82,
-      39.65
+      28.3,
+      39.2
      ],
-     "name": "DİLUCU",
-     "sub": "EN DOĞU",
-     "offset": [
-      -60,
-      -180
-     ],
-     "size": 40
+     "size": 200,
+     "t0": 0,
+     "rot": 0
     }
-   ]
+   ],
+   "hold": 0.1
   },
   {
-   "text": "Bu iki nokta arasında yaklaşık *19 boylam* var.",
-   "say": "Bu iki nokta arasında yaklaşık on dokuz boylam var.",
+   "text": "Neden? Çünkü aralarında yaklaşık *19 boylam* var.",
+   "say": "Neden? Çünkü aralarında yaklaşık on dokuz boylam var.",
    "hl": {
     "TUR": "teal"
    },
+   "head": [
+    "ARADA",
+    "*19 BOYLAM*"
+   ],
    "fx": [
     {
      "type": "meridian",
@@ -95,7 +67,7 @@
       35.5,
       42.5
      ],
-     "color": "white"
+     "color": "yellow"
     },
     {
      "type": "meridian",
@@ -104,89 +76,211 @@
       35.5,
       42.5
      ],
-     "color": "white"
-    }
-   ]
-  },
-  {
-   "text": "Dünya her *4 dakikada* bir boylam döner. 19 kere 4, yaklaşık 76 dakika eder.",
-   "say": "Dünya her dört dakikada bir boylam döner. On dokuz kere dört, yaklaşık yetmiş altı dakika eder.",
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
-    {
-     "type": "bands",
-     "key": "trbands",
-     "country": "TUR",
-     "edges": [
-      25.6,
-      30,
-      35,
-      40,
-      44.9
-     ],
-     "numbers": false,
-     "label_lat": 43,
-     "colors": [
-      "blue",
-      "purple"
-     ]
-    }
-   ]
-  },
-  {
-   "text": "Yani güneş Iğdır'da, Gökçeada'dan yaklaşık *bir saat 16 dakika* önce doğuyor.",
-   "say": "Yani güneş Iğdır'da, Gökçeada'dan yaklaşık bir saat on altı dakika önce doğuyor.",
-   "cam": [
-    44.5,
-    39.8,
-    6000
-   ],
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
+     "color": "yellow"
+    },
     {
      "type": "place",
      "at": [
-      44.05,
-      39.92
+      25.9,
+      40.15
+     ],
+     "name": "GÖKÇEADA",
+     "sub": "",
+     "offset": [
+      40,
+      -110
+     ],
+     "size": 40
+    },
+    {
+     "type": "place",
+     "at": [
+      44.4,
+      39.85
      ],
      "name": "IĞDIR",
-     "sub": "GÜNEŞ İLK BURADA DOĞAR",
+     "sub": "",
      "offset": [
-      -40,
-      -200
+      -60,
+      -130
      ],
-     "size": 44
+     "size": 40
     }
    ]
   },
   {
-   "text": "Ama saatlerimiz aynı, çünkü tüm ülke *tek saat dilimi* kullanıyor.",
-   "say": "Ama saatlerimiz aynı, çünkü tüm ülke tek bir saat dilimi kullanıyor.",
+   "text": "Dünya bir boylamı *4 dakikada* dönüyor.",
+   "say": "Dünya bir boylamı dört dakikada dönüyor.",
    "cam": [
     35,
-    39,
-    3200
+    39.3,
+    2900
    ],
    "hl": {
     "TUR": "teal"
-   }
+   },
+   "head": [
+    "1 BOYLAM",
+    "*4 DAKİKA*"
+   ],
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25.67,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "meridian",
+     "lon": 44.82,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌍",
+     "at": [
+      35,
+      39
+     ],
+     "size": 230,
+     "t0": 0.15,
+     "rot": -6
+    }
+   ]
   },
   {
-   "text": "Rusya'da ise tam *11 farklı* saat dilimi var.",
-   "say": "Rusya'da ise tam on bir farklı saat dilimi var.",
+   "text": "Yani 19 kere 4… Sence kaç dakika fark var?",
+   "say": "Yani on dokuz kere dört. Sence kaç dakika fark var?",
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "19 × 4",
+    "*? DAKİKA*"
+   ],
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25.67,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "meridian",
+     "lon": 44.82,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      43.8,
+      38.6
+     ],
+     "to": [
+      27,
+      38.6
+     ],
+     "color": "yellow",
+     "bend": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Cevap: yaklaşık *76 dakika*!",
+   "say": "Cevap: yaklaşık yetmiş altı dakika!",
+   "cam": [
+    35,
+    39.2,
+    2850
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "GÜNEŞ FARKI",
+    "*76 DAKİKA*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25.67,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "meridian",
+     "lon": 44.82,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "⏰",
+     "at": [
+      35,
+      39
+     ],
+     "size": 230,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama saatlerimiz aynı. Çünkü bütün ülke *tek saat dilimi* kullanıyor.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      32.85,
+      39.4
+     ],
+     "code": "tr",
+     "size": 85,
+     "t0": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Bonus: *Rusya*'da ise tam *11* saat dilimi var.",
+   "say": "Bonus: Rusya'da ise tam on bir saat dilimi var.",
    "cam": [
     90,
     55,
-    520
+    560
    ],
    "hl": {
     "RUS": "red",
     "TUR": "teal"
    },
+   "head": [
+    "RUSYA",
+    "*11 SAAT DİLİMİ*"
+   ],
    "fx": [
     {
      "type": "bands",
@@ -216,27 +310,22 @@
    ]
   },
   {
-   "text": "Sen sabahları güneşin doğduğunu hangi saatte görüyorsun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen sabahları güneşin doğuşunu hangi saatte görüyorsun? *Yorumlara yaz*, takip etmeyi unutma!",
+   "text": "Bugün güneş doğarken sen uyanık mıydın? *Yorumlara yaz*, takip et!",
+   "say": "Bugün güneş doğarken sen uyanık mıydın? Yorumlara yaz, takip et!",
    "cam": [
     35,
-    39,
-    900
-   ],
-   "drift": [
-    1,
-    0
+    39.2,
+    3200
    ],
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.6
+   "hold": 0.5
   }
  ],
- "hud": "Türkiye",
  "youtube": {
-  "title": "Türkiye'nin doğusu ile batısı arasında 76 dakika fark! ⏰ #shorts",
-  "description": "Türkiye'nin en doğusu ile en batısı arasında güneşe göre ciddi bir saat farkı var. Peki neden hepimiz aynı saati kullanıyoruz?\n\nSen güneşin doğuşunu hangi saatte görüyorsun? Yorumlara yaz!",
+  "title": "Iğdır'da güneş doğarken Gökçeada hâlâ karanlık. Neden? ⏰ #shorts",
+  "description": "Aynı ülke, aynı saat. Ama güneş doğuda çok daha erken doğuyor. Sence kaç dakika? Cevap videoda.\n\nBugün güneş doğarken sen uyanık mıydın? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
@@ -247,9 +336,5 @@
    "#ığdır",
    "#gökçeada"
   ]
- },
- "hook": [
-  "TÜRKİYE'DE",
-  "*GİZLİ* SAAT FARKI"
- ]
+ }
 }

@@ -2,8 +2,8 @@
  "id": "018-en-uzun-sinir",
  "title": "En uzun sınırımız 911 km. Dünyanın en kısa sınırı kaç metre?",
  "hook": [
-  "EN KISA SINIR",
-  "*KAÇ METRE?*"
+  "BİR SINIR VAR",
+  "*1 DAKİKADA BİTİYOR*"
  ],
  "hud": "Haritanın Sırrı",
  "start_cam": [
@@ -14,14 +14,12 @@
  "beats": [
   {
    "title": true,
-   "text": "En uzun sınırımız ile dünyanın *en kısa* sınırı arasında kaç kat fark var?",
-   "say": "En uzun sınırımız ile dünyanın en kısa sınırı arasında, kaç kat fark var?",
+   "text": "Dünyada öyle bir sınır var ki, yürüyerek *bir dakikada* bitiyor.",
    "cam": [
     38.8,
     36.9,
     3600
    ],
-   "hold": 0.2,
    "hl": {
     "TUR": "teal",
     "SYR": "red"
@@ -37,15 +35,20 @@
      "size": 85,
      "t0": 0.1
     }
-   ]
+   ],
+   "hold": 0.1
   },
   {
-   "text": "En uzun kara sınırımız *Suriye* ile: yaklaşık *911 kilometre*.",
-   "say": "En uzun kara sınırımız Suriye ile. Yaklaşık dokuz yüz on bir kilometre.",
+   "text": "Bizim en uzun sınırımız ise *Suriye* ile: yaklaşık *911 kilometre*.",
+   "say": "Bizim en uzun sınırımız ise Suriye ile. Yaklaşık dokuz yüz on bir kilometre.",
    "hl": {
     "TUR": "teal",
     "SYR": "red"
    },
+   "head": [
+    "EN UZUN SINIRIMIZ",
+    "*911 KM*"
+   ],
    "labels": [
     [
      "SURİYE",
@@ -108,16 +111,12 @@
      "width": 7,
      "t0": 0,
      "t1": 0.9
-    },
-    {
-     "type": "badge",
-     "text": "911 KM"
     }
    ]
   },
   {
-   "text": "Hatay'da Akdeniz kıyısında başlıyor, Irak'a kadar uzanıyor.",
-   "say": "Hatay'da, Akdeniz kıyısında başlıyor ve Irak'a kadar uzanıyor.",
+   "text": "Her gün 30 kilometre yürüsen, *bir ay* sürer!",
+   "say": "Her gün otuz kilometre yürüsen, bir ay sürer!",
    "hl": {
     "TUR": "teal",
     "SYR": "red"
@@ -186,23 +185,21 @@
      "t1": 0
     },
     {
-     "type": "place",
+     "type": "sticker",
+     "emoji": "🚶",
      "at": [
-      36.16,
-      36.2
+      38.6,
+      38.7
      ],
-     "name": "HATAY",
-     "offset": [
-      -40,
-      -180
-     ],
-     "size": 42
+     "size": 230,
+     "t0": 0.1,
+     "rot": -6,
+     "say": "BİTMİYOR!"
     }
    ]
   },
   {
-   "text": "Peki dünyanın en kısa kara sınırı? İspanya ile *Fas* arasında.",
-   "say": "Peki dünyanın en kısa kara sınırı? İspanya ile Fas arasında.",
+   "text": "Peki en kısası? İspanya ile *Fas* arasında.",
    "cam": [
     -4.5,
     35.5,
@@ -213,6 +210,10 @@
     "ESP": "yellow",
     "MAR": "red"
    },
+   "head": [
+    "EN KISA SINIR",
+    "*? METRE*"
+   ],
    "labels": [
     [
      "İSPANYA",
@@ -229,8 +230,8 @@
    ]
   },
   {
-   "text": "Bu kayalık İspanya'ya ait. *1930*'daki bir depremden sonra kumla karaya bağlandı.",
-   "say": "Bu kayalık İspanya'ya ait. Bin dokuz yüz otuzdaki bir depremden sonra, kumla karaya bağlandı.",
+   "text": "Bu kayalık, *1930*'daki bir depremden sonra kumla karaya bağlandı.",
+   "say": "Bu kayalık, bin dokuz yüz otuzdaki bir depremden sonra kumla karaya bağlandı.",
    "cam": [
     -4.3,
     35.172,
@@ -265,6 +266,11 @@
   {
    "text": "Ve o kum şeridi, sadece *85 metre*!",
    "say": "Ve o kum şeridi, sadece seksen beş metre!",
+   "head": [
+    "EN KISA SINIR",
+    "*85 METRE*"
+   ],
+   "head_t0": 0.5,
    "fx": [
     {
      "type": "place",
@@ -281,23 +287,22 @@
      "size": 46
     },
     {
-     "type": "callout",
+     "type": "sticker",
+     "emoji": "📏",
      "at": [
-      -4.3,
-      35.1712
+      -4.3025,
+      35.1716
      ],
-     "title": "85 M",
-     "sub": "KARA SINIRI",
-     "offset": [
-      0,
-      -380
-     ]
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6,
+     "say": "HEPSİ BU!"
     }
    ]
   },
   {
-   "text": "Yani Suriye sınırımıza bu sınırdan *10 binden fazla* sığar!",
-   "say": "Yani Suriye sınırımıza, bu sınırdan on binden fazla sığar!",
+   "text": "Suriye sınırımıza bu sınırdan *10 binden fazla* sığar!",
+   "say": "Suriye sınırımıza, bu sınırdan on binden fazla sığar!",
    "cam": [
     38.8,
     36.9,
@@ -308,6 +313,10 @@
     "TUR": "teal",
     "SYR": "red"
    },
+   "head": [
+    "ARADAKİ FARK",
+    "*10.000+ KAT*"
+   ],
    "fx": [
     {
      "type": "draw",
@@ -362,20 +371,16 @@
      "width": 7,
      "t0": 0,
      "t1": 0.9
-    },
-    {
-     "type": "badge",
-     "text": "10.000+ KAT"
     }
    ]
   },
   {
-   "text": "Sence en kısa sınırımız hangi komşumuzla? *Yorumlara yaz*, takip et!",
-   "say": "Sence en kısa sınırımız hangi komşumuzla? Yorumlara yaz, takip et!",
-   "hold": 0.5,
+   "text": "En kısa sınırımız hangi komşumuzla? *Yorumlara yaz*, takip et!",
+   "say": "En kısa sınırımız hangi komşumuzla? Yorumlara yaz, takip et!",
    "hl": {
     "TUR": "teal"
-   }
+   },
+   "hold": 0.5
   }
  ],
  "youtube": {

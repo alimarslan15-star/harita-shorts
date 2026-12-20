@@ -1,0 +1,573 @@
+{
+ "id": "020c-tarih-cizgisi",
+ "title": "Bir günü takvimden silen ülke",
+ "hook": [
+  "30 ARALIK",
+  "*HİÇ YAŞANMADI*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  172,
+  -22,
+  1150
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu küçücük ülke, takvimden *koca bir günü* sildi.",
+   "cam": [
+    172,
+    -22,
+    1150
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      -178,
+      3
+     ],
+     "to": [
+      -173.2,
+      -11.5
+     ],
+     "color": "yellow",
+     "bend": 0.2
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Neden? Çünkü Pasifik'te hayali bir çizgi var: *tarih değiştirme çizgisi*.",
+   "say": "Neden? Çünkü Pasifik'te hayali bir çizgi var. Tarih değiştirme çizgisi.",
+   "cam": [
+    180,
+    -12,
+    1000
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0.9
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Batısında *cumartesi* iken, doğusunda hâlâ *cuma*.",
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "labels": [
+    [
+     "CUMARTESİ",
+     163,
+     2,
+     "orange"
+    ],
+    [
+     "CUMA",
+     -160,
+     -15,
+     "pink"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    }
+   ]
+  },
+  {
+   "text": "Samoa doğudaydı. Ticaret yaptığı *Avustralya* ve *Yeni Zelanda* ise batıda.",
+   "cam": [
+    168,
+    -21,
+    1000
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "labels": [
+    [
+     "SAMOA",
+     -172.1,
+     -9.5,
+     "yellow"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🦘",
+     "at": [
+      145,
+      -23
+     ],
+     "size": 200,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden *2011*'de çizginin öbür yanına geçti.",
+   "say": "Bu yüzden iki bin on birde, çizginin öbür yanına geçti.",
+   "cam": [
+    -174,
+    -14,
+    2600
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "labels": [
+    [
+     "SAMOA",
+     -172.1,
+     -12.2,
+     "yellow"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl2",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       188.9,
+       -10
+      ],
+      [
+       188.9,
+       -15
+      ],
+      [
+       187.5,
+       -15
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0.7
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "👋",
+     "at": [
+      -178,
+      -12.3
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "29 Aralık perşembeden sonra, doğrudan *31 Aralık cumartesi* geldi!",
+   "say": "Yirmi dokuz Aralık perşembeden sonra, doğrudan otuz bir Aralık cumartesi geldi!",
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "labels": [
+    [
+     "SAMOA",
+     -172.1,
+     -12.2,
+     "yellow"
+    ]
+   ],
+   "head": [
+    "30 ARALIK 2011",
+    "*SİLİNDİ*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl2",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       188.9,
+       -10
+      ],
+      [
+       188.9,
+       -15
+      ],
+      [
+       187.5,
+       -15
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "❓",
+     "at": [
+      -178,
+      -12.3
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6,
+     "say": "30 NEREDE?"
+    }
+   ]
+  },
+  {
+   "text": "Doğum günün hiç gelmeseydi ne yapardın? *Yorumlara yaz*, takip et!",
+   "say": "Doğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz, takip et!",
+   "cam": [
+    172,
+    -22,
+    1150
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Bu ülke takvimden koca bir günü sildi. Neden? 📅 #shorts",
+  "description": "Bir ülkede 30 Aralık 2011 hiç yaşanmadı. Hangi ülke ve neden? Cevap videoda.\n\nDoğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#samoa",
+   "#pasifik",
+   "#zaman",
+   "#takvim"
+  ]
+ }
+}

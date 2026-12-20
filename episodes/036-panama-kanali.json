@@ -252,8 +252,8 @@
    ]
   },
   {
-   "text": "Sence dünyanın en önemli kanalı hangisi? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sence dünyanın en önemli kanalı hangisi? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? *Yorumlara yaz*, takip et!",
+   "say": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     -79.75,
@@ -301,7 +301,7 @@
  "hud": "Panama Kanalı",
  "youtube": {
   "title": "Panama Kanalı'nda gemiler 26 metre yukarı çıkıyor 🚢 #shorts",
-  "description": "Panama Kanalı'nda dev gemiler bir tepeyi nasıl aşıyor?\n\nSence en önemli kanal hangisi? Yorumlara yaz!",
+  "description": "Panama Kanalı'nda dev gemiler bir tepeyi nasıl aşıyor? Cevap videoda.\n\nSence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

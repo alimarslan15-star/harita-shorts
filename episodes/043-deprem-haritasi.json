@@ -465,8 +465,8 @@
    ]
   },
   {
-   "text": "Senin şehrin hangi fay hattına yakın? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Senin şehrin hangi fay hattına yakın? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Senin şehrin hangi fay hattına yakın? *Yorumlara yaz*, takip et!",
+   "say": "Senin şehrin hangi fay hattına yakın? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     35,

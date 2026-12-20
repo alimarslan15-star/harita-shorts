@@ -121,8 +121,8 @@
    ]
   },
   {
-   "text": "Sen Pamukkale'ye gittin mi? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Pamukkale'ye gittin mi? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen Pamukkale'ye gittin mi? *Yorumlara yaz*, takip et!",
+   "say": "Sen Pamukkale'ye gittin mi? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     29.12,

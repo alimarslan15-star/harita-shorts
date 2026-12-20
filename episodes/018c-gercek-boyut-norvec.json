@@ -2,13 +2,13 @@
  "id": "018c-gercek-boyut-norvec",
  "title": "Norveç kaç Türkiye?",
  "hook": [
-  "NORVEÇ KAÇ",
-  "*TÜRKİYE?*"
+  "NORVEÇ'İ",
+  "*HARİTA ŞİŞİRİYOR*"
  ],
  "start_cam": [
-  22,
-  53,
-  1250
+  24,
+  49.5,
+  1200
  ],
  "hud": "Gerçek Boyut",
  "beats": [
@@ -17,15 +17,16 @@
    "text": "Haritada Norveç, Türkiye'den *büyük* görünür.",
    "say": "Haritada Norveç, Türkiye'den büyük görünür. Sence kaç Türkiye?",
    "cam": [
-    22,
-    53,
-    1250
+    24,
+    49.5,
+    1200
    ],
    "hold": 0.1,
    "hl": {
     "NOR": "purple",
     "TUR": "teal"
-   }
+   },
+   "fx": []
   },
   {
    "text": "Haritalarda Norveç yaklaşık *2,7 Türkiye* gibi duruyor.",
@@ -61,11 +62,15 @@
    },
    "fx": [
     {
-     "type": "stamp",
-     "text": "MERCATOR",
-     "y": 780,
-     "color": "#ffd23f",
-     "t0": 0.3
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      34,
+      60
+     ],
+     "size": 210,
+     "t0": 0.1,
+     "rot": -6
     }
    ]
   },
@@ -124,6 +129,17 @@
      ],
      "rotate": 62,
      "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      38,
+      66
+     ],
+     "size": 200,
+     "t0": 0.5,
+     "rot": -6
     }
    ],
    "head_t0": 0.45
@@ -140,16 +156,30 @@
     "NOR": "purple",
     "TUR": "teal",
     "COD": "orange"
-   }
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🌴",
+     "at": [
+      22,
+      -2
+     ],
+     "size": 230,
+     "t0": 0.2,
+     "rot": -6,
+     "say": "BEN KÜÇÜLDÜM!"
+    }
+   ]
   },
   {
    "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
    "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
    "hold": 0.5,
    "cam": [
-    22,
-    53,
-    1250
+    24,
+    49.5,
+    1200
    ],
    "drift": [
     0.5,

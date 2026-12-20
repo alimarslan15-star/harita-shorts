@@ -2,45 +2,63 @@
  "id": "019-en-kisa-ucus",
  "title": "Dünyanın en uzun uçuşu 18 saat. En kısası kaç saniye?",
  "hook": [
-  "EN KISA UÇUŞ",
-  "*KAÇ SANİYE?*"
+  "BU UÇUŞ",
+  "*ŞARKIDAN KISA*"
  ],
  "hud": "Haritanın Sırrı",
  "start_cam": [
-  103.9,
-  1.4,
-  1500
+  35,
+  39.3,
+  3400
  ],
  "beats": [
   {
    "title": true,
-   "text": "Dünyanın en uzun uçuşu *18 saat* sürüyor. Peki en kısası kaç saniye?",
-   "say": "Dünyanın en uzun uçuşu on sekiz saat sürüyor. Peki en kısası kaç saniye?",
+   "text": "Dünyanın en kısa uçuşu, *bir şarkıdan* bile kısa.",
    "cam": [
-    103.9,
-    1.4,
-    1500
+    35,
+    39.3,
+    3400
    ],
-   "hold": 0.2,
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
-     "type": "pin",
+     "type": "flag",
      "at": [
-      103.99,
-      1.36
+      29.5,
+      38.6
      ],
-     "label": "SİNGAPUR",
-     "t0": 0.0
+     "code": "tr",
+     "size": 85,
+     "t0": 0.05
+    },
+    {
+     "type": "sticker",
+     "emoji": "✈️",
+     "at": [
+      37.5,
+      39.2
+     ],
+     "size": 260,
+     "t0": 0,
+     "rot": 8
     }
-   ]
+   ],
+   "hold": 0.1
   },
   {
-   "text": "Singapur'dan New York'a, tam *15 bin kilometreden* fazla.",
-   "say": "En uzunu Singapur'dan New York'a. Tam on beş bin kilometreden fazla.",
+   "text": "En uzunu ise Singapur'dan New York'a: tam *18 saat*.",
+   "say": "En uzunu ise Singapur'dan New York'a. Tam on sekiz saat.",
    "cam": [
     97,
     70,
     480
+   ],
+   "head": [
+    "EN UZUN UÇUŞ",
+    "*18 SAAT*"
    ],
    "fx": [
     {
@@ -170,28 +188,26 @@
      ],
      "label": "NEW YORK",
      "t0": 0.75
-    },
-    {
-     "type": "badge",
-     "from": 0,
-     "to": 15341,
-     "suffix": " KM",
-     "t0": 0.1,
-     "t1": 0.9
     }
    ]
   },
   {
-   "text": "Bizim THY de bu yıl rekor kırdı: Perth'ten Torino'ya *16 saat 27 dakika* kesintisiz!",
-   "say": "Bizim THY de bu yıl kendi rekorunu kırdı. Perth'ten Torino'ya, on altı saat yirmi yedi dakika kesintisiz!",
+   "text": "Bizim THY de bu yıl rekorunu kırdı: Perth'ten Torino'ya *16 saat 27 dakika*!",
+   "say": "Bizim THY de bu yıl rekorunu kırdı. Perth'ten Torino'ya, on altı saat yirmi yedi dakika!",
    "cam": [
     62,
     8,
     560
    ],
    "hl": {
-    "TUR": "teal"
+    "TUR": "teal",
+    "AUS": "orange",
+    "ITA": "yellow"
    },
+   "head": [
+    "THY REKORU",
+    "*16 SA 27 DK*"
+   ],
    "fx": [
     {
      "type": "route",
@@ -303,26 +319,31 @@
      "t1": 0.9
     },
     {
-     "type": "flag",
+     "type": "sticker",
+     "emoji": "😴",
      "at": [
-      32.85,
-      39.93
+      28,
+      10
      ],
-     "code": "tr",
-     "size": 70,
-     "t0": 0.15
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6,
+     "say": "VARDIK MI?"
     }
    ]
   },
   {
-   "text": "Peki en kısa uçuş nerede? *İskoçya'da*.",
-   "say": "Peki en kısa uçuş nerede? İskoçya'da.",
+   "text": "Peki en kısası? *İskoçya'da*, iki küçük ada arasında.",
    "cam": [
     -2.925,
     59.348,
     300000
    ],
    "clouds": true,
+   "head": [
+    "EN KISA UÇUŞ",
+    "*? SANİYE*"
+   ],
    "fx": [
     {
      "type": "pin",
@@ -331,11 +352,11 @@
       59.3503
      ],
      "label": "WESTRAY",
-     "t0": 0.45,
      "offset": [
       -90,
       -110
-     ]
+     ],
+     "t0": 0.45
     },
     {
      "type": "pin",
@@ -344,17 +365,17 @@
       59.3517
      ],
      "label": "PAPA WESTRAY",
-     "t0": 0.6,
      "offset": [
       110,
       -110
-     ]
+     ],
+     "t0": 0.6
     }
    ]
   },
   {
-   "text": "İki ada arası sadece *2,7 kilometre*.",
-   "say": "İki ada arası sadece iki virgül yedi kilometre.",
+   "text": "Arası sadece *2,7 kilometre*.",
+   "say": "Arası sadece iki virgül yedi kilometre.",
    "fx": [
     {
      "type": "pin",
@@ -398,8 +419,8 @@
    ]
   },
   {
-   "text": "Tarifede uçuş bir buçuk dakika. Rekor ise sadece *53 saniye*!",
-   "say": "Tarifeye göre uçuş bir buçuk dakika. Rekor ise sadece elli üç saniye!",
+   "text": "Uçuş bir buçuk dakika. Rekor ise *53 saniye*!",
+   "say": "Uçuş bir buçuk dakika. Rekor ise elli üç saniye!",
    "head": [
     "REKOR",
     "*53 SANİYE*"
@@ -451,29 +472,72 @@
      "scale": 1.3,
      "t0": 0.1,
      "t1": 0.6
-    }
-   ]
-  },
-  {
-   "text": "Bu uçakta sadece *8* yolcu koltuğu var.",
-   "say": "Bu uçakta sadece sekiz yolcu koltuğu var.",
-   "fx": [
+    },
     {
-     "type": "icon",
-     "icon": "armchair",
+     "type": "sticker",
+     "emoji": "⏱️",
      "at": [
       -2.925,
-      59.33
+      59.351
      ],
-     "bg": "#1f6feb",
-     "t0": 0.15,
-     "label": "8 KOLTUK"
+     "size": 200,
+     "t0": 0.55,
+     "rot": -6,
+     "offset": [
+      0,
+      -270
+     ]
     }
    ]
   },
   {
-   "text": "Sen hangisine binmek isterdin: 53 saniyelik uçuşa mı, 18 saatliğe mi? *Yorumlara yaz*, takip et!",
-   "say": "Sen hangisine binmek isterdin? Elli üç saniyelik uçuşa mı, on sekiz saatliğe mi? Yorumlara yaz, takip et!",
+   "text": "Bonus: Uçakta sadece *8* yolcu koltuğu var.",
+   "say": "Bonus: uçakta sadece sekiz yolcu koltuğu var.",
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -2.95,
+      59.3503
+     ],
+     "label": "WESTRAY",
+     "offset": [
+      -90,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      -2.9003,
+      59.3517
+     ],
+     "label": "PAPA WESTRAY",
+     "offset": [
+      110,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "💺",
+     "at": [
+      -2.925,
+      59.351
+     ],
+     "size": 210,
+     "t0": 0.15,
+     "rot": -6,
+     "offset": [
+      0,
+      -270
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sen hangisine binmek isterdin? *Yorumlara yaz*, takip et!",
+   "say": "Sen hangisine binmek isterdin? Yorumlara yaz, takip et!",
    "hold": 0.5
   }
  ],

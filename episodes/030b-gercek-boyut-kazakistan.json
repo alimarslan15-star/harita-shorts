@@ -1,0 +1,209 @@
+{
+ "id": "030b-gercek-boyut-kazakistan",
+ "title": "Kazakistan kaç Türkiye?",
+ "hook": [
+  "KAZAKİSTAN'I",
+  "*HARİTA ŞİŞİRİYOR*"
+ ],
+ "hud": "Gerçek Boyut",
+ "start_cam": [
+  54,
+  45,
+  1350
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Haritada Kazakistan *dev gibi* görünür.",
+   "say": "Haritada Kazakistan dev gibi görünür. Sence kaç Türkiye?",
+   "cam": [
+    54,
+    45,
+    1350
+   ],
+   "hl": {
+    "KAZ": "orange",
+    "TUR": "teal"
+   },
+   "hold": 0.1
+  },
+  {
+   "text": "Haritalarda yaklaşık *4,7 Türkiye* gibi duruyor.",
+   "say": "Çoğu haritada, yaklaşık dört virgül yedi Türkiye gibi duruyor.",
+   "hl": {
+    "KAZ": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*4,7 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      71.43,
+      51.13
+     ],
+     "code": "kz",
+     "size": 85,
+     "t0": 0.15,
+     "left": true
+    }
+   ]
+  },
+  {
+   "text": "Çünkü Kazakistan daha *kuzeyde*. Bu haritalar kuzeyi şişirir.",
+   "hl": {
+    "KAZ": "orange",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      66,
+      50
+     ],
+     "size": 200,
+     "t0": 0.1,
+     "rot": -6,
+     "say": "ŞİŞİYOR!"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Kazakistan'ın üstüne taşıyalım. Ama cevap şaşırtıcı.",
+   "cam": [
+    67,
+    48,
+    2000
+   ],
+   "hl": {
+    "KAZ": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      67,
+      48
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Cevap: Kazakistan yaklaşık *3,5 Türkiye*!",
+   "say": "Cevap: Kazakistan, yaklaşık üç buçuk Türkiye!",
+   "hl": {
+    "KAZ": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*3,5 TÜRKİYE*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      67,
+      48
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      80,
+      50
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Denize kıyısı olmayan *en büyük* ülke de o.",
+   "say": "Bonus: dünyanın denize kıyısı olmayan en büyük ülkesi de o.",
+   "hl": {
+    "KAZ": "orange"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      67,
+      48
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🐎",
+     "at": [
+      59,
+      50.5
+     ],
+     "size": 190,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "cam": [
+    54,
+    45,
+    1350
+   ],
+   "hl": {
+    "KAZ": "orange",
+    "TUR": "teal"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Kazakistan kaç Türkiye? 🇰🇿🇹🇷 #shorts",
+  "description": "Haritada dev gibi görünen Kazakistan, gerçekte kaç Türkiye? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#kazakistan"
+  ]
+ }
+}

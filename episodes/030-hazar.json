@@ -109,8 +109,8 @@
    ]
   },
   {
-   "text": "Sence Hazar deniz mi, göl mü? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sence Hazar deniz mi, göl mü? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sence Hazar deniz mi, göl mü? *Yorumlara yaz*, takip et!",
+   "say": "Sence Hazar deniz mi, göl mü? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     51,

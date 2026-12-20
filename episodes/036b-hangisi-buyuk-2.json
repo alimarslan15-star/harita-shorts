@@ -1,5 +1,5 @@
 {
- "id": "039-hangisi-buyuk-2",
+ "id": "036b-hangisi-buyuk-2",
  "title": "Japonya mı büyük, Türkiye mi?",
  "hook": [
   "JAPONYA MI",
@@ -135,8 +135,8 @@
    ]
   },
   {
-   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip et!",
+   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     36,

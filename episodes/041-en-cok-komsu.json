@@ -148,8 +148,8 @@
    ]
   },
   {
-   "text": "Senin şehrine en yakın komşu ülke hangisi? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Senin şehrine en yakın komşu ülke hangisi? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Senin şehrine en yakın komşu ülke hangisi? *Yorumlara yaz*, takip et!",
+   "say": "Senin şehrine en yakın komşu ülke hangisi? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     37,

@@ -135,8 +135,8 @@
    ]
   },
   {
-   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sıradaki karşılaştırma ne olsun? *Yorumlara yaz*, takip et!",
+   "say": "Sıradaki karşılaştırma ne olsun? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     36,

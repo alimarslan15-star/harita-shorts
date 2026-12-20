@@ -3,74 +3,54 @@
  "title": "Karadeniz neden kara?",
  "hook": [
   "KARADENİZ",
-  "NEDEN *KARA?*"
+  "*ASLINDA KARA DEĞİL*"
  ],
+ "hud": "Efsane mi Gerçek mi?",
  "start_cam": [
-  34,
-  42,
-  470
+  35,
+  41,
+  2300
  ],
  "beats": [
   {
    "title": true,
-   "text": "Karadeniz adını *sularının koyu renginden* mi alıyor?",
-   "say": "Karadeniz'in adını sularının koyu renginden aldığı söylenir. Peki bu bir efsane mi, yoksa gerçek mi?",
+   "text": "Karadeniz adını *koyu sularından* mı alıyor?",
+   "say": "Karadeniz, adını koyu sularından alıyor. Peki bu bir efsane mi, yoksa gerçek mi?",
    "cam": [
-    34,
-    43,
+    35,
+    41,
+    2300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🌊",
+     "at": [
+      35,
+      43.4
+     ],
+     "size": 210,
+     "t0": 0,
+     "rot": -6,
+     "say": "KARA MIYIM?"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "İpucu: Güneydeki denizin adı da bir renk: *Kızıldeniz*.",
+   "say": "İpucu: güneydeki denizin adı da bir renk. Kızıldeniz.",
+   "cam": [
+    36,
+    25,
     1300
    ],
-   "hold": 0.3
-  },
-  {
-   "text": "Cevap: En yaygın açıklamaya göre *efsane*.",
-   "say": "Cevap: En yaygın açıklamaya göre efsane.",
-   "fx": [
-    {
-     "type": "badge",
-     "text": "EFSANE",
-     "spoiler": true
-    }
-   ]
-  },
-  {
-   "text": "Eski Türkler yönleri *renklerle* anlatıyordu.",
-   "cam": [
-    34,
-    38,
-    900
-   ],
-   "fx": [
-    {
-     "type": "stamp",
-     "text": "RENK = YÖN",
-     "y": 430,
-     "color": "#ffd23f",
-     "t0": 0.3
-    }
-   ]
-  },
-  {
-   "text": "*Kara* kuzey demekti. Bu yüzden kuzeydeki deniz *Karadeniz*.",
-   "fx": [
-    {
-     "type": "place",
-     "at": [
-      34,
-      43.2
-     ],
-     "name": "KARADENİZ",
-     "sub": "KARA = KUZEY",
-     "offset": [
-      40,
-      -200
-     ],
-     "size": 44
-    }
-   ]
-  },
-  {
-   "text": "*Kızıl* güney demekti. Güneydeki deniz *Kızıldeniz*.",
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
      "type": "place",
@@ -79,64 +59,228 @@
       21
      ],
      "name": "KIZILDENİZ",
-     "sub": "KIZIL = GÜNEY",
+     "sub": "GÜNEY",
      "offset": [
-      60,
-      200
+      -60,
+      -130
      ],
      "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔴",
+     "at": [
+      48,
+      24
+     ],
+     "size": 130,
+     "t0": 0.3,
+     "rot": 0
     }
    ]
   },
   {
-   "text": "*Ak* ise batı demekti. Bu yüzden *Akdeniz*.",
+   "text": "Batıdaki de öyle: *Ak*deniz.",
+   "say": "Batıdaki de öyle. Akdeniz.",
+   "cam": [
+    26,
+    36,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
      "type": "place",
      "at": [
-      20,
-      35
+      22,
+      34.5
      ],
      "name": "AKDENİZ",
-     "sub": "AK = BATI",
+     "sub": "BATI",
      "offset": [
       -40,
-      -200
+      -150
      ],
      "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "⚪",
+     "at": [
+      30,
+      50
+     ],
+     "size": 130,
+     "t0": 0.2,
+     "rot": 0
     }
    ]
   },
   {
-   "text": "Aynı mantık Kızılırmak, Akdağ ve Karadağ gibi pek çok yer adında da görülüyor.",
+   "text": "Çünkü eski Türkler yönleri *renklerle* anlatıyordu.",
+   "say": "Çünkü eski Türkler, yönleri renklerle anlatıyordu.",
    "cam": [
     35,
-    39.5,
-    3200
+    38,
+    1500
    ],
    "hl": {
     "TUR": "teal"
-   }
+   },
+   "head": [
+    "RENK",
+    "*= YÖN*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🧭",
+     "at": [
+      35,
+      39
+     ],
+     "size": 230,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
   },
   {
-   "text": "Sen bu bilgiyi biliyor muydun? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen bu bilgiyi biliyor muydun? Yorumlara yaz, takip etmeyi unutma!",
-   "hold": 0.6,
+   "text": "*Kara* kuzey, *kızıl* güney, *ak* ise batı demekti.",
    "cam": [
-    34,
-    40,
-    1000
+    33,
+    30,
+    1500
    ],
-   "drift": [
-    1,
-    0
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      35,
+      43.2
+     ],
+     "label": "KARA = KUZEY",
+     "color": "purple",
+     "size": 36
+    },
+    {
+     "type": "point",
+     "at": [
+      37,
+      27
+     ],
+     "label": "KIZIL = GÜNEY",
+     "color": "red",
+     "size": 36
+    },
+    {
+     "type": "point",
+     "at": [
+      22,
+      35
+     ],
+     "label": "AK = BATI",
+     "color": "white",
+     "size": 36
+    }
    ]
+  },
+  {
+   "text": "Cevap: Yaygın bir açıklamaya göre *efsane*. Karadeniz, *kuzeydeki deniz* demek!",
+   "say": "Cevap: yaygın bir açıklamaya göre, efsane. Karadeniz, kuzeydeki deniz demek!",
+   "cam": [
+    35,
+    41,
+    2300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "KARADENİZ",
+    "*= KUZEY DENİZİ*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      35,
+      39
+     ],
+     "to": [
+      35,
+      42.6
+     ],
+     "color": "yellow",
+     "bend": 0
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Doğunun rengi ise *gök*, yani mavi ya da yeşildi.",
+   "say": "Bonus: doğunun rengi ise gök, yani mavi ya da yeşildi.",
+   "cam": [
+    40,
+    40,
+    2300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "DOĞU",
+    "*= GÖK*"
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      38,
+      39
+     ],
+     "to": [
+      47,
+      39.5
+     ],
+     "color": "blue",
+     "bend": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔵",
+     "at": [
+      48.3,
+      39.6
+     ],
+     "size": 130,
+     "t0": 0.4,
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "text": "Sen hangisine inanıyordun? *Yorumlara yaz*, takip et!",
+   "say": "Sen hangisine inanıyordun? Yorumlara yaz, takip et!",
+   "cam": [
+    35,
+    41,
+    2300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.5
   }
  ],
- "hud": "Karadeniz",
  "youtube": {
-  "title": "Karadeniz neden 'kara'? Efsane mi gerçek mi? 🌊 #shorts",
-  "description": "Karadeniz adını gerçekten sularının renginden mi alıyor? Efsane mi gerçek mi? Cevap videoda.\n\nSen bunu biliyor muydun? Yorumlara yaz!",
+  "title": "Efsane mi Gerçek mi? Karadeniz adını suyunun renginden mi alıyor? 🌊 #shorts",
+  "description": "Karadeniz adını gerçekten koyu sularından mı alıyor? İpucu: Kızıldeniz ve Akdeniz. Cevap videoda.\n\nSen hangisine inanıyordun? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
@@ -144,7 +288,8 @@
    "#shorts",
    "#karadeniz",
    "#akdeniz",
-   "#efsanemigerçekmi"
+   "#efsanemigerçekmi",
+   "#türkiye"
   ]
  }
 }

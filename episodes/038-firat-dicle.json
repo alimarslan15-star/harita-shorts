@@ -830,8 +830,8 @@
    ]
   },
   {
-   "text": "Sen bu nehirlerden birini gördün mü? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen bu nehirlerden birini gördün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen bu nehirlerden birini gördün mü? *Yorumlara yaz*, takip et!",
+   "say": "Sen bu nehirlerden birini gördün mü? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     42,
@@ -964,8 +964,8 @@
  ],
  "hud": "Fırat ve Dicle",
  "youtube": {
-  "title": "Medeniyetin doğduğu iki nehrin kaynağı Türkiye'de 🏞️ #shorts",
-  "description": "Medeniyetin doğduğu iki nehrin kaynağı nerede? Cevap Türkiye'de.\n\nSen bu nehirlerden birini gördün mü? Yorumlara yaz!",
+  "title": "İnsanlığın ilk şehirlerine su nereden gidiyordu? 🏞️ #shorts",
+  "description": "Medeniyetin doğduğu iki nehrin kaynağı nerede? Cevap videoda.\n\nSen bu nehirlerden birini gördün mü? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

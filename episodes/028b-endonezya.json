@@ -1,0 +1,273 @@
+{
+ "id": "028b-endonezya",
+ "title": "Haritadaki bu adalar aslında bir dev",
+ "hook": [
+  "KÜÇÜK SANDIN",
+  "*AMA BU ÜLKE DEV*"
+ ],
+ "hud": "Hangisi büyük?",
+ "start_cam": [
+  118,
+  -2,
+  1100
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Haritada küçük adalar gibi duruyor. Ama bu ülke *bir dev*.",
+   "cam": [
+    118,
+    -2,
+    1100
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🏝️",
+     "at": [
+      114,
+      0
+     ],
+     "size": 200,
+     "t0": 0,
+     "rot": -6
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Neden fark etmiyoruz? Çünkü Endonezya *17 binden fazla* adaya bölünmüş.",
+   "say": "Neden fark etmiyoruz? Çünkü Endonezya, on yedi binden fazla adaya bölünmüş.",
+   "cam": [
+    112,
+    -4,
+    1900
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "head": [
+    "ENDONEZYA",
+    "*17.000+ ADA*"
+   ],
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      106.85,
+      -6.2
+     ],
+     "code": "id",
+     "size": 85,
+     "t0": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi üstüne koyalım. Sence uçtan uca *kaç Türkiye*?",
+   "cam": [
+    118,
+    -2,
+    1100
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "head": [
+    "UÇTAN UCA",
+    "*? TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      103,
+      0
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "key": "t0"
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "Cevap: *üçten fazla*! Doğudan batıya yaklaşık *5.100 kilometre*.",
+   "say": "Cevap: üçten fazla! Doğudan batıya yaklaşık beş bin yüz kilometre.",
+   "cam": [
+    118,
+    -2,
+    950
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "head": [
+    "UÇTAN UCA",
+    "*3+ TÜRKİYE*"
+   ],
+   "head_t0": 0.25,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      103,
+      0
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "key": "t0"
+    },
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      118,
+      -1.5
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "key": "t1"
+    },
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      133,
+      -3
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "key": "t2"
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden ülkede *üç ayrı* saat dilimi var.",
+   "cam": [
+    118,
+    -2,
+    1000
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "head": [
+    "SAAT DİLİMİ",
+    "*3*"
+   ],
+   "fx": [
+    {
+     "type": "bands",
+     "key": "idbands",
+     "country": "IDN",
+     "edges": [
+      94,
+      112.5,
+      127.5,
+      142
+     ],
+     "numbers": true,
+     "label_lat": 4,
+     "colors": [
+      "blue",
+      "purple"
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "⏰",
+     "at": [
+      118,
+      14
+     ],
+     "size": 180,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Dünyanın en kalabalık *dördüncü* ülkesi.",
+   "say": "Bonus: iki yüz seksen milyonu aşan nüfusuyla, dünyanın en kalabalık dördüncü ülkesi.",
+   "cam": [
+    110,
+    -5,
+    2300
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "head": [
+    "NÜFUS",
+    "*280+ MİLYON*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      106.85,
+      -6.2
+     ],
+     "name": "CAKARTA",
+     "sub": "BAŞKENT",
+     "offset": [
+      60,
+      -150
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "cam": [
+    118,
+    -2,
+    1100
+   ],
+   "hl": {
+    "IDN": "orange"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Haritada küçük adalar gibi görünen bu ülke aslında bir dev 🇮🇩 #shorts",
+  "description": "Endonezya bir uçtan öbür uca kaç Türkiye eder? Önce tahmin et, cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#endonezya",
+   "#asya",
+   "#türkiye"
+  ]
+ }
+}

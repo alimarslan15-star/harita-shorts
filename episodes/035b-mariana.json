@@ -1,5 +1,5 @@
 {
- "id": "037-mariana",
+ "id": "035b-mariana",
  "title": "Everest bu çukura sığar mı?",
  "hook": [
   "EVEREST",
@@ -110,8 +110,8 @@
    ]
   },
   {
-   "text": "Sen bu derinliğe inmek ister miydin? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen bu derinliğe inmek ister miydin? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen bu derinliğe inmek ister miydin? *Yorumlara yaz*, takip et!",
+   "say": "Sen bu derinliğe inmek ister miydin? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     142.2,

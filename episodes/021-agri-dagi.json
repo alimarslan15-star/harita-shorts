@@ -3,47 +3,48 @@
  "title": "Türkiye'nin en yüksek dağı aslında bir volkan",
  "hook": [
   "EN YÜKSEK DAĞIMIZ",
-  "*BİR VOLKAN*"
+  "*ASLINDA BİR VOLKAN*"
  ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
-  44.3,
-  39.7,
-  30000
+  41.5,
+  39.4,
+  5200
  ],
  "beats": [
   {
    "title": true,
-   "text": "Türkiye'nin en yüksek dağı aslında *bir volkan*.",
-   "say": "Türkiye'nin en yüksek dağı, aslında bir volkan.",
+   "text": "En yüksek dağımız, aslında *bir volkan*.",
    "cam": [
-    44.3,
-    39.7,
-    30000
+    41.5,
+    39.4,
+    5200
    ],
-   "hold": 0.1,
    "hl": {
     "TUR": "teal"
    },
    "fx": [
     {
-     "type": "place",
+     "type": "sticker",
+     "emoji": "🌋",
      "at": [
-      44.3,
-      39.7
+      43.9,
+      39.75
      ],
-     "name": "AĞRI DAĞI",
-     "sub": "5.137 M",
-     "offset": [
-      -60,
-      -220
-     ],
-     "size": 48
+     "size": 250,
+     "t0": 0,
+     "rot": 0
     }
-   ]
+   ],
+   "hold": 0.1
   },
   {
-   "text": "Ağrı Dağı *5.137 metre*. Yanındaki *Küçük Ağrı* ise 3.896 metre.",
-   "say": "Ağrı Dağı beş bin yüz otuz yedi metre. Yanındaki Küçük Ağrı ise üç bin sekiz yüz doksan altı metre.",
+   "text": "Neden bu kadar yüksek? Çünkü lavlar *üst üste* yığıldı.",
+   "cam": [
+    44.3,
+    39.65,
+    26000
+   ],
    "fx": [
     {
      "type": "place",
@@ -55,119 +56,107 @@
      "sub": "5.137 M",
      "offset": [
       -60,
-      -220
+      -190
      ],
-     "size": 48
+     "size": 46
     },
+    {
+     "type": "sticker",
+     "emoji": "🔥",
+     "at": [
+      44.6,
+      39.72
+     ],
+     "size": 170,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sonunda tam *5.137 metreye* ulaştı.",
+   "say": "Sonunda tam beş bin yüz otuz yedi metreye ulaştı.",
+   "head": [
+    "AĞRI DAĞI",
+    "*5.137 M*"
+   ],
+   "fx": [
     {
      "type": "place",
      "at": [
-      44.4,
+      44.3,
+      39.7
+     ],
+     "name": "ZİRVE",
+     "offset": [
+      -60,
+      -150
+     ],
+     "size": 44
+    }
+   ]
+  },
+  {
+   "text": "Yanındaki *Küçük Ağrı* da volkan. O da 3.896 metre.",
+   "say": "Yanındaki Küçük Ağrı da volkan. O da üç bin sekiz yüz doksan altı metre.",
+   "cam": [
+    44.35,
+    39.67,
+    38000
+   ],
+   "head": [
+    "KÜÇÜK AĞRI",
+    "*3.896 M*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      44.41,
       39.65
      ],
      "name": "KÜÇÜK AĞRI",
-     "sub": "3.896 M",
+     "sub": "",
      "offset": [
-      60,
-      -220
+      -40,
+      -190
      ],
-     "size": 42
+     "size": 44
     }
    ]
   },
   {
-   "text": "İkisi de volkan. Son büyük hareket *1840*'ta, güçlü bir depremle yaşandı.",
-   "say": "İkisi de volkan. Son büyük hareket bin sekiz yüz kırkta, güçlü bir depremle birlikte yaşandı.",
-   "fx": [
-    {
-     "type": "badge",
-     "text": "1840"
-    },
-    {
-     "type": "icon",
-     "icon": "volcano",
-     "xy": [
-      540,
-      560
-     ],
-     "t0": 0.1,
-     "bg": "#c0392b",
-     "label": "VOLKAN"
-    }
-   ]
-  },
-  {
-   "text": "Zirvesi yıl boyunca *karla* kaplı. Ama buzulları her yıl küçülüyor.",
+   "text": "Son büyük hareket *1840*'ta, güçlü bir depremle yaşandı.",
+   "say": "Son büyük hareket, bin sekiz yüz kırkta güçlü bir depremle yaşandı.",
    "cam": [
-    44.25,
-    39.7,
-    45000
-   ],
-   "fx": [
-    {
-     "type": "place",
-     "at": [
-      44.3,
-      39.7
-     ],
-     "name": "AĞRI DAĞI",
-     "sub": "5.137 M",
-     "offset": [
-      -60,
-      -220
-     ],
-     "size": 48
-    }
-   ]
-  },
-  {
-   "text": "İran, Ermenistan ve Nahçıvan sınırlarına çok yakın.",
-   "cam": [
-    44.6,
-    39.5,
-    6000
+    41.5,
+    39.4,
+    5200
    ],
    "hl": {
-    "TUR": "teal",
-    "IRN": "orange",
-    "ARM": "purple"
+    "TUR": "teal"
    },
-   "labels": [
-    [
-     "İRAN",
-     44.9,
-     38.9,
-     "orange"
-    ],
-    [
-     "ERMENİSTAN",
-     44.6,
-     40.3,
-     "purple"
-    ],
-    [
-     "NAHÇIVAN",
-     45.4,
-     39.3,
-     "blue"
-    ]
+   "head": [
+    "SON HAREKET",
+    "*1840*"
    ],
    "fx": [
     {
-     "type": "flag",
+     "type": "sticker",
+     "emoji": "🌋",
      "at": [
-      42.4,
-      38.9
+      43.9,
+      39.75
      ],
-     "code": "tr",
-     "size": 85,
-     "t0": 0.2,
-     "left": true
+     "size": 230,
+     "t0": 0.15,
+     "rot": 0,
+     "say": "UYUYORUM"
     }
    ]
   },
   {
-   "text": "Bonus: Ağrı Dağı, Uludağ'ın *iki katından* bile yüksek.",
+   "text": "Bonus: Ağrı Dağı, *Uludağ*'ın iki katından bile yüksek.",
    "say": "Bonus: Ağrı Dağı, Uludağ'ın iki katından bile yüksek.",
    "cam": [
     36.7,
@@ -177,6 +166,7 @@
    "hl": {
     "TUR": "teal"
    },
+   "head": [],
    "fx": [
     {
      "type": "place",
@@ -187,49 +177,55 @@
      "name": "ULUDAĞ",
      "sub": "2.543 M",
      "offset": [
-      60,
-      -200
+      20,
+      -170
      ],
-     "size": 40
+     "size": 36
     },
     {
      "type": "place",
      "at": [
-      44.3,
+      44.0,
       39.7
      ],
      "name": "AĞRI DAĞI",
      "sub": "5.137 M",
      "offset": [
-      -60,
-      -200
+      -10,
+      -120
      ],
-     "size": 40
+     "size": 36
+    },
+    {
+     "type": "sticker",
+     "emoji": "❄️",
+     "at": [
+      34,
+      38.7
+     ],
+     "size": 150,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
   {
    "text": "Ağrı Dağı'nı hiç gördün mü? *Yorumlara yaz*, takip et!",
    "say": "Ağrı Dağı'nı hiç gördün mü? Yorumlara yaz, takip et!",
-   "hold": 0.5,
    "cam": [
-    44.3,
-    39.7,
-    12000
-   ],
-   "drift": [
-    0.5,
-    0
+    41.5,
+    39.4,
+    5200
    ],
    "hl": {
     "TUR": "teal"
-   }
+   },
+   "hold": 0.5
   }
  ],
- "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Haritanın Sırrı: Türkiye'nin en yüksek dağı aslında bir volkan 🌋 #shorts",
-  "description": "Türkiye'nin en yüksek dağı aslında bir volkan. Peki son kez ne zaman hareketlendi?\n\nSen Ağrı Dağı'nı gördün mü? Yorumlara yaz!",
+  "title": "En yüksek dağımız aslında bir volkan. Son kez ne zaman hareketlendi? 🌋 #shorts",
+  "description": "Türkiye'nin en yüksek dağı aslında bir volkan. Peki son kez ne zaman hareketlendi? Cevap videoda.\n\nAğrı Dağı'nı hiç gördün mü? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

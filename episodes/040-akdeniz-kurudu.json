@@ -186,8 +186,8 @@
    ]
   },
   {
-   "text": "Sence bu bir gün yeniden olabilir mi? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sence bu bir gün yeniden olabilir mi? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sence bu bir gün yeniden olabilir mi? *Yorumlara yaz*, takip et!",
+   "say": "Sence bu bir gün yeniden olabilir mi? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     20,

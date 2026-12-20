@@ -1,6 +1,11 @@
 {
  "id": "019b-afrika-sinirlar",
  "title": "Afrika'nın sınırları cetvelle mi çizildi?",
+ "hook": [
+  "AFRİKA'NIN SINIRLARI",
+  "*CETVELLE ÇİZİLDİ*"
+ ],
+ "hud": "Efsane mi Gerçek mi?",
  "start_cam": [
   30,
   22,
@@ -16,9 +21,8 @@
     22,
     2200
    ],
-   "hold": 0.1,
    "hl": {
-    "EGY": "sand",
+    "EGY": "yellow",
     "SDN": "orange"
    },
    "labels": [
@@ -26,7 +30,7 @@
      "MISIR",
      30,
      26,
-     "sand"
+     "yellow"
     ],
     [
      "SUDAN",
@@ -61,12 +65,33 @@
      "t0": 0.0,
      "t1": 0.5,
      "width": 6
+    },
+    {
+     "type": "sticker",
+     "emoji": "📏",
+     "at": [
+      37.5,
+      24.5
+     ],
+     "size": 220,
+     "t0": 0,
+     "rot": 12
     }
-   ]
+   ],
+   "hold": 0.1
   },
   {
-   "text": "Haritaya bak: Mısır ile Sudan arası *dümdüz* bir çizgi.",
-   "say": "Haritaya bak. Mısır ile Sudan arası dümdüz bir çizgi.",
+   "text": "Mısır'ın Sudan sınırı da, Libya sınırı da *dümdüz*.",
+   "cam": [
+    26,
+    24,
+    1700
+   ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange",
+    "LBY": "pink"
+   },
    "fx": [
     {
      "type": "draw",
@@ -93,29 +118,7 @@
      "t0": 0.0,
      "t1": 0,
      "width": 6
-    }
-   ],
-   "hl": {
-    "EGY": "sand",
-    "SDN": "orange"
-   }
-  },
-  {
-   "text": "Mısır ile Libya arası da *cetvel gibi*.",
-   "say": "Mısır ile Libya arası da cetvel gibi.",
-   "cam": [
-    22,
-    24,
-    1500
-   ],
-   "hl": {
-    "EGY": "sand",
-    "SDN": "orange",
-    "LBY": "yellow",
-    "DZA": "teal",
-    "MLI": "purple"
-   },
-   "fx": [
+    },
     {
      "type": "meridian",
      "lon": 25,
@@ -128,15 +131,16 @@
    ]
   },
   {
-   "text": "Herkes *1884* Berlin Konferansı'nı suçluyor. Ama cevap şaşırtıcı.",
+   "text": "Herkes *1884*'teki Berlin Konferansı'nı suçluyor. Ama cevap şaşırtıcı.",
    "say": "Herkes bin sekiz yüz seksen dörtteki Berlin Konferansı'nı suçluyor. Ama cevap şaşırtıcı.",
    "cam": [
     13.4,
-    52.5,
+    51.2,
     2600
    ],
+   "clouds": true,
    "hl": {
-    "DEU": "white"
+    "DEU": "yellow"
    },
    "fx": [
     {
@@ -149,30 +153,64 @@
      "sub": "1884-1885",
      "offset": [
       60,
-      -220
+      -170
      ],
      "size": 52
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧐",
+     "at": [
+      0,
+      56.5
+     ],
+     "size": 200,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
   {
-   "text": "Cevap: *Büyük ölçüde efsane*. Çoğu sınır sonra, *ayrı anlaşmalarla* çizildi.",
-   "say": "Cevap: büyük ölçüde efsane. Sınırların çoğu sonraki yıllarda, ayrı anlaşmalarla çizildi.",
+   "text": "Cevap: *büyük ölçüde efsane*. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
+   "say": "Cevap: büyük ölçüde efsane. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
    "cam": [
     18,
     8,
-    900
+    1000
    ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange",
+    "NGA": "teal",
+    "COD": "purple"
+   },
+   "head": [
+    "BÜYÜK ÖLÇÜDE",
+    "*EFSANE*"
+   ],
+   "head_t0": 0.2,
    "fx": [
     {
-     "type": "badge",
-     "text": "EFSANE",
-     "spoiler": true
+     "type": "sticker",
+     "emoji": "📜",
+     "at": [
+      -2,
+      22
+     ],
+     "size": 210,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
   {
    "text": "En sık ölçü ise *nehirler ve göller*.",
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange",
+    "NGA": "teal",
+    "COD": "purple"
+   },
    "fx": [
     {
      "type": "river",
@@ -185,11 +223,22 @@
      "name": "Congo",
      "color": "blue",
      "width": 7
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌊",
+     "at": [
+      2,
+      6
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
     }
    ]
   },
   {
-   "text": "Bonus: Mısır–Sudan çizgisi *Bir Tavil* adında sahipsiz bir toprak bıraktı.",
+   "text": "Bonus: Mısır–Sudan çizgisi, *Bir Tavil* adında sahipsiz bir toprak bıraktı.",
    "say": "Bonus: Mısır ile Sudan arasındaki çizgi, Bir Tavil adında sahipsiz bir toprak bıraktı.",
    "cam": [
     33.5,
@@ -197,9 +246,13 @@
     9000
    ],
    "hl": {
-    "EGY": "sand",
+    "EGY": "yellow",
     "SDN": "orange"
    },
+   "head": [
+    "KİMSENİN DEĞİL",
+    "*SAHİPSİZ*"
+   ],
    "fx": [
     {
      "type": "place",
@@ -210,36 +263,42 @@
      "name": "BİR TAVİL",
      "sub": "SAHİPSİZ TOPRAK",
      "offset": [
-      60,
-      -230
+      40,
+      -200
      ],
-     "size": 56,
-     "color": "red"
+     "size": 54
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏜️",
+     "at": [
+      32.2,
+      22.9
+     ],
+     "size": 200,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
   {
    "text": "Bu sahipsiz toprağı sen alır mıydın? *Yorumlara yaz*, takip et!",
    "say": "Bu sahipsiz toprağı sen alır mıydın? Yorumlara yaz, takip et!",
-   "hold": 0.5,
    "cam": [
     31,
     22,
     3200
    ],
-   "drift": [
-    0.5,
-    0
-   ],
    "hl": {
-    "EGY": "sand",
+    "EGY": "yellow",
     "SDN": "orange"
-   }
+   },
+   "hold": 0.5
   }
  ],
  "youtube": {
   "title": "Efsane mi Gerçek mi? Afrika'nın sınırları cetvelle mi çizildi? 📏 #shorts",
-  "description": "Afrika'daki dümdüz sınırlar gerçekten Berlin'de cetvelle mi çizildi? Efsane mi gerçek mi? Cevap videoda.\n\nBir Tavil'in hikâyesini merak ediyor musun? Yorumlara yaz!",
+  "description": "Afrika'daki dümdüz sınırlar gerçekten Berlin'de cetvelle mi çizildi? Cevap videoda.\n\nBu sahipsiz toprağı sen alır mıydın? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
@@ -249,10 +308,5 @@
    "#tarih",
    "#sınırlar"
   ]
- },
- "hud": "Efsane mi Gerçek mi",
- "hook": [
-  "*CETVELLE*",
-  "ÇİZİLEN KITA?"
- ]
+ }
 }

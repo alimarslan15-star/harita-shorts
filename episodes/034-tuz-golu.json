@@ -92,8 +92,8 @@
    "say": "Ama göl tehdit altında. Kuraklık ve yeraltı suyu kullanımı yüzünden küçülüyor."
   },
   {
-   "text": "Sen Tuz Gölü'nde yürüdün mü? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Tuz Gölü'nde yürüdün mü? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen Tuz Gölü'nde yürüdün mü? *Yorumlara yaz*, takip et!",
+   "say": "Sen Tuz Gölü'nde yürüdün mü? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     33.4,
@@ -108,8 +108,8 @@
  ],
  "hud": "Tuz Gölü",
  "youtube": {
-  "title": "Sofrandaki tuz büyük ihtimalle bu gölden geliyor 🧂 #shorts",
-  "description": "Sofrandaki tuzun büyük ihtimalle nereden geldiğini biliyor musun?\n\nSen Tuz Gölü'nde yürüdün mü? Yorumlara yaz!",
+  "title": "Sofrandaki tuz büyük ihtimalle nereden geliyor? 🧂 #shorts",
+  "description": "Sofrandaki tuzun büyük ihtimalle nereden geldiğini biliyor musun? Cevap videoda.\n\nSen orada yürüdün mü? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

@@ -1,9 +1,9 @@
 {
- "id": "030b-gercek-boyut-hindistan",
+ "id": "027b-gercek-boyut-hindistan",
  "title": "Hindistan kaç Türkiye?",
  "hook": [
-  "HİNDİSTAN KAÇ",
-  "*TÜRKİYE?*"
+  "HİNDİSTAN'I",
+  "*HARİTA KÜÇÜLTÜYOR*"
  ],
  "start_cam": [
   57,
@@ -37,6 +37,19 @@
    "head": [
     "HARİTADA",
     "*2,9 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🐘",
+     "at": [
+      68,
+      36
+     ],
+     "size": 180,
+     "t0": 0.15,
+     "rot": -6
+    }
    ]
   },
   {
@@ -118,6 +131,17 @@
      ],
      "rotate": 0,
      "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      88,
+      30
+     ],
+     "size": 200,
+     "t0": 0.5,
+     "rot": -6
     }
    ],
    "head_t0": 0.45
@@ -130,15 +154,29 @@
    },
    "fx": [
     {
-     "type": "icon",
-     "icon": "users",
-     "xy": [
-      540,
-      640
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
      ],
+     "dst": [
+      78,
+      23
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧑‍🤝‍🧑",
+     "at": [
+      90,
+      31
+     ],
+     "size": 190,
      "t0": 0.15,
-     "bg": "#e67e22",
-     "label": "NÜFUS"
+     "rot": -6
     }
    ]
   },

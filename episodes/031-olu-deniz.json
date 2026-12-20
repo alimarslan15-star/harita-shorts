@@ -116,8 +116,8 @@
    "say": "Ama Ölü Deniz her yıl küçülüyor. Su seviyesi her yıl yaklaşık bir metre düşüyor."
   },
   {
-   "text": "Sen Ölü Deniz'de yüzmek ister miydin? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Ölü Deniz'de yüzmek ister miydin? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen Ölü Deniz'de yüzmek ister miydin? *Yorumlara yaz*, takip et!",
+   "say": "Sen Ölü Deniz'de yüzmek ister miydin? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     35.5,

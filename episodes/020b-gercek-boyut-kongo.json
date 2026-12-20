@@ -1,9 +1,9 @@
 {
- "id": "023b-gercek-boyut-kongo",
+ "id": "020b-gercek-boyut-kongo",
  "title": "Kongo kaç Türkiye?",
  "hook": [
-  "KONGO KAÇ",
-  "*TÜRKİYE?*"
+  "KONGO'YU",
+  "*HARİTA KÜÇÜLTÜYOR*"
  ],
  "start_cam": [
   28,
@@ -37,6 +37,19 @@
    "head": [
     "HARİTADA",
     "*1,8 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🦍",
+     "at": [
+      22,
+      16
+     ],
+     "size": 190,
+     "t0": 0.15,
+     "rot": -6
+    }
    ]
   },
   {
@@ -78,13 +91,13 @@
     {
      "type": "place",
      "at": [
-      -8,
+      6,
       0
      ],
      "name": "EKVATOR",
      "offset": [
-      60,
-      -160
+      30,
+      -100
      ],
      "size": 40
     }
@@ -145,6 +158,17 @@
      ],
      "rotate": 0,
      "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      31,
+      4
+     ],
+     "size": 200,
+     "t0": 0.5,
+     "rot": -6
     }
    ],
    "head_t0": 0.45
@@ -172,6 +196,17 @@
      "size": 85,
      "t0": 0.2,
      "left": true
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌴",
+     "at": [
+      24,
+      3
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
     }
    ]
   },

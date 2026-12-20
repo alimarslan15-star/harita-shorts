@@ -1,9 +1,9 @@
 {
- "id": "027b-gercek-boyut-kanada",
+ "id": "021c-gercek-boyut-kanada",
  "title": "Kanada kaç Türkiye?",
  "hook": [
-  "KANADA KAÇ",
-  "*TÜRKİYE?*"
+  "KANADA'YI",
+  "*HARİTA ŞİŞİRİYOR*"
  ],
  "start_cam": [
   -98,
@@ -66,6 +66,17 @@
      ],
      "rotate": 0,
      "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🍁",
+     "at": [
+      -120,
+      62
+     ],
+     "size": 190,
+     "t0": 0.2,
+     "rot": -6
     }
    ]
   },
@@ -96,6 +107,18 @@
      "y": 780,
      "color": "#ffd23f",
      "t0": 0.3
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      -58,
+      60
+     ],
+     "size": 190,
+     "t0": 0.1,
+     "rot": -6,
+     "say": "ŞİŞİYOR!"
     }
    ]
   },
@@ -107,6 +130,22 @@
    "head": [
     "GERÇEKTE",
     "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
    ]
   },
   {
@@ -123,7 +162,34 @@
     "GERÇEKTE",
     "*13 TÜRKİYE*"
    ],
-   "head_t0": 0.45
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      -72,
+      59
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
   },
   {
    "text": "Yani harita onu neredeyse *üç kat* büyük gösteriyor.",
@@ -133,15 +199,28 @@
    },
    "fx": [
     {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
      "type": "flag",
      "at": [
-      -75.7,
-      45.4
+      -112,
+      63
      ],
      "code": "ca",
      "size": 85,
-     "t0": 0.2,
-     "left": true
+     "t0": 0.15
     }
    ]
   },

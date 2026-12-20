@@ -1,5 +1,5 @@
 {
- "id": "027-kapadokya",
+ "id": "025b-kapadokya",
  "title": "Peri bacaları nasıl oluştu?",
  "hook": [
   "PERİ BACALARINI",
@@ -152,8 +152,8 @@
    ]
   },
   {
-   "text": "Sen Kapadokya'ya gittin mi? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen Kapadokya'ya gittin mi? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen Kapadokya'ya gittin mi? *Yorumlara yaz*, takip et!",
+   "say": "Sen Kapadokya'ya gittin mi? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     34.83,

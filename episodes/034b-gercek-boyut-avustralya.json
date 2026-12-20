@@ -1,0 +1,254 @@
+{
+ "id": "034b-gercek-boyut-avustralya",
+ "title": "Avustralya kaç Türkiye?",
+ "hook": [
+  "AVUSTRALYA'YI",
+  "*HARİTA KÜÇÜLTÜYOR*"
+ ],
+ "hud": "Gerçek Boyut",
+ "start_cam": [
+  134,
+  -27,
+  1250
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Avustralya'ya kaç *Türkiye* sığar?",
+   "say": "Avustralya'ya kaç Türkiye sığar? Tahmin et.",
+   "cam": [
+    134,
+    -27,
+    1250
+   ],
+   "hl": {
+    "AUS": "orange"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Haritalarda yaklaşık *7,4 Türkiye* gibi duruyor.",
+   "say": "Çoğu haritada, yaklaşık yedi virgül dört Türkiye gibi duruyor.",
+   "hl": {
+    "AUS": "orange"
+   },
+   "head": [
+    "HARİTADA",
+    "*7,4 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🦘",
+     "at": [
+      147,
+      -22
+     ],
+     "size": 190,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama Türkiye ekvatora *daha uzak*. Harita bizi daha çok şişiriyor.",
+   "hl": {
+    "AUS": "orange"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      121,
+      -22
+     ],
+     "size": 190,
+     "t0": 0.1,
+     "rot": -6,
+     "say": "ŞİŞTİK!"
+    }
+   ]
+  },
+  {
+   "text": "Peki gerçekte kaç Türkiye?",
+   "cam": [
+    134,
+    -27,
+    1350
+   ],
+   "hl": {
+    "AUS": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "Cevap: neredeyse *10 Türkiye*!",
+   "say": "Cevap: neredeyse on Türkiye!",
+   "hl": {
+    "AUS": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*~10 TÜRKİYE*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      147,
+      -22
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Nüfusu ise Türkiye'nin *yarısı bile değil*.",
+   "say": "Bonus: nüfusu ise, Türkiye'nin yarısı bile değil.",
+   "hl": {
+    "AUS": "orange"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      134,
+      -25
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🐨",
+     "at": [
+      121,
+      -22
+     ],
+     "size": 200,
+     "t0": 0.15,
+     "rot": -6,
+     "say": "YER ÇOK!"
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "cam": [
+    134,
+    -27,
+    1250
+   ],
+   "hl": {
+    "AUS": "orange"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Avustralya kaç Türkiye? 🇦🇺🇹🇷 #shorts",
+  "description": "Haritada olduğundan küçük görünen Avustralya'ya gerçekte kaç Türkiye sığar? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#mercator",
+   "#türkiye",
+   "#avustralya"
+  ]
+ }
+}

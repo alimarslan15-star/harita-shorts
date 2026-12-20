@@ -1,10 +1,11 @@
 {
  "id": "020-kuzey-anadolu-fayi",
- "title": "Türkiye'yi boydan boya kesen çizgi",
+ "title": "Türkiye her yıl 2 santimetre kayıyor",
  "hook": [
-  "TÜRKİYE'Yİ KESEN",
-  "*1.200 KM*"
+  "TÜRKİYE HER YIL",
+  "*2 CM KAYIYOR*"
  ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
   34.5,
   39.6,
@@ -13,17 +14,53 @@
  "beats": [
   {
    "title": true,
-   "text": "Türkiye'yi boydan boya kesen *görünmez bir çizgi* var.",
-   "say": "Türkiye'yi boydan boya kesen görünmez bir çizgi var.",
+   "text": "Türkiye her yıl yaklaşık *2 santimetre* kayıyor.",
+   "say": "Türkiye her yıl yaklaşık iki santimetre kayıyor.",
    "cam": [
     34.5,
     39.6,
     3200
    ],
-   "hold": 0.1,
    "hl": {
     "TUR": "teal"
    },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      38.5,
+      38.7
+     ],
+     "to": [
+      30.5,
+      38.7
+     ],
+     "color": "yellow",
+     "bend": 0
+    },
+    {
+     "type": "flag",
+     "at": [
+      32.85,
+      39.6
+     ],
+     "code": "tr",
+     "size": 85,
+     "t0": 0.3
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Neden? Çünkü bu çizgi: *Kuzey Anadolu Fayı*.",
+   "say": "Neden? Çünkü ülkemizi boydan boya kesen bu çizgi var: Kuzey Anadolu Fayı.",
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "KUZEY ANADOLU FAYI",
+    "*1.200 KM*"
+   ],
    "fx": [
     {
      "type": "draw",
@@ -90,193 +127,128 @@
      "width": 8,
      "t0": 0,
      "t1": 0.8
-    },
-    {
-     "type": "flag",
-     "at": [
-      32.85,
-      39.93
-     ],
-     "code": "tr",
-     "size": 85,
-     "t0": 0.3
     }
    ]
   },
   {
-   "text": "Bu, *Kuzey Anadolu Fayı*. Uzunluğu yaklaşık *1.200 km*.",
-   "say": "Bu, Kuzey Anadolu Fayı. Uzunluğu yaklaşık bin iki yüz kilometre.",
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
-    {
-     "type": "draw",
-     "key": "kaf",
-     "path": [
-      [
-       41.0,
-       39.3
-      ],
-      [
-       39.5,
-       39.75
-      ],
-      [
-       38.2,
-       40.0
-      ],
-      [
-       36.97,
-       40.6
-      ],
-      [
-       35.5,
-       40.85
-      ],
-      [
-       34.0,
-       41.0
-      ],
-      [
-       32.2,
-       40.8
-      ],
-      [
-       31.15,
-       40.8
-      ],
-      [
-       30.4,
-       40.72
-      ],
-      [
-       29.9,
-       40.72
-      ],
-      [
-       28.9,
-       40.82
-      ],
-      [
-       27.9,
-       40.75
-      ],
-      [
-       27.2,
-       40.62
-      ],
-      [
-       26.4,
-       40.5
-      ]
-     ],
-     "color": "red",
-     "width": 8,
-     "t0": 0,
-     "t1": 0
-    },
-    {
-     "type": "callout",
-     "at": [
-      34.0,
-      41.0
-     ],
-     "title": "~1.200 KM",
-     "sub": "KUZEY ANADOLU FAYI",
-     "offset": [
-      0,
-      -300
-     ]
-    }
-   ]
-  },
-  {
-   "text": "İki yakası her yıl birbirine göre yaklaşık *2 santimetre* kayıyor.",
-   "say": "İki yakası, her yıl birbirine göre yaklaşık iki santimetre kayıyor.",
-   "hl": {
-    "TUR": "teal"
-   },
-   "fx": [
-    {
-     "type": "draw",
-     "key": "kaf",
-     "path": [
-      [
-       41.0,
-       39.3
-      ],
-      [
-       39.5,
-       39.75
-      ],
-      [
-       38.2,
-       40.0
-      ],
-      [
-       36.97,
-       40.6
-      ],
-      [
-       35.5,
-       40.85
-      ],
-      [
-       34.0,
-       41.0
-      ],
-      [
-       32.2,
-       40.8
-      ],
-      [
-       31.15,
-       40.8
-      ],
-      [
-       30.4,
-       40.72
-      ],
-      [
-       29.9,
-       40.72
-      ],
-      [
-       28.9,
-       40.82
-      ],
-      [
-       27.9,
-       40.75
-      ],
-      [
-       27.2,
-       40.62
-      ],
-      [
-       26.4,
-       40.5
-      ]
-     ],
-     "color": "red",
-     "width": 8,
-     "t0": 0,
-     "t1": 0
-    },
-    {
-     "type": "pulse",
-     "country": "TUR"
-    }
-   ]
-  },
-  {
-   "text": "*1939*'da Erzincan'da büyük bir depremle kırıldı.",
-   "say": "Bin dokuz yüz otuz dokuzda, Erzincan'da büyük bir depremle kırıldı.",
+   "text": "İki yakası birbirine *ters yönde* kayıyor.",
    "cam": [
-    39.5,
-    39.75,
+    34.5,
+    40.2,
+    4600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "kaf",
+     "path": [
+      [
+       41.0,
+       39.3
+      ],
+      [
+       39.5,
+       39.75
+      ],
+      [
+       38.2,
+       40.0
+      ],
+      [
+       36.97,
+       40.6
+      ],
+      [
+       35.5,
+       40.85
+      ],
+      [
+       34.0,
+       41.0
+      ],
+      [
+       32.2,
+       40.8
+      ],
+      [
+       31.15,
+       40.8
+      ],
+      [
+       30.4,
+       40.72
+      ],
+      [
+       29.9,
+       40.72
+      ],
+      [
+       28.9,
+       40.82
+      ],
+      [
+       27.9,
+       40.75
+      ],
+      [
+       27.2,
+       40.62
+      ],
+      [
+       26.4,
+       40.5
+      ]
+     ],
+     "color": "red",
+     "width": 8,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      36.5,
+      39.5
+     ],
+     "to": [
+      32.5,
+      39.5
+     ],
+     "color": "yellow",
+     "bend": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      32.5,
+      42.3
+     ],
+     "to": [
+      36.5,
+      42.3
+     ],
+     "color": "orange",
+     "bend": 0
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden enerji birikti ve *1939*'da Erzincan'da kırıldı.",
+   "say": "Bu yüzden enerji birikti. Bin dokuz yüz otuz dokuzda, Erzincan'da kırıldı.",
+   "cam": [
+    39.3,
+    39.9,
     6000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "ERZİNCAN",
+    "*1939*"
    ],
    "fx": [
     {
@@ -352,18 +324,28 @@
       39.75
      ],
      "name": "ERZİNCAN",
-     "sub": "1939",
+     "sub": "",
      "offset": [
       60,
       -190
      ],
      "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "⚠️",
+     "at": [
+      37.8,
+      40.6
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
   {
-   "text": "Sonraki 60 yılda depremler *batıya doğru* adım adım ilerledi.",
-   "say": "Sonraki altmış yılda büyük depremler, batıya doğru adım adım ilerledi.",
+   "text": "Sonra büyük depremler adım adım *batıya* ilerledi.",
    "cam": [
     34.5,
     39.8,
@@ -469,8 +451,8 @@
    ]
   },
   {
-   "text": "*1999*'da sıra Marmara'ya geldi: Gölcük ve Düzce.",
-   "say": "Bin dokuz yüz doksan dokuzda sıra Marmara'ya geldi: Gölcük ve Düzce depremleri.",
+   "text": "*1999*'da sıra *Gölcük* ve *Düzce*'ye geldi.",
+   "say": "Bin dokuz yüz doksan dokuzda, sıra Gölcük ve Düzce'ye geldi.",
    "cam": [
     30.3,
     40.75,
@@ -479,6 +461,10 @@
    "hl": {
     "TUR": "teal"
    },
+   "head": [
+    "GÖLCÜK VE DÜZCE",
+    "*1999*"
+   ],
    "fx": [
     {
      "type": "draw",
@@ -553,18 +539,32 @@
       40.72
      ],
      "name": "GÖLCÜK",
-     "sub": "17 AĞUSTOS 1999",
+     "sub": "",
      "offset": [
-      -60,
-      -200
+      -30,
+      -170
      ],
-     "size": 42
+     "size": 44
+    },
+    {
+     "type": "place",
+     "at": [
+      31.16,
+      40.84
+     ],
+     "name": "DÜZCE",
+     "sub": "",
+     "offset": [
+      20,
+      -110
+     ],
+     "size": 44
     }
    ]
   },
   {
-   "text": "Bonus: Bu fay *Marmara Denizi'nin altından* da geçiyor.",
-   "say": "Bonus: bu fay, Marmara Denizi'nin altından da geçiyor.",
+   "text": "Bonus: Fay, *Marmara Denizi*'nin altından da geçiyor.",
+   "say": "Bonus: fay, Marmara Denizi'nin altından da geçiyor.",
    "cam": [
     28.5,
     40.8,
@@ -573,6 +573,7 @@
    "hl": {
     "TUR": "teal"
    },
+   "head": [],
    "fx": [
     {
      "type": "draw",
@@ -639,21 +640,27 @@
      "width": 8,
      "t0": 0,
      "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌊",
+     "at": [
+      30.5,
+      43
+     ],
+     "size": 190,
+     "t0": 0.2,
+     "rot": -6
     }
    ]
   },
   {
    "text": "Deprem çantan hazır mı? *Yorumlara yaz*, takip et!",
    "say": "Deprem çantan hazır mı? Yorumlara yaz, takip et!",
-   "hold": 0.5,
    "cam": [
     34.5,
     39.6,
     3200
-   ],
-   "drift": [
-    0.5,
-    0
    ],
    "hl": {
     "TUR": "teal"
@@ -725,13 +732,13 @@
      "t0": 0,
      "t1": 0
     }
-   ]
+   ],
+   "hold": 0.5
   }
  ],
- "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Haritanın Sırrı: Türkiye'yi boydan boya kesen 1.200 km'lik çizgi 🗺️ #shorts",
-  "description": "Türkiye'yi boydan boya kesen görünmez bir çizgi var. Haritada göremezsin ama bütün tarihimizi etkiledi.\n\nDeprem çantanı hazırladın mı? Yorumlara yaz!",
+  "title": "Türkiye her yıl 2 santimetre kayıyor. Neden? 🗺️ #shorts",
+  "description": "Altımızdaki toprak her yıl biraz yer değiştiriyor. Bunun sebebi, haritada göremediğin bir çizgi. Cevap videoda.\n\nDeprem çantan hazır mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

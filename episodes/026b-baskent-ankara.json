@@ -1,5 +1,5 @@
 {
- "id": "042-baskent-ankara",
+ "id": "026b-baskent-ankara",
  "title": "Başkent neden Ankara?",
  "hook": [
   "BAŞKENT NEDEN",
@@ -254,8 +254,8 @@
    ]
   },
   {
-   "text": "Sen hangi şehirdensin? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sen hangi şehirdensin? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen hangi şehirdensin? *Yorumlara yaz*, takip et!",
+   "say": "Sen hangi şehirdensin? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     34,

@@ -163,8 +163,8 @@
    ]
   },
   {
-   "text": "Sence 20 bin yıl sonra harita nasıl olacak? *Yorumlara yaz*, takip etmeyi unutma!",
-   "say": "Sence 20 bin yıl sonra harita nasıl olacak? Yorumlara yaz, takip etmeyi unutma!",
+   "text": "Sen o dönemde yaşamak ister miydin? *Yorumlara yaz*, takip et!",
+   "say": "Sen o dönemde yaşamak ister miydin? Yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     30,

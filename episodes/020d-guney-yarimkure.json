@@ -1,0 +1,334 @@
+{
+ "id": "020d-guney-yarimkure",
+ "title": "Türkiye güney yarımkürede olsaydı?",
+ "hook": [
+  "YILBAŞINI",
+  "*DENİZDE KUTLARDIK*"
+ ],
+ "hud": "Ya olsaydı?",
+ "start_cam": [
+  35,
+  39.3,
+  3400
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye *güney yarımkürede* olsaydı, yılbaşını denizde kutlardık!",
+   "cam": [
+    35,
+    39.3,
+    3400
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      29.5,
+      38.6
+     ],
+     "code": "tr",
+     "size": 85,
+     "t0": 0.05
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏖️",
+     "at": [
+      38.5,
+      39
+     ],
+     "size": 240,
+     "t0": 0,
+     "rot": 6
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Türkiye'yi ekvatorun öbür yanına, *aynı enleme* taşıyalım.",
+   "cam": [
+    33,
+    4,
+    760
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ZAF": "orange"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       35,
+       36
+      ],
+      [
+       38,
+       20
+      ],
+      [
+       39,
+       0
+      ],
+      [
+       38,
+       -20
+      ],
+      [
+       35,
+       -36
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow",
+     "t0": 0.05,
+     "t1": 0.8
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       -15,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       65,
+       0
+      ]
+     ],
+     "icon": "none",
+     "color": "white",
+     "t0": 0,
+     "t1": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Güney Afrika'nın açıklarına düşerdik. *Okyanusun ortasına*!",
+   "say": "Güney Afrika'nın açıklarına düşerdik. Okyanusun ortasına!",
+   "cam": [
+    32,
+    -41.5,
+    1800
+   ],
+   "hl": {
+    "ZAF": "orange"
+   },
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      35,
+      -39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🐳",
+     "at": [
+      47,
+      -36
+     ],
+     "size": 200,
+     "t0": 0.45,
+     "rot": -6,
+     "say": "HOŞ GELDİN!"
+    }
+   ]
+  },
+  {
+   "text": "Orada mevsimler *ters*. Aralıkta yaz başlıyor.",
+   "hl": {
+    "ZAF": "orange"
+   },
+   "head": [
+    "ARALIK",
+    "*YAZ*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      35,
+      -39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "☀️",
+     "at": [
+      21,
+      -42
+     ],
+     "size": 200,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yani ocakta plaja, *temmuzda kayağa* giderdik.",
+   "hl": {
+    "ZAF": "orange"
+   },
+   "head": [
+    "TEMMUZ",
+    "*KIŞ*"
+   ],
+   "head_t0": 0.5,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      35,
+      -39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "⛷️",
+     "at": [
+      35,
+      -39
+     ],
+     "size": 190,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Güneş öğlen *kuzeyde* dururdu. Herkes kuzey cepheli ev arardı!",
+   "hl": {
+    "ZAF": "orange"
+   },
+   "head": [
+    "ÖĞLE GÜNEŞİ",
+    "*KUZEYDE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      35,
+      -39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏠",
+     "at": [
+      35,
+      -39
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Ay bile *baş aşağı* görünürdü!",
+   "say": "Bonus: ay bile baş aşağı görünürdü!",
+   "cam": [
+    33,
+    -31,
+    1100
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ZAF": "orange"
+   },
+   "head": [
+    "AY BİLE",
+    "*BAŞ AŞAĞI*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      35,
+      -39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌛",
+     "at": [
+      48,
+      -20
+     ],
+     "size": 220,
+     "t0": 0.2,
+     "rot": 180
+    }
+   ]
+  },
+  {
+   "text": "Sen yılbaşında denize girer miydin? *Yorumlara yaz*, takip et!",
+   "say": "Sen yılbaşında denize girer miydin? Yorumlara yaz, takip et!",
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Türkiye güney yarımkürede olsaydı ne değişirdi? 🏖️ #shorts",
+  "description": "Türkiye ekvatorun öbür yanında olsaydı yılbaşını, tatili ve hatta evimizin cephesini nasıl yaşardık? Cevap videoda.\n\nSen yılbaşında denize girer miydin? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#yaolsaydı",
+   "#türkiye",
+   "#yılbaşı",
+   "#güneyyarımküre"
+  ]
+ }
+}

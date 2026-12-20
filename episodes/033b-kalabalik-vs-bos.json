@@ -1,0 +1,306 @@
+{
+ "id": "033b-kalabalik-vs-bos",
+ "title": "İstanbul'da 15,7 milyon kişi var. Bu adada kaç kişi?",
+ "hook": [
+  "BU ADANIN HALKI",
+  "*BİR OTOBÜSE SIĞIYOR*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  31,
+  40,
+  4600
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Öyle bir ada var ki, bütün halkı *tek otobüse* sığıyor.",
+   "cam": [
+    31,
+    40,
+    4600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🚌",
+     "at": [
+      33.5,
+      39.2
+     ],
+     "size": 250,
+     "t0": 0,
+     "rot": -6,
+     "say": "YER VAR!"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Bizim en kalabalığımız *İstanbul*: *15,7 milyon* kişi!",
+   "say": "Bizim en kalabalığımız İstanbul. On beş milyon yedi yüz bin kişi!",
+   "cam": [
+    29,
+    41,
+    9000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "İSTANBUL",
+    "*15,7 MİLYON*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🏙️",
+     "at": [
+      28.9,
+      41.1
+     ],
+     "size": 230,
+     "t0": 0.15,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Dünyanın en az nüfuslu bölgesi ise Pasifik'in ortasında: *Pitcairn Adası*.",
+   "say": "Dünyanın en az nüfuslu bölgesi ise, Pasifik'in ortasında. Pitcairn Adası.",
+   "cam": [
+    -103,
+    -20,
+    950
+   ],
+   "clouds": true,
+   "hl": {
+    "PER": "orange",
+    "CHL": "red",
+    "MEX": "green",
+    "ECU": "yellow",
+    "ARG": "purple",
+    "COL": "pink"
+   },
+   "head": [
+    "PITCAIRN",
+    "*? KİŞİ*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -130.1,
+      -25.07
+     ],
+     "label": "PITCAIRN",
+     "t0": 0.25,
+     "offset": [
+      50,
+      -115
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Uçakla gidemezsin. Adaya sadece *tekneyle* ulaşılıyor.",
+   "cam": [
+    -104,
+    -21,
+    950
+   ],
+   "hl": {
+    "PER": "orange",
+    "CHL": "red",
+    "MEX": "green",
+    "ECU": "yellow",
+    "ARG": "purple",
+    "COL": "pink"
+   },
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -130.1,
+      -25.07
+     ],
+     "label": "PITCAIRN",
+     "t0": 0,
+     "offset": [
+      50,
+      -115
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "✈️",
+     "at": [
+      -113,
+      -19
+     ],
+     "size": 200,
+     "t0": 0.1,
+     "rot": -6,
+     "say": "İNEMİYORUM!"
+    }
+   ]
+  },
+  {
+   "text": "Buraya *1790*'da, gemilerinde isyan çıkaran denizciler yerleşti.",
+   "say": "Buraya bin yedi yüz doksanda, gemilerinde isyan çıkaran denizciler yerleşti.",
+   "cam": [
+    -103,
+    -20,
+    980
+   ],
+   "hl": {
+    "PER": "orange",
+    "CHL": "red",
+    "MEX": "green",
+    "ECU": "yellow",
+    "ARG": "purple",
+    "COL": "pink"
+   },
+   "head": [
+    "YIL",
+    "*1790*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -130.1,
+      -25.07
+     ],
+     "label": "PITCAIRN",
+     "t0": 0,
+     "offset": [
+      50,
+      -115
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏴‍☠️",
+     "at": [
+      -111,
+      -21
+     ],
+     "size": 210,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki bugün kaç kişiler? Sadece *35* civarı!",
+   "say": "Peki bugün kaç kişiler? Sadece otuz beş civarı!",
+   "cam": [
+    -104,
+    -21,
+    1000
+   ],
+   "hl": {
+    "PER": "orange",
+    "CHL": "red",
+    "MEX": "green",
+    "ECU": "yellow",
+    "ARG": "purple",
+    "COL": "pink"
+   },
+   "head": [
+    "PITCAIRN",
+    "*~35 KİŞİ*"
+   ],
+   "head_t0": 0.6,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -130.1,
+      -25.07
+     ],
+     "label": "PITCAIRN",
+     "t0": 0,
+     "offset": [
+      50,
+      -115
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧍",
+     "at": [
+      -112,
+      -21
+     ],
+     "size": 210,
+     "t0": 0.6,
+     "rot": -6,
+     "say": "HEPİMİZ BU!"
+    }
+   ]
+  },
+  {
+   "text": "Yani İstanbul, bu adanın yaklaşık *450 bin katı*!",
+   "say": "Yani İstanbul, bu adanın yaklaşık dört yüz elli bin katı!",
+   "cam": [
+    29,
+    41,
+    9000
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "ARADAKİ FARK",
+    "*450.000 KAT*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🏙️",
+     "at": [
+      28.9,
+      41.1
+     ],
+     "size": 230,
+     "t0": 0.1,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sen orada yaşar mıydın? *Yorumlara yaz*, takip et!",
+   "say": "Sen orada yaşar mıydın? Yorumlara yaz, takip et!",
+   "cam": [
+    31,
+    40,
+    4600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "İstanbul'da 15,7 milyon kişi yaşıyor. Peki bu adada? 🏝️ #shorts",
+  "description": "Dünyanın en az nüfuslu bölgesinin bütün halkı tek bir otobüse sığıyor. Sence kaç kişiler? Cevap videoda.\n\nSen orada yaşar mıydın? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#istanbul",
+   "#pitcairn",
+   "#nüfus",
+   "#ada"
+  ]
+ }
+}
