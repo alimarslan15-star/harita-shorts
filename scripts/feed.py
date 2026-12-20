@@ -17,8 +17,10 @@ for eid in reversed(done):
     if not os.path.exists(p): continue
     yt = json.load(open(p, encoding="utf-8")).get("youtube", {})
     title = yt.get("title", eid)
+    raw = open(p, encoding="utf-8").read()
+    emo = "\nEmoji: Twemoji (CC BY 4.0)." if '"sticker"' in raw else ""
     desc = (yt.get("description", "") + "\n\n" + " ".join(yt.get("tags", [])) +
-            "\n\nUydu görüntüsü: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. NASA Blue Marble.").strip()
+            "\n\nUydu görüntüsü: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. NASA Blue Marble." + emo).strip()
     url = f"https://github.com/{REPO}/releases/download/{eid}/{eid}.mp4"
     date = format_datetime(datetime.datetime.fromisoformat(pub[eid]))
     items.append(f"""  <item>

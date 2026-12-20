@@ -1,103 +1,69 @@
 {
  "id": "017b-bogazlar",
- "title": "Dünyanın en önemli su yollarından biri bizde",
+ "title": "Bu daracık su yolundan yılda 40 bin gemi geçiyor. Neden?",
+ "hook": [
+  "BU DARACIK SUDAN",
+  "*40 BİN GEMİ GEÇİYOR*"
+ ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
-  29.05,
-  41.12,
-  45000
+  29.1,
+  41.15,
+  16000
  ],
  "beats": [
   {
    "title": true,
-   "text": "Bu *700 metrelik* su yolundan yılda 40 bin gemi geçiyor",
-   "say": "Bu su yolu yer yer yedi yüz metreye kadar daralıyor. Ama her yıl kırk binden fazla gemi geçiyor.",
+   "text": "Bu daracık su yolundan, her yıl *40 binden fazla* gemi geçiyor.",
+   "say": "Bu daracık su yolundan, her yıl kırk binden fazla gemi geçiyor.",
    "cam": [
-    29.05,
-    41.12,
-    45000
+    29.1,
+    41.15,
+    16000
    ],
    "hold": 0.2,
-   "labels": [
-    [
-     "KARADENİZ",
-     29.15,
-     41.3,
-     "white"
-    ],
-    [
-     "MARMARA",
-     28.98,
-     40.98,
-     "white"
-    ]
-   ],
+   "hl": {
+    "TUR": "teal"
+   },
    "fx": [
     {
-     "type": "callout",
-     "at": [
-      29.06,
-      41.085
-     ],
-     "title": "~700 M",
-     "sub": "EN DAR YERİ",
-     "offset": [
-      0,
-      -330
-     ]
-    }
-   ]
-  },
-  {
-   "text": "Burası *İstanbul Boğazı*. Uzunluğu yaklaşık *30 kilometre*.",
-   "say": "Burası İstanbul Boğazı. Uzunluğu yaklaşık otuz kilometre.",
-   "fx": [
-    {
-     "type": "measure",
+     "type": "arrow",
      "from": [
-      29.0,
-      41.02
+      29.55,
+      41.55
      ],
      "to": [
       29.12,
-      41.23
+      41.2
      ],
-     "value": 30,
-     "unit": "km"
-    }
-   ]
-  },
-  {
-   "text": "*2025*'te *40 binden fazla* gemi geçti. Günde ortalama *100'den fazla*.",
-   "say": "İki bin yirmi beşte kırk binden fazla gemi geçti. Günde ortalama yüzden fazla.",
-   "fx": [
+     "color": "yellow",
+     "bend": 0.2
+    },
     {
-     "type": "callout",
+     "type": "point",
      "at": [
-      29.07,
-      41.15
+      29.06,
+      41.12
      ],
-     "title": "40.172",
-     "sub": "GEMİ · 2025",
-     "offset": [
-      -40,
-      -330
-     ]
+     "color": "yellow"
     }
    ]
   },
   {
-   "text": "Karadeniz ülkelerinin okyanusa açılan *tek deniz yolu* burası.",
+   "text": "Neden? Çünkü Karadeniz'in okyanusa açılan *tek kapısı* burası.",
+   "say": "Neden? Çünkü Karadeniz'in okyanusa açılan tek kapısı burası.",
    "cam": [
-    27.8,
-    40.6,
-    3200
+    31.0,
+    42.0,
+    4200
    ],
    "hl": {
-    "TUR": "red"
+    "TUR": "teal"
    },
    "fx": [
     {
      "type": "route",
+     "key": "r",
      "path": [
       [
        30.2,
@@ -137,19 +103,33 @@
       ]
      ],
      "icon": "ship",
-     "color": "white"
+     "color": "white",
+     "t0": 0.05,
+     "t1": 0.9
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚢",
+     "at": [
+      32.6,
+      42.9
+     ],
+     "size": 240,
+     "t0": 0.15,
+     "rot": -6
     }
    ]
   },
   {
-   "text": "Geçişleri *1936* tarihli *Montrö Sözleşmesi* düzenliyor. Savaş gemilerine sıkı kurallar var.",
-   "say": "Geçişleri, bin dokuz yüz otuz altı tarihli Montrö Sözleşmesi düzenliyor. Savaş gemilerine ise sıkı kurallar var.",
+   "text": "Karadeniz limanlarından dünyaya giden her gemi, buradan geçmek *zorunda*.",
+   "say": "Karadeniz limanlarından dünyaya giden her gemi, buradan geçmek zorunda.",
    "hl": {
-    "TUR": "red"
+    "TUR": "teal"
    },
    "fx": [
     {
      "type": "route",
+     "key": "r",
      "path": [
       [
        30.2,
@@ -194,8 +174,173 @@
      "t1": 0
     },
     {
-     "type": "badge",
-     "text": "MONTRÖ 1936"
+     "type": "sticker",
+     "emoji": "📦",
+     "at": [
+      34.0,
+      42.8
+     ],
+     "size": 240,
+     "t0": 0.1,
+     "rot": 8
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌾",
+     "at": [
+      30.8,
+      43.2
+     ],
+     "size": 240,
+     "t0": 0.3,
+     "rot": -8
+    }
+   ]
+  },
+  {
+   "text": "Üstelik bu kapı yer yer *700 metreye* kadar daralıyor!",
+   "say": "Üstelik bu kapı, yer yer yedi yüz metreye kadar daralıyor!",
+   "cam": [
+    29.06,
+    41.11,
+    45000
+   ],
+   "clouds": true,
+   "fx": [
+    {
+     "type": "callout",
+     "at": [
+      29.06,
+      41.085
+     ],
+     "title": "~700 M",
+     "sub": "EN DAR YERİ",
+     "offset": [
+      0,
+      -330
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Geçen yıl tam *40.172* gemi geçti. Hepsi de İstanbul'un tam ortasından!",
+   "say": "Geçen yıl tam kırk bin yüz yetmiş iki gemi geçti. Hepsi de İstanbul'un tam ortasından!",
+   "head": [
+    "2025'TE",
+    "*40.172 GEMİ*"
+   ],
+   "head_t0": 0.15,
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       29.12,
+       41.23
+      ],
+      [
+       29.07,
+       41.15
+      ],
+      [
+       29.055,
+       41.09
+      ],
+      [
+       29.0,
+       41.02
+      ]
+     ],
+     "icon": "ship",
+     "color": "white",
+     "t0": 0.1,
+     "t1": 0.95
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏙️",
+     "at": [
+      28.97,
+      41.06
+     ],
+     "size": 240,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden geçişleri 1936'dan beri *Montrö Sözleşmesi* düzenliyor.",
+   "say": "Bu yüzden geçişleri, bin dokuz yüz otuz altıdan beri Montrö Sözleşmesi düzenliyor.",
+   "cam": [
+    27.9,
+    40.75,
+    7000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "1936",
+    "*MONTRÖ*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "key": "r",
+     "path": [
+      [
+       30.2,
+       42.7
+      ],
+      [
+       29.6,
+       41.9
+      ],
+      [
+       29.1,
+       41.22
+      ],
+      [
+       28.98,
+       41.0
+      ],
+      [
+       27.5,
+       40.7
+      ],
+      [
+       26.65,
+       40.35
+      ],
+      [
+       26.2,
+       40.05
+      ],
+      [
+       25.8,
+       39.8
+      ],
+      [
+       25.2,
+       39.2
+      ]
+     ],
+     "icon": "ship",
+     "color": "white",
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "📜",
+     "at": [
+      27.0,
+      41.4
+     ],
+     "size": 240,
+     "t0": 0.25,
+     "rot": -8
     }
    ]
   },
@@ -203,21 +348,14 @@
    "text": "Sence Boğaz'ın en güzel yeri neresi? *Yorumlara yaz*, takip et!",
    "say": "Sence Boğaz'ın en güzel yeri neresi? Yorumlara yaz, takip et!",
    "hold": 0.5,
-   "cam": [
-    29.05,
-    41.1,
-    9000
-   ],
-   "drift": [
-    0.5,
-    0
-   ]
+   "hl": {
+    "TUR": "teal"
+   }
   }
  ],
- "hud": "Haritanın Sırrı",
  "youtube": {
-  "title": "Haritanın Sırrı: 700 metrelik boğazdan yılda 40 bin gemi 🚢 #shorts",
-  "description": "En dar yerinde iki yakası arasında sadece birkaç yüz metre olan bu su yolundan her yıl on binlerce gemi geçiyor. Neresi olduğunu biliyor musun?\n\nSence Boğaz'ın en güzel yeri neresi? Yorumlara yaz!",
+  "title": "Bu daracık su yolundan yılda 40 bin gemi geçiyor. Neden? 🚢 #shorts",
+  "description": "En dar yerinde iki yakası arasında sadece birkaç yüz metre olan bu su yolundan her yıl on binlerce gemi geçiyor. Neden? Cevap videoda.\n\nSence Boğaz'ın en güzel yeri neresi? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
@@ -228,9 +366,5 @@
    "#montrö",
    "#türkiye"
   ]
- },
- "hook": [
-  "YILDA",
-  "*40 BİN GEMİ*"
- ]
+ }
 }

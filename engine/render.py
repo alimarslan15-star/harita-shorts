@@ -1080,6 +1080,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
     elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
     elif typ == "pin": draw_pin(cv, cam, fx, b, t, alpha)
+    elif typ == "sticker": draw_sticker(cv, cam, fx, b, t, alpha)
     elif typ == "stamp": draw_stamp(cv, fx, b, t, alpha)
     elif typ == "boxes": draw_boxes(cv, fx, b, t, alpha)
     elif typ == "extrude": draw_extrude(cv, fx, b, t, alpha)
@@ -1141,6 +1142,62 @@ def draw_icon(cv, cam, fx, b, t, alpha):
         cv.drawLine(x - d, y + d, x + d, y - d, P(hexc("#e63946", 255 * a), stroke=9, cap=True))
     if fx.get("label"):
         outlined(cv, fx["label"], x, y + r + 52, 34, "#ffffff", a, kind="b", stroke=8)
+
+_STICKERS = {}
+def sticker_img(emoji, px=360):
+    """Twemoji (CC BY 4.0, assets/emoji) rendered as a die-cut sticker: thick white border + soft shadow."""
+    if emoji in _STICKERS: return _STICKERS[emoji]
+    import cv2
+    cps = [f"{ord(c):x}" for c in emoji]
+    img = None
+    for name in ("-".join(cps), "-".join(c for c in cps if c != "fe0f")):
+        fp = os.path.join(ROOT, "assets", "emoji", name + ".svg")
+        if os.path.exists(fp):
+            dom = skia.SVGDOM.MakeFromStream(skia.MemoryStream.MakeCopy(open(fp, "rb").read()))
+            pad = px // 6; full = px + 2 * pad
+            surf = skia.Surface(full, full); c = surf.getCanvas(); c.clear(skia.ColorTRANSPARENT)
+            c.translate(pad, pad); c.scale(px / 36, px / 36); dom.setContainerSize(skia.Size(36, 36)); dom.render(c)
+            a = surf.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType).astype(np.float32)
+            al = a[..., 3] / 255.0
+            k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(px * 0.11) * 2 + 1,) * 2)
+            border = cv2.GaussianBlur(cv2.dilate((al > 0.05).astype(np.float32), k), (0, 0), 1.2)
+            shadow = cv2.GaussianBlur(np.roll(np.roll(border, px // 40, 0), px // 60, 1), (0, 0), px / 40) * 0.45
+            out = np.zeros_like(a)
+            base_a = np.maximum(border, shadow)
+            rgb = np.where(border[..., None] > 0.01, 255.0, 0.0) * (border / np.maximum(base_a, 1e-6))[..., None]
+            out[..., :3] = rgb * (1 - al[..., None]) + a[..., :3] * al[..., None]
+            out[..., 3] = np.maximum(base_a, al) * 255
+            pm = out.copy(); pm[..., :3] *= out[..., 3:4] / 255.0
+            img = skia.Image.fromarray(np.ascontiguousarray(pm.astype(np.uint8)), colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+            break
+    _STICKERS[emoji] = img
+    return img
+
+def draw_sticker(cv, cam, fx, b, t, alpha):
+    """Colourful emoji sticker that pops onto the map (optional speech bubble "say")."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    pos = fx_pos(cam, fx)
+    if pos is None: return
+    img = sticker_img(fx["emoji"])
+    if img is None: return
+    x, y = pos; x += fx.get("offset", [0, 0])[0]; y += fx.get("offset", [0, 0])[1]
+    k = back_out(min(1.0, tt / 0.32)); a = alpha * clamp(tt / 0.1)
+    sz = fx.get("size", 170) * 1.33 * k
+    ang = fx.get("rot", 0) + 4 * math.sin(tt * 2.6 + x * 0.01)
+    cv.save(); cv.translate(x, y); cv.rotate(ang)
+    cv.drawImageRect(img, skia.Rect(-sz / 2, -sz / 2, sz / 2, sz / 2), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=float(a)))
+    cv.restore()
+    if fx.get("say") and tt > 0.25:
+        ka = a * clamp((tt - 0.25) / 0.12); f = font("b", fx.get("say_size", 34))
+        tw = f.measureText(fx["say"]); bw, bh = tw + 40, 64
+        bx = min(max(x + fx.get("say_dx", 0) - bw / 2, 20), W - 20 - bw); by = y - sz / 2 - bh - 26
+        tail = skia.Path(); tx = min(max(x, bx + 30), bx + bw - 30)
+        tail.addPoly([skia.Point(tx - 16, by + bh - 2), skia.Point(tx + 2, by + bh + 24), skia.Point(tx + 16, by + bh - 2)], True)
+        rr = skia.RRect.MakeRectXY(skia.Rect(bx, by, bx + bw, by + bh), 22, 22)
+        cv.drawRRect(rr, P(hexc("#000000", 255 * ka), stroke=8)); cv.drawPath(tail, P(hexc("#000000", 255 * ka), stroke=8))
+        cv.drawRRect(rr, P(hexc("#ffffff", 255 * ka))); cv.drawPath(tail, P(hexc("#ffffff", 255 * ka)))
+        cv.drawString(fx["say"], bx + 20, by + bh * 0.70, f, P(hexc("#111111", 255 * ka)))
 
 def draw_pin(cv, cam, fx, b, t, alpha):
     """Map pin that drops from above, bounces once and casts a shadow; optional label pill."""
@@ -1367,6 +1424,7 @@ def draw_head(cv, lines, t, since):
         y += 14
     return
 
+HOOK_STYLE = "sticker"   # "sticker": white + red label boxes (claim-style hook); "text": outlined yellow/white text
 def draw_hook(cv, hook, t, end):
     """Big thumbnail-style hook at the top of the first beat (visible from frame 0)."""
     out = win(t, end - 0.25, end)
@@ -1374,6 +1432,24 @@ def draw_hook(cv, hook, t, end):
     if alpha <= 0.01: return
     pop = 1.0 if t < 0.05 else 1 + 0.06 * math.exp(-t * 5) * math.sin(t * 18)
     lines = [hook] if isinstance(hook, str) else hook
+    if HOOK_STYLE == "sticker":
+        y = 300
+        for i, line in enumerate(lines):
+            txt = line.replace("*", "")
+            size = 104 if i == 0 else 112
+            f = font("k", size); tw = f.measureText(txt)
+            if tw > 900: size = int(size * 900 / tw); f = font("k", size); tw = f.measureText(txt)
+            bg, fg = ("#ffffff", "#111111") if i == 0 else ("#e63946", "#ffffff")
+            pi = 1 + 0.08 * math.exp(-max(0, t - 0.08 * i) * 6) * math.sin(max(0, t - 0.08 * i) * 16)
+            cv.save(); cv.translate(CX, y); cv.scale(pi, pi); cv.rotate(-3.0); cv.translate(-CX, -y)
+            padx, h = 30, size * 1.22
+            r = skia.Rect(CX - tw / 2 - padx, y - h * 0.80, CX + tw / 2 + padx, y + h * 0.20)
+            cv.drawRect(r.makeOffset(8, 10), P(hexc("#000000", 120 * alpha), blur=8))
+            cv.drawRect(r, P(hexc(bg, 255 * alpha)))
+            cv.drawString(txt, CX - tw / 2, y - h * 0.12, f, P(hexc(fg, 255 * alpha)))
+            cv.restore()
+            y += h + 2
+        return
     y = 330   # below YouTube's top bar (back arrow, search) on phones
     for i, line in enumerate(lines):
         segs = [(w, i % 2 == 1) for i, w in enumerate(re.split(r"\*", line))]
@@ -1602,6 +1678,16 @@ class Scene:
             if "head" in b and t >= at: hd, since = b["head"], at
         if hd and not (self.ep.get("hook") and t < self.beats[0]["end"]):
             draw_head(cv, hd, t, since)
+        lb = self.beats[-1]
+        if self.ep.get("follow_text", True) and t >= lb["start"] + 0.35 * (lb["end"] - lb["start"]):
+            el = t - (lb["start"] + 0.35 * (lb["end"] - lb["start"]))
+            sc = back_out(min(1.0, el / 0.3)) * (1 + 0.03 * math.sin(el * 7))
+            fy = 640; f = font("k", 132); tw = f.measureText("TAKİP ET!")
+            cv.save(); cv.translate(CX, fy); cv.scale(sc, sc); cv.rotate(-3); cv.translate(-CX, -fy)
+            cv.drawString("TAKİP ET!", CX - tw / 2 + 6, fy + 8, f, P(hexc("#000000", 150), blur=6))
+            cv.drawString("TAKİP ET!", CX - tw / 2, fy, f, P(hexc("#000000", 255), stroke=22))
+            cv.drawString("TAKİP ET!", CX - tw / 2, fy, f, P(hexc(KEY, 255)))
+            cv.restore()
         # captions
         for (a, e, s, top, spk) in self.caps:
             if a - 0.01 <= t < e: draw_caption(cv, s, t, a, e, top and not self.ep.get("hook"), spk)
@@ -1691,7 +1777,7 @@ def mix(beats, voice_track, total, path):
     # soft "pop" when labels, badges, stamps and icons appear (keeps the ear engaged; max one per 0.35 s)
     last = -1.0
     pops = sorted(b["start"] + (f.get("t0", 0.3 if f.get("spoiler") else 0.0)) * (b["end"] - b["start"]) + (0.3 if f.get("type") == "pin" else 0.0)
-                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place", "flag", "pin"))
+                  for b in beats for f in b.get("fx", []) if f.get("type") in ("badge", "stamp", "callout", "icon", "place", "flag", "pin", "sticker"))
     for at in pops:
         if at - last < 0.35: continue
         last = at; pop(fx, at + 0.03, amp=0.16 if at > 0.5 else 0.0)
