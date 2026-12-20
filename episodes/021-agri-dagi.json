@@ -156,6 +156,107 @@
    ]
   },
   {
+   "text": "O gün dağdan kopan kaya ve çamur, eteklerindeki *bir köyü* tamamen gömdü.",
+   "say": "O gün dağdan kopan kaya ve çamur, eteklerindeki bir köyü tamamen gömdü.",
+   "cam": [
+    44.3,
+    39.68,
+    20000
+   ],
+   "head": [
+    "1840",
+    "*KÖY GÖMÜLDÜ*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      44.3,
+      39.7
+     ],
+     "name": "AĞRI DAĞI",
+     "offset": [
+      -60,
+      -170
+     ],
+     "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "🪨",
+     "at": [
+      44.55,
+      39.6
+     ],
+     "size": 180,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Zirveye ilk tırmanış ise *1829*'da yapıldı.",
+   "say": "Zirveye ilk tırmanış ise bin sekiz yüz yirmi dokuzda yapıldı.",
+   "cam": [
+    44.3,
+    39.7,
+    26000
+   ],
+   "head": [
+    "İLK TIRMANIŞ",
+    "*1829*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      44.3,
+      39.7
+     ],
+     "name": "ZİRVE",
+     "sub": "5.137 M",
+     "offset": [
+      -60,
+      -170
+     ],
+     "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧗",
+     "at": [
+      44.55,
+      39.6
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama zirvedeki buz örtüsü 1976'dan 2011'e *yüzde 29* küçüldü.",
+   "say": "Ama zirvedeki buz örtüsü, bin dokuz yüz yetmiş altıdan iki bin on bire, yüzde yirmi dokuz küçüldü.",
+   "head": [
+    "BUZ ÖRTÜSÜ",
+    "*-%29*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🧊",
+     "at": [
+      44.55,
+      39.6
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6,
+     "say": "ERİYORUM!"
+    }
+   ]
+  },
+  {
    "text": "Bonus: Ağrı Dağı, *Uludağ*'ın iki katından bile yüksek.",
    "say": "Bonus: Ağrı Dağı, Uludağ'ın iki katından bile yüksek.",
    "cam": [

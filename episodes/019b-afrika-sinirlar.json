@@ -171,6 +171,48 @@
    ]
   },
   {
+   "text": "Üstelik bu konferansa *tek bir Afrikalı* bile çağrılmadı.",
+   "cam": [
+    13.4,
+    51.2,
+    2400
+   ],
+   "hl": {
+    "DEU": "yellow"
+   },
+   "head": [
+    "BERLİN 1884",
+    "*AFRİKALI YOK*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      13.4,
+      52.5
+     ],
+     "name": "BERLİN",
+     "sub": "1884-1885",
+     "offset": [
+      60,
+      -170
+     ],
+     "size": 52
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚫",
+     "at": [
+      1,
+      56.5
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Cevap: *büyük ölçüde efsane*. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
    "say": "Cevap: büyük ölçüde efsane. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
    "cam": [
@@ -277,6 +319,97 @@
      ],
      "size": 200,
      "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Neden? Mısır da Sudan da başka bir toprağı, *Hala'ib Üçgeni*'ni istiyor.",
+   "say": "Neden? Çünkü Mısır da Sudan da, daha değerli olan Hala'ib Üçgeni'ni istiyor.",
+   "cam": [
+    34,
+    22.2,
+    4500
+   ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange"
+   },
+   "head": [
+    "BİR TAVİL",
+    "*KİMSE İSTEMİYOR*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      33.7,
+      21.6
+     ],
+     "name": "BİR TAVİL",
+     "sub": "~2.060 KM²",
+     "offset": [
+      -40,
+      -170
+     ],
+     "size": 44
+    },
+    {
+     "type": "place",
+     "at": [
+      35.8,
+      22.4
+     ],
+     "name": "HALA'İB",
+     "offset": [
+      30,
+      -230
+     ],
+     "size": 44
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤷",
+     "at": [
+      31.3,
+      23.6
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sonuçta Afrika bugün *54 ülkeye* bölünmüş durumda.",
+   "say": "Sonuçta Afrika bugün, elli dört ülkeye bölünmüş durumda.",
+   "cam": [
+    18,
+    4,
+    1000
+   ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange",
+    "NGA": "teal",
+    "COD": "purple",
+    "DZA": "pink",
+    "ZAF": "red"
+   },
+   "head": [
+    "AFRİKA",
+    "*54 ÜLKE*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🧩",
+     "at": [
+      18,
+      6
+     ],
+     "size": 200,
+     "t0": 0.3,
      "rot": -6
     }
    ]

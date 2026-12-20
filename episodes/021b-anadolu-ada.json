@@ -252,6 +252,119 @@
    ]
   },
   {
+   "text": "Bu kanal, *Süveyş Kanalı*'nın iki buçuk katı uzun olurdu!",
+   "say": "Bu kanal, Süveyş Kanalı'nın iki buçuk katı uzun olurdu!",
+   "cam": [
+    35.5,
+    38.5,
+    3600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "KANAL",
+    "*480 KM*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚢",
+     "at": [
+      38.8,
+      37.9
+     ],
+     "size": 180,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Büyük Britanya'nın *iki katından* büyük. Dünyanın en büyük *10 adasından* biri!",
    "say": "Büyük Britanya'nın iki katından büyük. Dünyanın en büyük on adasından biri!",
    "hl": {
@@ -355,6 +468,240 @@
      ],
      "size": 210,
      "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Japonya'nın en büyük adası *Honşu*'nun neredeyse *iki katı*!",
+   "say": "Japonya'nın en büyük adası Honşu'nun neredeyse iki katı!",
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "HONŞU X2",
+    "*ANADOLU ADASI*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    },
+    {
+     "type": "sticker",
+     "emoji": "🗾",
+     "at": [
+      32,
+      39
+     ],
+     "size": 210,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ada, topraklarımızın *yarısından fazlasını* alırdı. İstanbul'un *Avrupa yakası* ise dışarıda kalırdı!",
+   "say": "Ada, topraklarımızın yarısından fazlasını alırdı. İstanbul'un Avrupa yakası ise dışarıda kalırdı!",
+   "cam": [
+    31,
+    40,
+    5200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "İSTANBUL",
+    "*İKİYE AYRILIRDI*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "canal",
+     "path": [
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ]
+     ],
+     "color": "#3fa9f5",
+     "width": 12,
+     "t0": 0.0,
+     "t1": 0
+    },
+    {
+     "type": "region",
+     "country": "TUR",
+     "bbox": [
+      [
+       25.5,
+       34.5
+      ],
+      [
+       35.7,
+       34.5
+      ],
+      [
+       35.7,
+       36.5
+      ],
+      [
+       36.1,
+       36.93
+      ],
+      [
+       37.88,
+       40.98
+      ],
+      [
+       37.88,
+       43.5
+      ],
+      [
+       29.06,
+       43.5
+      ],
+      [
+       29.06,
+       40.9
+      ],
+      [
+       28.0,
+       40.75
+      ],
+      [
+       27.3,
+       40.55
+      ],
+      [
+       26.7,
+       40.38
+      ],
+      [
+       26.35,
+       40.12
+      ],
+      [
+       26.2,
+       40.03
+      ],
+      [
+       25.5,
+       40.0
+      ]
+     ],
+     "from": "orange",
+     "to": "orange",
+     "t0": 0,
+     "t1": 0.1
+    },
+    {
+     "type": "pin",
+     "at": [
+      28.97,
+      41.02
+     ],
+     "label": "İSTANBUL",
+     "t0": 0.5,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌉",
+     "at": [
+      33,
+      42.6
+     ],
+     "size": 170,
+     "t0": 0.6,
      "rot": -6
     }
    ]

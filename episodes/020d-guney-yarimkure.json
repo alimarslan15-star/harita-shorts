@@ -265,8 +265,93 @@
    ]
   },
   {
-   "text": "Bonus: Ay bile *baş aşağı* görünürdü!",
-   "say": "Bonus: ay bile baş aşağı görünürdü!",
+   "text": "Avustralya'da yılbaşı zaten yazın ortasında: *Sidney*'de herkes plajda!",
+   "say": "Avustralya'da yılbaşı zaten yazın ortasında. Sidney'de herkes plajda!",
+   "cam": [
+    148,
+    -30,
+    1300
+   ],
+   "clouds": true,
+   "hl": {
+    "AUS": "orange"
+   },
+   "head": [
+    "SİDNEY",
+    "*YILBAŞI = YAZ*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      151.21,
+      -33.87
+     ],
+     "label": "SİDNEY",
+     "t0": 0.2,
+     "offset": [
+      -80,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      134,
+      -22
+     ],
+     "size": 200,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "İstanbul'un güneydeki ikizi de belli: *Wellington*. İkisi de *41. enlemde*!",
+   "say": "İstanbul'un güneydeki ikizi de belli: Yeni Zelanda'nın başkenti Wellington. İkisi de kırk birinci enlemde!",
+   "cam": [
+    174.8,
+    -40,
+    2600
+   ],
+   "hl": {
+    "NZL": "purple"
+   },
+   "head": [
+    "41° KUZEY = 41° GÜNEY",
+    "*WELLINGTON*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      174.78,
+      -41.29
+     ],
+     "label": "WELLİNGTON",
+     "t0": 0.3,
+     "offset": [
+      -60,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌉",
+     "at": [
+      170,
+      -36.5
+     ],
+     "size": 180,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Ay bile *baş aşağı* görünürdü! Hilalin parlak yüzü ters yana dönerdi.",
+   "say": "Bonus: ay bile baş aşağı görünürdü! Hilalin parlak yüzü, ters yana dönerdi.",
    "cam": [
     33,
     -31,
@@ -305,6 +390,60 @@
      "size": 220,
      "t0": 0.2,
      "rot": 180
+    }
+   ]
+  },
+  {
+   "text": "Ama orası biraz *yalnız* olurdu: insanların yaklaşık *%87*'si kuzeyde yaşıyor.",
+   "say": "Ama orası biraz yalnız olurdu. İnsanların yaklaşık yüzde seksen yedisi, kuzey yarımkürede yaşıyor.",
+   "cam": [
+    35,
+    20,
+    800
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "KUZEYDE YAŞAYAN",
+    "*%87*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       -20,
+       0
+      ],
+      [
+       20,
+       0
+      ],
+      [
+       60,
+       0
+      ],
+      [
+       100,
+       0
+      ]
+     ],
+     "icon": "none",
+     "color": "white",
+     "t0": 0,
+     "t1": 0.3
+    },
+    {
+     "type": "sticker",
+     "emoji": "👥",
+     "at": [
+      35,
+      45
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
     }
    ]
   },

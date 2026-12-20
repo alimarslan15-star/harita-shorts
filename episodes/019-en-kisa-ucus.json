@@ -49,8 +49,8 @@
    "hold": 0.1
   },
   {
-   "text": "En uzunu ise Singapur'dan New York'a: tam *18 saat*.",
-   "say": "En uzunu ise Singapur'dan New York'a. Tam on sekiz saat.",
+   "text": "En uzunu ise Singapur'dan New York'a: *18 saatten* fazla.",
+   "say": "En uzunu ise Singapur'dan New York'a. On sekiz saatten fazla.",
    "cam": [
     97,
     70,
@@ -192,8 +192,8 @@
    ]
   },
   {
-   "text": "Bizim THY de bu yıl rekorunu kırdı: Perth'ten Torino'ya *16 saat 27 dakika*!",
-   "say": "Bizim THY de bu yıl rekorunu kırdı. Perth'ten Torino'ya, on altı saat yirmi yedi dakika!",
+   "text": "Bizim THY de Ağustos'ta Perth'ten Torino'ya *16 saat 27 dakika* uçtu!",
+   "say": "Bizim THY de Ağustos'ta, Perth'ten Torino'ya on altı saat yirmi yedi dakika uçtu!",
    "cam": [
     62,
     8,
@@ -333,6 +333,142 @@
    ]
   },
   {
+   "text": "Juventus'u taşıyan bu özel uçuş, THY tarihinin *en uzun* kesintisiz uçuşu oldu.",
+   "say": "Juventus'u taşıyan bu özel uçuş, THY tarihinin en uzun kesintisiz uçuşu oldu.",
+   "cam": [
+    40,
+    30,
+    700
+   ],
+   "hl": {
+    "TUR": "teal",
+    "ITA": "yellow"
+   },
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       115.97,
+       -31.94
+      ],
+      [
+       111.19,
+       -28.81
+      ],
+      [
+       106.69,
+       -25.52
+      ],
+      [
+       102.43,
+       -22.1
+      ],
+      [
+       98.39,
+       -18.58
+      ],
+      [
+       94.5,
+       -14.98
+      ],
+      [
+       90.75,
+       -11.31
+      ],
+      [
+       87.09,
+       -7.59
+      ],
+      [
+       83.5,
+       -3.85
+      ],
+      [
+       79.93,
+       -0.09
+      ],
+      [
+       76.37,
+       3.68
+      ],
+      [
+       72.78,
+       7.42
+      ],
+      [
+       69.12,
+       11.14
+      ],
+      [
+       65.37,
+       14.81
+      ],
+      [
+       61.5,
+       18.42
+      ],
+      [
+       57.46,
+       21.95
+      ],
+      [
+       53.21,
+       25.37
+      ],
+      [
+       48.73,
+       28.66
+      ],
+      [
+       43.96,
+       31.8
+      ],
+      [
+       38.86,
+       34.75
+      ],
+      [
+       33.41,
+       37.47
+      ],
+      [
+       27.56,
+       39.92
+      ],
+      [
+       21.31,
+       42.06
+      ],
+      [
+       14.66,
+       43.83
+      ],
+      [
+       7.65,
+       45.2
+      ]
+     ],
+     "icon": "plane",
+     "color": "white",
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "⚽",
+     "at": [
+      20,
+      22
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6,
+     "say": "EVE DÖNÜŞ!"
+    }
+   ]
+  },
+  {
    "text": "Peki en kısası? *İskoçya'da*, iki küçük ada arasında.",
    "cam": [
     -2.925,
@@ -419,8 +555,53 @@
    ]
   },
   {
-   "text": "Uçuş bir buçuk dakika. Rekor ise *53 saniye*!",
-   "say": "Uçuş bir buçuk dakika. Rekor ise elli üç saniye!",
+   "text": "Bu ada uçuşu *1967*'den beri yapılıyor.",
+   "say": "Bu ada uçuşu, bin dokuz yüz altmış yediden beri yapılıyor.",
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -2.95,
+      59.3503
+     ],
+     "label": "WESTRAY",
+     "offset": [
+      -90,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      -2.9003,
+      59.3517
+     ],
+     "label": "PAPA WESTRAY",
+     "offset": [
+      110,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🛩️",
+     "at": [
+      -2.925,
+      59.351
+     ],
+     "size": 200,
+     "t0": 0.2,
+     "rot": -6,
+     "offset": [
+      0,
+      -270
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Uçuş bir buçuk dakika. Ama bir pilot rekoru kırdı: *53 saniye*!",
+   "say": "Uçuş bir buçuk dakika. Ama bir pilot rekoru kırdı: elli üç saniye!",
    "head": [
     "REKOR",
     "*53 SANİYE*"
@@ -532,6 +713,36 @@
       0,
       -270
      ]
+    }
+   ]
+  },
+  {
+   "text": "Yani en uzun uçuşta, en kısasını *1.200 kereden fazla* yapabilirsin!",
+   "say": "Yani en uzun uçuşta, en kısasını bin iki yüz kereden fazla yapabilirsin!",
+   "cam": [
+    35,
+    39.3,
+    3400
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "18 SAAT ÷ 53 SN",
+    "*1.200+ KEZ*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      35,
+      39
+     ],
+     "size": 220,
+     "t0": 0.3,
+     "rot": -6
     }
    ]
   },

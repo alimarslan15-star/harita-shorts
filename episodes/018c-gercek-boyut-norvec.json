@@ -75,6 +75,34 @@
    ]
   },
   {
+   "text": "Bu haritayı *1569*'da Mercator, gemiciler için çizdi.",
+   "say": "Bu haritayı bin beş yüz altmış dokuzda Mercator, gemiciler için çizdi.",
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "stamp",
+     "text": "MERCATOR",
+     "y": 800,
+     "color": "#ffd23f",
+     "t0": 0.3
+    },
+    {
+     "type": "sticker",
+     "emoji": "⛵",
+     "at": [
+      4,
+      56
+     ],
+     "size": 190,
+     "t0": 0.15,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Türkiye'yi Norveç'in üstüne taşıyalım. Ama cevap şaşırtıcı.",
    "cam": [
     15,
@@ -145,6 +173,75 @@
    "head_t0": 0.45
   },
   {
+   "text": "Peki nüfusu? Sadece *5,6 milyon* kişi.",
+   "say": "Peki nüfusu? Sadece beş virgül altı milyon kişi.",
+   "hl": {
+    "NOR": "purple"
+   },
+   "head": [
+    "NORVEÇ",
+    "*5,6 MİLYON*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      14.5,
+      64.5
+     ],
+     "rotate": 62,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧍",
+     "at": [
+      25,
+      69
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'nin nüfusu ise bunun *15 katı*!",
+   "say": "Türkiye'nin nüfusu ise bunun on beş katı!",
+   "cam": [
+    26,
+    50,
+    1250
+   ],
+   "hl": {
+    "NOR": "purple",
+    "TUR": "teal"
+   },
+   "head": [
+    "TÜRKİYE",
+    "*15 KAT*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "👨‍👩‍👧‍👦",
+     "at": [
+      35,
+      44.5
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Bonus: Ekvatora yakın ülkeler ise haritada olduğundan *küçük* görünür.",
    "say": "Bonus: ekvatora yakın ülkeler ise, haritada olduğundan küçük görünür.",
    "cam": [
@@ -169,6 +266,86 @@
      "t0": 0.2,
      "rot": -6,
      "say": "BEN KÜÇÜLDÜM!"
+    }
+   ]
+  },
+  {
+   "text": "Bonus: En kuzey ucu *Nordkapp*, Kuzey Kutup Dairesi'nin çok üstünde.",
+   "say": "Bonus: en kuzey ucu Nordkapp, Kuzey Kutup Dairesi'nin çok üstünde.",
+   "cam": [
+    22,
+    68,
+    2200
+   ],
+   "hl": {
+    "NOR": "purple"
+   },
+   "head": [
+    "NORDKAPP",
+    "*71° KUZEY*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      25.78,
+      71.17
+     ],
+     "label": "NORDKAPP",
+     "t0": 0.2,
+     "offset": [
+      -30,
+      -110
+     ]
+    },
+    {
+     "type": "route",
+     "path": [
+      [
+       0,
+       66.56
+      ],
+      [
+       15,
+       66.56
+      ],
+      [
+       30,
+       66.56
+      ],
+      [
+       40,
+       66.56
+      ]
+     ],
+     "icon": "none",
+     "color": "white",
+     "t0": 0,
+     "t1": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden yazın orada güneş *hiç batmıyor*: gece yarısı güneşi!",
+   "say": "Bu yüzden yazın orada güneş hiç batmıyor. Gece yarısı güneşi!",
+   "hl": {
+    "NOR": "purple"
+   },
+   "head": [
+    "GECE YARISI",
+    "*GÜNEŞ*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🌞",
+     "at": [
+      24,
+      69.5
+     ],
+     "size": 210,
+     "t0": 0.25,
+     "rot": -6
     }
    ]
   },

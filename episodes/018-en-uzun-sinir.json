@@ -199,6 +199,99 @@
    ]
   },
   {
+   "text": "Hatay'da Akdeniz kıyısında başlıyor, *Irak*'a kadar uzanıyor.",
+   "say": "Hatay'da, Akdeniz kıyısında başlıyor ve Irak'a kadar uzanıyor.",
+   "cam": [
+    38.8,
+    36.6,
+    4300
+   ],
+   "hl": {
+    "TUR": "teal",
+    "SYR": "red"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "sb",
+     "path": [
+      [
+       35.92,
+       35.93
+      ],
+      [
+       36.15,
+       35.81
+      ],
+      [
+       36.4,
+       36.2
+      ],
+      [
+       36.65,
+       36.83
+      ],
+      [
+       37.0,
+       36.65
+      ],
+      [
+       38.0,
+       36.85
+      ],
+      [
+       39.0,
+       36.7
+      ],
+      [
+       40.0,
+       37.0
+      ],
+      [
+       41.0,
+       37.07
+      ],
+      [
+       42.0,
+       37.2
+      ],
+      [
+       42.36,
+       37.1
+      ]
+     ],
+     "color": "yellow",
+     "width": 7,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      36.16,
+      36.2
+     ],
+     "name": "HATAY",
+     "offset": [
+      -40,
+      -170
+     ],
+     "size": 42
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚂",
+     "at": [
+      41.2,
+      38.3
+     ],
+     "size": 180,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Peki en kısası? İspanya ile *Fas* arasında.",
    "cam": [
     -4.5,
@@ -371,6 +464,82 @@
      "width": 7,
      "t0": 0,
      "t1": 0.9
+    }
+   ]
+  },
+  {
+   "text": "Peki burada kim yaşıyor? *Sivil yok*, sadece birkaç İspanyol asker!",
+   "say": "Peki burada kim yaşıyor? Sivil yok. Sadece birkaç İspanyol asker!",
+   "cam": [
+    -4.3,
+    35.172,
+    120000
+   ],
+   "head": [
+    "NÜFUS",
+    "*SİVİL YOK*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -4.3,
+      35.172
+     ],
+     "name": "PEÑÓN DE VÉLEZ",
+     "sub": "İSPANYA",
+     "offset": [
+      60,
+      -230
+     ],
+     "size": 46
+    },
+    {
+     "type": "sticker",
+     "emoji": "💂",
+     "at": [
+      -4.3025,
+      35.1716
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "İspanya bu kayalığı tam *1564*'ten beri elinde tutuyor.",
+   "say": "İspanya bu kayalığı, tam bin beş yüz altmış dörtten beri elinde tutuyor.",
+   "head": [
+    "İSPANYOL",
+    "*1564'TEN BERİ*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      -4.3,
+      35.172
+     ],
+     "name": "PEÑÓN DE VÉLEZ",
+     "sub": "İSPANYA",
+     "offset": [
+      60,
+      -230
+     ],
+     "size": 46
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏰",
+     "at": [
+      -4.3025,
+      35.1716
+     ],
+     "size": 200,
+     "t0": 0.2,
+     "rot": -6
     }
    ]
   },

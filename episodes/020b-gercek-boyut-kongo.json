@@ -211,6 +211,202 @@
    ]
   },
   {
+   "text": "Kongo Nehri ise dünyanın *en derin* nehri: en az *220 metre*!",
+   "say": "Kongo Nehri ise dünyanın en derin nehri. En az iki yüz yirmi metre!",
+   "cam": [
+    18,
+    -3,
+    2400
+   ],
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "KONGO NEHRİ",
+    "*220+ METRE*"
+   ],
+   "fx": [
+    {
+     "type": "river",
+     "name": "Congo",
+     "color": "blue",
+     "width": 7
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌊",
+     "at": [
+      20.5,
+      1.5
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Başkent *Kinşasa*, komşu Kongo'nun başkenti *Brazzavil*'in tam karşısında.",
+   "say": "Başkent Kinşasa, komşu Kongo'nun başkenti Brazzavil'in tam karşısında.",
+   "cam": [
+    15.3,
+    -4.3,
+    30000
+   ],
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "NEHRİN İKİ YAKASI",
+    "*2 BAŞKENT*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      15.31,
+      -4.33
+     ],
+     "label": "KİNŞASA",
+     "t0": 0.1,
+     "offset": [
+      60,
+      110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      15.27,
+      -4.27
+     ],
+     "label": "BRAZZAVİL",
+     "t0": 0.4,
+     "offset": [
+      -40,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Nüfusu *100 milyonu* aşıyor. Afrika'nın en kalabalık ülkelerinden biri.",
+   "say": "Bonus: nüfusu yüz milyonu aşıyor. Afrika'nın en kalabalık ülkelerinden biri.",
+   "cam": [
+    22,
+    0,
+    1200
+   ],
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "NÜFUS",
+    "*100+ MİLYON*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "👥",
+     "at": [
+      23,
+      -3
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ekvator ülkenin *tam ortasından* geçiyor.",
+   "cam": [
+    22,
+    0,
+    1300
+   ],
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "EKVATOR",
+    "*TAM ORTADA*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       15,
+       0
+      ],
+      [
+       30,
+       0
+      ],
+      [
+       45,
+       0
+      ]
+     ],
+     "icon": "none",
+     "color": "yellow",
+     "t0": 0,
+     "t1": 0.5
+    },
+    {
+     "type": "sticker",
+     "emoji": "☀️",
+     "at": [
+      33,
+      6
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ormanları da *Amazon'dan sonra* dünyanın en büyük ikinci yağmur ormanı.",
+   "say": "Yağmur ormanları da, Amazon'dan sonra dünyanın en büyük ikinci yağmur ormanı.",
+   "hl": {
+    "COD": "orange"
+   },
+   "head": [
+    "YAĞMUR ORMANI",
+    "*DÜNYA İKİNCİSİ*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🌳",
+     "at": [
+      21,
+      2
+     ],
+     "size": 200,
+     "t0": 0.2,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🦍",
+     "at": [
+      27,
+      -6
+     ],
+     "size": 180,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
    "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
    "hold": 0.5,

@@ -541,6 +541,270 @@
    ]
   },
   {
+   "text": "Üstelik Samoa bunu ilk kez yapmıyordu. *1892*'de tam tersine geçmişti.",
+   "say": "Üstelik Samoa bunu ilk kez yapmıyordu. Bin sekiz yüz doksan ikide, tam tersine geçmişti.",
+   "cam": [
+    -160,
+    0,
+    900
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow",
+    "USA": "blue"
+   },
+   "head": [
+    "SAMOA",
+    "*1892*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤝",
+     "at": [
+      -150,
+      15
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Amerikalı tüccarlar için! O yıl *4 Temmuz*'u iki kez yaşadılar.",
+   "say": "Amerikalı tüccarlar için! O yıl dört Temmuz'u iki kez yaşadılar.",
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow",
+    "USA": "blue"
+   },
+   "head": [
+    "4 TEMMUZ 1892",
+    "*İKİ KEZ*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      -150,
+      15
+     ],
+     "size": 210,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bonus: *Kiribati* de 1995'te çizgiyi kendi doğusuna taşıdı.",
+   "say": "Bonus: Kiribati de bin dokuz yüz doksan beşte, çizgiyi kendi doğusuna taşıdı.",
+   "cam": [
+    -170,
+    0,
+    1000
+   ],
+   "hl": {
+    "KIR": "pink",
+    "WSM": "yellow"
+   },
+   "head": [
+    "KİRİBATİ",
+    "*1995*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "idl",
+     "path": [
+      [
+       180,
+       66
+      ],
+      [
+       191,
+       65.5
+      ],
+      [
+       191,
+       63
+      ],
+      [
+       172.5,
+       53
+      ],
+      [
+       180,
+       48
+      ],
+      [
+       180,
+       5
+      ],
+      [
+       210,
+       5
+      ],
+      [
+       210,
+       -10
+      ],
+      [
+       187.5,
+       -10
+      ],
+      [
+       187.5,
+       -45
+      ],
+      [
+       180,
+       -51
+      ],
+      [
+       180,
+       -62
+      ]
+     ],
+     "color": "yellow",
+     "width": 6,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏝️",
+     "at": [
+      -157,
+      8
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Doğum günün hiç gelmeseydi ne yapardın? *Yorumlara yaz*, takip et!",
    "say": "Doğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz, takip et!",
    "cam": [
