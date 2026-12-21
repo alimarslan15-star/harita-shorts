@@ -2,985 +2,534 @@
  "id": "manual-bogaz-kapansa",
  "title": "Boğaz'ın köprü ve tünelleri bir sabah kapansa ne olurdu?",
  "hook": [
-  "BOĞAZ GEÇİŞLERİ",
-  "*BİR SABAH KAPANSA?*"
+  "BİR SABAH",
+  "*BOĞAZ'DA KÖPRÜ YOK*"
  ],
  "hud": "Ya olsaydı?",
  "start_cam": [
-  29.0,
-  41.1,
-  30000
+  29.07,
+  41.12,
+  90000
  ],
  "beats": [
   {
    "title": true,
-   "text": "İstanbul'un iki yakası bir sabah *birbirinden kopsa*?",
-   "say": "İstanbul'un iki yakası, bir sabah birbirinden kopsa ne olurdu?",
+   "text": "Bir sabah uyandın: Boğaz'daki bütün köprüler ve tüneller *kapanmış*.",
+   "say": "Bir sabah uyandın. Boğaz'daki bütün köprüler ve tüneller kapanmış!",
    "cam": [
-    29.0,
-    41.1,
-    30000
+    29.07,
+    41.12,
+    90000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
    ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "bt",
+     "path": [
       [
-       29.0,
-       41.0
+       29.0279,
+       41.0468
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.0448,
+       41.0432
       ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "arrow",
-     "from": [
-      29.45,
-      41.32
-     ],
-     "to": [
-      29.08,
-      41.1
      ],
      "color": "yellow",
-     "bend": 0.2
+     "width": 16,
+     "t0": 0,
+     "t1": 0
     },
     {
-     "type": "point",
-     "at": [
-      29.06,
-      41.08
+     "type": "draw",
+     "key": "bf",
+     "path": [
+      [
+       29.0573,
+       41.0921
+      ],
+      [
+       29.07,
+       41.089
+      ]
      ],
-     "color": "yellow"
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "by",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
+     ],
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😱",
+     "at": [
+      29.25,
+      41.2
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
     }
    ],
    "hold": 0.1
   },
   {
-   "text": "Çünkü iki yakayı *5 geçiş* bağlıyor: üç köprü ve iki tünel.",
-   "say": "Çünkü iki yakayı beş geçiş bağlıyor. Üç köprü ve iki tünel.",
+   "text": "Üç köprü, iki tünel. *Hepsi kapalı.*",
+   "say": "Üç köprü, iki tünel. Hepsi kapalı.",
    "cam": [
-    29.05,
-    41.1,
-    34000
+    29.075,
+    41.13,
+    95000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
    ],
    "head": [
-    "İKİ YAKA ARASI",
-    "*5 GEÇİŞ*"
+    "5 GEÇİŞ",
+    "*KAPALI*"
    ],
+   "head_t0": 0.5,
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "bt",
+     "path": [
       [
-       29.0,
-       41.0
+       29.0279,
+       41.0468
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.0448,
+       41.0432
       ]
      ],
-     "from": "orange",
-     "to": "orange",
+     "color": "yellow",
+     "width": 16,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
     },
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "bf",
+     "path": [
       [
-       27.95,
-       41.0
+       29.0573,
+       41.0921
       ],
       [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
+       29.07,
+       41.089
       ]
      ],
-     "from": "purple",
-     "to": "purple",
+     "color": "yellow",
+     "width": 16,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
     },
     {
-     "type": "pin",
-     "at": [
-      29.035,
-      41.046
+     "type": "draw",
+     "key": "by",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
      ],
-     "label": "15 TEMMUZ",
-     "t0": 0.1,
-     "offset": [
-      -150,
-      -40
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
     },
     {
-     "type": "pin",
-     "at": [
-      29.061,
-      41.091
+     "type": "draw",
+     "key": "rt",
+     "path": [
+      [
+       29.0279,
+       41.0468
+      ],
+      [
+       29.0448,
+       41.0432
+      ]
      ],
-     "label": "FSM",
-     "t0": 0.22,
-     "offset": [
-      110,
-      -20
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "color": "red",
+     "width": 18,
+     "t0": 0.15,
+     "t1": 0.3
     },
     {
-     "type": "pin",
-     "at": [
-      29.112,
-      41.203
+     "type": "draw",
+     "key": "rf",
+     "path": [
+      [
+       29.0573,
+       41.0921
+      ],
+      [
+       29.07,
+       41.089
+      ]
      ],
-     "label": "YAVUZ SULTAN SELİM",
-     "t0": 0.33999999999999997,
-     "offset": [
-      0,
-      -110
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "color": "red",
+     "width": 18,
+     "t0": 0.35,
+     "t1": 0.5
     },
     {
-     "type": "pin",
-     "at": [
-      29.005,
-      41.02
+     "type": "draw",
+     "key": "ry",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
      ],
-     "label": "MARMARAY",
-     "t0": 0.45999999999999996,
-     "offset": [
-      -120,
-      40
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "color": "red",
+     "width": 18,
+     "t0": 0.55,
+     "t1": 0.7
     },
     {
-     "type": "pin",
+     "type": "sticker",
+     "emoji": "🚧",
      "at": [
-      28.99,
-      40.998
+      29.22,
+      41.17
      ],
-     "label": "AVRASYA",
-     "t0": 0.58,
-     "offset": [
-      -110,
-      100
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "size": 210,
+     "t0": 0.6,
+     "rot": 0
     }
    ]
   },
   {
-   "text": "Her gün *yarım milyondan fazla* araç geçiyor.",
-   "say": "Her gün, yarım milyondan fazla araç geçiyor.",
+   "text": "Normalde buradan her gün *yarım milyondan fazla* araç geçiyor.",
+   "say": "Normalde buradan, her gün yarım milyondan fazla araç geçiyor.",
+   "cam": [
+    29.04,
+    41.07,
+    125000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
+   ],
    "head": [
     "HER GÜN",
     "*500.000+ ARAÇ*"
    ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "rt",
+     "path": [
       [
-       29.0,
-       41.0
+       29.0279,
+       41.0468
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.0448,
+       41.0432
       ]
      ],
-     "from": "orange",
-     "to": "orange",
+     "color": "red",
+     "width": 18,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
     },
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "rf",
+     "path": [
       [
-       27.95,
-       41.0
+       29.0573,
+       41.0921
       ],
       [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
+       29.07,
+       41.089
       ]
      ],
-     "from": "purple",
-     "to": "purple",
+     "color": "red",
+     "width": 18,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
     },
     {
-     "type": "pin",
-     "at": [
-      29.035,
-      41.046
+     "type": "draw",
+     "key": "ry",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
      ],
-     "label": "15 TEMMUZ",
+     "color": "red",
+     "width": 18,
      "t0": 0,
-     "offset": [
-      -150,
-      -40
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.061,
-      41.091
-     ],
-     "label": "FSM",
-     "t0": 0,
-     "offset": [
-      110,
-      -20
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.112,
-      41.203
-     ],
-     "label": "YAVUZ SULTAN SELİM",
-     "t0": 0,
-     "offset": [
-      0,
-      -110
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.005,
-      41.02
-     ],
-     "label": "MARMARAY",
-     "t0": 0,
-     "offset": [
-      -120,
-      40
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "pin",
-     "at": [
-      28.99,
-      40.998
-     ],
-     "label": "AVRASYA",
-     "t0": 0,
-     "offset": [
-      -110,
-      100
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "t1": 0
     },
     {
      "type": "sticker",
      "emoji": "🚗",
      "at": [
-      29.4,
-      41.3
-     ],
-     "size": 200,
-     "t0": 0.2,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Marmaray'da da günde yaklaşık *600 bin* yolcu.",
-   "say": "Marmaray'da da, günde yaklaşık altı yüz bin yolcu.",
-   "cam": [
-    29.02,
-    41.04,
-    40000
-   ],
-   "head": [
-    "MARMARAY",
-    "*600 BİN YOLCU*"
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.005,
+      29.1,
       41.02
      ],
-     "label": "MARMARAY",
-     "t0": 0,
-     "offset": [
-      -120,
-      40
-     ],
-     "label_size": 30,
-     "size": 0.8
+     "size": 190,
+     "t0": 0.2,
+     "rot": -6
     },
     {
      "type": "sticker",
-     "emoji": "🚆",
+     "emoji": "🚙",
      "at": [
-      29.2,
-      41.12
+      28.98,
+      41.1
      ],
-     "size": 200,
-     "t0": 0.2,
+     "size": 170,
+     "t0": 0.45,
      "rot": -6
     }
    ]
   },
   {
-   "text": "Ama hepsi *kapansa*?",
+   "text": "Şimdi herkes *vapura!*",
+   "say": "Şimdi herkes vapura!",
    "cam": [
     29.0,
-    41.1,
-    30000
+    41.025,
+    300000
    ],
-   "head": [
-    "5 GEÇİŞ",
-    "*KAPALI*"
-   ],
-   "head_t0": 0.3,
-   "fx": [
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "sticker",
-     "emoji": "🚧",
-     "at": [
-      29.06,
-      41.08
-     ],
-     "size": 240,
-     "t0": 0.2,
-     "rot": 0,
-     "say": "GEÇİŞ YOK!"
-    }
-   ]
-  },
-  {
-   "text": "Anadolu yakasındaki *5,7 milyon* kişi, karşıya ancak *vapurla* geçebilirdi.",
-   "say": "Anadolu yakasındaki beş virgül yedi milyon kişi, karşıya ancak vapurla geçebilirdi.",
-   "cam": [
-    29.25,
-    41.05,
-    24000
-   ],
-   "head": [
-    "ANADOLU YAKASI",
-    "*5,7 MİLYON*"
+   "labels": [
+    [
+     "AVRUPA",
+     28.975,
+     41.045,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.03,
+     41.0,
+     "orange"
+    ]
    ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "route",
+     "key": "v0",
+     "path": [
       [
-       29.0,
-       41.0
+       29.003,
+       41.034
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.012,
+       41.027
       ]
      ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
+     "icon": "ship",
+     "color": "white",
+     "t0": 0.1,
+     "t1": 0.8,
+     "scale": 1.1
     },
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "route",
+     "key": "v1",
+     "path": [
       [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
+       28.976,
+       41.018
       ],
       [
        29.0,
-       41.0
+       41.005
       ],
       [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
+       29.022,
+       40.994
       ]
      ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
+     "icon": "ship",
+     "color": "white",
+     "t0": 0.25,
+     "t1": 0.8500000000000001,
+     "scale": 1.1
     },
     {
-     "type": "sticker",
-     "emoji": "⛴️",
-     "at": [
-      29.0,
-      41.2
+     "type": "route",
+     "key": "v2",
+     "path": [
+      [
+       29.007,
+       41.041
+      ],
+      [
+       29.016,
+       41.03
+      ]
      ],
-     "size": 200,
+     "icon": "ship",
+     "color": "white",
      "t0": 0.4,
-     "rot": -6
+     "t1": 0.9,
+     "scale": 1.1
     }
    ]
   },
   {
    "text": "İskelelerde *dev kuyruklar* oluşurdu.",
+   "labels": [
+    [
+     "AVRUPA",
+     28.975,
+     41.045,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.03,
+     41.0,
+     "orange"
+    ]
+   ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "route",
+     "key": "v0",
+     "path": [
       [
-       29.0,
-       41.0
+       29.003,
+       41.034
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.012,
+       41.027
       ]
      ],
-     "from": "orange",
-     "to": "orange",
+     "icon": "ship",
+     "color": "white",
      "t0": 0,
-     "t1": 0.1
+     "t1": 0,
+     "scale": 1.1
     },
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "route",
+     "key": "v1",
+     "path": [
       [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
+       28.976,
+       41.018
       ],
       [
        29.0,
-       41.0
+       41.005
       ],
       [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
+       29.022,
+       40.994
       ]
      ],
-     "from": "purple",
-     "to": "purple",
+     "icon": "ship",
+     "color": "white",
      "t0": 0,
-     "t1": 0.1
+     "t1": 0,
+     "scale": 1.1
+    },
+    {
+     "type": "route",
+     "key": "v2",
+     "path": [
+      [
+       29.007,
+       41.041
+      ],
+      [
+       29.016,
+       41.03
+      ]
+     ],
+     "icon": "ship",
+     "color": "white",
+     "t0": 0,
+     "t1": 0,
+     "scale": 1.1
     },
     {
      "type": "sticker",
      "emoji": "🧍",
      "at": [
-      29.15,
-      41.18
+      28.99,
+      41.04
      ],
-     "size": 190,
+     "size": 180,
      "t0": 0.1,
      "rot": -6,
      "say": "SIRA NE ZAMAN?"
@@ -989,17 +538,18 @@
      "type": "sticker",
      "emoji": "🧍",
      "at": [
-      29.4,
-      41.18
+      29.025,
+      41.012
      ],
-     "size": 190,
+     "size": 170,
      "t0": 0.35,
      "rot": -6
     }
    ]
   },
   {
-   "text": "Tırlar ise *Çanakkale*'deki köprüye dönerdi.",
+   "text": "Peki tırlar? Onlar için tek yol *Çanakkale*.",
+   "say": "Peki tırlar? Onlar için tek yol, Çanakkale.",
    "cam": [
     28.2,
     40.45,
@@ -1009,6 +559,10 @@
    "hl": {
     "TUR": "teal"
    },
+   "head": [
+    "TIRLAR",
+    "*ÇANAKKALE YOLUNDA*"
+   ],
    "fx": [
     {
      "type": "route",
@@ -1080,14 +634,10 @@
      "t0": 0.3,
      "rot": -6
     }
-   ],
-   "head": [
-    "TIRLAR",
-    "*ÇANAKKALE YOLUNDA*"
    ]
   },
   {
-   "text": "Karşı yakaya gitmek için, *500 kilometreden fazla* yol!",
+   "text": "Karşı yakaya gitmek için *500 kilometreden fazla* yol!",
    "say": "Karşı yakaya gitmek için, beş yüz kilometreden fazla yol!",
    "hl": {
     "TUR": "teal"
@@ -1149,420 +699,61 @@
       29.6,
       40.1
      ],
-     "size": 200,
+     "size": 190,
      "t0": 0.3,
      "rot": -6
     }
    ]
   },
   {
-   "text": "Ama İstanbul *1973*'e kadar zaten böyle yaşadı!",
-   "say": "Ama İstanbul, bin dokuz yüz yetmiş üçe kadar zaten böyle yaşadı!",
-   "cam": [
-    29.0,
-    41.1,
-    30000
-   ],
-   "clouds": true,
-   "head": [
-    "İLK KÖPRÜ",
-    "*1973*"
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.035,
-      41.046
-     ],
-     "label": "15 TEMMUZ",
-     "t0": 0,
-     "offset": [
-      -150,
-      -40
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "sticker",
-     "emoji": "🌉",
-     "at": [
-      29.35,
-      41.22
-     ],
-     "size": 210,
-     "t0": 0.35,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "İlk araba vapuru *Suhulet*, 1872'de sefere başladı.",
-   "say": "İlk araba vapuru Suhulet, bin sekiz yüz yetmiş ikide sefere başladı.",
-   "cam": [
-    29.01,
-    41.03,
-    38000
-   ],
-   "head": [
-    "İLK ARABA VAPURU",
-    "*1872*"
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "route",
-     "path": [
-      [
-       29.005,
-       41.032
-      ],
-      [
-       29.012,
-       41.028
-      ],
-      [
-       29.02,
-       41.024
-      ]
-     ],
-     "icon": "ship",
-     "color": "white",
-     "t0": 0.1,
-     "t1": 0.9
-    },
-    {
-     "type": "sticker",
-     "emoji": "⛴️",
-     "at": [
-      29.18,
-      41.12
-     ],
-     "size": 200,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Bonus: Boğaz'ın altından tünel fikri bile *1860*'ta ortaya çıktı.",
-   "say": "Bonus: Boğaz'ın altından tünel fikri bile, bin sekiz yüz altmışta ortaya çıktı.",
-   "head": [
-    "TÜNEL FİKRİ",
-    "*1860*"
-   ],
-   "fx": [
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "pin",
-     "at": [
-      29.005,
-      41.02
-     ],
-     "label": "MARMARAY",
-     "t0": 0,
-     "offset": [
-      -120,
-      40
-     ],
-     "label_size": 30,
-     "size": 0.8
-    },
-    {
-     "type": "sticker",
-     "emoji": "📜",
-     "at": [
-      29.18,
-      41.12
-     ],
-     "size": 200,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Darius ise MÖ 513 civarında Boğaz'a *gemilerden köprü* kurdurdu!",
-   "say": "Pers kralı Darius ise, milattan önce beş yüz on üç civarında, gemilerden köprü kurdurdu!",
+   "text": "Kâbus gibi değil mi? Ama bu, Boğaz'ın *2.500 yıllık* sorunu.",
+   "say": "Kâbus gibi değil mi? Ama bu, Boğaz'ın iki bin beş yüz yıllık sorunu.",
    "cam": [
     29.06,
-    41.09,
-    36000
+    41.1,
+    100000
+   ],
+   "clouds": true,
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
+   ],
+   "head": [
+    "BOĞAZ",
+    "*2.500 YILLIK SORUN*"
+   ]
+  },
+  {
+   "text": "Pers kralı Darius, Boğaz'a gemileri *yan yana dizip* köprü kurdurdu.",
+   "say": "Pers kralı Darius, Boğaz'a gemileri yan yana dizip köprü kurdurdu.",
+   "cam": [
+    29.061,
+    41.085,
+    420000
+   ],
+   "labels": [
+    [
+     "RUMELİHİSARI",
+     29.052,
+     41.0905,
+     "purple"
+    ],
+    [
+     "ANADOLUHİSARI",
+     29.071,
+     41.0795,
+     "orange"
+    ]
    ],
    "head": [
     "DARİUS",
@@ -1570,117 +761,339 @@
    ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
-      ]
-     ],
-     "from": "orange",
-     "to": "orange",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
-      [
-       27.95,
-       41.0
-      ],
-      [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
-      ]
-     ],
-     "from": "purple",
-     "to": "purple",
-     "t0": 0,
-     "t1": 0.1
-    },
-    {
      "type": "draw",
+     "key": "dar",
      "path": [
       [
-       29.045,
-       41.083
+       29.055,
+       41.086
       ],
       [
-       29.075,
-       41.083
+       29.067,
+       41.082
       ]
      ],
      "color": "orange",
-     "width": 9,
+     "width": 16,
+     "t0": 0.1,
+     "t1": 0.6
+    },
+    {
+     "type": "sticker",
+     "emoji": "⛵",
+     "at": [
+      29.058,
+      41.0852
+     ],
+     "size": 110,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "⛵",
+     "at": [
+      29.064,
+      41.0835
+     ],
+     "size": 110,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*1860*'ta Osmanlı'da, Boğaz'ın altından tünel bile tasarlandı.",
+   "say": "Bin sekiz yüz altmışta Osmanlı'da, Boğaz'ın altından tünel bile tasarlandı.",
+   "cam": [
+    29.0,
+    41.025,
+    300000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.975,
+     41.045,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.03,
+     41.0,
+     "orange"
+    ]
+   ],
+   "head": [
+    "TÜNEL FİKRİ",
+    "*1860*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "mar",
+     "path": [
+      [
+       28.977,
+       41.015
+      ],
+      [
+       28.995,
+       41.02
+      ],
+      [
+       29.016,
+       41.026
+      ]
+     ],
+     "color": "yellow",
+     "width": 12,
      "t0": 0.2,
      "t1": 0.8
     },
     {
      "type": "sticker",
-     "emoji": "⛵",
+     "emoji": "📜",
+     "at": [
+      29.025,
+      41.045
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*1872*'de ilk araba vapuru sefere başladı. Arabalar bile vapura binerdi!",
+   "say": "Bin sekiz yüz yetmiş ikide, ilk araba vapuru sefere başladı. Arabalar bile vapura binerdi!",
+   "labels": [
+    [
+     "AVRUPA",
+     28.975,
+     41.045,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.03,
+     41.0,
+     "orange"
+    ]
+   ],
+   "head": [
+    "İLK ARABA VAPURU",
+    "*1872*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "key": "v0",
+     "path": [
+      [
+       29.003,
+       41.034
+      ],
+      [
+       29.012,
+       41.027
+      ]
+     ],
+     "icon": "ship",
+     "color": "white",
+     "t0": 0.1,
+     "t1": 0.9,
+     "scale": 1.1
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚗",
+     "at": [
+      29.025,
+      41.045
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6,
+     "say": "BEN DE GELİYORUM!"
+    }
+   ]
+  },
+  {
+   "text": "İlk köprü ancak *1973*'te geldi. Tünel hayali de *2013*'te Marmaray'la gerçek oldu.",
+   "say": "İlk köprü ancak bin dokuz yüz yetmiş üçte geldi. Tünel hayali de, iki bin on üçte Marmaray'la gerçek oldu.",
+   "cam": [
+    29.02,
+    41.035,
+    200000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.06,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.04,
+     41.0,
+     "orange"
+    ]
+   ],
+   "head": [
+    "İLK KÖPRÜ 1973",
+    "*MARMARAY 2013*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "bt",
+     "path": [
+      [
+       29.0279,
+       41.0468
+      ],
+      [
+       29.0448,
+       41.0432
+      ]
+     ],
+     "color": "yellow",
+     "width": 12,
+     "t0": 0.05,
+     "t1": 0.3
+    },
+    {
+     "type": "draw",
+     "key": "mar",
+     "path": [
+      [
+       28.977,
+       41.015
+      ],
+      [
+       28.995,
+       41.02
+      ],
+      [
+       29.016,
+       41.026
+      ]
+     ],
+     "color": "yellow",
+     "width": 12,
+     "t0": 0.55,
+     "t1": 0.8
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌉",
+     "at": [
+      29.06,
+      41.06
+     ],
+     "size": 190,
+     "t0": 0.15,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚆",
+     "at": [
+      28.98,
+      41.025
+     ],
+     "size": 170,
+     "t0": 0.6,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yani hepsi kapansa, İstanbul *50 yıldan fazla* geriye dönerdi.",
+   "say": "Yani hepsi kapansa, İstanbul elli yıldan fazla geriye dönerdi.",
+   "cam": [
+    29.07,
+    41.12,
+    90000
+   ],
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
+   ],
+   "head": [
+    "İSTANBUL",
+    "*1973 ÖNCESİNE*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "key": "bt",
+     "path": [
+      [
+       29.0279,
+       41.0468
+      ],
+      [
+       29.0448,
+       41.0432
+      ]
+     ],
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "bf",
+     "path": [
+      [
+       29.0573,
+       41.0921
+      ],
+      [
+       29.07,
+       41.089
+      ]
+     ],
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "by",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
+     ],
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "⏪",
      "at": [
       29.25,
       41.2
@@ -1695,110 +1108,86 @@
    "text": "Sen hangi yakadasın? *Yorumlara yaz*, takip et!",
    "say": "Sen hangi yakadasın? Yorumlara yaz, takip et!",
    "cam": [
-    29.0,
-    41.1,
-    30000
+    29.07,
+    41.12,
+    90000
    ],
-   "hold": 0.5,
+   "labels": [
+    [
+     "AVRUPA",
+     28.96,
+     41.15,
+     "purple"
+    ],
+    [
+     "ANADOLU",
+     29.17,
+     41.08,
+     "orange"
+    ]
+   ],
    "fx": [
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "bt",
+     "path": [
       [
-       29.0,
-       41.0
+       29.0279,
+       41.0468
       ],
       [
-       29.02,
-       40.98
-      ],
-      [
-       29.37,
-       40.81
-      ],
-      [
-       29.5,
-       40.95
-      ],
-      [
-       29.9,
-       41.12
-      ],
-      [
-       29.6,
-       41.2
-      ],
-      [
-       29.15,
-       41.23
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.05,
-       41.06
+       29.0448,
+       41.0432
       ]
      ],
-     "from": "orange",
-     "to": "orange",
+     "color": "yellow",
+     "width": 16,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
     },
     {
-     "type": "region",
-     "country": "TUR",
-     "bbox": [
+     "type": "draw",
+     "key": "bf",
+     "path": [
       [
-       27.95,
-       41.0
+       29.0573,
+       41.0921
       ],
       [
-       28.9,
-       40.96
-      ],
-      [
-       29.0,
-       41.0
-      ],
-      [
-       29.05,
-       41.06
-      ],
-      [
-       29.08,
-       41.12
-      ],
-      [
-       29.12,
-       41.23
-      ],
-      [
-       28.6,
-       41.35
-      ],
-      [
-       28.0,
-       41.55
-      ],
-      [
-       27.95,
-       41.3
+       29.07,
+       41.089
       ]
      ],
-     "from": "purple",
-     "to": "purple",
+     "color": "yellow",
+     "width": 16,
      "t0": 0,
-     "t1": 0.1
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "key": "by",
+     "path": [
+      [
+       29.1065,
+       41.2066
+      ],
+      [
+       29.1215,
+       41.2007
+      ]
+     ],
+     "color": "yellow",
+     "width": 16,
+     "t0": 0,
+     "t1": 0
     }
-   ]
+   ],
+   "hold": 0.5
   }
  ],
  "youtube": {
   "title": "Boğaz'ın köprü ve tünelleri bir sabah kapansa ne olurdu? 🌉 #shorts",
-  "description": "İstanbul'un iki yakasını bağlayan bütün köprü ve tüneller bir sabah kapansa ne olurdu? Bu bir hayal mi, yoksa İstanbul bunu daha önce yaşadı mı? Cevap videoda.\n\nSen hangi yakadasın? Yorumlara yaz!",
+  "description": "İstanbul'un iki yakasını bağlayan bütün köprü ve tüneller bir sabah kapansa ne olurdu? Bu bir kâbus mu, yoksa İstanbul bunu daha önce yaşadı mı? Cevap videoda.\n\nSen hangi yakadasın? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
