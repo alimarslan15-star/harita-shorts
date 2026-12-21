@@ -345,8 +345,8 @@
    ]
   },
   {
-   "text": "*7,8* büyüklüğündeydi. Yaklaşık *33 bin* canımızı kaybettik.",
-   "say": "Yedi virgül sekiz büyüklüğündeydi. Yaklaşık otuz üç bin canımızı kaybettik.",
+   "text": "*7,8* büyüklüğündeydi. Yaklaşık *33 bin* vatandaşımızı kaybettik.",
+   "say": "Yedi virgül sekiz büyüklüğündeydi. Yaklaşık otuz üç bin vatandaşımızı kaybettik. Rahmetle anıyoruz.",
    "cam": [
     39.4,
     39.8,
@@ -658,8 +658,8 @@
    ]
   },
   {
-   "text": "17 Ağustos depremi *7,6* büyüklüğündeydi. *17 binden fazla* canımızı kaybettik.",
-   "say": "On yedi Ağustos depremi yedi virgül altı büyüklüğündeydi. On yedi binden fazla canımızı kaybettik.",
+   "text": "17 Ağustos depremi *7,6* büyüklüğündeydi. *17 binden fazla* vatandaşımızı kaybettik.",
+   "say": "On yedi Ağustos depremi yedi virgül altı büyüklüğündeydi. On yedi binden fazla vatandaşımızı kaybettik.",
    "cam": [
     30,
     40.75,
