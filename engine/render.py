@@ -463,13 +463,13 @@ def clips_clone(ep, work, says):
     ref = os.path.join(ROOT, "voice", "ref.wav")
     _fix_chatterbox_cutoff()
     m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
-    ex, cfg = ep.get("clone_exaggeration", 0.7), ep.get("clone_cfg", 0.35)   # "B" setting, chosen by owner
+    ex, cfg = ep.get("clone_exaggeration", 0.5), ep.get("clone_cfg", 0.5)   # "C" setting, chosen by owner (Dec 2026): most natural
     clips = []
     for i, text in enumerate(says):
         if not text:
             clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         parts = []
-        chunks = [text] if ep.get("clone_whole") else _sentences(text)   # whole beat in one take: more natural intonation
+        chunks = [text] if ep.get("clone_whole", True) else _sentences(text)   # whole beat in one take: more natural intonation
         for sent in chunks:
             # length sanity check: a sentence that comes out far too short was cut off, far too long has a
             # hallucinated tail -> regenerate (max 3 takes) and keep the take closest to the expected length
@@ -484,7 +484,7 @@ def clips_clone(ep, work, says):
                 if 0.65 <= r <= 1.6: break
                 print(f"::warning::ses uzunluğu şüpheli (oran {r:.2f}), yeniden: {sent[:40]}", file=sys.stderr, flush=True)
             parts += [best[1], np.zeros(int(0.16 * SR), np.float32)]
-        clips.append(_liven(_squash(np.concatenate(parts[:-1])), ep.get("clone_speed", 1.07), ep.get("clone_light", False)))
+        clips.append(_liven(_squash(np.concatenate(parts[:-1])), ep.get("clone_speed", 1.04), ep.get("clone_light", True)))
         print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
     del m; gc.collect()
     return clips
