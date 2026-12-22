@@ -1,2 +1,5 @@
 manual-bogaz-kapansa
 manual-turkiye-okyanusta
+manual-ses-a
+manual-ses-b
+manual-ses-c

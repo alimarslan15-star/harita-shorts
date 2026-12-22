@@ -1,0 +1,269 @@
+{
+ "id": "manual-ses-c",
+ "title": "Türkiye'yi Portekiz'in soluna, okyanusa koysak ne olurdu?",
+ "hook": [
+  "TÜRKİYE'Yİ",
+  "*OKYANUSA TAŞIDIK*"
+ ],
+ "hud": "Ya olsaydı?",
+ "start_cam": [
+  8,
+  39.5,
+  1150
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Türkiye'yi alıp Portekiz'in soluna, *okyanusa* koysak ne olurdu?",
+   "say": "Türkiye'yi alıp Portekiz'in soluna, okyanusa koysak ne olurdu?",
+   "cam": [
+    8,
+    39.5,
+    1150
+   ],
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      30,
+      41
+     ],
+     "to": [
+      -20,
+      40
+     ],
+     "color": "yellow",
+     "bend": 0.25
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌊",
+     "at": [
+      -20,
+      45
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6,
+     "say": "BURAYA!"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Bu neden önemli? Çünkü okyanus, *kışları yumuşatır*.",
+   "say": "Bu neden önemli? Çünkü okyanus, kışları yumuşatır.",
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "head": [
+    "OKYANUS",
+    "*KIŞI YUMUŞATIR*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -27,
+      39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌡️",
+     "at": [
+      -25,
+      45
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ],
+   "cam": [
+    -24,
+    40,
+    1750
+   ]
+  },
+  {
+   "text": "Bugün Ankara'da ocak ortalaması, yaklaşık *1 derece*.",
+   "say": "Bugün Ankara'da ocak ortalaması, yaklaşık bir derece.",
+   "cam": [
+    33,
+    39.3,
+    3400
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "head": [
+    "ANKARA · OCAK",
+    "*1°C*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "label": "ANKARA",
+     "t0": 0.2,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "❄️",
+     "at": [
+      36.5,
+      38.6
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Okyanus kıyısındaki *Lizbon*'da ise tam *12 derece*!",
+   "say": "Okyanus kıyısındaki Lizbon'da ise, tam on iki derece!",
+   "cam": [
+    -8.5,
+    39,
+    3400
+   ],
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "head": [
+    "LİZBON · OCAK",
+    "*12°C*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -9.14,
+      38.72
+     ],
+     "label": "LİZBON",
+     "t0": 0.3,
+     "offset": [
+      70,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "☀️",
+     "at": [
+      -6.5,
+      37.6
+     ],
+     "size": 190,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama bir bedeli var: *kasırgalar*. 2019'da Lorenzo Kasırgası, Azorlar'da ciddi hasar verdi.",
+   "say": "Ama bir bedeli var: kasırgalar. İki bin on dokuzda Lorenzo Kasırgası, Azorlar'da ciddi hasar verdi.",
+   "cam": [
+    -28,
+    39,
+    2000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "head": [
+    "LORENZO",
+    "*2019*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -27,
+      39
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌀",
+     "at": [
+      -32,
+      43.5
+     ],
+     "size": 200,
+     "t0": 0.25,
+     "rot": 10
+    }
+   ]
+  },
+  {
+   "text": "Sence Türkiye okyanusta daha mı güzel olurdu? *Yorumlara yaz*, takip et!",
+   "say": "Sence Türkiye okyanusta daha mı güzel olurdu? Yorumlara yaz, takip et!",
+   "cam": [
+    8,
+    39.5,
+    1150
+   ],
+   "hl": {
+    "TUR": "teal",
+    "PRT": "orange"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Türkiye'yi Portekiz'in soluna, okyanusa koysak ne olurdu? 🌊 #shorts",
+  "description": "Türkiye'yi aynı enlemde kalarak Atlantik Okyanusu'nun ortasına taşısak kışlarımız, saatimiz ve tarihimiz nasıl değişirdi? Cevap videoda.\n\nSence Türkiye okyanusta daha mı güzel olurdu? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#türkiye",
+   "#yaolsaydı",
+   "#portekiz",
+   "#atlantik",
+   "#okyanus"
+  ]
+ },
+ "clone_whole": true,
+ "clone_light": true,
+ "clone_exaggeration": 0.5,
+ "clone_cfg": 0.5,
+ "clone_speed": 1.0
+}

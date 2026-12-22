@@ -417,11 +417,14 @@ def clips_yazgi(ep, work, says):
         clips.append(_trim(decode(wav)))
     return clips
 
-def _liven(a, speed):
-    """Slight speed-up + presence: highpass and gentle compression (keeps pitch)."""
+def _liven(a, speed, light=False):
+    """Slight speed-up + presence: highpass and gentle compression (keeps pitch). light=True skips denoise/gate,
+    which can make the cloned voice sound metallic."""
+    chain = (f"atempo={speed},highpass=f=70,acompressor=threshold=-22dB:ratio=2:attack=10:release=120" if light else
+             f"atempo={speed},highpass=f=80,afftdn=nr=14:nf=-45:tn=1,agate=threshold=0.008:ratio=3:attack=5:release=150:range=0.06,"
+             "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,lowpass=f=11000")
     r = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "pipe:0",
-                        "-af", f"atempo={speed},highpass=f=80,afftdn=nr=14:nf=-45:tn=1,agate=threshold=0.008:ratio=3:attack=5:release=150:range=0.06,"
-                        "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,lowpass=f=11000",
+                        "-af", chain,
                         "-f", "f32le", "-ar", str(SR), "-ac", "1", "pipe:1"], input=a.astype(np.float32).tobytes(), capture_output=True)
     return np.frombuffer(r.stdout, np.float32).copy() if r.returncode == 0 and r.stdout else a
 
@@ -466,7 +469,8 @@ def clips_clone(ep, work, says):
         if not text:
             clips.append(np.zeros(int(_silence(ep["beats"][i]) * SR), np.float32)); continue
         parts = []
-        for sent in _sentences(text):
+        chunks = [text] if ep.get("clone_whole") else _sentences(text)   # whole beat in one take: more natural intonation
+        for sent in chunks:
             # length sanity check: a sentence that comes out far too short was cut off, far too long has a
             # hallucinated tail -> regenerate (max 3 takes) and keep the take closest to the expected length
             exp = 0.20 * sum(_syl(x) for x in sent.split())   # ~0.2 s per syllable for this voice (measured)
@@ -480,7 +484,7 @@ def clips_clone(ep, work, says):
                 if 0.65 <= r <= 1.6: break
                 print(f"::warning::ses uzunluğu şüpheli (oran {r:.2f}), yeniden: {sent[:40]}", file=sys.stderr, flush=True)
             parts += [best[1], np.zeros(int(0.16 * SR), np.float32)]
-        clips.append(_liven(_squash(np.concatenate(parts[:-1])), ep.get("clone_speed", 1.07)))
+        clips.append(_liven(_squash(np.concatenate(parts[:-1])), ep.get("clone_speed", 1.07), ep.get("clone_light", False)))
         print(f"clone beat {i+1}/{len(says)}", file=sys.stderr, flush=True)
     del m; gc.collect()
     return clips
@@ -899,6 +903,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         for e in (a, c): cv.drawLine(e[0], e[1] - 16, e[0], e[1] + 16, pa)
         outlined(cv, fx["label"], max(a[0], c[0]) + 24, (a[1] + c[1]) / 2 + 16, 44, "#ffffff", alpha * k, align="l")
     elif typ == "overlay":
+        if "_t0" in fx: u = (t - fx["_t0"]) / fx["_dur"]
         k = ease(win(u, 0.0, 0.35))
         d = cam.pt(*fx["dst"])
         ang = math.radians(lerp(0, fx.get("rotate", 0), ease(win(u, 0.1, 0.45))))
@@ -1575,6 +1580,10 @@ class Scene:
             cur = [i for i in idx if bt[i]["start"] <= t] or idx[:1]
             b = bt[cur[-1]]
             fx = next(f for f in b.get("fx", []) if self.fx_key(f) == key)
+            if fx["type"] == "overlay":   # same overlay over consecutive beats: animate in once, then stay put
+                k0 = cur[-1]
+                while k0 - 1 in idx: k0 -= 1
+                fx = dict(fx, _t0=bt[k0]["start"], _dur=max(0.01, bt[k0]["end"] - bt[k0]["start"]))
             yield key, al, b, fx
 
     def frame(self, t):
