@@ -40,16 +40,14 @@
      "bend": 0.25
     },
     {
-     "type": "sticker",
-     "emoji": "🌊",
+     "type": "sea",
      "at": [
       -20,
-      45
+      42
      ],
-     "size": 190,
-     "t0": 0.3,
-     "rot": -6,
-     "say": "BURAYA!"
+     "label": "BURAYA!",
+     "color": "red",
+     "t0": 0.3
     }
    ],
    "hold": 0.1
@@ -161,26 +159,22 @@
      "color": "teal"
     },
     {
-     "type": "sticker",
-     "emoji": "🌊",
+     "type": "sea",
      "at": [
-      -31,
-      45
+      -33,
+      43
      ],
-     "size": 180,
-     "t0": 0.2,
-     "rot": -6
+     "label": "ATLAS OKYANUSU",
+     "t0": 0.15
     },
     {
-     "type": "sticker",
-     "emoji": "🌊",
+     "type": "sea",
      "at": [
-      -19,
-      45
+      -18,
+      36
      ],
-     "size": 180,
-     "t0": 0.5,
-     "rot": -6
+     "t0": 0.4,
+     "size": 0.8
     }
    ]
   },

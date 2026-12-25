@@ -26,16 +26,13 @@
    },
    "fx": [
     {
-     "type": "sticker",
-     "emoji": "🌊",
+     "type": "sea",
      "at": [
       35,
-      43.4
+      43.2
      ],
-     "size": 210,
-     "t0": 0,
-     "rot": -6,
-     "say": "KARA MIYIM?"
+     "label": "KARADENİZ",
+     "t0": 0
     }
    ],
    "hold": 0.1

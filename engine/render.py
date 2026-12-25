@@ -1090,9 +1090,12 @@ def draw_fx(cv, cam, fx, b, t, alpha):
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
     elif typ == "score": draw_score(cv, fx, b, t, alpha)
+    elif typ == "sea": draw_sea(cv, cam, fx, b, t, alpha)
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
     elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
     elif typ == "pin": draw_pin(cv, cam, fx, b, t, alpha)
+    elif typ == "sticker" and fx.get("emoji") == "🌊":   # the wave emoji looks clumsy on a map: draw water lines instead
+        draw_sea(cv, cam, dict(fx, size=1.1, label=fx.get("say")), b, t, alpha)
     elif typ == "sticker": draw_sticker(cv, cam, fx, b, t, alpha)
     elif typ == "stamp": draw_stamp(cv, fx, b, t, alpha)
     elif typ == "boxes": draw_boxes(cv, fx, b, t, alpha)
@@ -1271,6 +1274,27 @@ def draw_flagpole(cv, cam, fx, b, t, alpha):
                              [shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0])))
     cv.drawRect(skia.Rect(min(x, x + side * fw), top + 4, max(x, x + side * fw), top + 4 + fh),
                 P(hexc("#000000", 60 * a), stroke=2))
+
+def draw_sea(cv, cam, fx, b, t, alpha):
+    """Water marker: three softly glowing wave lines drifting on the sea, with an optional name pill above."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    pos = fx_pos(cam, fx)
+    if pos is None: return
+    x, y = pos; sc = fx.get("size", 1.15); a = alpha * clamp(tt / 0.35)
+    for i in range(3):
+        k = ease(clamp((tt - 0.12 * i) / 0.5))
+        if k <= 0: continue
+        w = (150 - 28 * i) * sc; yy = y - 34 * sc + i * 30 * sc; ph = t * 2.2 + i * 1.3
+        path = skia.Path(); n = 28
+        for j in range(n + 1):
+            u = j / n; xx = x - w / 2 + w * u * k
+            py = yy + math.sin(u * 2 * math.pi * 1.5 + ph) * 9 * sc
+            path.moveTo(xx, py) if j == 0 else path.lineTo(xx, py)
+        cv.drawPath(path, P(hexc("#4ea8ff", 170 * a), stroke=13 * sc, blur=7))
+        cv.drawPath(path, P(hexc("#e8f6ff", 245 * a), stroke=5 * sc))
+    if fx.get("label"):
+        pill(cv, fx["label"], x, y - 70 * sc, fx.get("color", "blue"), a * clamp((tt - 0.25) / 0.2), fx.get("label_size", 38))
 
 def draw_score(cv, fx, b, t, alpha):
     """Scoreboard under the headline: [NAME A]  2 – 1  [NAME B]; the number that just changed pops."""
