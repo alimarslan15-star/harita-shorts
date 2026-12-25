@@ -1670,7 +1670,7 @@ class Scene:
                 if any(f.get("type") == "pulse" and f.get("country") == a3 for b in bt if b["start"] <= t < b["end"] for f in b.get("fx", [])):
                     pulse = 0.5 + 0.5 * math.sin(t * 6)
                 raised(cv, cam, wd["countries"][a3], col, al, t, self.first_seen(a3, col), pulse,
-                       fill=0.4 if getattr(cam, "hires", False) else 1.0)   # let sharp imagery show through
+                       fill=self.ep.get("hl_fill", 0.4) if getattr(cam, "hires", False) else 1.0)   # let sharp imagery show through
         # region floods (inside globe clip)
         for key, al, b, fx in self.active_fx(t, only=("region",)):
             u = (t - b["start"]) / (b["end"] - b["start"])
