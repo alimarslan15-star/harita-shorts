@@ -1,0 +1,453 @@
+{
+ "id": "manual-esenyurt",
+ "title": "Bu ilçe 57 ilimizden daha kalabalık",
+ "hook": [
+  "BU İLÇE",
+  "*57 İLİMİZDEN KALABALIK*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  28.8,
+  41.06,
+  65000
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu ilçe, tek başına *57 ilimizden* daha kalabalık!",
+   "say": "Bu ilçe, tek başına elli yedi ilimizden daha kalabalık!",
+   "cam": [
+    28.8,
+    41.06,
+    65000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      28.9,
+      41.22
+     ],
+     "to": [
+      28.7,
+      41.06
+     ],
+     "color": "yellow",
+     "bend": 0.2
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Burası İstanbul'un *Esenyurt* ilçesi. Nüfusu tam *1 milyon 3 bin*!",
+   "say": "Burası İstanbul'un Esenyurt ilçesi. Nüfusu tam bir milyon üç bin!",
+   "cam": [
+    28.665,
+    41.045,
+    170000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "ESENYURT",
+    "*1.003.905*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      28.675,
+      41.03
+     ],
+     "label": "ESENYURT",
+     "t0": 0.1,
+     "offset": [
+      150,
+      -100
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏢",
+     "at": [
+      28.6,
+      41.11
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bugün *1 milyonu aşan* tek ilçemiz.",
+   "say": "Bugün, bir milyonu aşan tek ilçemiz.",
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "1 MİLYONU AŞAN",
+    "*TEK İLÇE*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      28.675,
+      41.03
+     ],
+     "label": "ESENYURT",
+     "t0": 0,
+     "offset": [
+      150,
+      -100
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏆",
+     "at": [
+      28.6,
+      41.11
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki bu kadar insan nereden geldi? Çünkü *40 yıl önce* burası bir köydü!",
+   "say": "Peki bu kadar insan nereden geldi? Kırk yıl önce burası bir köydü!",
+   "cam": [
+    28.665,
+    41.045,
+    150000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "1985",
+    "*21 BİN KİŞİ*"
+   ],
+   "head_t0": 0.5,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🐄",
+     "at": [
+      28.6,
+      41.11
+     ],
+     "size": 200,
+     "t0": 0.5,
+     "rot": -6,
+     "say": "MÖÖ!"
+    }
+   ]
+  },
+  {
+   "text": "1989'da belde oldu, *2008*'de ise ilçe.",
+   "say": "Bin dokuz yüz seksen dokuzda belde oldu. İki bin sekizde ise ilçe.",
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "2008",
+    "*İLÇE OLDU*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🏡",
+     "at": [
+      28.6,
+      41.11
+     ],
+     "size": 180,
+     "t0": 0.1,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏗️",
+     "at": [
+      28.73,
+      41.11
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sonra İstanbul'la birlikte hızla büyüdü: 1985'ten bu yana nüfus *47 kat* arttı!",
+   "say": "Sonra İstanbul'la birlikte hızla büyüdü. Bin dokuz yüz seksen beşten bu yana, nüfus kırk yedi kat arttı!",
+   "cam": [
+    28.8,
+    41.06,
+    65000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "NÜFUS",
+    "*47 KAT ARTTI*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "📈",
+     "at": [
+      28.95,
+      41.17
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Şimdi en az nüfuslu ilimize bakalım: *Bayburt*.",
+   "say": "Şimdi, en az nüfuslu ilimize bakalım: Bayburt.",
+   "cam": [
+    39.0,
+    40.4,
+    9000
+   ],
+   "clouds": true,
+   "hl": {
+    "ILCE-ESENYURT": "red",
+    "TR-69": "yellow"
+   },
+   "head": [
+    "BAYBURT",
+    "*82.836 KİŞİ*"
+   ],
+   "head_t0": 0.5,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      40.22,
+      40.26
+     ],
+     "label": "BAYBURT",
+     "t0": 0.3,
+     "offset": [
+      0,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Esenyurt, Bayburt'un tam *12 katı* kalabalık!",
+   "say": "Esenyurt, Bayburt'un tam on iki katı kalabalık!",
+   "hl": {
+    "ILCE-ESENYURT": "red",
+    "TR-69": "yellow"
+   },
+   "head": [
+    "ESENYURT =",
+    "*12 BAYBURT*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      40.22,
+      40.26
+     ],
+     "label": "BAYBURT",
+     "t0": 0,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      38.6,
+      40.9
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Üstelik Bayburt'un yüzölçümü, Esenyurt'un yaklaşık *87 katı*.",
+   "say": "Üstelik Bayburt'un yüzölçümü, Esenyurt'un yaklaşık seksen yedi katı.",
+   "cam": [
+    40.2,
+    40.3,
+    30000
+   ],
+   "hl": {
+    "TR-69": "yellow"
+   },
+   "head": [
+    "YÜZÖLÇÜMÜ",
+    "*87 KAT*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "ILCE-ESENYURT",
+     "src": [
+      28.675,
+      41.03
+     ],
+     "dst": [
+      40.2,
+      40.25
+     ],
+     "rotate": 0,
+     "color": "orange"
+    },
+    {
+     "type": "arrow",
+     "from": [
+      39.75,
+      40.55
+     ],
+     "to": [
+      40.17,
+      40.28
+     ],
+     "color": "orange",
+     "bend": 0.2,
+     "label": "ESENYURT",
+     "label_at": [
+      39.75,
+      40.6
+     ]
+    }
+   ]
+  },
+  {
+   "text": "*Eskişehir*, *Trabzon*, *Erzurum* gibi illerimiz bile Esenyurt'tan az nüfuslu!",
+   "say": "Eskişehir, Trabzon, Erzurum gibi illerimiz bile, Esenyurt'tan az nüfuslu!",
+   "cam": [
+    35,
+    39.6,
+    3800
+   ],
+   "clouds": true,
+   "hl": {
+    "ILCE-ESENYURT": "red",
+    "TR-26": "pink",
+    "TR-61": "purple",
+    "TR-25": "red"
+   },
+   "head": [
+    "ESENYURT",
+    "*57 İLİ GEÇİYOR*"
+   ],
+   "fx": []
+  },
+  {
+   "text": "Kilometrekareye yaklaşık *23 bin* kişi düşüyor!",
+   "say": "Kilometrekareye, yaklaşık yirmi üç bin kişi düşüyor!",
+   "cam": [
+    28.665,
+    41.045,
+    160000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "head": [
+    "KM² BAŞINA",
+    "*23.000 KİŞİ*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      28.675,
+      41.03
+     ],
+     "label": "ESENYURT",
+     "t0": 0,
+     "offset": [
+      150,
+      -100
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧍",
+     "at": [
+      28.58,
+      41.1
+     ],
+     "size": 170,
+     "t0": 0.2,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧍",
+     "at": [
+      28.62,
+      41.13
+     ],
+     "size": 170,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Senin ilçen kaç kişi? *Yorumlara yaz*, takip et!",
+   "say": "Senin ilçen kaç kişi? Yorumlara yaz, takip et!",
+   "cam": [
+    28.8,
+    41.06,
+    65000
+   ],
+   "hl": {
+    "TR-34": "teal",
+    "ILCE-ESENYURT": "red"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Bu ilçe 57 ilimizden daha kalabalık 🏙️ #shorts",
+  "description": "Türkiye'de tek başına 57 ilimizden daha kalabalık bir ilçe var. Hangisi ve 40 yılda nasıl bu kadar büyüdü? Cevap videoda.\n\nSenin ilçen kaç kişi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#istanbul",
+   "#esenyurt",
+   "#nüfus",
+   "#türkiye",
+   "#ilçe"
+  ]
+ }
+}

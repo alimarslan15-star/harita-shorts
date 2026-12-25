@@ -88,6 +88,13 @@ def world():
     global WORLD
     if WORLD is None:
         d = json.load(open(os.path.join(ROOT, "data", "world.json"), encoding="utf-8"))
+        ap = os.path.join(ROOT, "data", "tr_admin.json")   # provinces ("TR-61") and İstanbul districts ("ILCE-ESENYURT")
+        if os.path.exists(ap):
+            adm = json.load(open(ap, encoding="utf-8"))
+            for code, v in adm.get("provinces", {}).items(): d["countries"][code] = {"tr": v["tr"], "rings": v["rings"]}
+            for name, v in adm.get("districts", {}).items():
+                key = "ILCE-" + name.replace("ı", "i").replace("İ", "I").replace("ş", "s").replace("Ş", "S").replace("ğ", "g").replace("ü", "u").replace("Ü", "U").replace("ö", "o").replace("Ö", "O").replace("ç", "c").replace("Ç", "C").upper()
+                d["countries"][key] = {"tr": name, "rings": v["rings"]}
         WORLD = {
             "countries": {k: Geo(v["rings"]) for k, v in d["countries"].items()},
             "names": {k: v["tr"] for k, v in d["countries"].items()},
@@ -1082,6 +1089,7 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         cv.restore()
     elif typ == "lake":
         fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
+    elif typ == "score": draw_score(cv, fx, b, t, alpha)
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
     elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
     elif typ == "pin": draw_pin(cv, cam, fx, b, t, alpha)
@@ -1263,6 +1271,28 @@ def draw_flagpole(cv, cam, fx, b, t, alpha):
                              [shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0])))
     cv.drawRect(skia.Rect(min(x, x + side * fw), top + 4, max(x, x + side * fw), top + 4 + fh),
                 P(hexc("#000000", 60 * a), stroke=2))
+
+def draw_score(cv, fx, b, t, alpha):
+    """Scoreboard under the headline: [NAME A]  2 – 1  [NAME B]; the number that just changed pops."""
+    tt = max(0.0, fx_clock(fx, b, t)); y = fx.get("y", 520)
+    fn, fs = font("k", 46), font("k", 84)
+    sa, sb = str(fx.get("sa", 0)), str(fx.get("sb", 0))
+    mid = f"{sa} – {sb}"; wm = fs.measureText(mid)
+    rr = skia.RRect.MakeRectXY(skia.Rect(CX - wm / 2 - 30, y - 78, CX + wm / 2 + 30, y + 22), 24, 24)
+    cv.drawRRect(rr, P(hexc("#000000", 110 * alpha), blur=12))
+    cv.drawRRect(rr, P(hexc("#0b1424", 235 * alpha)))
+    pop = 1 + 0.35 * math.exp(-tt * 7) if fx.get("pop") else 1.0
+    x = CX - wm / 2
+    for part in (sa, " – ", sb):
+        w = fs.measureText(part); hot = fx.get("pop") == ("a" if part is sa else "b" if part is sb else "")
+        cv.save(); cv.translate(x + w / 2, y - 26); s_ = pop if hot else 1.0; cv.scale(s_, s_); cv.translate(-(x + w / 2), -(y - 26))
+        cv.drawString(part, x, y, fs, P(hexc(KEY if hot else "#ffffff", 255 * alpha)))
+        cv.restore(); x += w
+    for name, col, side in ((fx["a"], fx.get("ca", "purple"), -1), (fx["b"], fx.get("cb", "orange"), 1)):
+        w = fn.measureText(name); px = CX + side * (wm / 2 + 50) + (0 if side > 0 else -w - 40)
+        r2 = skia.RRect.MakeRectXY(skia.Rect(px, y - 66, px + w + 40, y + 6), 18, 18)
+        cv.drawRRect(r2, P(hexc(col, 245 * alpha)))
+        cv.drawString(name, px + 20, y - 12, fn, P(hexc("#0b1020" if col in ("yellow", "teal", "orange", "sand") else "#ffffff", 255 * alpha)))
 
 def draw_stamp(cv, fx, b, t, alpha):
     tt = fx_clock(fx, b, t)
@@ -1549,7 +1579,8 @@ class Scene:
                 self.caps.append((a, e, s, bool(b.get("title")), ws))
         ep["_punch"] = [a for (a, e, s, top, ws) in self.caps if not any(abs(a - b["start"]) < 0.3 for b in beats)]
         # highlight keys
-        self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()})
+        self.hl_keys = sorted({(a3, col) for b in beats for a3, col in b.get("hl", {}).items()},
+                              key=lambda k: (2 if k[0].startswith("ILCE-") else 1 if k[0].startswith("TR-") else 0, k))   # provinces/districts on top
         self.lbl_keys = sorted({tuple(l[:4]) for b in beats for l in b.get("labels", [])}, key=str)
 
     def first_seen(self, a3, col):
@@ -1742,7 +1773,7 @@ def music(total, seed=1):
         s += seg; i += 1
     return out
 
-def impact(buf, amp=0.32):
+def impact(buf, amp=0.22):
     """Short low 'boom' + airy hiss at the very start."""
     m = min(int(0.5 * SR), len(buf)); k = np.arange(m) / SR
     f = 110 * np.exp(-k * 6) + 45
@@ -1758,15 +1789,16 @@ def pop(buf, at, amp=0.16):
     ph = 2 * np.pi * np.cumsum(f) / SR
     buf[a:a + m] += (amp * np.sin(ph) * np.exp(-k * 38)).astype(np.float32)
 
-def whoosh(buf, at, dur=1.1, amp=0.18, seed=0):
+def whoosh(buf, at, dur=1.2, amp=0.075, seed=0):
+    """Soft airy swish for camera moves: low-passed noise with a gentle rise and fall (no hard hiss)."""
     rng = np.random.default_rng(seed)
     a = int(at * SR); m = min(int(dur * SR), len(buf) - a)
     if m <= 0: return
     x = rng.standard_normal(m).astype(np.float32); k = np.linspace(0, 1, m)
-    # cheap sweep: blend of two moving averages
-    lo = np.convolve(x, np.ones(40) / 40, "same"); hi = np.convolve(x, np.ones(6) / 6, "same")
-    y = lo * (1 - np.sin(np.pi * k)) + hi * np.sin(np.pi * k)
-    buf[a:a + m] += amp * y * np.sin(np.pi * k) ** 2
+    lo = np.convolve(x, np.ones(140) / 140, "same"); mid = np.convolve(x, np.ones(45) / 45, "same")
+    y = (lo * 2.2 * (1 - np.sin(np.pi * k)) + mid * np.sin(np.pi * k)) / 1.6
+    env = np.sin(np.pi * k) ** 3
+    buf[a:a + m] += amp * 6 * y * env
 
 def mix(beats, voice_track, total, path):
     n = int(total * SR) + SR

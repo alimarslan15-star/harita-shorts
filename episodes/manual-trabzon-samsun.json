@@ -1,0 +1,508 @@
+{
+ "id": "manual-trabzon-samsun",
+ "title": "Trabzon mu Samsun mu? 5 turda kıyasladık",
+ "hook": [
+  "5 TURDA",
+  "*TRABZON VS SAMSUN*"
+ ],
+ "hud": "Şehir Kıyası",
+ "start_cam": [
+  37.85,
+  40.9,
+  11500
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Karadeniz'in iki devi karşı karşıya: *Samsun* ve *Trabzon*!",
+   "say": "Karadeniz'in iki devi karşı karşıya: Samsun ve Trabzon!",
+   "cam": [
+    37.85,
+    40.9,
+    11500
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "⚔️",
+     "at": [
+      37.9,
+      41.4
+     ],
+     "size": 210,
+     "t0": 0.2,
+     "rot": 0
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Beş turda kıyaslıyoruz. *Önce sen tahmin et!*",
+   "say": "Beş turda kıyaslıyoruz. Önce sen tahmin et!",
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "5 TUR",
+    "*KİM KAZANIR?*"
+   ],
+   "labels": [
+    [
+     "SAMSUN",
+     36.0,
+     40.95,
+     "red"
+    ],
+    [
+     "TRABZON",
+     39.75,
+     40.6,
+     "purple"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 0,
+     "sb": 0,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      37.9,
+      41.6
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Birinci tur: *nüfus*. Sence hangisi daha kalabalık?",
+   "say": "Birinci tur: nüfus. Sence hangisi daha kalabalık?",
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "1. TUR",
+    "*NÜFUS*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 0,
+     "sb": 0,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "👥",
+     "at": [
+      37.9,
+      41.6
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Samsun kazandı: *1 milyon 392 bin* kişi! Trabzon ise *823 bin*.",
+   "say": "Samsun kazandı! Bir milyon üç yüz doksan iki bin kişi. Trabzon ise, sekiz yüz yirmi üç bin.",
+   "cam": [
+    37.6,
+    40.9,
+    12000
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "SAMSUN",
+    "*1.392.403*"
+   ],
+   "head_t0": 0.1,
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 1,
+     "sb": 0,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0,
+     "pop": "a"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏙️",
+     "at": [
+      36.0,
+      41.15
+     ],
+     "size": 200,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "İkinci tur: *yüzölçümü*. Samsun, Trabzon'un *iki katı* büyüklüğünde!",
+   "say": "İkinci tur: yüzölçümü. Samsun, Trabzon'un yaklaşık iki katı büyüklüğünde!",
+   "cam": [
+    37.4,
+    40.95,
+    12000
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "2. TUR",
+    "*YÜZÖLÇÜMÜ*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 0,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0.55,
+     "pop": "a"
+    },
+    {
+     "type": "overlay",
+     "key": "o1",
+     "country": "TR-61",
+     "src": [
+      39.75,
+      40.85
+     ],
+     "dst": [
+      35.75,
+      41.25
+     ],
+     "rotate": 0,
+     "color": "purple"
+    },
+    {
+     "type": "overlay",
+     "key": "o2",
+     "country": "TR-61",
+     "src": [
+      39.75,
+      40.85
+     ],
+     "dst": [
+      36.65,
+      41.0
+     ],
+     "rotate": 0,
+     "color": "purple"
+    }
+   ]
+  },
+  {
+   "text": "Ama üçüncü turda sürpriz: *yoğunluk*!",
+   "say": "Ama üçüncü turda sürpriz: yoğunluk!",
+   "cam": [
+    37.85,
+    40.9,
+    11500
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "3. TUR",
+    "*YOĞUNLUK*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 0,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      37.9,
+      41.5
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Trabzon'da kilometrekareye *176* kişi düşüyor, Samsun'da yaklaşık *145*.",
+   "say": "Trabzon'da kilometrekareye yüz yetmiş altı kişi düşüyor. Samsun'da ise yaklaşık yüz kırk beş.",
+   "cam": [
+    38.1,
+    40.9,
+    12000
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "KM² BAŞINA",
+    "*TRABZON 176*"
+   ],
+   "head_t0": 0.1,
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 1,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0,
+     "pop": "b"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏡",
+     "at": [
+      39.75,
+      40.85
+     ],
+     "size": 190,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Dördüncü tur: *zirve*. Trabzon'un dağları *3.300 metreyi* aşıyor, Samsun'unki *2 bin* civarı.",
+   "say": "Dördüncü tur: zirve. Trabzon'un dağları üç bin üç yüz metreyi aşıyor. Samsun'unki ise iki bin civarı.",
+   "cam": [
+    38.0,
+    40.8,
+    12000
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "4. TUR",
+    "*ZİRVE*"
+   ],
+   "head_t0": 0.0,
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 2,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0.75,
+     "pop": "b"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏔️",
+     "at": [
+      39.9,
+      40.45
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "⛰️",
+     "at": [
+      36.3,
+      40.75
+     ],
+     "size": 170,
+     "t0": 0.7,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Skor *2 – 2*! Son tur: *ilçe sayısı*.",
+   "say": "Skor iki iki! Son tur: ilçe sayısı.",
+   "cam": [
+    37.85,
+    40.9,
+    11500
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "SON TUR",
+    "*İLÇE SAYISI*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 2,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Trabzon, yarısı kadar toprakta *18 ilçeyle* kazandı! Samsun'da *17* ilçe var.",
+   "say": "Trabzon, yarısı kadar toprakta on sekiz ilçeyle kazandı! Samsun'da on yedi ilçe var.",
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "KAZANAN",
+    "*TRABZON 3 – 2*"
+   ],
+   "head_t0": 0.25,
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 600,
+     "a": "SAMSUN",
+     "b": "TRABZON",
+     "sa": 2,
+     "sb": 3,
+     "ca": "red",
+     "cb": "purple",
+     "t0": 0.15,
+     "pop": "b"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏆",
+     "at": [
+      39.2,
+      41.15
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama Samsun'un büyük bir kozu var: *19 Mayıs 1919*'da Kurtuluş Savaşımız burada başladı!",
+   "say": "Ama Samsun'un büyük bir kozu var. On dokuz Mayıs bin dokuz yüz on dokuzda, Kurtuluş Savaşımız burada başladı!",
+   "cam": [
+    36.6,
+    41.1,
+    14000
+   ],
+   "clouds": true,
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "head": [
+    "19 MAYIS",
+    "*1919*"
+   ],
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      36.33,
+      41.29
+     ],
+     "code": "tr",
+     "size": 95,
+     "t0": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Sence kim kazandı: Samsun mu, Trabzon mu? *Yorumlara yaz*, takip et!",
+   "say": "Sence kim kazandı: Samsun mu, Trabzon mu? Yorumlara yaz, takip et!",
+   "cam": [
+    37.85,
+    40.9,
+    11500
+   ],
+   "hl": {
+    "TR-55": "red",
+    "TR-61": "purple"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Trabzon mu Samsun mu? 5 turda kıyasladık 🏆 #shorts",
+  "description": "Karadeniz'in iki devi Trabzon ve Samsun 5 turda karşı karşıya: nüfus, yüzölçümü, yoğunluk, zirve ve ilçe sayısı. Skoru videoda gör.\n\nSence kim kazandı: Samsun mu, Trabzon mu? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#trabzon",
+   "#samsun",
+   "#karadeniz",
+   "#şehirkıyası",
+   "#türkiye"
+  ]
+ }
+}
