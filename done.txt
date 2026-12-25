@@ -18,3 +18,4 @@
 016-dingo-citi
 017a-karadeniz-kurusa
 018-en-uzun-sinir
+018a-anadolu-ada
