@@ -1,0 +1,19 @@
+name: İl ve ilçe sınırları (veri)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install shapely
+      - run: python scripts/geo_admin.py
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/tr_admin.json && git commit -m "İl ve İstanbul ilçe sınırları (Natural Earth, geoBoundaries)" && git pull --rebase -q origin main && git push || echo "değişiklik yok"
