@@ -2,8 +2,9 @@
 import json, math, os, re, sys, torch, torchaudio
 sys.path.insert(0, os.getcwd())
 kind, ep = sys.argv[1], sys.argv[2]
+part = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else None  # beats to speak, from 1
 beats = json.load(open(ep)); os.makedirs("samples", exist_ok=True)
-torch.manual_seed(7)
+torch.manual_seed(7 + (part[0] if part else 0))
 if kind == "mtl":
     try:
         from engine.render import _fix_chatterbox_cutoff; _fix_chatterbox_cutoff()
@@ -17,6 +18,7 @@ w = WhisperModel("small.en", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split()
 rep = []
 for i, t in enumerate(beats):
+    if part and i + 1 not in part: continue
     best = None
     for take in range(3):
         a = m.generate(t, audio_prompt_path="voice/ref.wav", exaggeration=0.55, cfg_weight=0.4, **kw)
@@ -29,5 +31,5 @@ for i, t in enumerate(beats):
         rate = dur / len(t.split())
         rep.append(dict(beat=i+1, take=take, file=os.path.basename(f), dur=round(dur, 2), score=round(score, 2), rate=round(rate, 3), heard=heard, words=ws))
         print(kind, i+1, take, round(dur, 2), round(score, 2), heard, flush=True)
-        if take >= 1 and score > .85 and .28 < rate < .5: break
-json.dump(rep, open(f"samples/{kind}.json", "w"), indent=1)
+        if not part and take >= 1 and score > .85 and .28 < rate < .5: break
+json.dump(rep, open(f"samples/{kind}{part[0] if part else str()}.json", "w"), indent=1)

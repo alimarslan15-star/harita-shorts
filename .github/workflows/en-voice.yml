@@ -1,18 +1,41 @@
-name: English voice (hand over encrypted takes)
+name: English voice (encrypted)
 on:
   push:
     branches: [en-voice]
 permissions:
-  contents: write
-  actions: read
+  contents: read
+env: { EP: 002-lottery }
 jobs:
-  h:
+  v:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
+    strategy: { fail-fast: false, matrix: { part: ["1,2", "3,4", "5,6", "7,8"] } }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install chatterbox-tts faster-whisper
+      - name: Decrypt reference, speak, encrypt result
+        env: { VOICE_KEY: "${{ secrets.VOICE_KEY }}" }
+        run: |
+          trap 'rm -f /tmp/k voice/ref.wav' EXIT
+          printf '%s' "$VOICE_KEY" > /tmp/k
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
+          rm -f /tmp/k
+          python en/voice.py mtl en/$EP.json ${{ matrix.part }}
+          tar cf s.tar samples
+          openssl smime -encrypt -binary -aes-256-cbc -outform DER -in s.tar -out "$EP-${{ strategy.job-index }}.enc" en/pub.pem
+      - uses: actions/upload-artifact@v4
+        with: { name: "voice-${{ strategy.job-index }}", path: "*.enc", retention-days: 1 }
+  hand:
+    needs: v
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: en-voice-out }
       - uses: actions/download-artifact@v4
-        with: { run-id: 51851812161, github-token: "${{ github.token }}", path: takes, merge-multiple: true }
+        with: { path: takes, merge-multiple: true }
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan en-voice-out && git rm -rfq --cached . && git add -f takes/*.enc && git commit -qm "encrypted takes" && git push origin en-voice-out
+          git add -f takes/*.enc && git commit -qm "encrypted takes $EP" && git push origin HEAD:en-voice-out
