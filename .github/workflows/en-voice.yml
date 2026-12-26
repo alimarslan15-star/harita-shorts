@@ -1,28 +1,18 @@
-name: English voice (encrypted)
+name: English voice (hand over encrypted takes)
 on:
   push:
     branches: [en-voice]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  v:
+  h:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
-    strategy: { fail-fast: false, matrix: { kind: [en, mtl] } }
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install chatterbox-tts faster-whisper
-      - name: Decrypt reference, speak, encrypt result
-        env: { VOICE_KEY: "${{ secrets.VOICE_KEY }}" }
-        run: |
-          trap 'rm -f /tmp/k voice/ref.wav' EXIT
-          printf '%s' "$VOICE_KEY" > /tmp/k
-          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref.wav.enc -out voice/ref.wav -pass file:/tmp/k
-          rm -f /tmp/k
-          python en/voice.py ${{ matrix.kind }} en/001-pudding.json
-          tar cf s.tar samples
-          openssl smime -encrypt -binary -aes-256-cbc -outform DER -in s.tar -out ${{ matrix.kind }}.enc en/pub.pem
-      - uses: actions/upload-artifact@v4
-        with: { name: "voice-${{ matrix.kind }}", path: "${{ matrix.kind }}.enc", retention-days: 1 }
+      - uses: actions/download-artifact@v4
+        with: { run-id: 51851812161, github-token: "${{ github.token }}", path: takes, merge-multiple: true }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan en-voice-out && git rm -rfq --cached . && git add -f takes/*.enc && git commit -qm "encrypted takes" && git push origin en-voice-out
