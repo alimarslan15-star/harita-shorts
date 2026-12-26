@@ -1,0 +1,572 @@
+{
+ "id": "manual-is-gocu",
+ "title": "Dünyanın iş haritası: İnsanlar iş için nereye gidiyor?",
+ "hook": [
+  "DÜNYADA",
+  "*304 MİLYON GÖÇMEN*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  30,
+  32,
+  700
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Dünyada *304 milyon* insan, doğduğu ülkeden başka bir yerde yaşıyor.",
+   "say": "Dünyada üç yüz dört milyon insan, doğduğu ülkeden başka bir yerde yaşıyor.",
+   "cam": [
+    30,
+    32,
+    700
+   ],
+   "hl": {
+    "USA": "blue",
+    "DEU": "yellow",
+    "SAU": "green",
+    "ARE": "green",
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      10,
+      5
+     ],
+     "to": [
+      10.5,
+      50
+     ],
+     "color": "yellow",
+     "bend": 0.2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      75,
+      22
+     ],
+     "to": [
+      52,
+      25
+     ],
+     "color": "yellow",
+     "bend": -0.2
+    },
+    {
+     "type": "arrow",
+     "from": [
+      35,
+      39
+     ],
+     "to": [
+      12,
+      50.5
+     ],
+     "color": "orange",
+     "bend": -0.25
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧳",
+     "at": [
+      25,
+      15
+     ],
+     "size": 200,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Neden? Çoğu zaman sebep *iş*. Dünyada *186 milyon* kişi işsiz.",
+   "say": "Neden? Çoğu zaman sebep iş. Dünyada yüz seksen altı milyon kişi işsiz.",
+   "cam": [
+    25,
+    22,
+    620
+   ],
+   "hl": {
+    "ZAF": "red",
+    "QAT": "green",
+    "THA": "green",
+    "KHM": "green",
+    "TUR": "orange",
+    "DEU": "green",
+    "ESP": "pink",
+    "GRC": "pink",
+    "MAR": "pink"
+   },
+   "head": [
+    "DÜNYADA İŞSİZ",
+    "*186 MİLYON*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "💼",
+     "at": [
+      30,
+      45
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*Güney Afrika*'da işsizlik yüzde *32*!",
+   "say": "Güney Afrika'da işsizlik, yüzde otuz iki!",
+   "cam": [
+    25,
+    -25,
+    1300
+   ],
+   "hl": {
+    "ZAF": "red",
+    "QAT": "green",
+    "THA": "green",
+    "KHM": "green",
+    "TUR": "orange",
+    "DEU": "green",
+    "ESP": "pink",
+    "GRC": "pink",
+    "MAR": "pink"
+   },
+   "head": [
+    "GÜNEY AFRİKA",
+    "*%32 İŞSİZ*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "📉",
+     "at": [
+      30,
+      -12
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*Katar*'da ise sadece yüzde *0,1*!",
+   "say": "Katar'da ise sadece yüzde sıfır virgül bir!",
+   "cam": [
+    51,
+    25.3,
+    6000
+   ],
+   "clouds": true,
+   "hl": {
+    "ZAF": "red",
+    "QAT": "green",
+    "THA": "green",
+    "KHM": "green",
+    "TUR": "orange",
+    "DEU": "green",
+    "ESP": "pink",
+    "GRC": "pink",
+    "MAR": "pink"
+   },
+   "head": [
+    "KATAR",
+    "*%0,1 İŞSİZ*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      51.53,
+      25.29
+     ],
+     "label": "KATAR",
+     "t0": 0.2,
+     "offset": [
+      -70,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Çünkü Körfez'de iş çok, insan az. Bu yüzden *her 4 kişiden 3'ü* yabancı!",
+   "say": "Çünkü Körfez'de iş çok, insan az. Bu yüzden her dört kişiden üçü yabancı!",
+   "cam": [
+    54,
+    25,
+    2200
+   ],
+   "hl": {
+    "QAT": "green",
+    "ARE": "green",
+    "SAU": "green"
+   },
+   "head": [
+    "HER 4 KİŞİDEN",
+    "*3'Ü YABANCI*"
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      72,
+      23
+     ],
+     "to": [
+      55,
+      25
+     ],
+     "color": "yellow",
+     "bend": 0.15
+    },
+    {
+     "type": "arrow",
+     "from": [
+      88,
+      24
+     ],
+     "to": [
+      56,
+      24.5
+     ],
+     "color": "yellow",
+     "bend": 0.2
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏗️",
+     "at": [
+      56.5,
+      22
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki en çok göç alan ülke? *ABD*: tam *52 milyon* göçmen.",
+   "say": "Peki en çok göç alan ülke? ABD. Tam elli iki milyon göçmen.",
+   "cam": [
+    -70,
+    32,
+    650
+   ],
+   "clouds": true,
+   "hl": {
+    "USA": "blue"
+   },
+   "head": [
+    "ABD",
+    "*52 MİLYON GÖÇMEN*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      -100,
+      20
+     ],
+     "to": [
+      -100,
+      37
+     ],
+     "color": "yellow",
+     "bend": 0.1
+    },
+    {
+     "type": "arrow",
+     "from": [
+      -5,
+      40
+     ],
+     "to": [
+      -75,
+      40
+     ],
+     "color": "yellow",
+     "bend": 0.15
+    }
+   ]
+  },
+  {
+   "text": "Ama bizim de bir göç hikâyemiz var: *1961*.",
+   "say": "Ama bizim de bir göç hikâyemiz var. Bin dokuz yüz altmış bir.",
+   "cam": [
+    22,
+    45,
+    1500
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal",
+    "DEU": "yellow"
+   },
+   "head": [
+    "30 EKİM",
+    "*1961*"
+   ],
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "code": "tr",
+     "size": 85,
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "O yıl Almanya ile işçi anlaşması imzalandı. Trenler İstanbul'dan *Münih*'e işçi taşıdı.",
+   "say": "O yıl Almanya ile işçi anlaşması imzalandı. Trenler, İstanbul'dan Münih'e işçi taşıdı.",
+   "hl": {
+    "TUR": "teal",
+    "DEU": "yellow"
+   },
+   "head": [
+    "İSTANBUL – MÜNİH",
+    "*İŞÇİ TRENLERİ*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       28.98,
+       41.01
+      ],
+      [
+       26.5,
+       42.6
+      ],
+      [
+       23.3,
+       42.7
+      ],
+      [
+       20.5,
+       44.8
+      ],
+      [
+       16.4,
+       46.2
+      ],
+      [
+       11.56,
+       48.14
+      ]
+     ],
+     "icon": "none",
+     "color": "orange",
+     "t0": 0.1,
+     "t1": 0.85
+    },
+    {
+     "type": "pin",
+     "at": [
+      11.56,
+      48.14
+     ],
+     "label": "MÜNİH",
+     "t0": 0.7,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚂",
+     "at": [
+      23,
+      46.6
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "1973'e kadar yaklaşık *870 bin* işçimiz Almanya'ya gitti.",
+   "say": "Bin dokuz yüz yetmiş üçe kadar, yaklaşık sekiz yüz yetmiş bin işçimiz Almanya'ya gitti.",
+   "hl": {
+    "TUR": "teal",
+    "DEU": "yellow"
+   },
+   "head": [
+    "1961–1973",
+    "*870 BİN İŞÇİ*"
+   ],
+   "fx": [
+    {
+     "type": "route",
+     "path": [
+      [
+       28.98,
+       41.01
+      ],
+      [
+       26.5,
+       42.6
+      ],
+      [
+       23.3,
+       42.7
+      ],
+      [
+       20.5,
+       44.8
+      ],
+      [
+       16.4,
+       46.2
+      ],
+      [
+       11.56,
+       48.14
+      ]
+     ],
+     "icon": "none",
+     "color": "orange",
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏭",
+     "at": [
+      10.5,
+      51.2
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bugün Almanya'da Türkiye kökenli *2,6 milyon* kişi yaşıyor.",
+   "say": "Bugün Almanya'da, Türkiye kökenli iki virgül altı milyon kişi yaşıyor.",
+   "cam": [
+    11,
+    50,
+    2600
+   ],
+   "hl": {
+    "DEU": "yellow"
+   },
+   "head": [
+    "ALMANYA'DA",
+    "*2,6 MİLYON*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "👨‍👩‍👧",
+     "at": [
+      11,
+      53.5
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6,
+     "say": "GURBETÇİLER"
+    }
+   ]
+  },
+  {
+   "text": "Bugün ülkemizde de *1,3 milyona* yakın yabancı, ikamet izniyle yaşıyor.",
+   "say": "Bugün ülkemizde de, bir virgül üç milyona yakın yabancı, ikamet izniyle yaşıyor.",
+   "cam": [
+    36,
+    40,
+    3200
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "İKAMET İZNİ",
+    "*1,3 MİLYON*"
+   ],
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      58,
+      39
+     ],
+     "to": [
+      40,
+      39.5
+     ],
+     "color": "yellow",
+     "bend": 0.15
+    },
+    {
+     "type": "arrow",
+     "from": [
+      49,
+      40.5
+     ],
+     "to": [
+      42,
+      40
+     ],
+     "color": "yellow",
+     "bend": -0.2
+    }
+   ]
+  },
+  {
+   "text": "Ailende gurbetçi var mı? *Yorumlara yaz*, takip et!",
+   "say": "Ailende gurbetçi var mı? Yorumlara yaz, takip et!",
+   "cam": [
+    30,
+    32,
+    700
+   ],
+   "hl": {
+    "USA": "blue",
+    "DEU": "yellow",
+    "SAU": "green",
+    "ARE": "green",
+    "TUR": "teal"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Dünyanın iş haritası: İnsanlar iş için nereye gidiyor? 🧳 #shorts",
+  "description": "Dünyada 304 milyon insan doğduğu ülkeden başka bir yerde yaşıyor. Peki en çok nereye gidiyorlar ve bizim hikâyemiz ne? Cevap videoda.\n\nAilende gurbetçi var mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#göç",
+   "#işsizlik",
+   "#gurbetçi",
+   "#almanya",
+   "#türkiye",
+   "#dünya"
+  ]
+ }
+}

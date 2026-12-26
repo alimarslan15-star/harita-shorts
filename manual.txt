@@ -3,3 +3,4 @@ manual-turkiye-okyanusta
 manual-trabzon-samsun
 manual-esenyurt
 manual-yilbasi-ilk-son
+manual-is-gocu
