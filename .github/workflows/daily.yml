@@ -57,7 +57,7 @@ jobs:
           recent = last is not None and (now - last).total_seconds() < 3 * 3600
           skip = n >= quota or (n == 1 and now.hour < 16) or recent   # second video in the afternoon/evening, >= 3 h after the first
           if now.hour < 9 or now.hour >= 21: skip = True
-          if today in (datetime.date(2026, 12, 26),): skip = True   # bu günlerde video elle yüklendi (Esenyurt): otomatik yayın yok
+          if today in (datetime.date(2026, 12, 26), datetime.date(2026, 12, 27)): skip = True   # bu günlerde video elle yüklendi (Esenyurt, Trabzon-Samsun): otomatik yayın yok
           if today < datetime.date(2026, 12, 24): skip = True   # ara: 21-23 Aralık yükleme yok (kanal dinlensin)     # GitHub bazen saatlerce gecikiyor: gece/sabah yayın yapma
           print("skip=1" if skip else "skip=0")
           PY
