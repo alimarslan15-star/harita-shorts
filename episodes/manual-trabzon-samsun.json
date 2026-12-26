@@ -2,7 +2,7 @@
  "id": "manual-trabzon-samsun",
  "title": "Trabzon mu Samsun mu? 5 turda kıyasladık",
  "hook": [
-  "5 TURDA",
+  "KARADENİZ DERBİSİ",
   "*TRABZON VS SAMSUN*"
  ],
  "hud": "Şehir Kıyası",
@@ -147,6 +147,36 @@
    "head_t0": 0.1,
    "fx": [
     {
+     "type": "point",
+     "key": "va",
+     "at": [
+      36.05,
+      40.95
+     ],
+     "color": "red",
+     "label": "1,39 MİLYON",
+     "size": 54,
+     "offset": [
+      40,
+      80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      39.75,
+      40.6
+     ],
+     "color": "purple",
+     "label": "823 BİN",
+     "size": 54,
+     "offset": [
+      -70,
+      80
+     ]
+    },
+    {
      "type": "score",
      "key": "score",
      "y": 600,
@@ -160,15 +190,8 @@
      "pop": "a"
     },
     {
-     "type": "sticker",
-     "emoji": "🏙️",
-     "at": [
-      36.0,
-      41.15
-     ],
-     "size": 200,
-     "t0": 0.2,
-     "rot": -6
+     "type": "pulse",
+     "country": "TR-55"
     }
    ]
   },
@@ -190,6 +213,36 @@
    ],
    "fx": [
     {
+     "type": "point",
+     "key": "va",
+     "at": [
+      36.05,
+      40.95
+     ],
+     "color": "red",
+     "label": "~9.600 KM²",
+     "size": 54,
+     "offset": [
+      40,
+      80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      39.75,
+      40.6
+     ],
+     "color": "purple",
+     "label": "4.664 KM²",
+     "size": 54,
+     "offset": [
+      -70,
+      80
+     ]
+    },
+    {
      "type": "score",
      "key": "score",
      "y": 600,
@@ -201,6 +254,10 @@
      "cb": "purple",
      "t0": 0.55,
      "pop": "a"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-55"
     },
     {
      "type": "overlay",
@@ -295,6 +352,36 @@
    "head_t0": 0.1,
    "fx": [
     {
+     "type": "point",
+     "key": "va",
+     "at": [
+      36.05,
+      40.95
+     ],
+     "color": "red",
+     "label": "~145 KİŞİ",
+     "size": 54,
+     "offset": [
+      40,
+      80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      39.75,
+      40.6
+     ],
+     "color": "purple",
+     "label": "176 KİŞİ",
+     "size": 54,
+     "offset": [
+      -70,
+      80
+     ]
+    },
+    {
      "type": "score",
      "key": "score",
      "y": 600,
@@ -308,15 +395,8 @@
      "pop": "b"
     },
     {
-     "type": "sticker",
-     "emoji": "🏡",
-     "at": [
-      39.75,
-      40.85
-     ],
-     "size": 190,
-     "t0": 0.3,
-     "rot": -6
+     "type": "pulse",
+     "country": "TR-61"
     }
    ]
   },
@@ -336,8 +416,37 @@
     "4. TUR",
     "*ZİRVE*"
    ],
-   "head_t0": 0.0,
    "fx": [
+    {
+     "type": "point",
+     "key": "va",
+     "at": [
+      36.05,
+      40.95
+     ],
+     "color": "red",
+     "label": "~2.000 M",
+     "size": 54,
+     "offset": [
+      40,
+      80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      39.75,
+      40.6
+     ],
+     "color": "purple",
+     "label": "3.300+ M",
+     "size": 54,
+     "offset": [
+      -70,
+      80
+     ]
+    },
     {
      "type": "score",
      "key": "score",
@@ -352,26 +461,8 @@
      "pop": "b"
     },
     {
-     "type": "sticker",
-     "emoji": "🏔️",
-     "at": [
-      39.9,
-      40.45
-     ],
-     "size": 200,
-     "t0": 0.3,
-     "rot": -6
-    },
-    {
-     "type": "sticker",
-     "emoji": "⛰️",
-     "at": [
-      36.3,
-      40.75
-     ],
-     "size": 170,
-     "t0": 0.7,
-     "rot": -6
+     "type": "pulse",
+     "country": "TR-61"
     }
    ]
   },
@@ -420,6 +511,36 @@
    "head_t0": 0.25,
    "fx": [
     {
+     "type": "point",
+     "key": "va",
+     "at": [
+      36.05,
+      40.95
+     ],
+     "color": "red",
+     "label": "17 İLÇE",
+     "size": 54,
+     "offset": [
+      40,
+      80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      39.75,
+      40.6
+     ],
+     "color": "purple",
+     "label": "18 İLÇE",
+     "size": 54,
+     "offset": [
+      -70,
+      80
+     ]
+    },
+    {
      "type": "score",
      "key": "score",
      "y": 600,
@@ -433,14 +554,18 @@
      "pop": "b"
     },
     {
+     "type": "pulse",
+     "country": "TR-61"
+    },
+    {
      "type": "sticker",
      "emoji": "🏆",
      "at": [
-      39.2,
-      41.15
+      38.6,
+      41.55
      ],
-     "size": 200,
-     "t0": 0.3,
+     "size": 190,
+     "t0": 0.35,
      "rot": -6
     }
    ]
@@ -476,8 +601,8 @@
    ]
   },
   {
-   "text": "Sence kim kazandı: Samsun mu, Trabzon mu? *Yorumlara yaz*, takip et!",
-   "say": "Sence kim kazandı: Samsun mu, Trabzon mu? Yorumlara yaz, takip et!",
+   "text": "Sence kim kazandı? Sıradaki iki şehri de sen seç! *Yorumlara yaz*, takip et!",
+   "say": "Sence kim kazandı? Sıradaki iki şehri de sen seç! Yorumlara yaz, takip et!",
    "cam": [
     37.85,
     40.9,
@@ -492,7 +617,7 @@
  ],
  "youtube": {
   "title": "Trabzon mu Samsun mu? 5 turda kıyasladık 🏆 #shorts",
-  "description": "Karadeniz'in iki devi Trabzon ve Samsun 5 turda karşı karşıya: nüfus, yüzölçümü, yoğunluk, zirve ve ilçe sayısı. Skoru videoda gör.\n\nSence kim kazandı: Samsun mu, Trabzon mu? Yorumlara yaz!",
+  "description": "Karadeniz derbisi! Trabzon ve Samsun 5 turda karşı karşıya: nüfus, yüzölçümü, yoğunluk, zirve ve ilçe sayısı. Skoru videoda gör.\n\nSence kim kazandı? Sıradaki kıyas hangi iki şehir olsun? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
