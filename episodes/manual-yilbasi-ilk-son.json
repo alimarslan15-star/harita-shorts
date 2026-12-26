@@ -1,0 +1,723 @@
+{
+ "id": "manual-yilbasi-ilk-son",
+ "title": "2027'ye dünyada ilk kim giriyor, son kim?",
+ "hook": [
+  "YENİ YILA İLK",
+  "*BU ADA GİRİYOR*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  -178,
+  -12,
+  820
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Yeni yıla dünyada *ilk* bu küçük ada giriyor!",
+   "say": "Yeni yıla dünyada ilk, bu küçük ada giriyor!",
+   "cam": [
+    -178,
+    -12,
+    820
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "fx": [
+    {
+     "type": "arrow",
+     "from": [
+      -175,
+      10
+     ],
+     "to": [
+      -158.2,
+      2.6
+     ],
+     "color": "yellow",
+     "bend": -0.25
+    },
+    {
+     "type": "point",
+     "at": [
+      -157.4,
+      1.9
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏝️",
+     "at": [
+      -153,
+      -4
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6,
+     "say": "İLK BİZ!"
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Burası Kiribati'nin *Kiritimati Adası*. Saati Londra'dan tam *14 saat* ileri!",
+   "say": "Burası Kiribati'nin Kiritimati Adası. Saati, Londra'dan tam on dört saat ileri!",
+   "cam": [
+    -157.4,
+    1.9,
+    2600
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "head": [
+    "LONDRA'DAN",
+    "*14 SAAT İLERİ*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -157.4,
+      1.9
+     ],
+     "label": "KİRİTİMATİ",
+     "t0": 0.1,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏝️",
+     "at": [
+      -160.5,
+      4.6
+     ],
+     "size": 190,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Orada 2027 başladığında, bizde saat daha *öğlen biri*!",
+   "say": "Orada iki bin yirmi yedi başladığında, bizde saat daha öğlen biri!",
+   "cam": [
+    -160,
+    8,
+    800
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*31 ARALIK 13:00*"
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -157.4,
+      1.9
+     ],
+     "label": "KİRİTİMATİ",
+     "t0": 0,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      -150,
+      12
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": -157,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Bir saat sonra sıra *Yeni Zelanda* ve *Samoa*'da.",
+   "say": "Bir saat sonra sıra, Yeni Zelanda ve Samoa'da.",
+   "cam": [
+    -178,
+    -25,
+    1000
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*31 ARALIK 14:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      174.76,
+      -36.85
+     ],
+     "label": "AUCKLAND",
+     "t0": 0.2,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      -171.76,
+      -13.83
+     ],
+     "label": "SAMOA",
+     "t0": 0.4,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎇",
+     "at": [
+      172,
+      -28
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": 175,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Sidney'de havai fişekler, bizim saatimizle *akşamüstü dörtte*.",
+   "say": "Sidney'de havai fişekler, bizim saatimizle akşamüstü dörtte patlıyor.",
+   "cam": [
+    150,
+    -28,
+    1100
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*31 ARALIK 16:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      151.21,
+      -33.87
+     ],
+     "label": "SİDNEY",
+     "t0": 0.2,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      147,
+      -25
+     ],
+     "size": 210,
+     "t0": 0.4,
+     "rot": -6
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": 151,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Tokyo akşam altıda, Pekin yedide yeni yıla giriyor.",
+   "say": "Tokyo akşam altıda, Pekin ise yedide yeni yıla giriyor.",
+   "cam": [
+    128,
+    35,
+    1100
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow",
+    "JPN": "red",
+    "CHN": "yellow"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*31 ARALIK 18:00 · 19:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      139.69,
+      35.69
+     ],
+     "label": "TOKYO",
+     "t0": 0.1,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      116.4,
+      39.9
+     ],
+     "label": "PEKİN",
+     "t0": 0.5,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": 135,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Ve gece yarısı *Türkiye*'ye geliyor! Moskova da tam bizimle aynı anda.",
+   "say": "Ve gece yarısı Türkiye'ye geliyor! Moskova da tam bizimle aynı anda.",
+   "cam": [
+    38,
+    45,
+    1500
+   ],
+   "clouds": true,
+   "hl": {
+    "TUR": "teal",
+    "RUS": "purple"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*1 OCAK 00:00*"
+   ],
+   "head_t0": 0.2,
+   "fx": [
+    {
+     "type": "flag",
+     "at": [
+      32.85,
+      39.93
+     ],
+     "code": "tr",
+     "size": 85,
+     "t0": 0.25
+    },
+    {
+     "type": "sticker",
+     "emoji": "🥂",
+     "at": [
+      35,
+      42.7
+     ],
+     "size": 200,
+     "t0": 0.45,
+     "rot": -6,
+     "say": "İYİ YILLAR!"
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": 35,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Londra bizden üç saat sonra, New York ise ancak *sabah sekizde*!",
+   "say": "Londra bizden üç saat sonra. New York ise ancak sabah sekizde!",
+   "cam": [
+    -35,
+    42,
+    800
+   ],
+   "hl": {
+    "TUR": "teal",
+    "GBR": "red",
+    "USA": "blue"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*1 OCAK 08:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -0.13,
+      51.5
+     ],
+     "label": "LONDRA",
+     "t0": 0.1,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      -74.0,
+      40.7
+     ],
+     "label": "NEW YORK",
+     "t0": 0.45,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "☕",
+     "at": [
+      -40,
+      47
+     ],
+     "size": 190,
+     "t0": 0.6,
+     "rot": -6
+    },
+    {
+     "type": "meridian",
+     "key": "m",
+     "lon": -74,
+     "lat": [
+      -60,
+      70
+     ],
+     "color": "yellow",
+     "label": "00:00",
+     "label_lat": 55
+    }
+   ]
+  },
+  {
+   "text": "Peki 2027'ye *en son* kim giriyor?",
+   "say": "Peki iki bin yirmi yediye en son kim giriyor?",
+   "cam": [
+    -174,
+    -15,
+    1700
+   ],
+   "clouds": true,
+   "hl": {
+    "WSM": "orange",
+    "ASM": "red",
+    "FJI": "sand",
+    "TON": "purple"
+   },
+   "head": [
+    "EN SON",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -171.76,
+      -13.83
+     ],
+     "label": "SAMOA",
+     "t0": 0,
+     "offset": [
+      -60,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "*Amerikan Samoası!* Samoa'ya yaklaşık *125 kilometre* uzakta, ama tam *bir gün* geride.",
+   "say": "Amerikan Samoası! Samoa'ya yaklaşık yüz yirmi beş kilometre uzakta, ama tam bir gün geride.",
+   "hl": {
+    "WSM": "orange",
+    "ASM": "red",
+    "FJI": "sand",
+    "TON": "purple"
+   },
+   "head": [
+    "EN SON",
+    "*AMERİKAN SAMOASI*"
+   ],
+   "head_t0": 0.1,
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -171.76,
+      -13.83
+     ],
+     "label": "SAMOA",
+     "t0": 0,
+     "offset": [
+      -60,
+      -110
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      -170.7,
+      -14.28
+     ],
+     "label": "AMERİKAN SAMOASI",
+     "t0": 0.15,
+     "offset": [
+      40,
+      110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "😴",
+     "at": [
+      -168,
+      -10.5
+     ],
+     "size": 190,
+     "t0": 0.5,
+     "rot": -6,
+     "say": "DAHA DÜN!"
+    }
+   ]
+  },
+  {
+   "text": "Orada yeni yıl, bizim saatimizle *1 Ocak öğleden sonra ikide*.",
+   "say": "Orada yeni yıl, bizim saatimizle bir Ocak öğleden sonra ikide başlıyor.",
+   "hl": {
+    "WSM": "orange",
+    "ASM": "red",
+    "FJI": "sand",
+    "TON": "purple"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*1 OCAK 14:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -170.7,
+      -14.28
+     ],
+     "label": "AMERİKAN SAMOASI",
+     "t0": 0,
+     "offset": [
+      40,
+      110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎉",
+     "at": [
+      -168,
+      -10.5
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yani yeni yıl, insanların yaşadığı yerleri tam *25 saatte* dolaşıyor!",
+   "say": "Yani yeni yıl, insanların yaşadığı yerleri tam yirmi beş saatte dolaşıyor!",
+   "cam": [
+    120,
+    25,
+    470
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "AUS": "orange",
+    "JPN": "red",
+    "CHN": "yellow",
+    "TUR": "teal",
+    "RUS": "purple",
+    "ASM": "red"
+   },
+   "head": [
+    "YENİ YIL TURU",
+    "*25 SAAT*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      120,
+      25
+     ],
+     "size": 200,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sen yeni yıla evde mi gireceksin, dışarıda mı? *Yorumlara yaz*, takip et!",
+   "say": "Sen yeni yıla evde mi gireceksin, dışarıda mı? Yorumlara yaz, takip et!",
+   "cam": [
+    -178,
+    -12,
+    820
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "2027'ye dünyada ilk kim giriyor, son kim? 🎆 #shorts",
+  "description": "Yeni yıl dünyayı tek seferde değil, saat saat dolaşıyor. Peki 2027'ye ilk kim giriyor, son kim? Ve Türkiye'de saat kaçken? Cevap videoda.\n\nSen yeni yıla evde mi gireceksin, dışarıda mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#yılbaşı",
+   "#2027",
+   "#yeniyıl",
+   "#saatdilimi",
+   "#türkiye",
+   "#kiribati"
+  ]
+ }
+}

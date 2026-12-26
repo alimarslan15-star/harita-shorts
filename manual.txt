@@ -2,3 +2,4 @@ manual-bogaz-kapansa
 manual-turkiye-okyanusta
 manual-trabzon-samsun
 manual-esenyurt
+manual-yilbasi-ilk-son
