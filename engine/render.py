@@ -369,6 +369,9 @@ SPEECH_FIXES = [
     (r"(?<![\w,])(Peki,? )?[Ee]fsane mi,? gerçek mi\?", "Peki bu bir efsane mi, yoksa gerçek mi?"),
     # TTS stretches "kefali" into "kefaaale"; "kefal balığı" is read cleanly (measured with Whisper)
     (r"\b([İi])nci kefali\b", lambda m: m.group(1) + "nci kefal balığı"),
+    # "ABD" is read letter by letter and sounds clumsy; say "Amerika" (screen text keeps ABD)
+    (r"\bABD['’]?(ye|ya|yi|yı|de|da|den|dan|nin|nın|ne|na|le|la)?\b",
+     lambda m: "Amerika" + ("" if not m.group(1) else "'" + {"ye": "ya", "yi": "yı", "de": "da", "den": "dan", "nin": "nın", "ne": "na", "le": "la"}.get(m.group(1), m.group(1)))),
 ]
 def speech_fix(s):
     for pat, rep in SPEECH_FIXES: s = re.sub(pat, rep, s)
