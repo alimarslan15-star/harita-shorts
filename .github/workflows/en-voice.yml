@@ -4,7 +4,7 @@ on:
     branches: [en-voice]
 permissions:
   contents: read
-env: { EP: 002-lottery }
+env: { EP: 003-hoover }
 jobs:
   v:
     runs-on: ubuntu-latest
