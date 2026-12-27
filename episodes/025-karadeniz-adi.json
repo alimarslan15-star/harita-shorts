@@ -396,8 +396,8 @@
    ]
   },
   {
-   "text": "Sen hangisine inanıyordun? *Yorumlara yaz*, takip et!",
-   "say": "Sen hangisine inanıyordun? Yorumlara yaz, takip et!",
+   "text": "Sen hangisine inanıyordun? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen hangisine inanıyordun? Beğen, yorumlara yaz, takip et!",
    "cam": [
     35,
     41,

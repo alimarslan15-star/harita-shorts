@@ -276,8 +276,8 @@
    ]
   },
   {
-   "text": "Sen orada yaşar mıydın? *Yorumlara yaz*, takip et!",
-   "say": "Sen orada yaşar mıydın? Yorumlara yaz, takip et!",
+   "text": "Sen orada yaşar mıydın? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen orada yaşar mıydın? Beğen, yorumlara yaz, takip et!",
    "cam": [
     31,
     40,

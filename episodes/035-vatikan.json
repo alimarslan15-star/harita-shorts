@@ -107,8 +107,8 @@
    ]
   },
   {
-   "text": "Bu ülkede yaşamak ister miydin? *Yorumlara yaz*, takip et!",
-   "say": "Bu ülkede yaşamak ister miydin? Yorumlara yaz, takip et!",
+   "text": "Bu ülkede yaşamak ister miydin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Bu ülkede yaşamak ister miydin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     12.453,

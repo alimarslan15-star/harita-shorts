@@ -252,8 +252,8 @@
    ]
   },
   {
-   "text": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? *Yorumlara yaz*, takip et!",
-   "say": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? Yorumlara yaz, takip et!",
+   "text": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sence hangisi daha etkileyici: Panama mı, İstanbul Boğazı mı? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     -79.75,

@@ -528,8 +528,8 @@
    ]
   },
   {
-   "text": "Bugün güneş doğarken sen uyanık mıydın? *Yorumlara yaz*, takip et!",
-   "say": "Bugün güneş doğarken sen uyanık mıydın? Yorumlara yaz, takip et!",
+   "text": "Bugün güneş doğarken sen uyanık mıydın? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Bugün güneş doğarken sen uyanık mıydın? Beğen, yorumlara yaz, takip et!",
    "cam": [
     35,
     39.2,

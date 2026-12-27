@@ -383,8 +383,8 @@
    ]
   },
   {
-   "text": "Ağrı Dağı'nı hiç gördün mü? *Yorumlara yaz*, takip et!",
-   "say": "Ağrı Dağı'nı hiç gördün mü? Yorumlara yaz, takip et!",
+   "text": "Ağrı Dağı'nı hiç gördün mü? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Ağrı Dağı'nı hiç gördün mü? Beğen, yorumlara yaz, takip et!",
    "cam": [
     41.5,
     39.4,

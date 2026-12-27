@@ -589,8 +589,8 @@
    ]
   },
   {
-   "text": "Sence kim kazanmalıydı? *Yorumlara yaz*, takip et!",
-   "say": "Sence kim kazanmalıydı? Yorumlara yaz, takip et!",
+   "text": "Sence kim kazanmalıydı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sence kim kazanmalıydı? Beğen, yorumlara yaz, takip et!",
    "cam": [
     28.1,
     39.05,

@@ -254,8 +254,8 @@
    ]
   },
   {
-   "text": "Sen hangi şehirdensin? *Yorumlara yaz*, takip et!",
-   "say": "Sen hangi şehirdensin? Yorumlara yaz, takip et!",
+   "text": "Sen hangi şehirdensin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen hangi şehirdensin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     34,

@@ -92,8 +92,8 @@
    "say": "Ama göl tehdit altında. Kuraklık ve yeraltı suyu kullanımı yüzünden küçülüyor."
   },
   {
-   "text": "Sen Tuz Gölü'nde yürüdün mü? *Yorumlara yaz*, takip et!",
-   "say": "Sen Tuz Gölü'nde yürüdün mü? Yorumlara yaz, takip et!",
+   "text": "Sen Tuz Gölü'nde yürüdün mü? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen Tuz Gölü'nde yürüdün mü? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     33.4,

@@ -244,8 +244,8 @@
    ]
   },
   {
-   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
-   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "text": "Senin tahminin kaçtı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Beğen, yorumlara yaz, takip et!",
    "cam": [
     118,
     -2,

@@ -110,8 +110,8 @@
    ]
   },
   {
-   "text": "Sen bu derinliğe inmek ister miydin? *Yorumlara yaz*, takip et!",
-   "say": "Sen bu derinliğe inmek ister miydin? Yorumlara yaz, takip et!",
+   "text": "Sen bu derinliğe inmek ister miydin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen bu derinliğe inmek ister miydin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     142.2,

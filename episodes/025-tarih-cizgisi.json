@@ -960,8 +960,8 @@
    ]
   },
   {
-   "text": "Doğum günün hiç gelmeseydi ne yapardın? *Yorumlara yaz*, takip et!",
-   "say": "Doğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz, takip et!",
+   "text": "Doğum günün hiç gelmeseydi ne yapardın? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Doğum günün hiç gelmeseydi ne yapardın? Beğen, yorumlara yaz, takip et!",
    "cam": [
     172,
     -22,

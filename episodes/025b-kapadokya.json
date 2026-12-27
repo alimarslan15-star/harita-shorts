@@ -542,8 +542,8 @@
    ]
   },
   {
-   "text": "Sen Kapadokya'ya gittin mi? *Yorumlara yaz*, takip et!",
-   "say": "Sen Kapadokya'ya gittin mi? Yorumlara yaz, takip et!",
+   "text": "Sen Kapadokya'ya gittin mi? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen Kapadokya'ya gittin mi? Beğen, yorumlara yaz, takip et!",
    "cam": [
     34.83,
     38.5,

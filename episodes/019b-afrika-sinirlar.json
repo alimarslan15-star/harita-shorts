@@ -625,8 +625,8 @@
    ]
   },
   {
-   "text": "Bu sahipsiz toprağı sen alır mıydın? *Yorumlara yaz*, takip et!",
-   "say": "Bu sahipsiz toprağı sen alır mıydın? Yorumlara yaz, takip et!",
+   "text": "Bu sahipsiz toprağı sen alır mıydın? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Bu sahipsiz toprağı sen alır mıydın? Beğen, yorumlara yaz, takip et!",
    "cam": [
     31,
     22,

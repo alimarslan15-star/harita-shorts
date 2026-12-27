@@ -425,8 +425,8 @@
    ]
   },
   {
-   "text": "Sen hangisine binmek isterdin? *Yorumlara yaz*, takip et!",
-   "say": "Sen hangisine binmek isterdin? Yorumlara yaz, takip et!",
+   "text": "Sen hangisine binmek isterdin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen hangisine binmek isterdin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.5
   }
  ],
