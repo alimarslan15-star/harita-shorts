@@ -47,156 +47,8 @@
    "hold": 0.1
   },
   {
-   "text": "Burası *Van Gölü*. Türkiye'nin en büyük gölü ve yaklaşık *600 bin* yaşında!",
-   "say": "Burası Van Gölü. Türkiye'nin en büyük gölü, ve yaklaşık altı yüz bin yaşında!",
-   "head": [
-    "GÖLÜN YAŞI",
-    "*{n} BİN YIL*"
-   ],
-   "head_n": [
-    0,
-    600
-   ],
-   "head_t0": 0.4,
-   "fx": [
-    {
-     "type": "lake",
-     "key": "lk",
-     "name": "Lake Van",
-     "color": "#2f8fff"
-    },
-    {
-     "type": "eyes",
-     "key": "ey",
-     "at": [
-      42.95,
-      38.66
-     ],
-     "mood": "happy",
-     "look": [
-      0,
-      -0.6
-     ],
-     "size": 1.15,
-     "t0": 0
-    },
-    {
-     "type": "focus",
-     "lake": "Lake Van",
-     "dim": 120
-    }
-   ]
-  },
-  {
-   "text": "Ama suyu içilemez. Dünyanın en büyük *sodalı* gölü!",
-   "say": "Ama suyu içilemez. Dünyanın en büyük sodalı gölü!",
-   "cam": [
-    42.9,
-    38.7,
-    58000
-   ],
-   "head": [
-    "DÜNYANIN EN BÜYÜK",
-    "*SODALI GÖLÜ*"
-   ],
-   "fx": [
-    {
-     "type": "lake",
-     "key": "lk",
-     "name": "Lake Van",
-     "color": "#2f8fff"
-    },
-    {
-     "type": "eyes",
-     "key": "ey",
-     "at": [
-      42.95,
-      38.66
-     ],
-     "mood": "sad",
-     "look": [
-      0,
-      0.5
-     ],
-     "size": 1.15,
-     "t0": 0
-    },
-    {
-     "type": "focus",
-     "lake": "Lake Van",
-     "dim": 120,
-     "instant": true
-    },
-    {
-     "type": "sticker",
-     "emoji": "🧂",
-     "at": [
-      43.35,
-      39.05
-     ],
-     "size": 190,
-     "t0": 0.35,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Neden? Çünkü gölün hiçbir çıkışı yok. Su sadece *buharlaşarak* kayboluyor.",
-   "say": "Neden? Çünkü gölün hiçbir çıkışı yok. Su, sadece buharlaşarak kayboluyor.",
-   "head": [
-    "ÇIKIŞ",
-    "*YOK*"
-   ],
-   "fx": [
-    {
-     "type": "lake",
-     "key": "lk",
-     "name": "Lake Van",
-     "color": "#2f8fff"
-    },
-    {
-     "type": "eyes",
-     "key": "ey",
-     "at": [
-      42.95,
-      38.66
-     ],
-     "mood": "sleepy",
-     "look": [
-      0,
-      0
-     ],
-     "size": 1.15,
-     "t0": 0
-    },
-    {
-     "type": "focus",
-     "lake": "Lake Van",
-     "dim": 120,
-     "instant": true
-    },
-    {
-     "type": "rain",
-     "lake": "Lake Van",
-     "n": 60,
-     "t0": 0
-    },
-    {
-     "type": "sticker",
-     "emoji": "☀️",
-     "at": [
-      43.05,
-      39.08
-     ],
-     "size": 180,
-     "t0": 0.4,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Oysa çok eskiden, suyu batıya, *Muş*'a doğru akıyordu.",
-   "say": "Oysa çok eskiden, suyu batıya, Muş'a doğru akıyordu.",
+   "text": "Oysa eskiden suyu batıya, *Muş*'a doğru akıp gidiyordu.",
+   "say": "Oysa eskiden suyu batıya, Muş'a doğru akıp gidiyordu.",
    "cam": [
     42.35,
     38.68,
@@ -424,16 +276,11 @@
    ]
   },
   {
-   "text": "Su artık kaçamadı. Göl kapalı bir havzaya dönüştü, suyu da tuzlanıp *sodalandı*.",
-   "say": "Su artık kaçamadı. Göl kapalı bir havzaya dönüştü, suyu da tuzlanıp sodalandı.",
-   "cam": [
-    42.85,
-    38.68,
-    52000
-   ],
+   "text": "Su artık kaçamadı. Tek çıkışı *buharlaşmak* oldu.",
+   "say": "Su artık kaçamadı. Tek çıkışı, buharlaşmak oldu.",
    "head": [
-    "KAPALI",
-    "*HAVZA*"
+    "ÇIKIŞ",
+    "*YOK*"
    ],
    "fx": [
     {
@@ -449,13 +296,30 @@
       42.95,
       38.66
      ],
-     "mood": "angry",
+     "mood": "sleepy",
      "look": [
-      -0.6,
+      0,
       0
      ],
      "size": 1.15,
      "t0": 0
+    },
+    {
+     "type": "rain",
+     "lake": "Lake Van",
+     "n": 60,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "☀️",
+     "at": [
+      43.05,
+      39.08
+     ],
+     "size": 180,
+     "t0": 0.4,
+     "rot": -6
     },
     {
      "type": "draw",
@@ -482,6 +346,59 @@
      "width": 22,
      "t0": 0,
      "t1": 0
+    }
+   ],
+   "cam": [
+    42.85,
+    38.68,
+    52000
+   ]
+  },
+  {
+   "text": "Geriye tuz ve soda kaldı. Bugün dünyanın en büyük *sodalı* gölü!",
+   "say": "Geriye tuz ve soda kaldı. Bugün dünyanın en büyük sodalı gölü!",
+   "head": [
+    "DÜNYANIN EN BÜYÜK",
+    "*SODALI GÖLÜ*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "sad",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "focus",
+     "lake": "Lake Van",
+     "dim": 120,
+     "instant": true
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧂",
+     "at": [
+      43.35,
+      39.05
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6
     }
    ]
   },
@@ -522,8 +439,8 @@
    ]
   },
   {
-   "text": "Van Gölü'ne uyum sağlayan neredeyse tek balık: *inci kefali*. Baharda yumurtlamak için derelere göç ediyor.",
-   "say": "Van Gölü'ne uyum sağlayan neredeyse tek balık, inci kefali. Baharda yumurtlamak için derelere göç ediyor.",
+   "text": "Bu suda yaşayabilen neredeyse tek balık: *inci kefali*.",
+   "say": "Bu suda yaşayabilen neredeyse tek balık, inci kefali.",
    "cam": [
     42.85,
     38.68,
