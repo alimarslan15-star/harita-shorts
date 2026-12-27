@@ -1,0 +1,634 @@
+{
+ "id": "manual-van-golu",
+ "title": "Van Gölü'nün çıkışını bir volkan kapattı",
+ "hook": [
+  "BU GÖLÜN ÇIKIŞINI",
+  "*BİR VOLKAN KAPATTI*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  42.85,
+  38.68,
+  52000
+ ],
+ "beats": [
+  {
+   "title": true,
+   "text": "Bu gölün denize çıkışı yok. Çünkü yolunu bir *volkan* kapattı!",
+   "say": "Bu gölün denize çıkışı yok. Çünkü yolunu bir volkan kapattı!",
+   "cam": [
+    42.85,
+    38.68,
+    52000
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "normal",
+     "look": [
+      -0.8,
+      0
+     ],
+     "size": 1.15,
+     "t0": 0
+    }
+   ],
+   "hold": 0.1
+  },
+  {
+   "text": "Burası *Van Gölü*. Türkiye'nin en büyük gölü ve yaklaşık *600 bin* yaşında!",
+   "say": "Burası Van Gölü. Türkiye'nin en büyük gölü, ve yaklaşık altı yüz bin yaşında!",
+   "head": [
+    "GÖLÜN YAŞI",
+    "*{n} BİN YIL*"
+   ],
+   "head_n": [
+    0,
+    600
+   ],
+   "head_t0": 0.4,
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "focus",
+     "lake": "Lake Van",
+     "dim": 120
+    }
+   ]
+  },
+  {
+   "text": "Ama suyu içilemez. Dünyanın en büyük *sodalı* gölü!",
+   "say": "Ama suyu içilemez. Dünyanın en büyük sodalı gölü!",
+   "cam": [
+    42.9,
+    38.7,
+    58000
+   ],
+   "head": [
+    "DÜNYANIN EN BÜYÜK",
+    "*SODALI GÖLÜ*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "sad",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "focus",
+     "lake": "Lake Van",
+     "dim": 120,
+     "instant": true
+    },
+    {
+     "type": "sticker",
+     "emoji": "🧂",
+     "at": [
+      43.35,
+      39.05
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Neden? Çünkü gölün hiçbir çıkışı yok. Su sadece *buharlaşarak* kayboluyor.",
+   "say": "Neden? Çünkü gölün hiçbir çıkışı yok. Su, sadece buharlaşarak kayboluyor.",
+   "head": [
+    "ÇIKIŞ",
+    "*YOK*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "focus",
+     "lake": "Lake Van",
+     "dim": 120,
+     "instant": true
+    },
+    {
+     "type": "rain",
+     "lake": "Lake Van",
+     "n": 60,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "☀️",
+     "at": [
+      43.05,
+      39.08
+     ],
+     "size": 180,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Oysa çok eskiden, suyu batıya, *Muş*'a doğru akıyordu.",
+   "say": "Oysa çok eskiden, suyu batıya, Muş'a doğru akıyordu.",
+   "cam": [
+    42.35,
+    38.68,
+    30000
+   ],
+   "head": [],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "normal",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "arrow",
+     "key": "old",
+     "from": [
+      42.55,
+      38.62
+     ],
+     "to": [
+      41.6,
+      38.76
+     ],
+     "color": "#4ea8ff",
+     "bend": -0.15,
+     "label": "ESKİ YOL",
+     "label_at": [
+      41.95,
+      38.86
+     ]
+    },
+    {
+     "type": "pin",
+     "at": [
+      41.49,
+      38.74
+     ],
+     "label": "MUŞ",
+     "t0": 0.4,
+     "offset": [
+      0,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Sonra batı kıyısındaki *Nemrut Yanardağı* uyandı!",
+   "say": "Sonra batı kıyısındaki Nemrut Yanardağı uyandı!",
+   "head": [
+    "NEMRUT",
+    "*YANARDAĞI*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "surprised",
+     "look": [
+      -1,
+      0.2
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "arrow",
+     "key": "old",
+     "from": [
+      42.55,
+      38.62
+     ],
+     "to": [
+      41.6,
+      38.76
+     ],
+     "color": "#4ea8ff",
+     "bend": -0.15,
+     "label": "ESKİ YOL",
+     "label_at": [
+      41.95,
+      38.86
+     ],
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ne",
+     "at": [
+      42.2,
+      38.66
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0.25
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔥",
+     "at": [
+      42.15,
+      38.9
+     ],
+     "size": 160,
+     "t0": 0.45,
+     "rot": -6
+    },
+    {
+     "type": "pin",
+     "at": [
+      42.23,
+      38.62
+     ],
+     "label": "NEMRUT",
+     "t0": 0.3,
+     "offset": [
+      -60,
+      -110
+     ],
+     "label_size": 32
+    }
+   ]
+  },
+  {
+   "text": "Lavları kilometrelerce aktı ve o yolu *kapattı*.",
+   "say": "Lavları kilometrelerce aktı, ve o yolu kapattı.",
+   "head": [
+    "ESKİ YOL",
+    "*KAPANDI*"
+   ],
+   "head_t0": 0.6,
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "sad",
+     "look": [
+      -1,
+      0.2
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ne",
+     "at": [
+      42.2,
+      38.66
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
+    },
+    {
+     "type": "draw",
+     "key": "lava",
+     "path": [
+      [
+       42.23,
+       38.62
+      ],
+      [
+       42.05,
+       38.66
+      ],
+      [
+       41.85,
+       38.7
+      ],
+      [
+       41.7,
+       38.74
+      ]
+     ],
+     "color": "#ff5a1f",
+     "width": 22,
+     "t0": 0.15,
+     "t1": 0.8
+    }
+   ]
+  },
+  {
+   "text": "Su artık kaçamadı. Göl kapalı bir havzaya dönüştü, suyu da tuzlanıp *sodalandı*.",
+   "say": "Su artık kaçamadı. Göl kapalı bir havzaya dönüştü, suyu da tuzlanıp sodalandı.",
+   "cam": [
+    42.85,
+    38.68,
+    52000
+   ],
+   "head": [
+    "KAPALI",
+    "*HAVZA*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "angry",
+     "look": [
+      -0.6,
+      0
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "draw",
+     "key": "lava",
+     "path": [
+      [
+       42.23,
+       38.62
+      ],
+      [
+       42.05,
+       38.66
+      ],
+      [
+       41.85,
+       38.7
+      ],
+      [
+       41.7,
+       38.74
+      ]
+     ],
+     "color": "#ff5a1f",
+     "width": 22,
+     "t0": 0,
+     "t1": 0
+    }
+   ]
+  },
+  {
+   "text": "Nemrut'un tepesinde ise bambaşka bir göl var: *Türkiye'nin en büyük krater gölü*.",
+   "say": "Nemrut'un tepesinde ise bambaşka bir göl var. Türkiye'nin en büyük krater gölü.",
+   "cam": [
+    42.45,
+    38.66,
+    52000
+   ],
+   "head": [
+    "NEMRUT",
+    "*KRATER GÖLÜ*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "lens",
+     "at": [
+      42.23,
+      38.61
+     ],
+     "R": 150000,
+     "r": 200,
+     "xy": [
+      540,
+      720
+     ],
+     "t0": 0.15,
+     "label": "KRATER GÖLÜ"
+    }
+   ]
+  },
+  {
+   "text": "Van Gölü'ne uyum sağlayan neredeyse tek balık: *inci kefali*. Baharda yumurtlamak için derelere göç ediyor.",
+   "say": "Van Gölü'ne uyum sağlayan neredeyse tek balık, inci kefali. Baharda yumurtlamak için derelere göç ediyor.",
+   "cam": [
+    42.85,
+    38.68,
+    52000
+   ],
+   "head": [
+    "TEK BALIK",
+    "*İNCİ KEFALİ*"
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      -0.4
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🐟",
+     "at": [
+      43.25,
+      39.08
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "arrow",
+     "from": [
+      43.15,
+      38.98
+     ],
+     "to": [
+      43.4,
+      39.12
+     ],
+     "color": "#4ea8ff",
+     "bend": 0.2
+    }
+   ]
+  },
+  {
+   "text": "Sen Van Gölü'ne mi gitmek isterdin, Nemrut'a mı? *Yorumlara yaz*, takip et!",
+   "say": "Sen Van Gölü'ne mi gitmek isterdin, Nemrut'a mı? Yorumlara yaz, takip et!",
+   "cam": [
+    42.85,
+    38.68,
+    52000
+   ],
+   "fx": [
+    {
+     "type": "lake",
+     "key": "lk",
+     "name": "Lake Van",
+     "color": "#2f8fff"
+    },
+    {
+     "type": "eyes",
+     "key": "ey",
+     "at": [
+      42.95,
+      38.66
+     ],
+     "mood": "normal",
+     "look": [
+      -0.8,
+      0
+     ],
+     "size": 1.15,
+     "t0": 0
+    }
+   ],
+   "hold": 0.5
+  }
+ ],
+ "youtube": {
+  "title": "Van Gölü'nün çıkışını bir volkan kapattı. Nasıl? 🌋 #shorts",
+  "description": "Türkiye'nin en büyük gölünün denize hiçbir çıkışı yok. Peki bunun suçlusu neden bir volkan? Cevap videoda.\n\nSen Van Gölü'ne mi gitmek isterdin, Nemrut'a mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#vangölü",
+   "#nemrut",
+   "#van",
+   "#volkan",
+   "#türkiye",
+   "#göl"
+  ]
+ }
+}

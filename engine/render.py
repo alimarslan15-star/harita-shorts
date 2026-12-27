@@ -916,6 +916,9 @@ def draw_fx(cv, cam, fx, b, t, alpha):
         if "_t0" in fx: u = (t - fx["_t0"]) / fx["_dur"]
         k = ease(win(u, 0.0, 0.35))
         d = cam.pt(*fx["dst"])
+        if fx.get("dst_from"):   # the shape travels across the map (e.g. a drifting continent)
+            m = ease(win(u, fx.get("m0", 0.0), fx.get("m1", 0.9)))
+            a0 = cam.pt(*fx["dst_from"]); d = (lerp(a0[0], d[0], m), lerp(a0[1], d[1], m)); k = 1.0
         ang = math.radians(lerp(0, fx.get("rotate", 0), ease(win(u, 0.1, 0.45))))
         slide = (1 - k) * 520
         path = skia.Path()
@@ -1091,8 +1094,44 @@ def draw_fx(cv, cam, fx, b, t, alpha):
             icon_ship(cv, fx.get("scale", 1.5), alpha)
         cv.restore()
     elif typ == "lake":
-        fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
+        if "grow" in fx:   # lake fills up (0 -> 1) or dries out (1 -> 0) around its centre
+            g0, g1 = fx["grow"]; k = lerp(g0, g1, ease(win(u, fx.get("t0", 0.1), fx.get("t1", 0.8))))
+            path = make_path(cam, world()["lakes"][fx["name"]])
+            if path is None or k <= 0.01: return
+            bb = path.getBounds(); cx_, cy_ = bb.centerX(), bb.centerY()
+            m = skia.Matrix(); m.setScale(k, k, cx_, cy_); path.transform(m)
+            cv.drawPath(path, P(hexc(col, 150 * alpha), blur=12)); cv.drawPath(path, P(hexc(col, 245 * alpha)))
+            cv.drawPath(path, P(hexc("#ffffff", 200 * alpha), stroke=2.5))
+        else:
+            fill_geo(cv, cam, world()["lakes"][fx["name"]], col, alpha, glow=10)
+    elif typ == "focus":   # dim everything outside a country/province/region and outline it
+        geo = (world()["lakes"][fx["lake"]] if fx.get("lake") else
+               region_geo(fx["country"], fx["bbox"]) if fx.get("bbox") else world()["countries"][fx["country"]])
+        path = make_path(cam, geo)
+        if path is None: return
+        k = ease(win(u, 0.0, 0.3)) if not fx.get("instant") else 1.0
+        mask = skia.Path(); mask.addRect(skia.Rect(-W, -H, 2 * W, 2 * H)); mask.addPath(path); mask.setFillType(skia.PathFillType.kEvenOdd)
+        cv.drawPath(mask, P(hexc("#050a14", fx.get("dim", 150) * alpha * k)))
+        cv.drawPath(path, P(hexc(fx.get("color", "#ffd23f"), 200 * alpha * k), stroke=9, blur=8))
+        cv.drawPath(path, P(hexc(fx.get("color", "#ffd23f"), 255 * alpha * k), stroke=4))
+    elif typ == "rain":   # falling rain streaks over an area (clipped to a country/lake shape if given)
+        if fx.get("country"): clip = make_path(cam, world()["countries"][fx["country"]])
+        elif fx.get("lake"): clip = make_path(cam, world()["lakes"][fx["lake"]])
+        else:
+            lo0, la0, lo1, la1 = fx["bbox"]; clip = make_path(cam, Geo([[[lo0, la0], [lo1, la0], [lo1, la1], [lo0, la1]]]))
+        if clip is None: return
+        bb = clip.getBounds(); rng = np.random.default_rng(fx.get("seed", 5)); n = fx.get("n", 70)
+        xs = rng.random(n); ys = rng.random(n); sp = 0.6 + 0.4 * rng.random(n)
+        cv.save(); cv.clipPath(clip, doAntiAlias=True)
+        pa = P(hexc(fx.get("color", "#cfe8ff"), 200 * alpha * ease(win(u, 0, 0.15))), stroke=3)
+        L = fx.get("len", 46)
+        for x0, y0, v in zip(xs, ys, sp):
+            yy = bb.top() + ((y0 + t * 0.9 * v) % 1.0) * (bb.height() + L) - L; xx = bb.left() + x0 * bb.width()
+            cv.drawLine(float(xx), float(yy), float(xx - 8), float(yy + L), pa)
+        cv.restore()
     elif typ == "score": draw_score(cv, fx, b, t, alpha)
+    elif typ == "eyes": draw_eyes(cv, cam, fx, b, t, alpha)
+    elif typ == "lens": pass   # drawn by Scene.frame (needs the rendered map)
     elif typ == "sea": draw_sea(cv, cam, fx, b, t, alpha)
     elif typ == "icon": draw_icon(cv, cam, fx, b, t, alpha)
     elif typ == "flag": draw_flagpole(cv, cam, fx, b, t, alpha)
@@ -1277,6 +1316,68 @@ def draw_flagpole(cv, cam, fx, b, t, alpha):
                              [shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, shade, 0, 0, 0, 0, 0, 1, 0])))
     cv.drawRect(skia.Rect(min(x, x + side * fw), top + 4, max(x, x + side * fw), top + 4 + fh),
                 P(hexc("#000000", 60 * a), stroke=2))
+
+def draw_eyes(cv, cam, fx, b, t, alpha):
+    """Cartoon eyes that turn a country/lake/mountain into a character. mood: normal, angry, surprised, happy, sleepy;
+    look: [-1..1, -1..1] pupil direction; blinks every few seconds."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    pos = fx_pos(cam, fx)
+    if pos is None: return
+    x, y = pos; x += fx.get("offset", [0, 0])[0]; y += fx.get("offset", [0, 0])[1]
+    s = fx.get("size", 1.0) * back_out(min(1.0, tt / 0.3)); a = alpha * clamp(tt / 0.12)
+    if s <= 0.01: return
+    mood = fx.get("mood", "normal"); lx, ly = fx.get("look", [0, 0])
+    rx, ry = 34 * s, (44 if mood == "surprised" else 38) * s; gap = 40 * s
+    ph = (t + x * 0.003) % 3.6; blink = 1 - 0.9 * max(0.0, 1 - abs(ph - 0.1) / 0.09) if mood != "sleepy" else 0.25
+    cv.drawOval(skia.Rect(x - gap - rx - 6, y - ry + 8, x + gap + rx + 6, y + ry + 16), P(hexc("#000000", 90 * a), blur=10))
+    for side in (-1, 1):
+        cx_ = x + side * gap; h = ry * blink
+        r = skia.Rect(cx_ - rx, y - h, cx_ + rx, y + h)
+        cv.drawOval(r, P(hexc("#ffffff", 255 * a))); cv.drawOval(r, P(hexc("#111111", 255 * a), stroke=5 * s))
+        if blink > 0.3:
+            pr = (13 if mood != "surprised" else 10) * s
+            px_ = cx_ + lx * (rx - pr - 6 * s); py_ = y + ly * (h - pr - 6 * s)
+            cv.drawCircle(px_, py_, pr, P(hexc("#111111", 255 * a)))
+            cv.drawCircle(px_ - pr * 0.35, py_ - pr * 0.35, pr * 0.32, P(hexc("#ffffff", 255 * a)))
+        if mood in ("angry", "happy", "surprised", "sad"):
+            tilt = {"angry": 14, "sad": -12, "happy": -4, "surprised": 0}[mood] * side
+            by = y - ry - (22 if mood == "surprised" else 8) * s
+            cv.save(); cv.translate(cx_, by); cv.rotate(tilt)
+            cv.drawLine(-rx * 0.9, 0, rx * 0.9, 0, P(hexc("#111111", 255 * a), stroke=9 * s, cap=True)); cv.restore()
+    if fx.get("say"):
+        f = font("b", 34); tw = f.measureText(fx["say"]); bw, bh = tw + 40, 64
+        bx = min(max(x - bw / 2, 20), W - 20 - bw); by = y - ry - 40 * s - bh - 20
+        ka = a * clamp((tt - 0.3) / 0.15)
+        rr = skia.RRect.MakeRectXY(skia.Rect(bx, by, bx + bw, by + bh), 22, 22)
+        cv.drawRRect(rr, P(hexc("#000000", 255 * ka), stroke=8)); cv.drawRRect(rr, P(hexc("#ffffff", 255 * ka)))
+        cv.drawString(fx["say"], bx + 20, by + bh * 0.70, f, P(hexc("#111111", 255 * ka)))
+
+def draw_lens(cv, snap, cam, fx, b, t, alpha):
+    """Magnifying circle: a zoomed copy of the map around `at`, drawn at screen `xy`."""
+    tt = fx_clock(fx, b, t)
+    if tt < 0: return
+    xy, vis = cam.proj(np.radians(np.array([fx["at"]], float)))
+    if not vis[0]: return
+    sx, sy = float(xy[0, 0]), float(xy[0, 1]); dx, dy = fx.get("xy", [CX, 640])
+    k = back_out(min(1.0, tt / 0.35)); r = fx.get("r", 230) * k; z = fx.get("zoom", 2.5); a = alpha * clamp(tt / 0.12)
+    if r < 2: return
+    cv.drawLine(sx, sy, dx, dy, P(hexc("#ffffff", 180 * a), stroke=3))
+    cv.drawCircle(sx, sy, fx.get("r", 230) / z, P(hexc("#ffffff", 220 * a), stroke=3))
+    cv.drawCircle(dx, dy + 8, r + 10, P(hexc("#000000", 130 * a), blur=14))
+    cv.save(); cp = skia.Path(); cp.addCircle(dx, dy, r); cv.clipPath(cp, doAntiAlias=True)
+    if fx.get("R"):   # a real close-up: render the globe again around `at` at zoom R (sharp imagery, not upscaled pixels)
+        sub = globe_image(Cam(fx["at"][0], fx["at"][1], fx["R"]))
+        R0 = int(fx.get("r", 230)); crop = np.ascontiguousarray(sub[int(CY) - R0:int(CY) + R0, CX - R0:CX + R0])
+        im = skia.Image.fromarray(crop, colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
+        cv.drawImageRect(im, skia.Rect(dx - r, dy - r, dx + r, dy + r), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=float(a)))
+    else:
+        sr = r / z
+        cv.drawImageRect(snap, skia.Rect(sx - sr, sy - sr, sx + sr, sy + sr), skia.Rect(dx - r, dy - r, dx + r, dy + r),
+                         skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(Alphaf=float(a)))
+    cv.restore()
+    cv.drawCircle(dx, dy, r, P(hexc("#ffffff", 255 * a), stroke=8))
+    if fx.get("label"): pill(cv, fx["label"], dx, dy + r + 58, fx.get("color", "yellow"), a, 40)
 
 def draw_sea(cv, cam, fx, b, t, alpha):
     """Water marker: three softly glowing wave lines drifting on the sea, with an optional name pill above."""
@@ -1564,7 +1665,7 @@ def draw_hud(cv, cam, ep, beat, t):
         cv.drawString(tag.upper(), 60, 92, f2, P(hexc("#ffffff", 230 * al)))
 
 # ---------------------------------------------------------------- 2.5D tilt
-TILTED_FX = {"draw", "route", "river", "overlay", "lake", "measure", "meridian", "arrow", "waves", "mountains", "bands", "bracket"}
+TILTED_FX = {"draw", "route", "river", "overlay", "lake", "measure", "meridian", "arrow", "waves", "mountains", "bands", "bracket", "focus", "rain"}
 
 def tilt_amount(R, ep):
     """Perspective strength: 0 for whole-globe views, full once the map fills the frame."""
@@ -1717,6 +1818,10 @@ class Scene:
             out.drawRect(skia.Rect(0, 0, W, H * 0.42), skia.Paint(Shader=haze))
             cam = TiltCam(cam, M, tdy)
         cv = out
+        lenses = list(self.active_fx(t, only=("lens",)))
+        if lenses:
+            snap = surf.makeImageSnapshot()
+            for key, al, b, fx in lenses: draw_lens(cv, snap, cam, fx, b, t, al)
         for key, al, b, fx in self.active_fx(t, skip=("region", "pulse")):
             if fx["type"] not in TILTED_FX: draw_fx(cv, cam, fx, b, t, al)
         # labels
@@ -1743,6 +1848,9 @@ class Scene:
             if b["start"] > t: break
             at = b["start"] + b.get("head_t0", 0.0) * (b["end"] - b["start"])   # e.g. reveal the answer number a bit later
             if "head" in b and t >= at: hd, since = b["head"], at
+            if "head" in b and t >= at and b.get("head_n"):   # counting number: "{n}" in the headline runs from -> to
+                n0, n1 = b["head_n"][:2]; v = lerp(n0, n1, ease(win(t, at, b["end"] - 0.3)))
+                hd = [l.replace("{n}", fmt_num(v, b.get("head_dec", 0))) for l in hd]; since = at
         if hd and not (self.ep.get("hook") and t < self.beats[0]["end"]):
             draw_head(cv, hd, t, since)
         lb = self.beats[-1]
@@ -1910,7 +2018,7 @@ def make_loop(ep):
     last.setdefault("head", [])   # back on the opening shot: drop the story headline
     last["fx"] = [f for f in last.get("fx", []) if f.get("type") in ("draw", "route", "river", "lake")]
     last["fx"] += [dict(f, t0=0, t1=0) if f.get("type") in ("draw", "route") else f for f in b0.get("fx", [])
-                   if f.get("type") in ("draw", "route", "river", "lake", "overlay")]
+                   if f.get("type") in ("draw", "route", "river", "lake", "overlay", "eyes")]
 
 def main():
     global _SCENE

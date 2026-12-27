@@ -55,6 +55,8 @@ def shots(ep):
     if ep.get("start_cam"): cams.append(ep["start_cam"])
     for b in ep["beats"]:
         if "cam" in b: cams.append(b["cam"])
+        for f in b.get("fx", []):   # magnifier close-ups need sharp imagery too
+            if f.get("type") == "lens" and f.get("R"): cams.append([f["at"][0], f["at"][1], f["R"] * 0.6])
     out = []
     for lon, lat, R in cams:
         if R < MIN_R: continue
