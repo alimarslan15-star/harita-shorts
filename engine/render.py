@@ -1983,7 +1983,9 @@ def _render_chunk(args):
 def cta_next(ep, path):
     """Closing line gives a reason to follow, decided at render time from the real queue (so it is never stale):
     'Gerçek Boyut' episodes name the next country of the series; others promise a daily map secret."""
-    if ep.get("cta_next") is False or not ep.get("beats"): return
+    # Dec 2026 retention data: viewers swipe away during a long outro, so the extra "every day a new map secret" line is
+    # off by default; the closing beat stays one short question + "takip et" (opt in with "cta_next": true)
+    if not ep.get("cta_next") or not ep.get("beats"): return
     last = ep["beats"][-1]
     txt = strip_marks(last.get("say") or last["text"])
     if "takip" not in txt: return
