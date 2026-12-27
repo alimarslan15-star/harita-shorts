@@ -1,0 +1,614 @@
+{
+ "id": "044-plaka-sirasi",
+ "title": "Mersin'in plakası neden 33?",
+ "hook": [
+  "33 NUMARA",
+  "*YANLIŞ YERDE*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  33.8,
+  36.3,
+  15000
+ ],
+ "beats": [
+  {
+   "text": "Mersin'in plakası *33*. Ama aslında burada olmamalıydı!",
+   "say": "Mersin'in plakası otuz üç. Ama aslında burada olmamalıydı!",
+   "title": true,
+   "cam": [
+    33.8,
+    36.3,
+    15000
+   ],
+   "hl": {
+    "TR-33": "orange"
+   },
+   "hold": 0.1,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "me",
+     "at": [
+      33.7,
+      36.75
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "p33",
+     "at": [
+      34.4,
+      36.95
+     ],
+     "color": "orange",
+     "label": "33",
+     "size": 60,
+     "offset": [
+      60,
+      -90
+     ]
+    }
+   ]
+  },
+  {
+   "text": "32 Isparta, 34 İstanbul. Arada bir *M* ne arıyor?",
+   "say": "Otuz iki Isparta, otuz dört İstanbul. Arada bir M ne arıyor?",
+   "cam": [
+    31.3,
+    37.9,
+    7200
+   ],
+   "hl": {
+    "TR-32": "blue",
+    "TR-33": "orange",
+    "TR-34": "purple"
+   },
+   "head": [
+    "32 · 33 · 34",
+    "*I · M · İ ?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "me",
+     "at": [
+      33.7,
+      36.75
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "p32",
+     "at": [
+      30.9,
+      37.9
+     ],
+     "color": "blue",
+     "label": "32 ISPARTA",
+     "size": 44,
+     "offset": [
+      0,
+      -80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "p34",
+     "at": [
+      28.9,
+      41.05
+     ],
+     "color": "purple",
+     "label": "34 İSTANBUL",
+     "size": 44,
+     "offset": [
+      0,
+      -80
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      34.3,
+      39.2
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Üstelik *46* ve *63* de aynı sırrı saklıyor.",
+   "say": "Üstelik kırk altı ve altmış üç de, aynı sırrı saklıyor.",
+   "cam": [
+    37.3,
+    37.0,
+    9000
+   ],
+   "hl": {
+    "TR-33": "orange",
+    "TR-46": "pink",
+    "TR-63": "yellow"
+   },
+   "head": [
+    "AYNI SIR",
+    "*46 · 63*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "me",
+     "at": [
+      33.7,
+      36.75
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      -0.2
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "km",
+     "at": [
+      36.9,
+      37.8
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.6,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0.2
+    },
+    {
+     "type": "eyes",
+     "key": "su",
+     "at": [
+      38.8,
+      37.35
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.6,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0.4
+    }
+   ]
+  },
+  {
+   "text": "Peki neden? Çünkü *1962*'de *67 il* alfabetik sıraya dizildi.",
+   "say": "Peki neden? Çünkü bin dokuz yüz altmış ikide, altmış yedi il alfabetik sıraya dizildi.",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "1962",
+    "*67 İL · A'DAN Z'YE*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🔤",
+     "at": [
+      35.0,
+      39.6
+     ],
+     "size": 190,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "En başta *01 Adana*, en sonda *67 Zonguldak*.",
+   "say": "En başta sıfır bir Adana, en sonda altmış yedi Zonguldak.",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-01": "red",
+    "TR-67": "blue"
+   },
+   "head": [
+    "01 ADANA",
+    "*67 ZONGULDAK*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ad",
+     "at": [
+      35.5,
+      37.3
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 0.8,
+     "t0": 0.1
+    },
+    {
+     "type": "eyes",
+     "key": "zo",
+     "at": [
+      31.8,
+      41.25
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 0.8,
+     "t0": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Ama o yıl Mersin'in adı başkaydı: *İçel*!",
+   "say": "Ama o yıllarda Mersin'in adı başkaydı. İçel!",
+   "cam": [
+    33.8,
+    36.3,
+    15000
+   ],
+   "hl": {
+    "TR-33": "orange"
+   },
+   "head": [
+    "O ZAMANKİ ADI",
+    "*İÇEL*"
+   ],
+   "head_t0": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "me",
+     "at": [
+      33.7,
+      36.75
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "💡",
+     "at": [
+      35.0,
+      37.3
+     ],
+     "size": 170,
+     "t0": 0.55,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "İ harfiyle, tam *Isparta* ile *İstanbul*'un arasına girdi.",
+   "say": "İ harfiyle, tam Isparta ile İstanbul'un arasına girdi.",
+   "cam": [
+    31.3,
+    37.9,
+    7200
+   ],
+   "hl": {
+    "TR-32": "blue",
+    "TR-33": "orange",
+    "TR-34": "purple"
+   },
+   "head": [
+    "32 · 33 · 34",
+    "*I · İ · İ*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "me",
+     "at": [
+      33.7,
+      36.75
+     ],
+     "mood": "happy",
+     "look": [
+      -0.6,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      33.4,
+      37.0
+     ],
+     "to": [
+      30.3,
+      39.6
+     ],
+     "color": "orange",
+     "bend": 0.2
+    },
+    {
+     "type": "point",
+     "key": "p32",
+     "at": [
+      30.9,
+      37.9
+     ],
+     "color": "blue",
+     "label": "32 ISPARTA",
+     "size": 44,
+     "offset": [
+      0,
+      -80
+     ]
+    },
+    {
+     "type": "point",
+     "key": "p34",
+     "at": [
+      28.9,
+      41.05
+     ],
+     "color": "purple",
+     "label": "34 İSTANBUL",
+     "size": 44,
+     "offset": [
+      0,
+      -80
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Kahramanmaraş o zaman *Maraş*'tı: 46. Şanlıurfa ise *Urfa*: 63.",
+   "say": "Kahramanmaraş o zaman Maraş'tı. Kırk altı. Şanlıurfa ise Urfa. Altmış üç.",
+   "cam": [
+    37.8,
+    37.2,
+    11000
+   ],
+   "hl": {
+    "TR-46": "pink",
+    "TR-63": "yellow"
+   },
+   "head": [
+    "MARAŞ 46",
+    "*URFA 63*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "km",
+     "at": [
+      36.9,
+      37.8
+     ],
+     "mood": "happy",
+     "look": [
+      0.5,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "su",
+     "at": [
+      38.8,
+      37.35
+     ],
+     "mood": "happy",
+     "look": [
+      -0.5,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Peki 67'den sonra? *1989*'dan itibaren *14 yeni il* geldi.",
+   "say": "Peki altmış yediden sonra? Bin dokuz yüz seksen dokuzdan itibaren, on dört yeni il geldi.",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-68": "orange",
+    "TR-69": "orange",
+    "TR-70": "orange",
+    "TR-71": "orange",
+    "TR-72": "orange",
+    "TR-73": "orange",
+    "TR-74": "orange",
+    "TR-75": "orange",
+    "TR-76": "orange",
+    "TR-77": "orange",
+    "TR-78": "orange",
+    "TR-79": "orange",
+    "TR-80": "orange",
+    "TR-81": "orange"
+   },
+   "head": [
+    "YENİ İL",
+    "*{n}*"
+   ],
+   "head_n": [
+    0,
+    14
+   ]
+  },
+  {
+   "text": "Onlar alfabeye değil, *kuruluş sırasına* göre numara aldı.",
+   "say": "Onlar alfabeye değil, kuruluş sırasına göre numara aldı.",
+   "cam": [
+    33.9,
+    39.3,
+    9000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-68": "orange",
+    "TR-71": "orange"
+   },
+   "head": [
+    "68 AKSARAY",
+    "*71 KIRIKKALE*"
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "key": "p68",
+     "at": [
+      33.9,
+      38.5
+     ],
+     "color": "orange",
+     "label": "68",
+     "size": 52,
+     "offset": [
+      60,
+      -60
+     ]
+    },
+    {
+     "type": "point",
+     "key": "p71",
+     "at": [
+      33.7,
+      39.9
+     ],
+     "color": "orange",
+     "label": "71",
+     "size": 52,
+     "offset": [
+      60,
+      -60
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Ve sonuncusu 1999'da geldi: *81 Düzce*!",
+   "say": "Ve sonuncusu bin dokuz yüz doksan dokuzda geldi. Seksen bir, Düzce!",
+   "cam": [
+    31.25,
+    40.6,
+    30000
+   ],
+   "hl": {
+    "TR-81": "orange"
+   },
+   "head": [
+    "81. İL",
+    "*DÜZCE*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "dz",
+     "at": [
+      31.25,
+      40.9
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.0,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "text": "Senin plakan kaç? *Yorumlara yaz*, takip et!",
+   "say": "Senin plakan kaç? Yorumlara yaz, takip et!",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🚘",
+     "at": [
+      35.0,
+      39.3
+     ],
+     "size": 180,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Mersin'in plakası aslında yanlış yerde. Neden? 🚗 #shorts",
+  "description": "Plakalar alfabetik sırayla verildi. Peki M harfiyle başlayan Mersin neden 33, tam Isparta ile İstanbul'un arasında? Cevap videoda.\n\nSenin plakan kaç? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#plaka",
+   "#mersin",
+   "#türkiye",
+   "#81il",
+   "#haritanınsırrı"
+  ]
+ },
+ "hl_fill": 0.8
+}

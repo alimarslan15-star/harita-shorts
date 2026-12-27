@@ -2,65 +2,221 @@
  "id": "025b-kapadokya",
  "title": "Peri bacaları nasıl oluştu?",
  "hook": [
-  "PERİ BACALARINI",
-  "*KİM YAPTI?*"
+  "BU KULELER",
+  "*ŞAPKA TAKIYOR*"
  ],
+ "hud": "Haritanın Sırrı",
  "start_cam": [
-  34,
-  39,
-  470
+  34.83,
+  38.5,
+  52000
  ],
  "beats": [
   {
+   "text": "Bu kuleler başlarında *şapka* taşıyor. Ama onları insan yapmadı!",
+   "say": "Bu kuleler başlarında şapka taşıyor. Ama onları insan yapmadı!",
    "title": true,
-   "text": "Kapadokya'daki *peri bacalarını* kim yaptı?",
-   "say": "Kapadokya'daki peri bacalarını kim yaptı sence?",
    "cam": [
-    34.8,
-    38.65,
-    470
+    34.83,
+    38.5,
+    52000
    ],
-   "hold": 0.3,
    "hl": {
-    "TUR": "teal"
-   }
-  },
-  {
-   "text": "Cevap: *Volkanlar* ve milyonlarca yıllık *erozyon*.",
-   "say": "Cevap: Volkanlar ve milyonlarca yıllık erozyon.",
-   "cam": [
-    34.9,
-    38.55,
-    9000
-   ],
+    "TR-50": "orange"
+   },
+   "hold": 0.1,
    "fx": [
     {
-     "type": "icon",
-     "icon": "volcano",
-     "xy": [
-      330,
-      520
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
      ],
-     "t0": 0.1,
-     "bg": "#c0392b",
-     "label": "VOLKAN"
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.2,
+     "t0": 0
     },
     {
-     "type": "icon",
-     "icon": "droplet",
-     "xy": [
-      750,
-      520
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      34.98,
+      38.72
      ],
-     "t0": 0.45,
-     "bg": "#1f6feb",
-     "label": "YAĞMUR VE RÜZGÂR"
+     "size": 170,
+     "t0": 0.2,
+     "rot": -6
     }
    ]
   },
   {
-   "text": "Bölgedeki Erciyes ve Hasandağı gibi volkanlar, bölgeyi kalın bir *kül* tabakasıyla örttü.",
+   "text": "Üstelik insanlar içlerinde yaşadı. Hatta yerin altında *şehirler* kurdu!",
+   "say": "Üstelik insanlar içlerinde yaşadı. Hatta yerin altında şehirler kurdu!",
+   "cam": [
+    34.8,
+    38.45,
+    30000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
    "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.95,
+      38.85
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "place",
+     "at": [
+      34.73,
+      38.37
+     ],
+     "name": "DERİNKUYU",
+     "sub": "YERALTI ŞEHRİ",
+     "offset": [
+      60,
+      -160
+     ],
+     "size": 40
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏠",
+     "at": [
+      34.55,
+      38.7
+     ],
+     "size": 160,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki bu kuleleri *kim* yaptı? İpucu: iki dev komşu.",
+   "say": "Peki bu kuleleri kim yaptı? İpucu: iki dev komşu.",
+   "cam": [
+    34.85,
+    38.15,
+    24000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "KİM",
+    "*YAPTI?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      0
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "er",
+     "at": [
+      35.45,
+      38.53
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0.3
+    },
+    {
+     "type": "eyes",
+     "key": "ha",
+     "at": [
+      34.17,
+      38.13
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0.55
+    }
+   ]
+  },
+  {
+   "text": "Bunlar dev *volkanlar*: *Erciyes* ve *Hasandağı*. Bugün sakinler. Ama eskiden…",
+   "say": "Bunlar dev volkanlar. Erciyes ve Hasandağı. Bugün sakinler. Ama eskiden...",
+   "cam": [
+    34.85,
+    38.15,
+    24000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "İKİ DEV",
+    "*VOLKAN*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "er",
+     "at": [
+      35.45,
+      38.53
+     ],
+     "mood": "angry",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ha",
+     "at": [
+      34.17,
+      38.13
+     ],
+     "mood": "angry",
+     "look": [
+      1,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
     {
      "type": "place",
      "at": [
@@ -84,7 +240,7 @@
      "name": "HASANDAĞI",
      "sub": "VOLKAN",
      "offset": [
-      -40,
+      60,
       -200
      ],
      "size": 42
@@ -92,8 +248,101 @@
    ]
   },
   {
-   "text": "Bu kül sertleşerek *tüf* denen yumuşak bir kayaya dönüştü.",
+   "text": "Bu volkanlar bölgeyi kalın bir *kül* tabakasıyla örttü.",
+   "say": "Bu volkanlar, bölgeyi kalın bir kül tabakasıyla örttü.",
+   "cam": [
+    34.85,
+    38.15,
+    24000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "VOLKAN",
+    "*KÜL*"
+   ],
    "fx": [
+    {
+     "type": "eyes",
+     "key": "er",
+     "at": [
+      35.45,
+      38.53
+     ],
+     "mood": "angry",
+     "look": [
+      -1,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ha",
+     "at": [
+      34.17,
+      38.13
+     ],
+     "mood": "angry",
+     "look": [
+      1,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌋",
+     "at": [
+      34.55,
+      39.0
+     ],
+     "size": 160,
+     "t0": 0.1,
+     "rot": -6
+    },
+    {
+     "type": "rain",
+     "country": "TR-50",
+     "n": 50,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "text": "Kül sertleşti ve *tüf* denen yumuşak bir kayaya dönüştü.",
+   "say": "Kül sertleşti, ve tüf denen yumuşak bir kayaya dönüştü.",
+   "cam": [
+    34.83,
+    38.55,
+    30000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "KÜL",
+    "*TÜF*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
     {
      "type": "stamp",
      "text": "TÜF",
@@ -104,18 +353,130 @@
    ]
   },
   {
-   "text": "Yağmur ve rüzgâr yumuşak tüfü aşındırdı. Üstteki *sert kaya* ise şapka gibi altını korudu.",
-   "say": "Yağmur ve rüzgâr yumuşak tüfü aşındırdı. Üstteki sert kaya ise bir şapka gibi altını korudu."
-  },
-  {
-   "text": "Böylece başında şapkası olan bu kuleler ortaya çıktı: *peri bacaları*.",
-   "say": "Böylece başında şapkası olan bu kuleler ortaya çıktı: peri bacaları.",
+   "text": "Sonra milyonlarca yıl boyunca yağmur ve rüzgâr, bu yumuşak kayayı *aşındırdı*.",
+   "say": "Sonra milyonlarca yıl boyunca, yağmur ve rüzgâr bu yumuşak kayayı aşındırdı.",
    "cam": [
     34.83,
-    38.64,
-    60000
+    38.55,
+    30000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "YAĞMUR",
+    "*RÜZGÂR*"
    ],
    "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "sad",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "rain",
+     "country": "TR-50",
+     "n": 70,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌧️",
+     "at": [
+      35.05,
+      38.78
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ama üstteki *sert kaya* daha dayanıklıydı. Bir şapka gibi altını korudu.",
+   "say": "Ama üstteki sert kaya daha dayanıklıydı. Bir şapka gibi, altını korudu.",
+   "cam": [
+    34.83,
+    38.5,
+    52000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "SERT KAYA",
+    "*ŞAPKA*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎩",
+     "at": [
+      34.83,
+      38.75
+     ],
+     "size": 170,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Böylece ortaya bu kuleler çıktı: *peri bacaları*. Bugün UNESCO Dünya Mirası!",
+   "say": "Böylece ortaya bu kuleler çıktı. Peri bacaları. Bugün UNESCO Dünya Mirası listesindeler!",
+   "cam": [
+    34.83,
+    38.5,
+    52000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "PERİ",
+    "*BACALARI*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
     {
      "type": "place",
      "at": [
@@ -133,43 +494,98 @@
    ]
   },
   {
-   "text": "İnsanlar da yumuşak tüfü oyarak evler, kiliseler, hatta *yeraltı şehirleri* yaptı.",
+   "text": "İnsanlar da yumuşak tüfü oydu. Evler, kiliseler, hatta *yeraltı şehirleri*!",
+   "say": "İnsanlar da yumuşak tüfü oydu. Evler, kiliseler, hatta yeraltı şehirleri yaptı!",
+   "cam": [
+    34.8,
+    38.45,
+    30000
+   ],
+   "hl": {
+    "TR-50": "orange"
+   },
+   "head": [
+    "DERİNKUYU",
+    "*YERALTI ŞEHRİ*"
+   ],
    "fx": [
     {
-     "type": "place",
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.95,
+      38.85
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "lens",
      "at": [
       34.73,
       38.37
      ],
-     "name": "DERİNKUYU",
-     "sub": "YERALTI ŞEHRİ",
-     "offset": [
-      60,
-      220
+     "R": 150000,
+     "r": 190,
+     "xy": [
+      540,
+      760
      ],
-     "size": 42
+     "t0": 0.3,
+     "label": "DERİNKUYU"
     }
    ]
   },
   {
    "text": "Sen Kapadokya'ya gittin mi? *Yorumlara yaz*, takip et!",
    "say": "Sen Kapadokya'ya gittin mi? Yorumlara yaz, takip et!",
-   "hold": 0.6,
    "cam": [
     34.83,
-    38.62,
-    9000
+    38.5,
+    52000
    ],
-   "drift": [
-    1,
-    0
+   "hl": {
+    "TR-50": "orange"
+   },
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "go",
+     "at": [
+      34.85,
+      38.62
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      34.98,
+      38.72
+     ],
+     "size": 170,
+     "t0": 0.2,
+     "rot": -6
+    }
    ]
   }
  ],
- "hud": "Kapadokya",
  "youtube": {
   "title": "Kapadokya'daki peri bacalarını kim yaptı? 🎈 #shorts",
-  "description": "Kapadokya'daki peri bacalarını kim, nasıl yaptı? Cevap milyonlarca yıl öncesinde.\n\nSen Kapadokya'ya gittin mi? Yorumlara yaz!",
+  "description": "Kapadokya'daki kuleler başlarında şapka taşıyor. Peki onları kim, nasıl yaptı? Cevap videoda.\n\nSen Kapadokya'ya gittin mi? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
@@ -177,7 +593,10 @@
    "#shorts",
    "#kapadokya",
    "#peribacaları",
-   "#türkiye"
+   "#türkiye",
+   "#nevşehir",
+   "#volkan"
   ]
- }
+ },
+ "hl_fill": 0.8
 }

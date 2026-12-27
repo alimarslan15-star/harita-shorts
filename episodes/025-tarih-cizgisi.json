@@ -46,9 +46,74 @@
       -13.7
      ],
      "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 0.9,
+     "t0": 0.3
     }
    ],
    "hold": 0.1
+  },
+  {
+   "text": "Üstelik bunu ilk kez yapmıyordu. Bir kez de *aynı günü iki kez* yaşadı!",
+   "say": "Üstelik bunu ilk kez yapmıyordu. Bir kez de, aynı günü iki kez yaşadı!",
+   "cam": [
+    178,
+    -18,
+    1250
+   ],
+   "hl": {
+    "AUS": "orange",
+    "NZL": "purple",
+    "WSM": "yellow"
+   },
+   "fx": [
+    {
+     "type": "point",
+     "at": [
+      -172.1,
+      -13.7
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.5,
+      -0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      165,
+      -5
+     ],
+     "size": 170,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
   },
   {
    "text": "Neden? Çünkü Pasifik'te hayali bir çizgi var: *tarih değiştirme çizgisi*.",
@@ -129,6 +194,21 @@
       -13.7
      ],
      "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -219,6 +299,21 @@
       -13.7
      ],
      "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.6,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -319,6 +414,21 @@
      "size": 200,
      "t0": 0.35,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -428,6 +538,21 @@
      "size": 200,
      "t0": 0.3,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "happy",
+     "look": [
+      0.4,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -537,12 +662,27 @@
      "t0": 0.3,
      "rot": -6,
      "say": "30 NEREDE?"
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0.4,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
   {
-   "text": "Üstelik Samoa bunu ilk kez yapmıyordu. *1892*'de tam tersine geçmişti.",
-   "say": "Üstelik Samoa bunu ilk kez yapmıyordu. Bin sekiz yüz doksan ikide, tam tersine geçmişti.",
+   "text": "Peki aynı günü iki kez? *1892*'de Samoa tam tersine geçmişti.",
+   "say": "Peki aynı günü iki kez nasıl? Bin sekiz yüz doksan ikide, Samoa tam tersine geçmişti.",
    "cam": [
     -160,
     0,
@@ -627,6 +767,21 @@
      "size": 200,
      "t0": 0.3,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      -0.4
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -817,11 +972,28 @@
     "NZL": "purple",
     "WSM": "yellow"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sm",
+     "at": [
+      -172.1,
+      -16.0
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {
-  "title": "Bu ülke takvimden koca bir günü sildi. Neden? 📅 #shorts",
+  "title": "Bu ülke takvimden koca bir günü sildi. Neden? ⏳ #shorts",
   "description": "Bir ülkede 30 Aralık 2011 hiç yaşanmadı. Hangi ülke ve neden? Cevap videoda.\n\nDoğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz!",
   "tags": [
    "#harita",

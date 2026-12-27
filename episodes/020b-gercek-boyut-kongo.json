@@ -7,8 +7,8 @@
  ],
  "start_cam": [
   28,
-  18,
-  950
+  12,
+  1000
  ],
  "hud": "Gerçek Boyut",
  "beats": [
@@ -18,14 +18,31 @@
    "say": "Haritada Kongo, Türkiye'nin iki katı bile görünmez. Sence kaç Türkiye?",
    "cam": [
     28,
-    18,
-    950
+    12,
+    1000
    ],
    "hold": 0.1,
    "hl": {
     "COD": "orange",
     "TUR": "teal"
-   }
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.5,
+      -0.8
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
   },
   {
    "text": "Kongo Demokratik Cumhuriyeti, haritalarda yaklaşık *1,8 Türkiye*.",
@@ -40,25 +57,40 @@
    ],
    "fx": [
     {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "sad",
+     "look": [
+      0.5,
+      -0.8
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
      "type": "sticker",
      "emoji": "🦍",
      "at": [
-      22,
-      16
+      13,
+      8
      ],
-     "size": 190,
-     "t0": 0.15,
+     "size": 170,
+     "t0": 0.2,
      "rot": -6
     }
    ]
   },
   {
-   "text": "Çünkü ekvatordaki ülkeler haritada *küçülür*.",
-   "say": "Çünkü ekvatordaki ülkeler, bu haritalarda küçülür.",
+   "text": "Çünkü bu haritalar ekvatordakileri *küçültür*. Kongo tam ekvatorda!",
+   "say": "Çünkü bu haritalar, ekvatordaki ülkeleri küçültür. Kongo ise tam ekvatorda!",
    "cam": [
-    22,
-    2,
-    1500
+    24,
+    -2,
+    1400
    ],
    "hl": {
     "COD": "orange",
@@ -100,6 +132,62 @@
       -100
      ],
      "size": 40
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "İpucu: Kongo, Afrika'nın en büyük *ikinci* ülkesi.",
+   "say": "İpucu: Kongo, Afrika'nın en büyük ikinci ülkesi.",
+   "cam": [
+    20,
+    2,
+    1150
+   ],
+   "hl": {
+    "COD": "orange",
+    "DZA": "yellow"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🥈",
+     "at": [
+      34,
+      8
+     ],
+     "size": 170,
+     "t0": 0.35,
+     "rot": -6
     }
    ]
   },
@@ -130,9 +218,32 @@
       -2
      ],
      "rotate": 0,
-     "color": "teal"
+     "color": "teal",
+     "dst_from": [
+      35,
+      39
+     ]
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.2,
+     "t0": 0.6
     }
    ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
   },
   {
    "text": "Cevap: Kongo neredeyse tam *3 Türkiye*!",
@@ -169,50 +280,28 @@
      "size": 200,
      "t0": 0.5,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.2,
+     "t0": 0
     }
    ],
    "head_t0": 0.45
   },
   {
-   "text": "Bonus: Kongo, Afrika'nın en büyük *ikinci* ülkesi.",
-   "say": "Bonus: Kongo, Afrika'nın en büyük ikinci ülkesi.",
-   "cam": [
-    20,
-    2,
-    1100
-   ],
-   "hl": {
-    "COD": "orange",
-    "DZA": "yellow"
-   },
-   "fx": [
-    {
-     "type": "flag",
-     "at": [
-      15.3,
-      -4.3
-     ],
-     "code": "cd",
-     "size": 85,
-     "t0": 0.2,
-     "left": true
-    },
-    {
-     "type": "sticker",
-     "emoji": "🌴",
-     "at": [
-      24,
-      3
-     ],
-     "size": 190,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Kongo Nehri ise dünyanın *en derin* nehri: en az *220 metre*!",
-   "say": "Kongo Nehri ise dünyanın en derin nehri. En az iki yüz yirmi metre!",
+   "text": "Bonus: Kongo Nehri dünyanın *en derin* nehri. En az *220 metre*!",
+   "say": "Bonus: Kongo Nehri, dünyanın en derin nehri. En az iki yüz yirmi metre!",
    "cam": [
     18,
     -3,
@@ -222,8 +311,8 @@
     "COD": "orange"
    },
    "head": [
-    "KONGO NEHRİ",
-    "*220+ METRE*"
+    "GERÇEKTE",
+    "*3 TÜRKİYE*"
    ],
    "fx": [
     {
@@ -241,167 +330,21 @@
      "label": "KONGO NEHRİ",
      "t0": 0.2,
      "size": 0.8
-    }
-   ]
-  },
-  {
-   "text": "Başkent *Kinşasa*, komşu Kongo'nun başkenti *Brazzavil*'in tam karşısında.",
-   "say": "Başkent Kinşasa, komşu Kongo'nun başkenti Brazzavil'in tam karşısında.",
-   "cam": [
-    15.3,
-    -4.3,
-    30000
-   ],
-   "hl": {
-    "COD": "orange"
-   },
-   "head": [
-    "NEHRİN İKİ YAKASI",
-    "*2 BAŞKENT*"
-   ],
-   "fx": [
-    {
-     "type": "pin",
-     "at": [
-      15.31,
-      -4.33
-     ],
-     "label": "KİNŞASA",
-     "t0": 0.1,
-     "offset": [
-      60,
-      110
-     ]
     },
     {
-     "type": "pin",
+     "type": "eyes",
+     "key": "ko",
      "at": [
-      15.27,
-      -4.27
+      22.5,
+      0.5
      ],
-     "label": "BRAZZAVİL",
-     "t0": 0.4,
-     "offset": [
-      -40,
-      -110
-     ]
-    }
-   ]
-  },
-  {
-   "text": "Bonus: Nüfusu *100 milyonu* aşıyor. Afrika'nın en kalabalık ülkelerinden biri.",
-   "say": "Bonus: nüfusu yüz milyonu aşıyor. Afrika'nın en kalabalık ülkelerinden biri.",
-   "cam": [
-    22,
-    0,
-    1200
-   ],
-   "hl": {
-    "COD": "orange"
-   },
-   "head": [
-    "NÜFUS",
-    "*100+ MİLYON*"
-   ],
-   "fx": [
-    {
-     "type": "sticker",
-     "emoji": "👥",
-     "at": [
-      23,
-      -3
+     "mood": "surprised",
+     "look": [
+      -0.8,
+      0.2
      ],
-     "size": 200,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Ekvator ülkenin *tam ortasından* geçiyor.",
-   "cam": [
-    22,
-    0,
-    1300
-   ],
-   "hl": {
-    "COD": "orange"
-   },
-   "head": [
-    "EKVATOR",
-    "*TAM ORTADA*"
-   ],
-   "fx": [
-    {
-     "type": "route",
-     "path": [
-      [
-       0,
-       0
-      ],
-      [
-       15,
-       0
-      ],
-      [
-       30,
-       0
-      ],
-      [
-       45,
-       0
-      ]
-     ],
-     "icon": "none",
-     "color": "yellow",
-     "t0": 0,
-     "t1": 0.5
-    },
-    {
-     "type": "sticker",
-     "emoji": "☀️",
-     "at": [
-      33,
-      6
-     ],
-     "size": 190,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Ormanları da *Amazon'dan sonra* dünyanın en büyük ikinci yağmur ormanı.",
-   "say": "Yağmur ormanları da, Amazon'dan sonra dünyanın en büyük ikinci yağmur ormanı.",
-   "hl": {
-    "COD": "orange"
-   },
-   "head": [
-    "YAĞMUR ORMANI",
-    "*DÜNYA İKİNCİSİ*"
-   ],
-   "fx": [
-    {
-     "type": "sticker",
-     "emoji": "🌳",
-     "at": [
-      21,
-      2
-     ],
-     "size": 200,
-     "t0": 0.2,
-     "rot": -6
-    },
-    {
-     "type": "sticker",
-     "emoji": "🦍",
-     "at": [
-      27,
-      -6
-     ],
-     "size": 180,
-     "t0": 0.5,
-     "rot": -6
+     "size": 1.1,
+     "t0": 0
     }
    ]
   },
@@ -411,8 +354,8 @@
    "hold": 0.5,
    "cam": [
     28,
-    18,
-    950
+    12,
+    1000
    ],
    "drift": [
     0.5,
@@ -421,7 +364,24 @@
    "hl": {
     "COD": "orange",
     "TUR": "teal"
-   }
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      22.5,
+      2.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.5,
+      -0.8
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {

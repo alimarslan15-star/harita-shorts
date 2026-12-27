@@ -7,19 +7,19 @@
  ],
  "hud": "Efsane mi Gerçek mi?",
  "start_cam": [
-  30,
+  31,
   22,
-  2200
+  2600
  ],
  "beats": [
   {
    "title": true,
    "text": "Afrika'nın sınırları *cetvelle* mi çizildi?",
-   "say": "Afrika'nın sınırları cetvelle çizildi. Peki bu bir efsane mi, yoksa gerçek mi?",
+   "say": "Afrika'nın sınırları cetvelle çizildi. Efsane mi, gerçek mi?",
    "cam": [
-    30,
+    31,
     22,
-    2200
+    2600
    ],
    "hl": {
     "EGY": "yellow",
@@ -67,6 +67,21 @@
      "width": 6
     },
     {
+     "type": "eyes",
+     "key": "eg",
+     "at": [
+      28.4,
+      27.7
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.7
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
      "type": "sticker",
      "emoji": "📏",
      "at": [
@@ -76,9 +91,121 @@
      "size": 220,
      "t0": 0,
      "rot": 12
+    },
+    {
+     "type": "eyes",
+     "key": "sd",
+     "at": [
+      33.0,
+      19.3
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      -0.7
+     ],
+     "size": 0.9,
+     "t0": 0.3
     }
    ],
    "hold": 0.1
+  },
+  {
+   "text": "Ama bu düz çizgilerden biri, *kimsenin istemediği* bir toprak bıraktı.",
+   "say": "Ama bu düz çizgilerden biri, kimsenin istemediği bir toprak bıraktı.",
+   "cam": [
+    32.5,
+    21.3,
+    3600
+   ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange"
+   },
+   "fx": [
+    {
+     "type": "draw",
+     "key": "p22",
+     "path": [
+      [
+       24.98,
+       22.0
+      ],
+      [
+       31.4,
+       22.0
+      ],
+      [
+       33.18,
+       22.0
+      ],
+      [
+       36.9,
+       22.0
+      ]
+     ],
+     "color": "yellow",
+     "t0": 0.0,
+     "t1": 0,
+     "width": 6
+    },
+    {
+     "type": "eyes",
+     "key": "eg",
+     "at": [
+      30.0,
+      27.3
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      0.7
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "sd",
+     "at": [
+      30.5,
+      19.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      -0.7
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "bt",
+     "at": [
+      33.7,
+      21.85
+     ],
+     "color": "white",
+     "label": "?",
+     "size": 60,
+     "offset": [
+      0,
+      -90
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤷",
+     "at": [
+      35.6,
+      23.8
+     ],
+     "size": 170,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
   },
   {
    "text": "Mısır'ın Sudan sınırı da, Libya sınırı da *dümdüz*.",
@@ -127,6 +254,21 @@
       31.5
      ],
      "color": "white"
+    },
+    {
+     "type": "eyes",
+     "key": "eg",
+     "at": [
+      30.0,
+      27.3
+     ],
+     "mood": "angry",
+     "look": [
+      -0.6,
+      0.3
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -213,12 +355,44 @@
    ]
   },
   {
+   "text": "Peki sınırları gerçekten *Berlin'de* mi çizdiler?",
+   "say": "Peki sınırları, gerçekten Berlin'de mi çizdiler?",
+   "cam": [
+    18,
+    8,
+    1300
+   ],
+   "hl": {
+    "EGY": "yellow",
+    "SDN": "orange",
+    "NGA": "teal",
+    "COD": "purple"
+   },
+   "head": [
+    "BERLİN'DE",
+    "*ÇİZİLDİ Mİ?*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      34,
+      8
+     ],
+     "size": 180,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
    "text": "Cevap: *büyük ölçüde efsane*. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
    "say": "Cevap: büyük ölçüde efsane. Çoğu sınır sonradan, ayrı anlaşmalarla çizildi.",
    "cam": [
     18,
     8,
-    1000
+    1300
    ],
    "hl": {
     "EGY": "yellow",
@@ -283,8 +457,8 @@
    ]
   },
   {
-   "text": "Bonus: Mısır–Sudan çizgisi, *Bir Tavil* adında sahipsiz bir toprak bıraktı.",
-   "say": "Bonus: Mısır ile Sudan arasındaki çizgi, Bir Tavil adında sahipsiz bir toprak bıraktı.",
+   "text": "Peki o sahipsiz toprak? Adı *Bir Tavil*. Mısır–Sudan çizgisi onu dışarıda bıraktı.",
+   "say": "Peki o sahipsiz toprak? Adı Bir Tavil. Mısır ile Sudan arasındaki çizgi, onu dışarıda bıraktı.",
    "cam": [
     33.5,
     21.8,
@@ -299,6 +473,32 @@
     "*SAHİPSİZ*"
    ],
    "fx": [
+    {
+     "type": "draw",
+     "key": "p22",
+     "path": [
+      [
+       24.98,
+       22.0
+      ],
+      [
+       31.4,
+       22.0
+      ],
+      [
+       33.18,
+       22.0
+      ],
+      [
+       36.9,
+       22.0
+      ]
+     ],
+     "color": "yellow",
+     "t0": 0.0,
+     "t1": 0,
+     "width": 6
+    },
     {
      "type": "place",
      "at": [
@@ -323,6 +523,21 @@
      "size": 200,
      "t0": 0.4,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "eg",
+     "at": [
+      32.4,
+      23.0
+     ],
+     "mood": "sad",
+     "look": [
+      0.5,
+      0.6
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -343,6 +558,32 @@
     "*KİMSE İSTEMİYOR*"
    ],
    "fx": [
+    {
+     "type": "draw",
+     "key": "p22",
+     "path": [
+      [
+       24.98,
+       22.0
+      ],
+      [
+       31.4,
+       22.0
+      ],
+      [
+       33.18,
+       22.0
+      ],
+      [
+       36.9,
+       22.0
+      ]
+     ],
+     "color": "yellow",
+     "t0": 0.0,
+     "t1": 0,
+     "width": 6
+    },
     {
      "type": "place",
      "at": [
@@ -374,45 +615,11 @@
      "type": "sticker",
      "emoji": "🤷",
      "at": [
-      31.3,
-      23.6
+      31.4,
+      21.1
      ],
      "size": 190,
      "t0": 0.4,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Sonuçta Afrika bugün *54 ülkeye* bölünmüş durumda.",
-   "say": "Sonuçta Afrika bugün, elli dört ülkeye bölünmüş durumda.",
-   "cam": [
-    18,
-    4,
-    1000
-   ],
-   "hl": {
-    "EGY": "yellow",
-    "SDN": "orange",
-    "NGA": "teal",
-    "COD": "purple",
-    "DZA": "pink",
-    "ZAF": "red"
-   },
-   "head": [
-    "AFRİKA",
-    "*54 ÜLKE*"
-   ],
-   "fx": [
-    {
-     "type": "sticker",
-     "emoji": "🧩",
-     "at": [
-      18,
-      6
-     ],
-     "size": 200,
-     "t0": 0.3,
      "rot": -6
     }
    ]
@@ -429,7 +636,65 @@
     "EGY": "yellow",
     "SDN": "orange"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "draw",
+     "key": "p22",
+     "path": [
+      [
+       24.98,
+       22.0
+      ],
+      [
+       31.4,
+       22.0
+      ],
+      [
+       33.18,
+       22.0
+      ],
+      [
+       36.9,
+       22.0
+      ]
+     ],
+     "color": "yellow",
+     "t0": 0.0,
+     "t1": 0,
+     "width": 6
+    },
+    {
+     "type": "eyes",
+     "key": "eg",
+     "at": [
+      30.0,
+      27.3
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "sd",
+     "at": [
+      30.5,
+      19.8
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {

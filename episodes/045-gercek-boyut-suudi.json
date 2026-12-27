@@ -1,0 +1,489 @@
+{
+ "id": "045-gercek-boyut-suudi",
+ "title": "Suudi Arabistan kaç Türkiye?",
+ "hook": [
+  "SUUDİ ARABİSTAN'I",
+  "*HARİTA KÜÇÜLTÜYOR*"
+ ],
+ "hud": "Gerçek Boyut",
+ "start_cam": [
+  40,
+  26.5,
+  1350
+ ],
+ "beats": [
+  {
+   "text": "Haritada Suudi Arabistan, Türkiye'nin *iki katı* bile değil.",
+   "say": "Haritada Suudi Arabistan, Türkiye'nin iki katı bile değil.",
+   "title": true,
+   "cam": [
+    40,
+    26.5,
+    1350
+   ],
+   "hl": {
+    "SAU": "orange",
+    "TUR": "teal"
+   },
+   "hold": 0.1,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      -0.7
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Çoğu haritada yaklaşık *1,8 Türkiye* gibi duruyor.",
+   "say": "Çoğu haritada, yaklaşık bir virgül sekiz Türkiye gibi duruyor.",
+   "hl": {
+    "SAU": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*1,8 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      -0.7
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🐪",
+     "at": [
+      52,
+      28
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Üstelik *Arap Yarımadası*'nın yüzde sekseni onun!",
+   "say": "Üstelik Arap Yarımadası'nın yüzde sekseni onun!",
+   "cam": [
+    45,
+    24,
+    1600
+   ],
+   "hl": {
+    "SAU": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "YARIMADANIN",
+    "*%80'İ*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Ama harita, kuzeye çıktıkça her şeyi *şişirir*. Türkiye ise daha *kuzeyde*.",
+   "say": "Ama bu haritalar, kuzeye çıktıkça her şeyi şişirir. Türkiye ise daha kuzeyde.",
+   "cam": [
+    40,
+    26.5,
+    1350
+   ],
+   "hl": {
+    "SAU": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "HARİTADA",
+    "*1,8 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "angry",
+     "look": [
+      -0.6,
+      -0.7
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎈",
+     "at": [
+      28,
+      30
+     ],
+     "size": 170,
+     "t0": 0.35,
+     "rot": -6,
+     "say": "ŞİŞİYOR!"
+    }
+   ]
+  },
+  {
+   "text": "Türkiye'yi Suudi Arabistan'ın üstüne taşıyalım.",
+   "cam": [
+    45,
+    22.5,
+    1900
+   ],
+   "hl": {
+    "SAU": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "key": "o1",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      45,
+      24
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "dst_from": [
+      35,
+      39
+     ]
+    },
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.2,
+     "t0": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "Cevap: neredeyse *3 Türkiye*!",
+   "say": "Cevap: neredeyse üç Türkiye!",
+   "cam": [
+    45,
+    22.5,
+    1900
+   ],
+   "hl": {
+    "SAU": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*~3 TÜRKİYE*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "overlay",
+     "key": "o1",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      45,
+      24
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "overlay",
+     "key": "o2",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      50.5,
+      20.2
+     ],
+     "rotate": 0,
+     "color": "teal",
+     "dst_from": [
+      45,
+      24
+     ]
+    },
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.2
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      54,
+      29
+     ],
+     "size": 180,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yani harita onu neredeyse *üçte bir* küçük gösteriyor.",
+   "say": "Yani harita, onu neredeyse üçte bir küçük gösteriyor.",
+   "cam": [
+    44,
+    25,
+    1700
+   ],
+   "hl": {
+    "SAU": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*~3 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "key": "o1",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      45,
+      24
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "overlay",
+     "key": "o2",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      50.5,
+      20.2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Bonus: Bu dev ülkede *tek bir kalıcı nehir* bile yok!",
+   "say": "Bonus: bu dev ülkede, tek bir kalıcı nehir bile yok!",
+   "cam": [
+    45,
+    22.5,
+    1900
+   ],
+   "hl": {
+    "SAU": "orange"
+   },
+   "head": [
+    "GERÇEKTE",
+    "*~3 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "key": "o1",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      45,
+      24
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "overlay",
+     "key": "o2",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      50.5,
+      20.2
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "sad",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏜️",
+     "at": [
+      40,
+      19
+     ],
+     "size": 180,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, takip et!",
+   "cam": [
+    40,
+    26.5,
+    1350
+   ],
+   "hl": {
+    "SAU": "orange",
+    "TUR": "teal"
+   },
+   "hold": 0.5,
+   "drift": [
+    0.5,
+    0
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      45,
+      23.8
+     ],
+     "mood": "happy",
+     "look": [
+      -0.6,
+      -0.7
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Gerçek Boyut: Suudi Arabistan kaç Türkiye? 🐪 #shorts",
+  "description": "Haritada Türkiye'nin iki katı bile görünmeyen Suudi Arabistan'a gerçekte kaç Türkiye sığar? Cevap videoda.\n\nSenin tahminin kaçtı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#gerçekboyut",
+   "#suudiarabistan",
+   "#türkiye",
+   "#mercator",
+   "#arabistan"
+  ]
+ }
+}

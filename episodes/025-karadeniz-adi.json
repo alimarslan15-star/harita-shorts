@@ -15,7 +15,7 @@
   {
    "title": true,
    "text": "Karadeniz adını *koyu sularından* mı alıyor?",
-   "say": "Karadeniz, adını koyu sularından alıyor. Peki bu bir efsane mi, yoksa gerçek mi?",
+   "say": "Karadeniz, adını koyu sularından alıyor. Efsane mi, gerçek mi?",
    "cam": [
     35,
     41,
@@ -33,6 +33,21 @@
      ],
      "label": "KARADENİZ",
      "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "kd",
+     "at": [
+      31.8,
+      43.4
+     ],
+     "mood": "sad",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.0,
+     "t0": 0.2
     }
    ],
    "hold": 0.1
@@ -73,6 +88,21 @@
      "size": 130,
      "t0": 0.3,
      "rot": 0
+    },
+    {
+     "type": "eyes",
+     "key": "kz",
+     "at": [
+      38.3,
+      20.5
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 0.8,
+     "t0": 0.2
     }
    ]
   },
@@ -112,6 +142,95 @@
      "size": 130,
      "t0": 0.2,
      "rot": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ak",
+     "at": [
+      19.5,
+      35.0
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0.2
+    }
+   ]
+  },
+  {
+   "text": "Kara, kızıl, ak… Üç deniz, *üç renk*. Bu bir tesadüf mü?",
+   "say": "Kara, kızıl, ak. Üç deniz, üç renk. Bu bir tesadüf mü?",
+   "cam": [
+    33,
+    33,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "ÜÇ DENİZ",
+    "*ÜÇ RENK*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "kd",
+     "at": [
+      34.0,
+      43.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 0.8,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "kz",
+     "at": [
+      36.0,
+      26.5
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 0.8,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ak",
+     "at": [
+      20.5,
+      35.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0.3,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      45,
+      33
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
@@ -216,6 +335,21 @@
      ],
      "color": "yellow",
      "bend": 0
+    },
+    {
+     "type": "eyes",
+     "key": "kd",
+     "at": [
+      31.8,
+      43.4
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -272,7 +406,24 @@
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "kd",
+     "at": [
+      31.8,
+      43.4
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {

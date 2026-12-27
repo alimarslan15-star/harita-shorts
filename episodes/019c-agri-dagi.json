@@ -28,15 +28,77 @@
      "type": "sticker",
      "emoji": "🌋",
      "at": [
-      43.9,
-      39.75
+      42.6,
+      38.6
      ],
-     "size": 250,
-     "t0": 0,
+     "size": 200,
+     "t0": 0.35,
      "rot": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
     }
    ],
    "hold": 0.1
+  },
+  {
+   "text": "Üstelik *Uludağ*'ın iki katından bile yüksek!",
+   "say": "Üstelik Uludağ'ın iki katından bile yüksek!",
+   "cam": [
+    37,
+    38.9,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "ULUDAĞ'IN",
+    "*2 KATI*"
+   ],
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      29.12,
+      40.07
+     ],
+     "name": "ULUDAĞ",
+     "sub": "2.543 M",
+     "offset": [
+      20,
+      -170
+     ],
+     "size": 36
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "surprised",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
+    }
+   ]
   },
   {
    "text": "Neden bu kadar yüksek? Çünkü lavlar *üst üste* yığıldı.",
@@ -47,35 +109,36 @@
    ],
    "fx": [
     {
-     "type": "place",
-     "at": [
-      44.3,
-      39.7
-     ],
-     "name": "AĞRI DAĞI",
-     "sub": "5.137 M",
-     "offset": [
-      -60,
-      -190
-     ],
-     "size": 46
-    },
-    {
      "type": "sticker",
      "emoji": "🔥",
      "at": [
-      44.6,
-      39.72
+      44.75,
+      39.5
      ],
-     "size": 170,
+     "size": 160,
      "t0": 0.5,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 1.1,
+     "t0": 0
     }
    ]
   },
   {
-   "text": "Sonunda tam *5.137 metreye* ulaştı.",
-   "say": "Sonunda tam beş bin yüz otuz yedi metreye ulaştı.",
+   "text": "Böylece doğdu: *Ağrı Dağı*. Tam *5.137 metre*!",
+   "say": "Böylece doğdu, Ağrı Dağı. Tam beş bin yüz otuz yedi metre!",
    "head": [
     "AĞRI DAĞI",
     "*5.137 M*"
@@ -87,12 +150,27 @@
       44.3,
       39.7
      ],
-     "name": "ZİRVE",
+     "name": "AĞRI DAĞI",
      "offset": [
       -60,
-      -150
+      -190
      ],
-     "size": 44
+     "size": 46
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.1,
+     "t0": 0
     }
    ]
   },
@@ -122,6 +200,21 @@
       -190
      ],
      "size": 44
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -148,10 +241,24 @@
       43.9,
       39.75
      ],
-     "size": 230,
+     "size": 200,
      "t0": 0.15,
-     "rot": 0,
-     "say": "UYUYORUM"
+     "rot": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
     }
    ]
   },
@@ -180,17 +287,6 @@
       -170
      ],
      "size": 44
-    },
-    {
-     "type": "sticker",
-     "emoji": "🪨",
-     "at": [
-      44.55,
-      39.6
-     ],
-     "size": 180,
-     "t0": 0.3,
-     "rot": -6
     }
    ]
   },
@@ -231,6 +327,21 @@
      "size": 190,
      "t0": 0.3,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "happy",
+     "look": [
+      0.3,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -253,60 +364,21 @@
      "t0": 0.3,
      "rot": -6,
      "say": "ERİYORUM!"
-    }
-   ]
-  },
-  {
-   "text": "Bonus: Ağrı Dağı, *Uludağ*'ın iki katından bile yüksek.",
-   "say": "Bonus: Ağrı Dağı, Uludağ'ın iki katından bile yüksek.",
-   "cam": [
-    36.7,
-    39.3,
-    3100
-   ],
-   "hl": {
-    "TUR": "teal"
-   },
-   "head": [],
-   "fx": [
-    {
-     "type": "place",
-     "at": [
-      29.12,
-      40.07
-     ],
-     "name": "ULUDAĞ",
-     "sub": "2.543 M",
-     "offset": [
-      20,
-      -170
-     ],
-     "size": 36
     },
     {
-     "type": "place",
+     "type": "eyes",
+     "key": "ag",
      "at": [
-      44.0,
-      39.7
+      44.3,
+      39.72
      ],
-     "name": "AĞRI DAĞI",
-     "sub": "5.137 M",
-     "offset": [
-      -10,
-      -120
+     "mood": "sad",
+     "look": [
+      0,
+      -0.5
      ],
-     "size": 36
-    },
-    {
-     "type": "sticker",
-     "emoji": "❄️",
-     "at": [
-      34,
-      38.7
-     ],
-     "size": 150,
-     "t0": 0.4,
-     "rot": -6
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -321,12 +393,29 @@
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ag",
+     "at": [
+      44.3,
+      39.72
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.8,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {
   "title": "En yüksek dağımız aslında bir volkan. Son kez ne zaman hareketlendi? 🌋 #shorts",
-  "description": "Türkiye'nin en yüksek dağı aslında bir volkan. Peki son kez ne zaman hareketlendi? Cevap videoda.\n\nAğrı Dağı'nı hiç gördün mü? Yorumlara yaz!",
+  "description": "Türkiye'nin en yüksek dağı aslında bir volkan. Peki son kez ne zaman hareketlendi ve ne oldu? Cevap videoda.\n\nAğrı Dağı'nı hiç gördün mü? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

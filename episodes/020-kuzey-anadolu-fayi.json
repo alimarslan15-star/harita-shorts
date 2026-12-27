@@ -47,13 +47,97 @@
      "code": "tr",
      "size": 85,
      "t0": 0.3
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "surprised",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ],
    "hold": 0.1
   },
   {
-   "text": "Neden? Çünkü bu çizgi: *Kuzey Anadolu Fayı*.",
-   "say": "Neden? Çünkü ülkemizi boydan boya kesen bu çizgi var: Kuzey Anadolu Fayı.",
+   "text": "Sen hissetmiyorsun. Ama bu kayma bazen *bir anda* oluyor.",
+   "say": "Sen hissetmiyorsun. Ama bu kayma, bazen bir anda oluyor.",
+   "cam": [
+    34.5,
+    39.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Peki neden? Cevap, haritada *göremediğin* bir çizgide.",
+   "say": "Peki neden? Cevap, haritada göremediğin bir çizgide.",
+   "cam": [
+    34.5,
+    39.8,
+    3600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "normal",
+     "look": [
+      0.3,
+      -0.8
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔎",
+     "at": [
+      30.5,
+      38.2
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Adı: *Kuzey Anadolu Fayı*. Ülkemizi boydan boya kesiyor.",
+   "say": "Adı, Kuzey Anadolu Fayı. Ülkemizi boydan boya kesiyor.",
    "hl": {
     "TUR": "teal"
    },
@@ -127,6 +211,21 @@
      "width": 8,
      "t0": 0,
      "t1": 0.8
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -1
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -232,6 +331,21 @@
      ],
      "color": "orange",
      "bend": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "normal",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -843,6 +957,21 @@
      ],
      "color": "yellow",
      "bend": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "normal",
+     "look": [
+      -1,
+      -0.3
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -1013,6 +1142,21 @@
      "width": 8,
      "t0": 0,
      "t1": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.8,
+      38.9
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ],
    "hold": 0.5

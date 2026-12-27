@@ -44,9 +44,77 @@
      "size": 240,
      "t0": 0,
      "rot": 6
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      39.2
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ],
    "hold": 0.1
+  },
+  {
+   "text": "Üstelik en değerli evler, *kuzeye bakan* evler olurdu!",
+   "say": "Üstelik en değerli evler, kuzeye bakan evler olurdu!",
+   "cam": [
+    35,
+    38.6,
+    3400
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      39.2
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.8
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏠",
+     "at": [
+      30.5,
+      40.5
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "arrow",
+     "from": [
+      38.5,
+      39.0
+     ],
+     "to": [
+      38.5,
+      42.3
+     ],
+     "color": "yellow",
+     "bend": 0
+    }
+   ]
   },
   {
    "text": "Türkiye'yi ekvatorun öbür yanına, *aynı enleme* taşıyalım.",
@@ -109,6 +177,21 @@
      "color": "white",
      "t0": 0,
      "t1": 0.3
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      39.2
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      1
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -136,7 +219,11 @@
       -39
      ],
      "rotate": 0,
-     "color": "teal"
+     "color": "teal",
+     "dst_from": [
+      35,
+      39
+     ]
     },
     {
      "type": "sticker",
@@ -149,6 +236,21 @@
      "t0": 0.45,
      "rot": -6,
      "say": "HOŞ GELDİN!"
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      -38.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0.85
     }
    ]
   },
@@ -186,6 +288,21 @@
      "size": 200,
      "t0": 0.2,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      -38.8
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -224,6 +341,21 @@
      "size": 190,
      "t0": 0.45,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      -38.8
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -261,6 +393,21 @@
      "size": 190,
      "t0": 0.4,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      -38.8
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -390,6 +537,21 @@
      "size": 220,
      "t0": 0.2,
      "rot": 180
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      -38.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -453,7 +615,24 @@
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.5,
+      39.2
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {

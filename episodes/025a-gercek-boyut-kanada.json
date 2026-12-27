@@ -39,6 +39,21 @@
      ],
      "rotate": 0,
      "color": "teal"
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0.2
     }
    ]
   },
@@ -71,12 +86,27 @@
      "type": "sticker",
      "emoji": "🍁",
      "at": [
-      -120,
-      62
+      -128,
+      67
      ],
      "size": 190,
      "t0": 0.2,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
     }
    ]
   },
@@ -119,6 +149,74 @@
      "t0": 0.1,
      "rot": -6,
      "say": "ŞİŞİYOR!"
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Peki harita ne kadar *abartıyor*? Önce sen tahmin et!",
+   "say": "Peki harita, ne kadar abartıyor? Önce sen tahmin et!",
+   "hl": {
+    "CAN": "red"
+   },
+   "head": [
+    "HARİTADA",
+    "*39 TÜRKİYE*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "TUR",
+     "src": [
+      35,
+      39
+     ],
+     "dst": [
+      -100,
+      57
+     ],
+     "rotate": 0,
+     "color": "teal"
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      -84,
+      49
+     ],
+     "size": 170,
+     "t0": 0.4,
+     "rot": -6
     }
    ]
   },
@@ -145,6 +243,21 @@
      ],
      "rotate": 0,
      "color": "teal"
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
     }
    ]
   },
@@ -188,6 +301,21 @@
      "size": 190,
      "t0": 0.5,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "sad",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
     }
    ]
   },
@@ -221,6 +349,21 @@
      "code": "ca",
      "size": 85,
      "t0": 0.15
+    },
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "sad",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
     }
    ]
   },
@@ -235,7 +378,24 @@
    "hl": {
     "CAN": "red",
     "RUS": "orange"
-   }
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -112,
+      65
+     ],
+     "mood": "happy",
+     "look": [
+      0.8,
+      0
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
   },
   {
    "text": "Senin tahminin kaçtı? *Yorumlara yaz*, takip et!",
@@ -252,7 +412,24 @@
    ],
    "hl": {
     "CAN": "red"
-   }
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ca",
+     "at": [
+      -117,
+      58.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      0.6
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {

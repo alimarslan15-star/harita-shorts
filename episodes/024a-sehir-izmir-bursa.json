@@ -1,0 +1,654 @@
+{
+ "id": "024a-sehir-izmir-bursa",
+ "title": "İzmir mi Bursa mı? 3 turda kıyasladık",
+ "hook": [
+  "DEV DERBİ",
+  "*İZMİR VS BURSA*"
+ ],
+ "hud": "Şehir Kıyası",
+ "start_cam": [
+  28.1,
+  39.05,
+  12000
+ ],
+ "beats": [
+  {
+   "text": "*İzmir* ile *Bursa* karşı karşıya!",
+   "say": "İzmir ile Bursa karşı karşıya!",
+   "title": true,
+   "cam": [
+    28.1,
+    39.05,
+    12000
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "hold": 0.1,
+   "labels": [
+    [
+     "İZMİR",
+     27.0,
+     38.05,
+     "blue"
+    ],
+    [
+     "BURSA",
+     29.0,
+     39.75,
+     "green"
+    ]
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "angry",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "angry",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Üç tur var. Ve son turda *bir sürpriz* bekliyor.",
+   "say": "Üç tur var. Ve son turda, bir sürpriz bekliyor.",
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "3 TUR",
+    "*KİM KAZANIR?*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 0,
+     "sb": 0,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      28.6,
+      39.3
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Birinci tur: *yüzölçümü*. İzmir, yaklaşık *bin km²* daha büyük!",
+   "say": "Birinci tur: yüzölçümü. İzmir, Bursa'dan yaklaşık bin kilometrekare daha büyük!",
+   "cam": [
+    28.0,
+    39.0,
+    12500
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "1. TUR",
+    "*YÜZÖLÇÜMÜ*"
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "key": "va",
+     "at": [
+      26.95,
+      38.35
+     ],
+     "color": "blue",
+     "label": "11.891 KM²",
+     "size": 50,
+     "offset": [
+      -40,
+      -100
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      29.0,
+      40.05
+     ],
+     "color": "green",
+     "label": "10.813 KM²",
+     "size": 54,
+     "offset": [
+      0,
+      -100
+     ]
+    },
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 1,
+     "sb": 0,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0.55,
+     "pop": "a"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-35"
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "İkinci tur: *nüfus*. İzmir'de *dört buçuk milyon* kişi yaşıyor!",
+   "say": "İkinci tur: nüfus. İzmir'de dört buçuk milyon kişi yaşıyor!",
+   "cam": [
+    28.2,
+    39.05,
+    12000
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "2. TUR",
+    "*NÜFUS*"
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "key": "va",
+     "at": [
+      26.95,
+      38.35
+     ],
+     "color": "blue",
+     "label": "4,5 MİLYON",
+     "size": 50,
+     "offset": [
+      -40,
+      -100
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      29.0,
+      40.05
+     ],
+     "color": "green",
+     "label": "3,26 MİLYON",
+     "size": 54,
+     "offset": [
+      0,
+      -100
+     ]
+    },
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 2,
+     "sb": 0,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0.6,
+     "pop": "a"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-35"
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "👥",
+     "at": [
+      28.3,
+      39.0
+     ],
+     "size": 160,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Skor *2 – 0*. İzmir rahat. Ama Bursa'nın *gizli bir silahı* var.",
+   "say": "Skor iki sıfır. İzmir çok rahat. Ama Bursa'nın gizli bir silahı var.",
+   "cam": [
+    28.4,
+    39.2,
+    13000
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "SKOR",
+    "*2 – 0*"
+   ],
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 2,
+     "sb": 0,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.8,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "angry",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Son tur: *zirve*. Uludağ tam *2.543 metre*!",
+   "say": "Son tur: zirve. Uludağ, tam iki bin beş yüz kırk üç metre!",
+   "cam": [
+    28.4,
+    39.15,
+    12500
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "3. TUR",
+    "*ZİRVE*"
+   ],
+   "fx": [
+    {
+     "type": "point",
+     "key": "va",
+     "at": [
+      26.95,
+      38.35
+     ],
+     "color": "blue",
+     "label": "BOZDAĞ ~2.150 M",
+     "size": 50,
+     "offset": [
+      -40,
+      -100
+     ]
+    },
+    {
+     "type": "point",
+     "key": "vb",
+     "at": [
+      29.0,
+      40.05
+     ],
+     "color": "green",
+     "label": "ULUDAĞ 2.543 M",
+     "size": 54,
+     "offset": [
+      0,
+      -100
+     ]
+    },
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 2,
+     "sb": 1,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0.6,
+     "pop": "b"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-16"
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "happy",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏔️",
+     "at": [
+      29.75,
+      39.85
+     ],
+     "size": 160,
+     "t0": 0.25,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Maç bitti! Kupa *İzmir*'in: *2 – 1*. Ama zirve hâlâ Bursa'nın.",
+   "say": "Maç bitti! Kupa İzmir'in, iki bir. Ama zirve hâlâ Bursa'nın.",
+   "cam": [
+    28.1,
+    39.05,
+    12000
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "head": [
+    "KAZANAN",
+    "*İZMİR 2 – 1*"
+   ],
+   "head_t0": 0.2,
+   "fx": [
+    {
+     "type": "score",
+     "key": "score",
+     "y": 1420,
+     "a": "İZMİR",
+     "b": "BURSA",
+     "sa": 2,
+     "sb": 1,
+     "ca": "blue",
+     "cb": "green",
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "TR-35"
+    },
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "happy",
+     "look": [
+      0.5,
+      -0.6
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "sad",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏆",
+     "at": [
+      27.0,
+      39.3
+     ],
+     "size": 170,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sence kim kazanmalıydı? *Yorumlara yaz*, takip et!",
+   "say": "Sence kim kazanmalıydı? Yorumlara yaz, takip et!",
+   "cam": [
+    28.1,
+    39.05,
+    12000
+   ],
+   "hl": {
+    "TR-35": "blue",
+    "TR-16": "green"
+   },
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ei",
+     "at": [
+      27.75,
+      38.5
+     ],
+     "mood": "normal",
+     "look": [
+      0.6,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "eb",
+     "at": [
+      29.05,
+      40.3
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "İzmir mi Bursa mı? 3 turda kıyasladık 🏆 #shorts",
+  "description": "Ege'nin incisi ile Marmara'nın yeşili karşı karşıya: yüzölçümü, nüfus ve zirve. Son turda bir sürpriz var. Skor videoda.\n\nSıradaki kıyas hangi iki şehir olsun? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#izmir",
+   "#bursa",
+   "#uludağ",
+   "#şehirkıyası",
+   "#türkiye"
+  ]
+ },
+ "hl_fill": 0.8
+}

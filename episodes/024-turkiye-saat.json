@@ -28,10 +28,10 @@
      "type": "sticker",
      "emoji": "🌞",
      "at": [
-      43.3,
-      39.3
+      42.5,
+      41.9
      ],
-     "size": 220,
+     "size": 170,
      "t0": 0,
      "rot": 0
     },
@@ -39,15 +39,95 @@
      "type": "sticker",
      "emoji": "🌛",
      "at": [
-      28.3,
-      39.2
+      27.5,
+      41.9
      ],
-     "size": 200,
+     "size": 160,
      "t0": 0,
      "rot": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
     }
    ],
    "hold": 0.1
+  },
+  {
+   "text": "İkisi de *aynı saati* gösteriyor. Peki gerçek fark kaç dakika?",
+   "say": "İkisi de aynı saati gösteriyor. Peki aradaki gerçek fark, kaç dakika?",
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "normal",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      35,
+      41.9
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
   },
   {
    "text": "Neden? Çünkü aralarında yaklaşık *19 boylam* var.",
@@ -77,6 +157,36 @@
       42.5
      ],
      "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "normal",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
     },
     {
      "type": "place",
@@ -235,15 +345,137 @@
      "color": "yellow"
     },
     {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "surprised",
+     "look": [
+      -1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "surprised",
+     "look": [
+      1,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
      "type": "sticker",
      "emoji": "⏰",
      "at": [
       35,
-      39
+      41.6
      ],
-     "size": 230,
+     "size": 180,
      "t0": 0.4,
      "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yani Iğdır'da güneş *6'da* doğarsa, Gökçeada'da neredeyse *7.15*'te doğar!",
+   "say": "Yani Iğdır'da güneş altıda doğarsa, Gökçeada'da neredeyse yediyi çeyrek geçe doğar!",
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "GÜNEŞ FARKI",
+    "*76 DAKİKA*"
+   ],
+   "fx": [
+    {
+     "type": "meridian",
+     "lon": 25.67,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "meridian",
+     "lon": 44.82,
+     "lat": [
+      35.5,
+      42.5
+     ],
+     "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.6
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "t1",
+     "at": [
+      43.6,
+      39.75
+     ],
+     "color": "yellow",
+     "label": "06.00",
+     "size": 50,
+     "offset": [
+      -40,
+      -110
+     ]
+    },
+    {
+     "type": "point",
+     "key": "t2",
+     "at": [
+      26.6,
+      40.05
+     ],
+     "color": "blue",
+     "label": "~07.15",
+     "size": 50,
+     "offset": [
+      50,
+      -110
+     ],
+     "t0": 0.5
     }
    ]
   },
@@ -262,50 +494,36 @@
      "code": "tr",
      "size": 85,
      "t0": 0.15
-    }
-   ]
-  },
-  {
-   "text": "Bonus: *Rusya*'da ise tam *11* saat dilimi var.",
-   "say": "Bonus: Rusya'da ise tam on bir saat dilimi var.",
-   "cam": [
-    90,
-    55,
-    560
-   ],
-   "hl": {
-    "RUS": "red",
-    "TUR": "teal"
-   },
-   "head": [
-    "RUSYA",
-    "*11 SAAT DİLİMİ*"
-   ],
-   "fx": [
+    },
     {
-     "type": "bands",
-     "key": "bands",
-     "country": "RUS",
-     "edges": [
-      20,
-      35.5,
-      51,
-      66.5,
-      82,
-      97.5,
-      113,
-      128.5,
-      144,
-      159.5,
-      175,
-      190
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
      ],
-     "numbers": true,
-     "label_lat": 63,
-     "colors": [
-      "blue",
-      "purple"
-     ]
+     "mood": "normal",
+     "look": [
+      -0.5,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "normal",
+     "look": [
+      0.5,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
     }
    ]
   },
@@ -320,7 +538,39 @@
    "hl": {
     "TUR": "teal"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ig",
+     "at": [
+      43.1,
+      39.65
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "gk",
+     "at": [
+      27.4,
+      40.0
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.85,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {
