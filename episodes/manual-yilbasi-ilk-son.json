@@ -7,9 +7,9 @@
  ],
  "hud": "Haritanın Sırrı",
  "start_cam": [
-  -178,
+  -161,
   -12,
-  820
+  1300
  ],
  "beats": [
   {
@@ -17,9 +17,9 @@
    "text": "Yeni yıla dünyada *ilk* bu küçük ada giriyor!",
    "say": "Yeni yıla dünyada ilk, bu küçük ada giriyor!",
    "cam": [
-    -178,
+    -161,
     -12,
-    820
+    1300
    ],
    "hl": {
     "KIR": "pink",
@@ -56,78 +56,41 @@
      "color": "yellow"
     },
     {
-     "type": "sticker",
-     "emoji": "🏝️",
+     "type": "eyes",
+     "key": "ki",
      "at": [
-      -153,
-      -4
+      -157.4,
+      0.2
      ],
-     "size": 190,
-     "t0": 0.35,
-     "rot": -6,
-     "say": "İLK BİZ!"
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.3,
+     "t0": 0.1
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎆",
+     "at": [
+      -147,
+      8
+     ],
+     "size": 180,
+     "t0": 0.3,
+     "rot": 0
     }
    ],
    "hold": 0.1
   },
   {
-   "text": "Burası Kiribati'nin *Kiritimati Adası*. Saati Londra'dan tam *14 saat* ileri!",
-   "say": "Burası Kiribati'nin Kiritimati Adası. Saati, Londra'dan tam on dört saat ileri!",
+   "text": "Orada 2027 başladığında, bizde daha *öğle yemeği* vakti!",
+   "say": "Orada iki bin yirmi yedi başladığında, bizde daha öğle yemeği vakti!",
    "cam": [
-    -157.4,
-    1.9,
-    2600
-   ],
-   "hl": {
-    "KIR": "pink",
-    "NZL": "purple",
-    "WSM": "orange",
-    "AUS": "orange",
-    "PNG": "yellow",
-    "FJI": "red",
-    "TON": "purple",
-    "SLB": "yellow",
-    "VUT": "red",
-    "NCL": "yellow"
-   },
-   "head": [
-    "LONDRA'DAN",
-    "*14 SAAT İLERİ*"
-   ],
-   "fx": [
-    {
-     "type": "pin",
-     "at": [
-      -157.4,
-      1.9
-     ],
-     "label": "KİRİTİMATİ",
-     "t0": 0.1,
-     "offset": [
-      0,
-      -110
-     ]
-    },
-    {
-     "type": "sticker",
-     "emoji": "🏝️",
-     "at": [
-      -160.5,
-      4.6
-     ],
-     "size": 190,
-     "t0": 0.4,
-     "rot": -6
-    }
-   ]
-  },
-  {
-   "text": "Orada 2027 başladığında, bizde saat daha *öğlen biri*!",
-   "say": "Orada iki bin yirmi yedi başladığında, bizde saat daha öğlen biri!",
-   "cam": [
-    -160,
-    8,
-    800
+    -158,
+    -8,
+    1300
    ],
    "hl": {
     "KIR": "pink",
@@ -148,24 +111,11 @@
    "head_t0": 0.4,
    "fx": [
     {
-     "type": "pin",
-     "at": [
-      -157.4,
-      1.9
-     ],
-     "label": "KİRİTİMATİ",
-     "t0": 0,
-     "offset": [
-      0,
-      -110
-     ]
-    },
-    {
      "type": "sticker",
      "emoji": "🎆",
      "at": [
-      -150,
-      12
+      -145,
+      0
      ],
      "size": 200,
      "t0": 0.3,
@@ -182,6 +132,76 @@
      "color": "yellow",
      "label": "00:00",
      "label_lat": 55
+    },
+    {
+     "type": "eyes",
+     "key": "ki",
+     "at": [
+      -157.4,
+      0.2
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Burası Kiribati'nin *Kiritimati Adası*. Saati, Londra'dan *14 saat* ileri!",
+   "say": "Burası Kiribati'nin Kiritimati Adası. Saati, Londra'dan tam on dört saat ileri!",
+   "cam": [
+    -157.4,
+    1.9,
+    2600
+   ],
+   "hl": {
+    "KIR": "pink",
+    "NZL": "purple",
+    "WSM": "orange",
+    "AUS": "orange",
+    "PNG": "yellow",
+    "FJI": "red",
+    "TON": "purple",
+    "SLB": "yellow",
+    "VUT": "red",
+    "NCL": "yellow"
+   },
+   "head": [
+    "TÜRKİYE SAATİYLE",
+    "*31 ARALIK 13:00*"
+   ],
+   "fx": [
+    {
+     "type": "pin",
+     "at": [
+      -157.4,
+      1.9
+     ],
+     "label": "KİRİTİMATİ",
+     "t0": 0.1,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "eyes",
+     "key": "ki",
+     "at": [
+      -157.4,
+      0.2
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0
     }
    ]
   },
@@ -325,78 +345,11 @@
    ]
   },
   {
-   "text": "Tokyo akşam altıda, Pekin yedide yeni yıla giriyor.",
-   "say": "Tokyo akşam altıda, Pekin ise yedide yeni yıla giriyor.",
-   "cam": [
-    128,
-    35,
-    1100
-   ],
-   "hl": {
-    "KIR": "pink",
-    "NZL": "purple",
-    "WSM": "orange",
-    "AUS": "orange",
-    "PNG": "yellow",
-    "FJI": "red",
-    "TON": "purple",
-    "SLB": "yellow",
-    "VUT": "red",
-    "NCL": "yellow",
-    "JPN": "red",
-    "CHN": "yellow"
-   },
-   "head": [
-    "TÜRKİYE SAATİYLE",
-    "*31 ARALIK 18:00 · 19:00*"
-   ],
-   "fx": [
-    {
-     "type": "pin",
-     "at": [
-      139.69,
-      35.69
-     ],
-     "label": "TOKYO",
-     "t0": 0.1,
-     "offset": [
-      0,
-      -110
-     ]
-    },
-    {
-     "type": "pin",
-     "at": [
-      116.4,
-      39.9
-     ],
-     "label": "PEKİN",
-     "t0": 0.5,
-     "offset": [
-      0,
-      -110
-     ]
-    },
-    {
-     "type": "meridian",
-     "key": "m",
-     "lon": 135,
-     "lat": [
-      -60,
-      70
-     ],
-     "color": "yellow",
-     "label": "00:00",
-     "label_lat": 55
-    }
-   ]
-  },
-  {
    "text": "Ve gece yarısı *Türkiye*'ye geliyor! Moskova da tam bizimle aynı anda.",
    "say": "Ve gece yarısı Türkiye'ye geliyor! Moskova da tam bizimle aynı anda.",
    "cam": [
-    38,
-    45,
+    36,
+    34,
     1500
    ],
    "clouds": true,
@@ -424,8 +377,8 @@
      "type": "sticker",
      "emoji": "🥂",
      "at": [
-      35,
-      42.7
+      42.5,
+      45.5
      ],
      "size": 200,
      "t0": 0.45,
@@ -443,12 +396,27 @@
      "color": "yellow",
      "label": "00:00",
      "label_lat": 55
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      33.5,
+      39.0
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 1.0,
+     "t0": 0.1
     }
    ]
   },
   {
-   "text": "Londra bizden üç saat sonra, New York ise ancak *sabah sekizde*!",
-   "say": "Londra bizden üç saat sonra. New York ise ancak sabah sekizde!",
+   "text": "New York ise yeni yıla ancak bizim *sabah sekizde* giriyor!",
+   "say": "New York ise yeni yıla, ancak bizim sabah sekizde giriyor!",
    "cam": [
     -35,
     42,
@@ -456,7 +424,6 @@
    ],
    "hl": {
     "TUR": "teal",
-    "GBR": "red",
     "USA": "blue"
    },
    "head": [
@@ -464,19 +431,6 @@
     "*1 OCAK 08:00*"
    ],
    "fx": [
-    {
-     "type": "pin",
-     "at": [
-      -0.13,
-      51.5
-     ],
-     "label": "LONDRA",
-     "t0": 0.1,
-     "offset": [
-      0,
-      -110
-     ]
-    },
     {
      "type": "pin",
      "at": [
@@ -602,6 +556,21 @@
      "t0": 0.5,
      "rot": -6,
      "say": "DAHA DÜN!"
+    },
+    {
+     "type": "eyes",
+     "key": "as",
+     "at": [
+      -170.0,
+      -15.2
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0.2
     }
    ]
   },
@@ -642,6 +611,21 @@
      "size": 200,
      "t0": 0.3,
      "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "as",
+     "at": [
+      -170.0,
+      -15.2
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 0.9,
+     "t0": 0
     }
    ]
   },
@@ -682,12 +666,12 @@
    ]
   },
   {
-   "text": "Sen yeni yıla evde mi gireceksin, dışarıda mı? *Yorumlara yaz*, takip et!",
-   "say": "Sen yeni yıla evde mi gireceksin, dışarıda mı? Yorumlara yaz, takip et!",
+   "text": "Sen yeni yıla nerede gireceksin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen yeni yıla nerede gireceksin? Beğen, yorumlara yaz, takip et!",
    "cam": [
-    -178,
+    -161,
     -12,
-    820
+    1300
    ],
    "hl": {
     "KIR": "pink",
@@ -701,7 +685,24 @@
     "VUT": "red",
     "NCL": "yellow"
    },
-   "hold": 0.5
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ki",
+     "at": [
+      -157.4,
+      0.2
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
   }
  ],
  "youtube": {
