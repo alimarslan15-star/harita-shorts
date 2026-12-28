@@ -666,8 +666,8 @@
    ]
   },
   {
-   "text": "Sen yeni yıla nerede gireceksin? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sen yeni yıla nerede gireceksin? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen yeni yıla evde mi gireceksin, dışarıda mı? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sen yeni yıla evde mi gireceksin, dışarıda mı? Kaydet, yorumlara yaz, takip et!",
    "cam": [
     -161,
     -12,
