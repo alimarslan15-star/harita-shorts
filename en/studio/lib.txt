@@ -1,0 +1,175 @@
+from kit import *
+import timing,random
+B,CAPS=timing.load()
+def Wd(b,w,n=0):
+    b-=1;k=[i for i,x in enumerate(B[b]['toks']) if x==w][n];return B[b]['T'][k][0]
+END=B[-1]['end']+.45;CAPS[0][0]=-1
+SFX=[];LINT=[]
+class Sc:
+    def __init__(s,a):s.a=a;s.L=[];s.cam=(1.,1.045,540,900)
+    def add(s,sh,at,dur=.35,fx=None,out=None,snd='pen'):
+        s.L.append((sh,at,dur,fx,out))
+        if snd=='pen' and dur>=.3 and at>=0:SFX.append(('pen',at,dur))
+        elif snd not in('pen',None):SFX.append((snd,at,dur))
+    def draw(s,cx,t,v):
+        for sh,at,dur,fx,out in s.L:
+            if t<at or(out and t>=out):continue
+            g=sh(t) if callable(sh) else sh;u=pr(t,at,dur) if dur>0 else 1.
+            if fx:g=fx(t,g)
+            if g:paint(cx,g,u,v)
+def pop(at,px,py,d=.28,rot=0):return lambda t,g:T(g,s=max(.02,back(pr(t,at,d))),px=px,py=py,rot=rot)
+def slam(at,px,py,rot=0,d=.16):return lambda t,g:T(g,s=1+1.6*(1-ez(pr(t,at,d))),px=px,py=py,rot=rot)
+def num(n):return f"{int(n):,}"
+D=dict(hair=1)
+def tx(s,x,y,mw,h,c=INK,k=.115):
+    """text no wider than mw, vertically centred on y"""
+    h=min(h,mw/twidth(s,1));LINT.append((s,x,twidth(s,h)));return text(s,x,y-h/2,h,c,max(4,h*k))
+def run(x,y,t,go=1.,s=1,sp=9,**k):
+    p=t*sp;a=math.sin(p)*50*go;return man(x,y-abs(math.cos(p))*9*go,s,fl=-a-6,fr=a+6,flyL=max(0,math.cos(p))*30*go,flyR=max(0,-math.cos(p))*30*go,t=t,**k)
+def stamp(s,x,y,h,c=RED,pad=34):
+    w=twidth(s,h);return [rect(x-w/2-pad,y-h*.5-pad*.6,w+2*pad,h+pad*1.2,w=11,c=c,fill=WH)]+text(s,x,y-h*.5,h,c,h*.15)
+YL=(1.0,.93,.62)
+def tick(x,y,s=1,nums=None,hit=0,col=YL,lab='LOTTO'):
+    """lottery ticket centred on (x,y); 300x190 at s=1"""
+    lw=max(3,OB*min(1.2,s**.5));o=[rect(x-150*s,y-95*s,300*s,190*s,w=lw,fill=col)]
+    if s<.45:return o+[line((x-100*s,y-36*s),(x+100*s,y-36*s),w=lw,c=RED),line((x-110*s,y+34*s),(x+110*s,y+34*s),w=lw*.8,c=GRAY)]
+    o+=text(lab,x,y-72*s,50*s,RED,8*s)
+    if nums:
+        for i,n in enumerate(nums):
+            cx=x+(i-2.5)*47*s;o+=[S(arc(cx,y+36*s,21*s,21*s,0,360,18),lw*.7,INK,GOLD if i<hit else WH)]+text(str(n),cx,y+25*s,22*s,INK,3.4*s)
+    else:o+=[line((x-110*s,y+20*s),(x+110*s,y+20*s),w=lw*.7,c=GRAY),line((x-110*s,y+54*s),(x+60*s,y+54*s),w=lw*.7,c=GRAY)]
+    return o
+def ball(x,y,r,n,fill=WH,c=INK):return [S(arc(x,y,r,r,0,360,26),max(4,r*.12),INK,fill)]+text(str(n),x,y-r*.44,r*.88,c,max(3,r*.13))
+def stack(x,y,n,s=1,wd=130):
+    """pile of tickets, base centre (x,y)"""
+    o=[]
+    for i in range(n):o+=[rect(x-wd/2*s+(5*s if i%2 else -3*s),y-(i+1)*20*s,wd*s,20*s,w=max(3,5*s),fill=YL)]
+    return o
+def store(x,y,s=1,lab='STORE',c=RED):
+    """shop front, base centre (x,y); 300x300"""
+    o=[rect(x-140*s,y-230*s,280*s,230*s,w=OB,fill=WH),rect(x-110*s,y-120*s,110*s,80*s,w=DE,fill=SKY),rect(x+30*s,y-130*s,74*s,130*s,w=DE,fill=LG)]
+    for i in range(6):o+=[S([(x+(-150+i*50)*s,y-232*s),(x+(-100+i*50)*s,y-232*s),(x+(-104+i*50)*s,y-180*s)]+[(x+(-125+i*50)*s,y-162*s),(x+(-146+i*50)*s,y-180*s),(x+(-150+i*50)*s,y-232*s)],DE,INK,(.93,.55,.52) if i%2 else WH)]
+    return o+[rect(x-100*s,y-300*s,200*s,62*s,w=DE,fill=WH)]+tx(lab,x,y-269*s,180*s,40*s,c)
+def bag(x,y,s=1):
+    return [S([(x-34*s,y-190*s),(x-60*s,y-228*s),(x+60*s,y-228*s),(x+34*s,y-190*s)]+[(x+34*s+ (92*s)*math.sin(u*math.pi*.5)**.8,y-190*s+130*s*u) for u in(.25,.5,.75,1)]+[(x+110*s,y-14*s),(x+70*s,y),(x-70*s,y),(x-110*s,y-14*s)]+[(x-34*s-(92*s)*math.sin(u*math.pi*.5)**.8,y-190*s+130*s*u) for u in(1,.75,.5,.25)]+[(x-34*s,y-190*s)],CO,INK,(.80,.90,.78)),line((x-38*s,y-188*s),(x+38*s,y-188*s),w=OB)]+text('$',x,y-128*s,92*s,GRN,13*s)
+def clock(x,y,r,a,b=0):return [S(arc(x,y,r,r,0,360,34),CO,INK,WH),line((x,y),(x+r*.62*math.sin(a),y-r*.62*math.cos(a)),w=OB),line((x,y),(x+r*.4*math.sin(b),y-r*.4*math.cos(b)),w=CO)]+[line((x+r*.84*math.sin(k*math.pi/6),y-r*.84*math.cos(k*math.pi/6)),(x+r*.93*math.sin(k*math.pi/6),y-r*.93*math.cos(k*math.pi/6)),w=DE) for k in range(12)]
+def suit(x,y,s=1,**k):
+    """the boss: a man with a red tie"""
+    g=man(x,y,s,**k);l=k.get('lean',0);n=(x+l*s,y-300*s)
+    return g+[S([(n[0],n[1]+6*s),(n[0]-13*s,n[1]+34*s),(n[0],n[1]+112*s),(n[0]+13*s,n[1]+34*s),(n[0],n[1]+6*s)],4,INK,RED)]
+def mascot(x,y,s,arms=False):
+    """pudding cup with round glasses and a grin, base centre (x,y)"""
+    lw=9*s**.6 if s<2 else 7.2*s
+    o=[]
+    if arms:o+=[limb((x-52*s,y-62*s),(x-104*s,y-112*s),-14*s,lw),limb((x+52*s,y-62*s),(x+104*s,y-112*s),14*s,lw),limb((x-22*s,y),(x-26*s,y+44*s),0,lw),limb((x+22*s,y),(x+26*s,y+44*s),0,lw)]
+    o+=[S([(x-64*s,y-122*s),(x-47*s,y),(x+47*s,y),(x+64*s,y-122*s),(x-64*s,y-122*s)],lw,INK,CHOC)]
+    o+=[S(arc(x,y-122*s,70*s,17*s,-95,268,40),lw,INK,WH),S([(x+58*s,y-126*s),(x+84*s,y-142*s),(x+94*s,y-124*s),(x+68*s,y-114*s)],lw*.8,INK,WH)]
+    for k in(-1,1):
+        o+=[S(arc(x+k*24*s,y-76*s,21*s,21*s,0,360,30),lw*.85,INK,WH),S(arc(x+k*24*s+3*s,y-75*s,5*s,9.5*s,0,360,16),1,INK,INK)]
+    o+=[line((x-4*s,y-78*s),(x+4*s,y-78*s),w=lw*.85)]
+    o+=[S(arc(x,y-44*s,22*s,23*s,0,180,18)+[(x+22*s,y-44*s)],lw*.75,INK,(1,1,1))]
+    return o
+OR=(.08,.66,.74);OR2=(.22,.75,.81);CB=(.27,.50,.86);PP=(1.0,.985,.93);WD=(.66,.44,.27)
+def halo(g,k=30,c=WH):return [(p,w+k,c,None) for p,w,_,_ in g]+g
+BG=[S([(-40,-40),(1120,-40),(1120,1960),(-40,1960),(-40,-40)],0,INK,OR)]+[S([(540,900),(540+2400*math.cos(i*math.pi/12),900+2400*math.sin(i*math.pi/12)),(540+2400*math.cos((i+.5)*math.pi/12),900+2400*math.sin((i+.5)*math.pi/12)),(540,900)],0,INK,OR2) for i in range(24)]
+def card(x,y,s=1,rot=0,c=CB):
+    """credit card centred on (x,y), 300x190 at s=1"""
+    lw=max(4,OB*min(1.4,s**.5));g=[S([(x+a*s,y+b*s) for a,b in((-136,-95),(136,-95),(150,-81),(150,81),(136,95),(-136,95),(-150,81),(-150,-81),(-136,-95))],lw,INK,c),rect(x-112*s,y-34*s,54*s,42*s,w=lw*.7,fill=GOLD)]
+    g+=text('CARD',x+52*s,y-74*s,36*s,WH,5.5*s)
+    for i in range(4):g+=[line((x+(-112+i*58)*s,y+38*s),(x+(-74+i*58)*s,y+38*s),w=8*s,c=WH)]
+    return T(g,rot=rot,px=x,py=y)
+def paper(x,y,w,h,title=None,c=PP,th=70,tc=INK):
+    """sheet, top left (x,y)"""
+    g=[S([(x,y),(x+w-60,y),(x+w,y+60),(x+w,y+h),(x,y+h),(x,y)],CO+1,INK,c),line((x+w-60,y),(x+w-60,y+60),(x+w,y+60),w=OB)]
+    return g+(tx(title,x+w/2-14,y+30+th*.6,w-150,th,tc,.15) if title else [])
+def env(x,y,s=1,rot=0):
+    g=[rect(x-130*s,y-85*s,260*s,170*s,w=max(4,OB*s**.5),fill=WH),line((x-130*s,y-85*s),(x,y+20*s),(x+130*s,y-85*s),w=max(4,OB*s**.5))];return T(g,rot=rot,px=x,py=y)
+def bank(x,y,s=1):
+    """bank front, base centre (x,y); 420 wide, 400 high"""
+    o=[rect(x-190*s,y-250*s,380*s,250*s,w=CO,fill=(.90,.91,.94)),S([(x-225*s,y-250*s),(x,y-395*s),(x+225*s,y-250*s),(x-225*s,y-250*s)],CO,INK,(.80,.83,.89)),rect(x-215*s,y-28*s,430*s,28*s,w=OB,fill=LG)]
+    for k in(-140,-62,62,140):o+=[rect(x+(k-17)*s,y-240*s,34*s,212*s,w=DE,fill=WH)]
+    return o+[rect(x-34*s,y-130*s,68*s,102*s,w=DE,fill=BR)]+text('BANK',x,y-322*s,52*s,INK,8*s)
+def banker(x,y,s=1,**k):
+    """suit, side hair and glasses"""
+    k.setdefault('hair',9);l=k.get('lean',0);hx=x+l*1.25*s;hy=y-364*s
+    return suit(x,y,s,glasses=True,**k)+[curve((hx-64*s,hy-14*s),(hx-84*s,hy-34*s),(hx-58*s,hy-46*s),w=11*s),curve((hx+64*s,hy-14*s),(hx+84*s,hy-34*s),(hx+58*s,hy-46*s),w=11*s)]
+def hero(x,y,s=1,**k):
+    k.setdefault('hair',1);k.setdefault('body',(.10,.45,.32));return man(x,y,s,**k)
+def pencil(x,y,s=1,rot=.6):
+    """tip at (x,y)"""
+    g=[rect(x-17*s,y-250*s,34*s,205*s,w=OB,fill=GOLD),S([(x-17*s,y-45*s),(x+17*s,y-45*s),(x,y),(x-17*s,y-45*s)],OB,INK,WH),rect(x-17*s,y-285*s,34*s,38*s,w=OB,fill=(.95,.66,.68))];return T(g,rot=rot,px=x,py=y)
+def glass(x,y,r=80,c=SKY):return [line((x+r*.7,y+r*.7),(x+r*1.7,y+r*1.7),w=r*.26),S(arc(x,y,r,r,0,360,30),r*.15,INK,c)]
+def gavel(x,y,s,rot):return T([rect(x-12*s,y-8*s,24*s,190*s,w=OB,fill=WD),rect(x-78*s,y-60*s,156*s,80*s,w=CO,fill=WD)],rot=rot,px=x,py=y+180*s)
+FL=lambda y=1335:[line((40,y),(1040,y),w=CO)]
+CASH=(.62,.84,.62);DKG=(.18,.20,.25)
+def bill(x,y,s=1,rot=0):
+    lw=max(3,OB*min(1.2,s**.5));return T([rect(x-75*s,y-38*s,150*s,76*s,w=lw,fill=CASH),S(arc(x,y,22*s,22*s,0,360,16),lw*.7,INK,WH)]+text('$',x,y-15*s,30*s,GRN,4.5*s),rot=rot,px=x,py=y)
+def wad(x,y,n,s=1,cols=1):
+    """stacks of banknotes, base centre (x,y)"""
+    o=[]
+    for c in range(cols):
+        xx=x+(c-(cols-1)/2)*170*s;m=n[c] if isinstance(n,(list,tuple)) else n
+        for i in range(m):o+=[rect(xx-76*s+(4*s if i%2 else -4*s),y-(i+1)*30*s,152*s,30*s,w=max(3,5.5*s),fill=CASH),rect(xx-16*s+(4*s if i%2 else -4*s),y-(i+1)*30*s,32*s,30*s,w=0,fill=WH)]
+    return o
+def boss(x,y,s=1,**k):
+    """studio boss: suit, slick hair, dark glasses"""
+    k.setdefault('hair',1);l=k.get('lean',0);lk=k.get('look',(0,0));hx=x+l*1.25*s+lk[0]*.7*s;hy=y-364*s+lk[1]*.7*s
+    g=suit(x,y,s,**k)
+    for d in(-1,1):g+=[S([(hx+d*4*s,hy-22*s),(hx+d*48*s,hy-24*s),(hx+d*42*s,hy+4*s),(hx+d*26*s,hy+12*s),(hx+d*8*s,hy+4*s),(hx+d*4*s,hy-22*s)],3,INK,DKG)]
+    return g+[line((hx-6*s,hy-18*s),(hx+6*s,hy-18*s),w=6*s)]
+def cinema(x,y,s=1,l1='HARRY',l2='POTTER 5'):
+    """movie theatre, base centre (x,y); 640 wide 640 high"""
+    o=[rect(x-270*s,y-560*s,540*s,560*s,w=CO,fill=(.93,.80,.62)),rect(x-315*s,y-500*s,630*s,250*s,w=CO,fill=RED),rect(x-285*s,y-472*s,570*s,194*s,w=OB,fill=WH)]
+    for i in range(11):o+=[S(arc(x+(-300+i*60)*s,y-486*s,8*s,8*s,0,360,10),2,INK,GOLD),S(arc(x+(-300+i*60)*s,y-264*s,8*s,8*s,0,360,10),2,INK,GOLD)]
+    o+=tx(l1,x,y-420*s,500*s,78*s,INK,.15)+tx(l2,x,y-326*s,500*s,78*s,INK,.15)
+    for k in(-90,90):o+=[rect(x+(k-78)*s,y-205*s,156*s,205*s,w=OB,fill=SKY),line((x+(k*.35)*s,y-115*s),(x+(k*.35)*s,y-85*s),w=OB)]
+    return o
+def row(y,l,x0=150,h=68):return text(l,x0,y-h/2,h,INK,h*.15,'l')
+def moth(x,y,t,s=1):
+    f=.45+.55*abs(math.sin(t*16));return [S([(x,y),(x+d*46*s*f,y-34*s),(x+d*50*s*f,y+6*s),(x,y+6*s)],DE,INK,(.80,.76,.68)) for d in(-1,1)]+[line((x,y-10*s),(x,y+18*s),w=9*s)]
+def safe(x,y,s=1):return [rect(x-190*s,y-380*s,380*s,370*s,w=CO+3,fill=(.62,.65,.70)),rect(x-150*s,y-340*s,300*s,290*s,w=CO,fill=DKG),S([(x+190*s,y-380*s),(x+320*s,y-420*s),(x+320*s,y+20*s),(x+190*s,y-10*s),(x+190*s,y-380*s)],CO,INK,(.72,.75,.80)),S(arc(x+258*s,y-200*s,34*s,46*s,0,360,20),OB,INK,LG)]
+
+# ---- visual language v2 (rules of the map channel, translated to stickmen) ----
+def room(c,f=None,y=1335):
+    """coloured set: wall + floor, so no scene is bare white"""
+    f=f or tuple(v*.86 for v in c);return [S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,c),S([(-90,y),(1170,y),(1170,2010),(-90,2010),(-90,y)],0,INK,f),line((-90,y),(1170,y),w=CO)]
+def eyes(x,y,s=1,mood='normal',look=(0,0),t=0):
+    """gives any object a face; same key moods as the map channel"""
+    o=[];bl=(t*.41)%1>.955 or mood=='sleepy';R=34*s*(1.18 if mood=='surprised' else 1)
+    for k in(-1,1):
+        cx=x+k*40*s
+        if bl:o+=[S(arc(cx,y,R*.8,R*.45,10,170,10),7*s)];continue
+        if mood=='happy' and False:pass
+        o+=[S(arc(cx,y,R,R*1.08,0,360,24),6.5*s,INK,WH)]
+        p=(9 if mood=='surprised' else 14)*s;o+=[S(arc(cx+look[0]*15*s,y+look[1]*15*s,p,p*1.15,0,360,14),1,INK,INK),S(arc(cx+look[0]*15*s-p*.3,y+look[1]*15*s-p*.4,p*.3,p*.3,0,360,8),1,WH,WH)]
+        if mood=='angry':o+=[line((cx-k*34*s,y-20*s),(cx+k*34*s,y-52*s),w=11*s)]
+        if mood=='sad':o+=[line((cx-k*30*s,y-54*s),(cx+k*32*s,y-34*s),w=9*s)]
+    m=y+66*s
+    if mood in('happy',):o+=[S(arc(x,m-12*s,32*s,30*s,0,180,16)+[(x+32*s,m-12*s)],6*s,INK,(.80,.22,.22))]
+    elif mood=='surprised':o+=[S(arc(x,m+4*s,13*s,18*s,0,360,16),5*s,INK,INK)]
+    elif mood=='sad':o+=[S(arc(x,m+18*s,26*s,18*s,200,340,12),7*s)]
+    elif mood=='angry':o+=[line((x-22*s,m+6*s),(x-8*s,m-2*s),(x+8*s,m+6*s),(x+22*s,m-2*s),w=7*s)]
+    else:o+=[S(arc(x,m-10*s,24*s,16*s,20,160,12),7*s)]
+    return o
+def movie(x,y,s=1,mood='happy',look=(0,0),al=(-70,-60),ar=(70,-60),clap=0,t=0,legs=True,c=(.24,.27,.36)):
+    """the hero of the episode: a clapperboard with a face, feet at (x,y)"""
+    lw=9*s**.6;o=[];b=y-70*s
+    if legs:
+        for k in(-1,1):o+=[limb((x+k*48*s,b),(x+k*56*s,y),0,lw),line((x+k*56*s,y),(x+k*84*s,y),w=lw)]
+    o+=[limb((x-128*s,b-110*s),(x+(-128+al[0])*s,b+(-110+al[1])*s),16*s,lw),limb((x+128*s,b-110*s),(x+(128+ar[0])*s,b+(-110+ar[1])*s),-16*s,lw)]
+    o+=[rect(x-130*s,b-210*s,260*s,210*s,w=lw,fill=c)]
+    bar=[rect(x-130*s,b-262*s,260*s,48*s,w=lw,fill=WH)]+[S([(x+(-118+i*66)*s,b-262*s),(x+(-86+i*66)*s,b-262*s),(x+(-104+i*66)*s,b-214*s),(x+(-130+i*66 if i else -130)*s,b-214*s),(x+(-118+i*66)*s,b-262*s)],0,INK,INK) for i in range(4)]
+    return o+T(bar,rot=-clap*.42,px=x-130*s,py=b-214*s)+eyes(x,b-124*s,s*1.05,mood,look,t)
+def cam(sc,z0=1.,z1=1.05,px=540,py=900):sc.cam=(z0,z1,px,py)
+HEAD=[]
+def head(a,b,lab,fn,c=RED):
+    """persistent top line with the running number"""
+    HEAD.append((a,b,lab,fn,c))
+def head_draw(cx,t):
+    for a,b,lab,fn,c in HEAD:
+        if a<=t<b:
+            v=fn(t);w=max(twidth(lab,46),twidth(v,104))+90;u=back(pr(t,a,.3));g=[S([(540-w/2,196),(540+w/2,196),(540+w/2,402),(540-w/2,402),(540-w/2,196)],9,INK,WH)]+text(lab,540,218,46,INK,7)+text(v,540,282,96,c,16)
+            paint(cx,T(g,s=max(.02,u),px=540,py=300),1,0)
+SC=[]
+b=[x['start'] for x in B]
+cut=lambda t:t-.12

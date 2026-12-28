@@ -1,0 +1,158 @@
+PK=(.96,.50,.56);TL=(.38,.76,.78);GN=(.60,.83,.56);ORG=(1.0,.66,.30);VI=(.68,.58,.90);SKB=(.52,.76,.95);TAN=(.96,.85,.62);NV=(.20,.36,.62)
+def spot(c=(1.0,.66,.68)):return [S([(540+k*330,-60),(540+k*120-190,1335),(540+k*120+190,1335),(540+k*330,-60)],0,INK,c) for k in(-1,1)]
+def rain(t):return [z for i in range(16) for z in bill((i*271)%1080,((i*397+t*(520+40*(i%4)))%1330)-60,.75,math.sin(t*3+i)*.6)]
+def hook2():return halo(tx('IT MADE $938M',540,290,900,150,GRN,.18),34)+halo(tx('AND LOST MONEY',540,480,900,150,RED,.18),34)
+def opening(t):
+    """first picture, also the last one: the video loops on it"""
+    return movie(540,1335-9*30*1.1,1.12,'happy',(0,.1),al=(-66,-92+18*math.sin(t*15)),ar=(66,-92+18*math.cos(t*15)),clap=.5+.5*math.sin(t*13),t=t+.2)
+# 1 hook -----------------------------------------------------------------
+s=Sc(0);SC.append(s);op=Wd(1,'on')
+s.add(room(PK)+spot(),-1,0,snd=None)
+s.add(rain,-1,0,out=op,snd=None)
+def pile(t):
+    u=ez(pr(t,op,.45));return T(wad(540,1335,[4,7,9,7,4],1.1,5),dy=330*u)
+def hole(t):
+    u=ez(pr(t,op-.05,.2));return [S(arc(540,1345,470*u+1,54*u+1,0,360,40),CO,INK,(.16,.12,.16))]
+s.add(hole,op-.05,0,snd=None)
+def fall(t):
+    if t<op:return pile(t)+opening(t)
+    u=pr(t,op+.02,.5);y=lerp(1335-297,1480,u*u);g=T(pile(t),dy=0)+movie(540,y,1.12,'surprised',(0,-.9),al=(-60,-120+20*math.sin(t*30)),ar=(60,-120+20*math.cos(t*30)),clap=1,t=.2)
+    return g
+s.add(fall,-1,0,snd=None)
+s.add(lambda t:[S([(-90,1348),(1170,1348),(1170,2010),(-90,2010),(-90,1348)],0,INK,tuple(v*.86 for v in PK)),S(arc(540,1345,470,54,0,180,30),CO,INK)],op,0,snd=None)
+s.add(hook2(),-1,0,lambda t,g:T(g,s=1+.05*(1-ez(pr(t,-.1,.35)))+.03*max(0,math.sin((t-op)*30))*(op<t<op+.4),px=540,py=385),snd=None)
+SFX+=[('thud',0,0),('ding',.12,0),('whoosh',op,0),('thud',op+.5,0)]
+cam(s,1.0,1.06,540,800)
+# 2 seen it -----------------------------------------------------------------
+s=Sc(cut(b[1]));SC.append(s);a=b[1];an=Wd(2,'and');lk=Wd(2,'leaked');sw=Wd(2,'shows')
+s.add(room((.42,.40,.66)),a-.2,0,snd=None)
+s.add([rect(110,250,860,620,w=CO+4,fill=WH)],a-.2,0,out=an,snd=None)
+s.add(lambda t:movie(540+24*math.sin(t*5),850,1.45,'normal',(0,0),clap=.5+.5*math.sin(t*9),t=.2,c=INK)[:12],a-.2,0,out=an,snd=None)
+s.add(lambda t:tx('?',540+24*math.sin(t*5),640,220,250,GOLD,.2),a,0,pop(a,540,640),out=an,snd='pop')
+def crowd(t):
+    o=[]
+    for r,(y,n) in enumerate(((1120,5),(1290,4))):
+        for i in range(n):
+            x=540+(i-(n-1)/2)*215;q=y-10*abs(math.sin(t*5+i*1.7+r));o+=[S(arc(x,q,66,68,0,360,24),CO,INK,((.93,.75,.60),(.80,.60,.45),(.98,.86,.72))[(i+r)%3]),S(arc(x,q-6,67,66,185,355,16),18),S([(x-95,q+190),(x-80,q+90),(x+80,q+90),(x+95,q+190)],CO,INK,(RED,BLUE,GRN,GOLD)[(i+2*r)%4])]
+    return o
+s.add(crowd,a-.2,0,out=an,snd=None)
+def page(rows=5):return paper(150,250,780,960)+[z for j in range(rows) for z in (line((215,430+j*130),(560+(j*83%90),430+j*130),w=13,c=GRAY),line((720,430+j*130),(860,430+j*130),w=13,c=GRAY))]
+s.add(lambda t:T(page(),dy=-1300*(1-back(pr(t,an,.35))),rot=.05*math.sin(t*4),px=540,py=700),an,0,snd='peel')
+s.add(lambda t:eyes(540,340,.95,'surprised' if t>lk else 'normal',(math.sin(t*4),.3),t=.2),an+.3,0,pop(an+.3,540,340),snd=None)
+s.add(lambda t:glass(lerp(1150,790,ez(pr(t,sw-.1,.35)))-(t-sw)*30,lerp(1200,560,ez(pr(t,sw-.1,.35)))+(t-sw)*230,120)+text('$?',lerp(1150,790,ez(pr(t,sw-.1,.35)))-(t-sw)*30,lerp(1200,560,ez(pr(t,sw-.1,.35)))+(t-sw)*230-50,100,RED,17),sw-.1,0,snd='whoosh')
+# 3 theaters -------------------------------------------------------------------
+s=Sc(cut(b[2]));SC.append(s);a=b[2];tk=Wd(3,'take');fa=Wd(3,'fair')
+s.add(room(GN),a-.2,0,snd=None)
+def theater(t):
+    k=1+.03*math.sin(t*9);g=cinema(800,1335,.78,'MOVIE','THEATER')[:-1];return T(g,sx=k,s=2-k,px=800,py=1335)+eyes(800,1258,.85,'happy',(-.8,0),t)
+s.add(theater,a-.2,0,snd=None)
+def grab(t):
+    n=int(3*ez(pr(t,tk,.7)));o=wad(290,1335,[6-n,9-n,6-n],.95,3)
+    for i in range(6):
+        u=pr(t,tk+i*.09,.45)
+        if 0<u<1:o+=bill(lerp(330,760,u),lerp(1090,1180,u)-330*math.sin(3.14*u),.9,u*5)
+    return o+movie(290,1335-(9-n)*28.5,.95,'happy' if t>fa else 'surprised',(.9,.2),al=(-50,30),ar=(70,-40) if t<fa else (50,-110),clap=.3+.3*math.sin(t*9),t=t)
+s.add(grab,a-.2,0,snd=None)
+s.add(halo(tx('FAIR',540,430,560,220,GRN,.18),34),fa-.05,0,pop(fa-.05,540,430,rot=-.05),snd='ding')
+cam(s,1.0,1.05,540,1100)
+# 4 giant bill --------------------------------------------------------------------
+s=Sc(cut(b[3]));SC.append(s);a=b[3];gi=Wd(4,'giant');tw=Wd(4,'two');wh=Wd(4,'who');so=Wd(4,'so')
+s.add(room(ORG),a-.2,0,snd=None)
+s.add(lambda t:wad(540,1335,[3,6,3],1.1,3) if t<gi+.12 else wad(540,1335,[2,3,2],1.1,3),a-.2,0,out=so-.05,snd=None)
+s.add(lambda t:movie(540,1335-(6 if t<gi+.12 else 3)*33,1.05,'happy' if t<gi-.25 else 'surprised',(0,-1) if t<gi+.1 else (.3,-.9),al=(-70,-30),ar=(70,-30),clap=0 if t<gi else .8*abs(math.sin(t*12)),t=t),a-.2,0,out=so-.05,snd=None)
+def bigbill(t):
+    u=pr(t,gi-.22,.34);y=lerp(-900,0,u*u);sq=1-.06*math.exp(-max(0,t-gi-.12)*9)*math.cos((t-gi)*30)*(t>gi+.12)
+    g=paper(170,470,740,430,'BILL',th=92)+(tx('$212M',540,775,620,180,RED,.18) if t>tw-.05 else [line((250,y),(830,y),w=12,c=GRAY) for y in(690,760,830)])
+    return T(g,dy=y,s=sq,sx=2-sq,px=540,py=900)
+s.add(bigbill,gi-.22,0,out=so-.05,snd=None)
+SFX+=[('thud',gi+.12,0),('stamp',tw-.05,0)]
+def sender(t):
+    g=env(540,760,2.5,.04*math.sin(t*6));sh=[(p,w,INK,None if f is None else INK) for p,w,_,f in boss(540,1335,1.0,al=(-60,-60),ar=(60,-60),t=.2)]
+    return sh and T([(p,w+10,INK,INK if f else None) for p,w,_,f in boss(540,1500,2.1,al=(-95,10),ar=(95,10),t=.2)],dy=0)
+s.add(sender,so-.05,0,lambda t,g:T(g,dy=900*(1-ez(pr(t,so-.05,.3)))),snd='whoosh')
+s.add(lambda t:tx('?',540,738,170,200,GOLD,.2),wh-.1,0,pop(wh-.1,540,738),snd='pop')
+head(tw+.35,b[4]-.12,'FEES SO FAR',lambda t:f"${int(212*ez(pr(t,tw+.35,.6)))}M")
+cam(s,1.0,1.07,540,850)
+# 5 own studio ----------------------------------------------------------------------
+s=Sc(cut(b[4]));SC.append(s);a=b[4];st=Wd(5,'studio');th=Wd(5,'the');py=Wd(5,'paying')
+s.add(room(VI),a-.3,0,snd=None)
+s.add(lambda t:[S([(540,560),(540+1500*math.cos(i*.5236+t*.5),560+1500*math.sin(i*.5236+t*.5)),(540+1500*math.cos(i*.5236+.26+t*.5),560+1500*math.sin(i*.5236+.26+t*.5)),(540,560)],0,INK,(.78,.70,.96)) for i in range(12)],a,0,out=th-.05,snd=None)
+s.add(lambda t:boss(540,1500,2.1,al=(-95,10+14*math.sin(t*9)),ar=(95,10+14*math.cos(t*9)),mouth='grin',t=t),a-.3,0,out=th-.05,snd=None)
+s.add(lambda t:halo(tx('THE STUDIO!',540,350,900,190,RED,.18),34),st-.05,0,slam(st-.05,540,350),out=th-.05,snd='stamp')
+def pay(t):
+    p=(t-th)*6.2;u=.5-.5*math.cos(p);r=math.sin(p)>0
+    g=boss(470,1335,1.6,al=(-140,-10-26*(1-u)),ar=(140,-10-26*u),mouth='grin',look=(20*(u-.5)*2,6),t=t)
+    return g+T(bag(0,0,.66),dx=lerp(246,694,u),dy=985+95*abs(math.sin(p)))
+s.add(pay,th-.05,0,snd='whoosh')
+s.add(lambda t:movie(905,1335,.72,'angry',(-.9,-.6),al=(-60,-50),ar=(20,70),clap=.5*abs(math.sin(t*10)),t=t),th,0,pop(th,905,1200),snd='pop')
+s.add(halo(tx('PAYING ITSELF',540,420,900,170,RED,.18),34),py-.05,0,slam(py-.05,540,420),snd='stamp')
+cam(s,1.02,1.08,540,800)
+# 6 more bills -------------------------------------------------------------------------
+s=Sc(cut(b[5]));SC.append(s);a=b[5];ad=Wd(6,'advertising');nt=Wd(6,'interest');pi=Wd(6,'pile');sk=Wd(6,'shrinking')
+s.add(room(SKB),a-.2,0,snd=None)
+def melt(t):
+    n=8-int(2.99*pr(t,ad,.25))-int(2.99*pr(t,nt,.25))-int(1.99*pr(t,sk,.4));q=max(1,n-3);md='surprised' if t<pi else 'sad'
+    return wad(540,1335,[q,max(1,n),q],1.15,3)+movie(540,1335-max(1,n)*34.5,1.05,md,(-.9 if t<nt else .9,-.4) if t<pi else (0,1),al=(-60,-30+30*(t<pi)*math.sin(t*20)),ar=(60,-30+30*(t<pi)*math.cos(t*20)),t=t)
+s.add(melt,a-.2,0,snd=None)
+def small(x,l,v,at,sd):
+    s.add(lambda t:T(paper(x-190,470,380,300)+tx(l,x-10,570,290,60,INK,.15)+tx(v,x,685,310,105,RED,.18),dx=sd*900*(1-back(pr(t,at-.1,.3))),rot=sd*.05+.02*math.sin(t*7),px=x,py=620),at-.1,0,snd='whoosh');SFX.append(('thud',at+.15,0))
+small(270,'ADS','$131M',ad,-1);small(810,'INTEREST','$57M',nt,1)
+head(a,b[6]-.12,'FEES SO FAR',lambda t:f"${int(212+131*ez(pr(t,ad+.1,.4))+57*ez(pr(t,nt+.1,.4)))}M")
+cam(s,1.0,1.05,540,1100)
+# 7 below zero ---------------------------------------------------------------------------
+s=Sc(cut(b[6]));SC.append(s);a=b[6];on=Wd(7,'one');ze=Wd(7,'zero')
+s.add([S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,(.80,.92,.98))],a-.2,0,snd=None)
+def sea(t):
+    w=lambda y,p,c:[S([(-90,y)]+[(x,y+13*math.sin(x*.016+t*3+p)) for x in range(-90,1200,45)]+[(1170,2010),(-90,2010),(-90,y)],CO,INK,c)]
+    return w(560,0,(.36,.62,.88))+w(980,2,NV)
+s.add(sea,a-.2,0,snd=None)
+def dive(t):
+    u=ez(pr(t,a+.15,ze-a+.2));y=lerp(800,1290,u);o=movie(620,y,1.0,'sad' if t>ze else 'surprised',(0,-1),al=(-60,-100+20*math.sin(t*12)),ar=(60,-100+20*math.cos(t*12)),clap=.3,t=t)
+    for i in range(7):
+        q=(t*.9+i*.143)%1;o+=[S(arc(620+90*math.sin(i*2.1)+12*math.sin(t*6+i),y-330*u-q*330,8+i%3*6,8+i%3*6,0,360,14),5,INK,WH)] if y-330*u-q*330>590 else []
+    return o
+s.add(dive,a-.2,0,snd=None)
+s.add([line((60,560),(250,560),w=12,c=RED)]+halo(tx('$0',150,480,170,110,INK,.17),20),a-.1,0,snd=None)
+s.add(lambda t:halo(tx(f"-${int(167*ez(pr(t,on,.9)))}M",540,300,880,240,RED,.18),36),on+.12,0,pop(on+.12,540,300),snd='count')
+SFX+=[('whoosh',a+.15,0),('thud',ze,0)]
+cam(s,1.0,1.04,540,900)
+# 8 name ---------------------------------------------------------------------------------
+s=Sc(cut(b[7]));SC.append(s);a=b[7];no=Wd(8,'no');it=Wd(8,'it');ha=Wd(8,'harry');nu=Wd(8,'number')
+s.add(room((.99,.80,.36)),a-.2,0,snd=None)
+def prem(t):
+    l=t>ha-.05;g=cinema(540,1335,1.32,'HARRY' if l else '? ? ?','POTTER 5' if t>nu-.05 else ('POTTER' if l else '? ? ?'))
+    if int(t*6)%2:g=[(p,w,c,(WH if f==GOLD else f)) for p,w,c,f in g]
+    return g
+s.add(prem,a-.2,0,lambda t,g:T(g,s=1+.05*math.exp(-max(0,t-ha)*7)*(t>ha),px=540,py=1000),snd=None)
+SFX+=[('stamp',ha-.05,0),('ding',nu,0)]
+s.add(lambda t:halo(tx('NOT A FLOP',540,340,860,180,GRN,.18),34),no-.05,0,slam(no-.05,540,340),out=ha-.05,snd='thud')
+s.add(lambda t:[z for i in range(26) for z in [S([((i*397+i*i*53)%1080,(i*611+i*i*97+t*560)%1300),((i*397+i*i*53)%1080+26*math.cos(t*5+i),(i*611+i*i*97+t*560)%1300+14)],15,(RED,BLUE,GRN,VI)[i%4])]],ha,0,snd=None)
+s.add(lambda t:movie(540,1400,1.0,'happy' if t>it else 'sad',(0,-.6),al=(-66,-80+26*math.sin(t*14)) if t>it else (-40,40),ar=(66,-80+26*math.cos(t*14)) if t>it else (40,40),clap=.5+.5*math.sin(t*12),t=t),a-.2,0,snd=None)
+cam(s,1.0,1.08,540,760)
+# 9 why it matters --------------------------------------------------------------------------
+s=Sc(cut(b[8]));SC.append(s);a=b[8];so=Wd(9,'some');sh=Wd(9,'share');bu=Wd(9,'but');np_=Wd(9,'no')
+s.add(room(TAN),a-.2,0,snd=None)
+def team(t):
+    o=[];m='flat' if t<so else ('grin' if t<bu else 'sad')
+    for i,(x,h,c) in enumerate(((150,0,(.10,.45,.32)),(400,2,BLUE),(650,1,(.62,.22,.45)))):
+        up=so<t<bu;o+=man(x,1335-(16*abs(math.sin(t*9+i)) if up else 0),1.05,hair=h,body=c,al=(-60,-90) if up else (-46,100),ar=(62,-90) if up else ((78,-4) if t>bu else (46,100)),mouth=m,brow=-8 if t>bu else 0,look=(11,-3),t=t+i*.3)
+    return o
+s.add(team,a-.2,0,snd=None)
+s.add(lambda t:tx('WHY?',540,420,640,250,INK,.18),a,0,slam(a,540,420),out=so-.05,snd='thud')
+s.add(lambda t:boss(910,1335,1.1,al=(-70,-70) if t<bu else (-90,30),ar=(46,100) if t<bu else (90,30),mouth='grin',look=(-11,0),t=t),so-.1,0,pop(so-.1,910,1150),snd='pop')
+s.add(lambda t:T(paper(560,330,420,480,'DEAL',th=90)+tx('SHARE OF',750,560,320,66,INK,.15)+tx('PROFIT',750,670,340,104,GRN,.18),rot=.05*math.sin(t*5),px=770,py=560),so+.1,0,pop(so+.1,770,560),out=bu-.05,snd='peel')
+s.add(lambda t:[z for d in(-1,1) for z in [S([(910+d*34,1175),(910+d*96,1190),(910+d*86,1262),(910+d*40,1240),(910+d*34,1175)],OB,INK,WH)]]+moth(850+60*math.sin(t*3),760+40*math.cos(t*4),t,1.2)+moth(985+40*math.sin(t*2.2+2),700+50*math.cos(t*3.1),t+.3,1.0),bu,0,pop(bu,910,1200),snd='whoosh')
+s.add(halo(tx('PROFIT: $0',540,430,900,210,RED,.18),36),np_-.05,0,slam(np_-.05,540,430),snd='stamp')
+cam(s,1.0,1.06,540,950)
+# 10 closing, ends on the opening picture -------------------------------------------------------
+s=Sc(cut(b[9]));SC.append(s);a=b[9];co=Wd(10,'comment');ys=Wd(10,'yes');nn=Wd(10,'no');sd=Wd(10,'send');Z=END
+s.add(room(PK)+spot(),a-.2,0,snd=None)
+s.add(lambda t:rain(t-Z),a-.2,0,snd=None)
+s.add(lambda t:T(wad(540,1335,[4,7,9,7,4],1.1,5))+opening(t-Z),a-.2,0,snd=None)
+LP=Z-.42
+s.add(halo(tx('WHICH MOVIE?',540,360,900,170,INK,.18),34),a,0,slam(a,540,360),out=co-.05,snd='thud')
+s.add(lambda t:T(bubble(280,420,200,130,tail=(400,700))+tx('YES',280,420,300,150,GRN,.18),rot=.05*math.sin(t*8),px=280,py=420),ys-.08,0,pop(ys-.08,280,420),out=sd-.05,snd='pop')
+s.add(lambda t:T(bubble(800,420,200,130,tail=(680,700))+tx('NO',800,420,300,150,RED,.18),rot=-.05*math.sin(t*8),px=800,py=420),nn-.08,0,pop(nn-.08,800,420),out=sd-.05,snd='pop')
+s.add(lambda t:halo(tx('SEND IT',450,400,640,190,BLUE,.18),34)+arrow((760,470),(960,330),.25,22,INK,60),sd-.05,0,pop(sd-.05,540,400),out=LP,snd='whoosh')
+s.add(hook2(),LP,0,lambda t,g:T(g,s=lerp(.6,1.036,ez(pr(t,LP,.35))),px=540,py=385),snd='whoosh')
+cam(s,1.0,1.035,540,800)
