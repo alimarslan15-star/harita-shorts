@@ -135,8 +135,8 @@
    ]
   },
   {
-   "text": "Sıradaki karşılaştırma ne olsun? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sıradaki karşılaştırma ne olsun? Beğen, yorumlara yaz, takip et!",
+   "text": "Kaç tanesini doğru bildin? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Kaç tanesini doğru bildin? Kaydet, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     36,
@@ -155,7 +155,7 @@
  "hud": "Hangisi büyük?",
  "youtube": {
   "title": "Türkiye mi büyük, Almanya mı? Van Gölü mü, Lüksemburg mu? 🤔 #shorts",
-  "description": "Türkiye mi büyük, Almanya mı? Van Gölü mü, Lüksemburg mu? Önce tahmin et, cevap videoda.\n\nSıradaki karşılaştırma ne olsun? Yorumlara yaz!",
+  "description": "Türkiye mi büyük, Almanya mı? Van Gölü mü, Lüksemburg mu? Önce tahmin et, cevap videoda.\n\nKaç tanesini doğru bildin? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

@@ -186,8 +186,8 @@
    ]
   },
   {
-   "text": "Sence bu bir gün yeniden olabilir mi? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sence bu bir gün yeniden olabilir mi? Beğen, yorumlara yaz, takip et!",
+   "text": "Sence bu bir gün yine olur mu? Evet mi, hayır mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sence bu bir gün yine olur mu? Evet mi, hayır mı? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     20,
@@ -203,7 +203,7 @@
  "hud": "Akdeniz",
  "youtube": {
   "title": "Akdeniz bir zamanlar kurudu mu? Efsane mi gerçek mi? 🌊 #shorts",
-  "description": "Akdeniz bir zamanlar gerçekten kurudu mu? Efsane mi gerçek mi? Cevap videoda.\n\nSence bu yeniden olabilir mi? Yorumlara yaz!",
+  "description": "Akdeniz bir zamanlar gerçekten kurudu mu? Efsane mi gerçek mi? Cevap videoda.\n\nSence bu bir gün yine olur mu? Evet mi, hayır mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

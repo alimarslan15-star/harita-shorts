@@ -430,8 +430,8 @@
    ]
   },
   {
-   "text": "Kızılırmak senin şehrinden geçiyor mu? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Kızılırmak senin şehrinden geçiyor mu? Beğen, yorumlara yaz, takip et!",
+   "text": "Kızılırmak senin şehrinden geçiyor mu? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Kızılırmak senin şehrinden geçiyor mu? Kaydet, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     35.6,

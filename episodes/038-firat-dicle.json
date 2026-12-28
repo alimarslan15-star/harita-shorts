@@ -830,8 +830,8 @@
    ]
   },
   {
-   "text": "Sen bu nehirlerden birini gördün mü? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sen bu nehirlerden birini gördün mü? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen bu nehirlerden birini gördün mü? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sen bu nehirlerden birini gördün mü? Kaydet, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     42,

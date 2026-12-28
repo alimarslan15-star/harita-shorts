@@ -396,8 +396,8 @@
    ]
   },
   {
-   "text": "Sen hangisine inanıyordun? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sen hangisine inanıyordun? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen bunu biliyor muydun? Evet mi, hayır mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen bunu biliyor muydun? Evet mi, hayır mı? Beğen, yorumlara yaz, takip et!",
    "cam": [
     35,
     41,
@@ -428,7 +428,7 @@
  ],
  "youtube": {
   "title": "Efsane mi Gerçek mi? Karadeniz adını suyunun renginden mi alıyor? 🌊 #shorts",
-  "description": "Karadeniz adını gerçekten koyu sularından mı alıyor? İpucu: Kızıldeniz ve Akdeniz. Cevap videoda.\n\nSen hangisine inanıyordun? Yorumlara yaz!",
+  "description": "Karadeniz adını gerçekten koyu sularından mı alıyor? İpucu: Kızıldeniz ve Akdeniz. Cevap videoda.\n\nSen bunu biliyor muydun? Evet mi, hayır mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

@@ -625,8 +625,8 @@
    ]
   },
   {
-   "text": "Bu sahipsiz toprağı sen alır mıydın? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Bu sahipsiz toprağı sen alır mıydın? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? Yorumlara yaz, bilmeyen birine gönder!",
    "cam": [
     31,
     22,
@@ -699,7 +699,7 @@
  ],
  "youtube": {
   "title": "Efsane mi Gerçek mi? Afrika'nın sınırları cetvelle mi çizildi? 📏 #shorts",
-  "description": "Afrika'daki dümdüz sınırlar gerçekten Berlin'de cetvelle mi çizildi? Cevap videoda.\n\nBu sahipsiz toprağı sen alır mıydın? Yorumlara yaz!",
+  "description": "Afrika'daki dümdüz sınırlar gerçekten Berlin'de cetvelle mi çizildi? Cevap videoda.\n\nSen olsan bu toprağı alır mıydın? Evet mi, hayır mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

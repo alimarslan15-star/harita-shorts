@@ -610,8 +610,8 @@
    ]
   },
   {
-   "text": "Sen yılbaşında denize girer miydin? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sen yılbaşında denize girer miydin? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen yılbaşında denize girer miydin? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sen yılbaşında denize girer miydin? Kaydet, yorumlara yaz, takip et!",
    "hl": {
     "TUR": "teal"
    },

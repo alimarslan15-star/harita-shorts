@@ -436,8 +436,8 @@
    ]
   },
   {
-   "text": "Senin tahminin kaçtı? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Senin tahminin kaçtı? Beğen, yorumlara yaz, takip et!",
+   "text": "Senin tahminin kaçtı? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Senin tahminin kaçtı? Kaydet, yorumlara yaz, takip et!",
    "cam": [
     40,
     26.5,

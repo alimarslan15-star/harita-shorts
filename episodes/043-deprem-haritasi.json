@@ -465,8 +465,8 @@
    ]
   },
   {
-   "text": "Senin şehrin hangi fay hattına yakın? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Senin şehrin hangi fay hattına yakın? Beğen, yorumlara yaz, takip et!",
+   "text": "Sen hangi şehirdesin? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Sen hangi şehirdesin? Yorumlara yaz, bilmeyen birine gönder!",
    "hold": 0.6,
    "cam": [
     35,
@@ -603,7 +603,7 @@
  "hud": "Deprem haritası",
  "youtube": {
   "title": "Türkiye'de depremler neden hep aynı çizgilerde? 🗺️ #shorts",
-  "description": "Türkiye'de büyük depremler neden hep aynı çizgiler boyunca oluyor? Cevap haritada saklı.\n\nSenin şehrin hangi fay hattına yakın? Yorumlara yaz!",
+  "description": "Türkiye'de büyük depremler neden hep aynı çizgiler boyunca oluyor? Cevap haritada saklı.\n\nSen hangi şehirdesin? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

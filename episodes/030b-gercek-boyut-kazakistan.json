@@ -178,8 +178,8 @@
    ]
   },
   {
-   "text": "Senin tahminin kaçtı? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Senin tahminin kaçtı? Beğen, yorumlara yaz, takip et!",
+   "text": "Senin tahminin kaçtı? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Senin tahminin kaçtı? Yorumlara yaz, bilmeyen birine gönder!",
    "cam": [
     54,
     45,

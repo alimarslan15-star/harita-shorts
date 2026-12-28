@@ -135,8 +135,8 @@
    ]
   },
   {
-   "text": "Sıradaki karşılaştırma ne olsun? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sıradaki karşılaştırma ne olsun? Beğen, yorumlara yaz, takip et!",
+   "text": "Kaç tanesini doğru bildin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Kaç tanesini doğru bildin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     36,
@@ -155,7 +155,7 @@
  "hud": "Hangisi büyük?",
  "youtube": {
   "title": "Japonya mı büyük, Türkiye mi? Karadeniz mi? 🤔 #shorts",
-  "description": "Japonya mı büyük, Türkiye mi? Peki Türkiye mi büyük, Karadeniz mi? Önce tahmin et, cevap videoda.\n\nSıradaki karşılaştırma ne olsun? Yorumlara yaz!",
+  "description": "Japonya mı büyük, Türkiye mi? Peki Türkiye mi büyük, Karadeniz mi? Önce tahmin et, cevap videoda.\n\nKaç tanesini doğru bildin? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

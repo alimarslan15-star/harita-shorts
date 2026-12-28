@@ -109,8 +109,8 @@
    ]
   },
   {
-   "text": "Sence Hazar deniz mi, göl mü? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Sence Hazar deniz mi, göl mü? Beğen, yorumlara yaz, takip et!",
+   "text": "Sence Hazar deniz mi, göl mü? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sence Hazar deniz mi, göl mü? Kaydet, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     51,
@@ -126,7 +126,7 @@
  "hud": "Hazar",
  "youtube": {
   "title": "Hazar: deniz mi, dünyanın en büyük gölü mü? 🌊 #shorts",
-  "description": "Hazar bir deniz mi, yoksa dünyanın en büyük gölü mü? Cevap videoda.\n\nSence deniz mi, göl mü? Yorumlara yaz!",
+  "description": "Hazar bir deniz mi, yoksa dünyanın en büyük gölü mü? Cevap videoda.\n\nSence Hazar deniz mi, göl mü? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",

@@ -960,8 +960,8 @@
    ]
   },
   {
-   "text": "Doğum günün hiç gelmeseydi ne yapardın? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Doğum günün hiç gelmeseydi ne yapardın? Beğen, yorumlara yaz, takip et!",
+   "text": "Senin doğum günün hangi ayda? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Senin doğum günün hangi ayda? Kaydet, yorumlara yaz, takip et!",
    "cam": [
     172,
     -22,
@@ -994,7 +994,7 @@
  ],
  "youtube": {
   "title": "Bu ülke takvimden koca bir günü sildi. Neden? ⏳ #shorts",
-  "description": "Bir ülkede 30 Aralık 2011 hiç yaşanmadı. Hangi ülke ve neden? Cevap videoda.\n\nDoğum günün hiç gelmeseydi ne yapardın? Yorumlara yaz!",
+  "description": "Bir ülkede 30 Aralık 2011 hiç yaşanmadı. Hangi ülke ve neden? Cevap videoda.\n\nSenin doğum günün hangi ayda? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
