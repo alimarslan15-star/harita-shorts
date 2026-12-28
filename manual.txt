@@ -5,3 +5,4 @@ manual-esenyurt
 manual-yilbasi-ilk-son
 manual-is-gocu
 manual-van-golu
+manual-asgari-ucret
