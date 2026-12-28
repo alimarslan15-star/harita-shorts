@@ -19,3 +19,4 @@
 017a-karadeniz-kurusa
 018-en-uzun-sinir
 018a-anadolu-ada
+019-en-kisa-ucus
