@@ -4,7 +4,7 @@ on:
     branches: [en-voice]
 permissions:
   contents: read
-env: { EP: 005-fineprint }
+env: { EP: 006-movie }
 jobs:
   v:
     runs-on: ubuntu-latest
