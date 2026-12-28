@@ -569,8 +569,8 @@
    ]
   },
   {
-   "text": "Senin plakan kaç? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Senin plakan kaç? Beğen, yorumlara yaz, takip et!",
+   "text": "Senin plakan kaç? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Senin plakan kaç? Yorumlara yaz, bilmeyen birine gönder!",
    "cam": [
     34.5,
     37.3,

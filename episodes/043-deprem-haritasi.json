@@ -465,8 +465,8 @@
    ]
   },
   {
-   "text": "Sen hangi şehirdesin? *Yorumlara yaz*, bilmeyen birine gönder!",
-   "say": "Sen hangi şehirdesin? Yorumlara yaz, bilmeyen birine gönder!",
+   "text": "Sen hangi şehirdesin? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sen hangi şehirdesin? Beğen, yorumlara yaz, takip et!",
    "hold": 0.6,
    "cam": [
     35,

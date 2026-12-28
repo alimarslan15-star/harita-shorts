@@ -1066,8 +1066,8 @@
    ]
   },
   {
-   "text": "Deprem çantan hazır mı? *Yorumlara yaz*, bilmeyen birine gönder!",
-   "say": "Deprem çantan hazır mı? Yorumlara yaz, bilmeyen birine gönder!",
+   "text": "Deprem çantan hazır mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Deprem çantan hazır mı? Beğen, yorumlara yaz, takip et!",
    "cam": [
     34.5,
     39.6,
