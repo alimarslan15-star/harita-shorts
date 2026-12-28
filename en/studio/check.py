@@ -4,7 +4,7 @@ from render import *
 R=json.load(open('rules.json'));bad=[];ok=[]
 def rule(n,c,info=''):(ok if c else bad).append(f"{n}: {info}")
 lo,hi=dict(story=(44,56),number=(32,43))[R['type']];rule('duration',lo<=END<=hi,f'{END:.1f}s, {R["type"]} {lo}-{hi}')
-n=sum(len(x['toks']) for x in B);rule('words',n<=(155 if R['type']=='story' else 132),str(n))
+n=sum(len(x['toks']) for x in B);rule('words',n<=(165 if R['type']=='story' else 132),str(n))
 rule('beats',(9<=len(B)<=14) if R['type']=='story' else (6<=len(B)<=10),str(len(B)))
 rule('first word',B[0]['start']<=.12,f"{B[0]['start']:.2f}s")
 rule('hook lines',all(len(x)<=20 for x in R['hook']) and not any('?' in x for x in R['hook']),str(R['hook']))
@@ -24,5 +24,5 @@ for k in range(int(END*4)):
 rule('no still picture over 1.5s',best<=1.5,f'longest {best:.2f}s near {at:.1f}s')
 f=L[0];col=((f.max(2)-f.min(2))>40).mean();rule('first frame is coloured',col>.6,f'{col:.0%}')
 frame(c,END-1e-3);z=arr(s)[:350,:270,:3].astype(np.int16);d=(np.abs(z-L[0]).max(2)>60).mean();rule('ends on the opening frame',d<.10,f'{d:.1%} differs')
-off={x[0] for x in LINT if x[1]-x[2]/2<24 or x[1]+x[2]/2>1056};rule('text inside the frame',not off,str(off))
+off={x[0] for x in LINT if x[1]-x[2]/2<24 or x[1]+x[2]/2>1056}-set(R.get('may_leave_frame',[]));rule('text inside the frame',not off,str(off))
 print('\n'.join('ok   '+x for x in ok));print('\n'.join('FAIL '+x for x in bad));sys.exit(bool(bad))

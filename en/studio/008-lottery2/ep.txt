@@ -1,0 +1,227 @@
+BL=(.36,.62,.95);OG=(1.0,.62,.28);MG=(.58,.84,.62);PR=(.80,.62,.93);RD=(.95,.52,.48);YE=(1.0,.83,.40);GY=(.62,.68,.78);DP=(.30,.27,.52);TQ=(.34,.74,.72);CR=(.97,.86,.66);TK=(1.0,.90,.45);TG=(1.0,.76,.20);MB=(.10,.45,.32)
+def tik(x,y,s=1,mood='happy',look=(0,0),al=(-60,-40),ar=(60,-40),t=0,legs=True,c=TG,arms=True,face=True):
+    """the hero: a lottery ticket with a face, feet at (x,y)"""
+    lw=9*s**.6;o=[];b=y-(60*s if legs else 0)
+    if legs:
+        for k in(-1,1):o+=[limb((x+k*50*s,b),(x+k*58*s,y),0,lw),line((x+k*58*s,y),(x+k*84*s,y),w=lw)]
+    if arms:o+=[limb((x-150*s,b-105*s),(x+(-150+al[0])*s,b+(-105+al[1])*s),14*s,lw),limb((x+150*s,b-105*s),(x+(150+ar[0])*s,b+(-105+ar[1])*s),-14*s,lw)]
+    P=[(x-150*s,b),(x-150*s,b-78*s)]+[(x-150*s+26*s*math.sin(a),b-105*s+27*s*math.cos(a)) for a in(.5,1.2,1.9,2.6)]+[(x-150*s,b-132*s),(x-150*s,b-215*s),(x+150*s,b-215*s),(x+150*s,b-132*s)]+[(x+150*s-26*s*math.sin(a),b-105*s+27*s*math.cos(a)) for a in(2.6,1.9,1.2,.5)]+[(x+150*s,b-78*s),(x+150*s,b),(x-150*s,b)]
+    o+=[S(P,lw,INK,c)]
+    if s>.5:o+=text('LOTTO',x,b-203*s,30*s,RED,5*s)
+    return o+(eyes(x,b-112*s,s*.95,mood,look,t) if face else [])
+def mini(x,y,s=.3,c=TK,rot=0,eye=False,t=0):
+    g=[rect(x-150*s,y-95*s,300*s,190*s,w=max(4,8*s**.6),fill=c)]+text('LOTTO',x,y-28*s,58*s,RED,max(3,9*s))
+    return T(g,rot=rot,px=x,py=y) if rot else g
+def mandel(x,y,s=1,**k):
+    k.setdefault('body',MB);return man(x,y,s,hair=1,glasses=True,**k)
+def wall(t,at=None):
+    """every ticket there is, drifting up behind the man; from `at` they fly to him"""
+    o=[]
+    for j in range(9):
+        for i in range(6):
+            x=60+i*192;y=(j*165-t*46)%1485-90;u=0
+            if at is not None:u=ez(pr(t,at+((i*7+j*5)%23)*.035,.42))
+            if u>=1:continue
+            x,y=lerp(x,540,u),lerp(y,1000,u);o+=mini(x,y,.52*(1-.55*u),TK if (i+j)%2 else (1.0,.96,.72),rot=.06*math.sin(t*3+i+j)+u*4)
+    return o
+def h2():return halo(tx('HE TRIED TO BUY',540,300,900,140,INK,.18),38)+halo(tx('EVERY TICKET',540,490,900,170,RED,.18),38)
+def fan(x,y,n,s=1,t=0):
+    return [z for i in range(n) for z in mini(x+((i*61)%150-75)*s,y-i*17*s,.42*s,TK if i%2 else (1.0,.96,.72),rot=.25*math.sin(i*2.3)+.02*math.sin(t*9+i))]
+def open1(t,n=0):
+    g=mandel(400,1335,1.6,al=(-120,-70+20*math.sin(t*11)),ar=(110,-90+20*math.cos(t*11)),mouth='grin',look=(6,-6),t=t+.3)
+    return g+tik(850,1335,.98,'surprised',(-.9,-.2),al=(-40,-70+14*math.sin(t*13)),ar=(40,-70+14*math.cos(t*13)),t=t+.3)
+# 1 hook -----------------------------------------------------------------
+s=Sc(0);SC.append(s);ev=Wd(1,'every')
+s.add(room(BL),-1,0,snd=None)
+s.add(lambda t:wall(t,ev-.1),-1,0,snd=None)
+s.add(lambda t:[S([(-90,1335),(1170,1335),(1170,2010),(-90,2010),(-90,1335)],0,INK,tuple(v*.86 for v in BL)),line((-90,1335),(1170,1335),w=CO)],-1,0,snd=None)
+s.add(open1,-1,0,snd=None)
+s.add(lambda t:fan(400,1290,int(22*pr(t,ev+.25,1.0)),1.15,t),ev,0,snd=None)
+s.add(h2(),-1,0,lambda t,g:T(g,s=1+.05*(1-ez(pr(t,-.1,.35))),px=540,py=395),snd=None)
+SFX+=[('thud',0,0),('ding',.12,0),('whoosh',ev-.1,0),('pile',ev,0)]
+cam(s,1.0,1.08,480,950)
+# 2 seven million ------------------------------------------------------------
+s=Sc(cut(b[1]));SC.append(s);a=b[1];sv=Wd(2,'seven');lg=Wd(2,'legal');an=Wd(2,'and')
+s.add(room(OG),a-.2,0,snd=None)
+def march(t):
+    o=[]
+    for r,(y,q,v) in enumerate(((800,.5,150),(1010,.68,-190),(1290,.95,240))):
+        for i in range(-1,6 if r<2 else 4):
+            w=300*q*1.25;n=6 if r<2 else 5;x=(i*w+t*v)%(n*w)-w*.6;o+=tik(x,y-abs(math.sin(t*9+i))*16,q,'happy' if t<an else ('surprised' if t<lg else 'happy'),(1 if v>0 else -1,0),t=t+i*.37,al=(-34,30*math.sin(t*9+i)),ar=(34,-30*math.sin(t*9+i)),c=TK if (i+r)%2 else TG)
+    return o
+s.add(march,a-.2,0,snd=None)
+s.add(lambda t:halo(tx(num(7059052*ez(pr(t,sv-.1,.6))),540,360,920,200,RED,.17),36),sv-.1,0,out=an,snd='count')
+s.add(halo(tx('100% LEGAL',540,360,900,190,GRN,.18),36),lg-.05,0,slam(lg-.05,540,360),snd='stamp')
+s.add(halo(tx('BUT IS IT...',540,360,700,120,INK,.16),30),an,0,pop(an,540,360),out=lg-.05,snd='pop')
+cam(s,1.0,1.05,540,900)
+# 3 the trick -------------------------------------------------------------------
+s=Sc(cut(b[2]));SC.append(s);a=b[2];on=Wd(3,'one');bu=Wd(3,'but');jk=Wd(3,'jackpot');tw=Wd(3,'twenty');ti=Wd(3,'ticket')
+s.add(room(MG),a-.2,0,snd=None)
+def scale(t):
+    u=.0+.16*ez(pr(t,ti-.1,.4))-.42*back(pr(t,jk,.5));u=u if t>ti-.1 else .03*math.sin(t*4);ca,sa=math.cos(u),math.sin(u);px,py=540,640
+    L=(px-330*ca,py+330*sa);R_=(px+330*ca,py-330*sa);g=[rect(px-14,py,28,695,w=OB,fill=BR),S([(px-150,1335),(px-60,1270),(px+60,1270),(px+150,1335),(px-150,1335)],CO,INK,BR),line(L,R_,w=24),S(arc(px,py,30,30,0,360,20),OB,INK,GOLD)]
+    for (x,y) in(L,R_):g+=[line((x,y),(x-130,y+250),w=DE),line((x,y),(x+130,y+250),w=DE),S(arc(x,y+250,160,44,0,180,20)+[(x-160,y+250),(x+160,y+250)],CO,INK,GRAY)]
+    if t>ti-.15:g+=T(fan(L[0],L[1]+215,9,.95,t),dy=-700*(1-ez(pr(t,ti-.15,.3))))
+    if t>jk-.12:
+        d=-900*(1-ez(pr(t,jk-.12,.2)));g+=T([z for i,(dx,q) in enumerate(((-75,.62),(75,.62),(0,.85))) for z in T(bag(0,0,q),dx=R_[0]+dx,dy=R_[1]+252)],dy=d)
+    return g+tik(150,1335,.62,'happy' if t>tw else 'normal',(.9,-.6),al=(-40,-60),ar=(40,-60),t=t)+mandel(945,1335,.72,al=(-70,-80+14*math.sin(t*10)),ar=(50,-80),mouth='grin' if t>tw else 'smile',look=(-10,-8),t=t)
+s.add(scale,a-.2,0,snd=None)
+s.add(halo(tx('$1 EACH',270,400,440,120,INK,.17),30),on-.05,0,slam(on-.05,270,400),snd='stamp')
+s.add(halo(tx('$27M',800,360,460,220,GRN,.18),36),tw-.05,0,slam(tw-.05,800,360),snd='stamp')
+SFX.append(('thud',jk+.05,0))
+cam(s,1.0,1.05,540,850)
+# 4 cannot lose -------------------------------------------------------------------
+s=Sc(cut(b[3]));SC.append(s);a=b[3];ca=Wd(4,'cannot');ri=Wd(4,'right')
+s.add(room(PR),a-.2,0,snd=None)
+s.add(lambda t:[z for i in range(5) for z in fan(110+i*215,1335,int((10+(i*5)%7)*pr(t,a-.1,.7)),1.3,t)],a-.2,0,out=ri-.05,snd='pile')
+s.add(lambda t:mandel(540,1150-30*abs(math.sin(t*7)),1.5,al=(-110,-100),ar=(110,-100),mouth='grin',t=t),a-.2,0,out=ri-.05,snd=None)
+s.add(halo(tx('CANNOT LOSE',540,360,900,170,GRN,.18),36),ca-.05,0,slam(ca-.05,540,360),out=ri-.05,snd='stamp')
+s.add(lambda t:tik(540,1335,2.3,'normal' if t<ri+.25 else 'surprised',(.9*math.sin(t*5),-.1),al=(-10,60),ar=(10,60),t=.2),ri-.05,0,snd='thud')
+s.add(halo(tx('RIGHT?',540,430,760,240,RED,.18),38),ri-.05,0,pop(ri-.05,540,430,rot=-.06),snd=None)
+cam(s,1.0,1.07,540,950)
+# 5 three days ----------------------------------------------------------------------
+s=Sc(cut(b[4]));SC.append(s);a=b[4];th=Wd(5,'three');so=Wd(5,'so');ru=Wd(5,'rushes')
+s.add(room(RD),a-.2,0,snd=None)
+def alarm(x,y,r,t,mood='angry',k=1):
+    j=6*k*math.sin(t*46);g=[line((x-r*.55,y+r*.8),(x-r*.8,y+r*1.18),w=16),line((x+r*.55,y+r*.8),(x+r*.8,y+r*1.18),w=16)]
+    for d in(-1,1):g+=[S(arc(x+d*r*.62,y-r*.92,r*.36,r*.30,180+d*28,360+d*28,14)+[(x+d*r*.62-r*.36*math.cos(math.radians(d*28)),y-r*.92-r*.3*math.sin(math.radians(d*28)))],CO,INK,GOLD)]
+    g+=[S(arc(x,y,r,r,0,360,40),CO+5,INK,WH)]+[line((x+r*.82*math.sin(q*math.pi/6),y-r*.82*math.cos(q*math.pi/6)),(x+r*.92*math.sin(q*math.pi/6),y-r*.92*math.cos(q*math.pi/6)),w=9) for q in range(12)]
+    return T(g+eyes(x,y-r*.12,r/130,mood,(.6*math.sin(t*3),.1),t),dx=j)
+s.add(lambda t:alarm(540,830,300,t,'angry',t>th-.05),a-.2,0,out=so-.05,snd='ring')
+s.add(halo(tx('3 DAYS',540,340,800,230,RED,.18),38),th-.05,0,slam(th-.05,540,340),out=so-.05,snd='stamp')
+s.add(lambda t:tik(170,1335,.7,'surprised',(.8,-.7),t=t,al=(-30,-70),ar=(30,-70))+mandel(905,1335,.85,al=(-60,-100),ar=(60,-100),mouth='o',brow=-8,look=(-8,-8),t=t),a-.2,0,out=so-.05,snd=None)
+def rush(t):
+    o=[]
+    for i in range(4):x=(i*420-t*150)%1680-240;o+=store(x,1130,1.0,'STORE',(RED,BLUE,GRN,BR)[i])
+    o+=[line((-90,1130),(1170,1130),w=DE)]
+    for i in range(7):
+        x=(i*230+t*470)%1610-200;y=1235+(i%3)*50;o+=run(x,y,t+i*.31,1.,.74,hair=(0,1,2)[i%3],body=(BLUE,RED,GRN)[i%3],ar=(66,-30),al=(-60,30),mouth='o',look=(12,0))+mini(x+68,y-250,.36,TG if i==3 else TK,rot=.2*math.sin(t*12+i))
+    return o
+s.add(rush,so-.05,0,snd='whoosh')
+s.add(halo(tx('GO! GO! GO!',540,540,860,170,BLUE,.18),34),so,0,slam(so,540,540),out=ru+.35,snd='thud')
+TL_=lambda a,b_:[a,b_]
+head(so+.1,b[5]-.12,'TIME LEFT',lambda t:'3 DAYS')
+# 6 pile up --------------------------------------------------------------------------
+s=Sc(cut(b[5]));SC.append(s);a=b[5];tn=Wd(6,'thousands');ml=Wd(6,'millions')
+s.add(room(YE),a-.2,0,snd=None)
+def heap(t):
+    o=[];n=lambda i:int((12+(i*7)%9)*(.45*ez(pr(t,a-.1,.8))+.4*ez(pr(t,tn,.4))+.5*ez(pr(t,ml-.1,.5))))
+    for i in(0,4,1,3,2):o+=[z for z in fan(80+i*230,1335,n(i)+1,1.5,t)]
+    top=1335-(n(2)+1)*25.5;return o+tik(540,top+14,.95,'happy' if t<ml else 'surprised',(0,.4),al=(-50,-50+16*math.sin(t*14)),ar=(50,-50+16*math.cos(t*14)),t=t)
+s.add(heap,a-.2,0,snd='pile')
+s.add(lambda t:[z for i in range(9) for z in mini((i*317+90)%1080,((i*401+t*900)%1350)-60,.42,TK,rot=t*4+i)],a-.2,0,snd=None)
+s.add(halo(tx('MILLIONS!',540,1060,900,220,RED,.18),40),ml-.05,0,slam(ml-.05,540,1060),snd='stamp')
+SFX.append(('thud',tn,0))
+head(a-.12,b[6]-.12,'TIME LEFT',lambda t:'2 DAYS' if t<ml-.1 else '1 DAY')
+cam(s,1.05,1.0,540,1000)
+# 7 disaster -----------------------------------------------------------------------------
+s=Sc(cut(b[6]));SC.append(s);a=b[6];di=Wd(7,'disaster');gv=Wd(7,'gives');cl=Wd(7,'clock');ou=Wd(7,'out');nd=Wd(7,'and')
+s.add(room(GY),a-.2,0,snd=None)
+def shop(t):
+    g=store(540,1335,2.3,'STORE' if t<gv else 'CLOSED',RED);dr=.05*math.sin(t*3)
+    g=T(g,rot=0 if t<gv else .03*math.sin(t*30)*math.exp(-(t-gv)*5),px=540,py=1335)
+    return g+eyes(385,960,1.05,'normal' if t<di else ('surprised' if t<gv else 'sleepy'),(.6,.3),t)
+s.add(shop,a-.2,0,out=nd-.05,snd=None)
+def queue2(t):
+    o=[]
+    for i in range(4):x=900+i*120-min(1,(t-a)*1.2)*60+(0 if t<gv else (t-gv)*260);o+=run(x,1400,t,1. if t>gv else 0.,.72,hair=i%3,body=(BLUE,RED,GRN,MB)[i],mouth='o' if t>di else 'smile',look=(-10,-3))
+    return o
+s.add(queue2,a-.2,0,out=nd-.05,snd=None)
+s.add(lambda t:tik(150,1400,.72,'surprised' if t<gv else 'sad',(.9,-.4),t=t,al=(-30,-70) if t<gv else (-20,60),ar=(30,-70) if t<gv else (20,60)),a-.2,0,out=nd-.05,snd=None)
+s.add(halo(tx('WE QUIT',540,540,740,180,RED,.18),36),gv-.05,0,slam(gv-.05,540,540),out=nd-.05,snd='stamp')
+s.add(lambda t:alarm(540,900,330,t,'angry',1),nd-.05,0,pop(nd-.05,540,900),snd='ring')
+s.add(lambda t:[line((x+240*math.cos(q)*d,y+240*math.sin(q)),(x+330*math.cos(q)*d,y+330*math.sin(q)),w=16,c=RED) for d,x in((-1,300),(1,780)) for y in(760,) for q in(-.9,-.35)] if int(t*10)%2 else [],cl,0,snd=None)
+SFX.append(('thud',ou,0))
+head(a-.12,b[7]-.12,'TIME LEFT',lambda t:'1 DAY' if t<ou-.1 else '0 DAYS')
+# 8 missing ---------------------------------------------------------------------------------
+s=Sc(cut(b[7]));SC.append(s);a=b[7];ha=Wd(8,'half');mi=Wd(8,'missing');ay=Wd(8,'any');wi=Wd(8,'winner')
+s.add(room(DP),a-.2,0,snd=None)
+def grid(t):
+    o=[]
+    for j in range(5):
+        for i in range(5):
+            x=140+i*200;y=640+j*142;m=(i*3+j*7)%5==1 or (i,j) in((2,2),(4,0))
+            if m:
+                k=.05*math.sin(t*8+i) if t>mi else 0
+                o+=[line((x+u0*80,y+v0*48),(x+u1*80,y+v1*48),w=7,c=WH) for u0,v0,u1,v1 in((-1,-1,-.4,-1),(.0,-1,.6,-1),(1,-1,1,-.2),(1,.4,1,1),(.5,1,-.1,1),(-.6,1,-1,1),(-1,.5,-1,-.3))]
+                if t>ha:o+=T(text('?',x,y-36,72,TG if t>ay and int(t*4+i+j)%3==0 else WH,12),s=1+.12*math.sin(t*6+i*2+j),px=x,py=y)
+            else:o+=mini(x,y,.52,TK if (i+j)%2 else (1.0,.96,.72))
+    return o
+s.add(grid,a-.2,0,snd=None)
+s.add(halo(tx('500,000+ MISSING',540,360,920,130,RED,.18),34),ha-.05,0,slam(ha-.05,540,360),out=ay-.05,snd='stamp')
+s.add(halo(tx('THE WINNER?',540,360,900,160,GOLD,.18) and tx('THE WINNER?',540,360,900,160,RED,.18),34),wi-.1,0,slam(wi-.1,540,360),snd='thud')
+s.add(lambda t:tik(lerp(1250,840,ez(pr(t,ay-.1,.4))),1420,1.05,'sad' if t<wi else 'surprised',(-.8,-.6),al=(-40,-30),ar=(30,50),t=t),ay-.1,0,snd='whoosh')
+s.add(lambda t:mandel(lerp(-200,200,ez(pr(t,ay-.1,.4))),1420,.85,al=(-70,-100),ar=(70,-100),mouth='o',brow=-8,look=(8,-8),t=t),ay-.1,0,snd=None)
+cam(s,1.0,1.05,540,900)
+# 9 the draw ------------------------------------------------------------------------------------
+s=Sc(cut(b[8]));SC.append(s);a=b[8];nu=Wd(9,'numbers');dd=Wd(9,'did');ye=Wd(9,'yes');NB=(8,11,13,15,19,20)
+s.add(room((.44,.36,.72)),a-.2,0,out=ye-.05,snd=None)
+def draw9(t):
+    o=[S(arc(540,680,300,300,0,360,44),CO+4,INK,(.86,.93,.99))]
+    for i in range(13):q=t*(3+i%4)+i*1.9;o+=ball(540+205*math.cos(q)*(.4+.6*((i*37)%10)/10),690+200*math.sin(q*1.3+i),44,(i*7)%44+1,(WH,TK,(.95,.62,.60),SKY)[i%4])
+    o+=[S([(400,960),(680,960),(740,1040),(340,1040),(400,960)],CO,INK,RED)]
+    o=T(o,dy=-120,s=.92,px=540,py=680)
+    for i,n in enumerate(NB):
+        k=nu-.1+i*.17
+        if t>k:u=back(pr(t,k,.25));o+=ball(135+i*162,lerp(850,1010,u),70,n,WH)
+    return o
+s.add(draw9,a-.2,0,out=ye-.05,snd=None)
+for i in range(6):SFX.append(('pop',nu-.1+i*.17,0))
+s.add(lambda t:tik(850,1400,.8,'surprised',(-.8,-.8),al=(-30,-60),ar=(30,-60),t=t)+mandel(210,1400,.62,al=(-50,-90),ar=(50,-90),mouth='flat',brow=-8,look=(8,-8),t=t),dd-.2,0,pop(dd-.2,540,1400),out=ye-.05,snd=None)
+s.add(room(TG),ye-.05,0,snd=None)
+s.add(lambda t:[S([(540,850),(540+1600*math.cos(i*.5236+t*.8),850+1600*math.sin(i*.5236+t*.8)),(540+1600*math.cos(i*.5236+.26+t*.8),850+1600*math.sin(i*.5236+.26+t*.8)),(540,850)],0,INK,(1.0,.88,.48)) for i in range(12)],ye-.05,0,snd=None)
+def conf(t):return [S([((i*397+i*i*53)%1080,(i*611+i*i*97+t*640)%1330),((i*397+i*i*53)%1080+28*math.cos(t*5+i),(i*611+i*i*97+t*640)%1330+15)],16,(RED,BLUE,GRN,PR)[i%4]) for i in range(34)]
+s.add(conf,ye-.05,0,snd=None)
+s.add(lambda t:mandel(540,1400,1.35,al=(-95,-110),ar=(95,-110),mouth='grin',t=t)+T(tik(540,815,1.25,'happy',(0,.1),legs=False,arms=False,t=t),rot=.08*math.sin(t*9),px=540,py=700),ye-.05,0,lambda t,g:T(g,dy=-46*abs(math.sin((t-ye)*8))),snd='ding')
+s.add(halo(tx('YES!',540,300,700,230,GRN,.19),40),ye-.05,0,slam(ye-.05,540,300),snd='stamp')
+cam(s,1.0,1.07,540,850)
+# 10 fought back --------------------------------------------------------------------------------------
+s=Sc(cut(b[9]));SC.append(s);a=b[9];fo=Wd(10,'fought');bu=Wd(10,'but');lg=Wd(10,'legal');py=Wd(10,'pay');tn=Wd(10,'then');ru=Wd(10,'rules')
+s.add(room(TQ),a-.2,0,snd=None)
+def tug(t):
+    k=26*math.sin(t*9) if t<bu else 60*ez(pr(t,lg,.3))
+    o=boss(850,1335,1.35,al=(-150,-6),ar=(-60,20),lean=14 if t<bu else 0,mouth='talk' if t<bu else 'sad',brow=9 if t<bu else -8,look=(-12,0),t=t)+mandel(220,1335,1.35,al=(60,20),ar=(150,-6),lean=-14 if t<bu else 0,mouth='flat' if t<bu else 'grin',look=(12,0),t=t)
+    return o+T(tik(540-k,1050,.98,'surprised' if t<lg else 'happy',(math.sin(t*9),0),legs=False,arms=False,t=t),rot=.05*math.sin(t*18) if t<bu else 0,px=540,py=950)
+s.add(tug,a-.2,0,out=py-.2,snd=None)
+s.add(halo(tx('GIVE IT BACK!',540,400,900,150,RED,.18),34),fo-.05,0,slam(fo-.05,540,400),out=bu-.05,snd='thud')
+s.add(halo(tx('LEGAL!',540,400,820,230,GRN,.18),38),lg-.05,0,slam(lg-.05,540,400),out=py-.2,snd='stamp')
+def payout(t):
+    u=ez(pr(t,py-.1,.45));return boss(850,1335,1.35,al=(-130,-10),ar=(50,112),mouth='sad',brow=-8,look=(-12,0),t=t)+mandel(230,1335,1.35,ar=(130,-20),al=(-60,-100),mouth='grin',look=(12,0),t=t)+T(bag(0,0,1.25),dx=lerp(700,430,u),dy=1130-150*math.sin(3.14*u))+tik(540,1400,.6,'happy',(0,-.5),al=(-34,-60+14*math.sin(t*14)),ar=(34,-60+14*math.cos(t*14)),t=t)
+s.add(payout,py-.2,0,out=tn-.05,snd='whoosh')
+s.add(halo(tx('$27 MILLION',540,400,900,170,GRN,.18),36),py-.05,0,slam(py-.05,540,400),out=tn-.05,snd='ding')
+s.add(paper(190,290,700,880,'RULES',th=130,tc=RED)+[line((250,y),(780-(j*67%140),y),w=12,c=GRAY) for j,y in enumerate((540,610,680))],tn-.05,0,pop(tn-.05,540,730),snd='peel')
+s.add(tx('NO MORE',530,860,580,140,INK,.17)+tx('BULK BUYING',530,1030,600,110,INK,.17),ru-.2,.45)
+s.add(lambda t:pencil(lerp(330,820,pr(t,ru-.2,.5))+8*math.sin(t*40),lerp(900,1060,pr(t,ru-.2,.5)),1.2,.5)+tik(890,1400,.75,'sad',(-.8,-.8),al=(-20,50),ar=(20,50),t=t),tn,0,snd=None)
+cam(s,1.0,1.05,540,900)
+# 11 name ---------------------------------------------------------------------------------------------
+s=Sc(cut(b[10]));SC.append(s);a=b[10];st=Wd(11,'stefan');ma=Wd(11,'math');an=Wd(11,'and');fi=Wd(11,'first')
+s.add(room(CR),a-.2,0,snd=None)
+s.add([z for j in range(4) for z in text(('7x3=21','44-6=38','1+1=2','$27>$7')[j],(210,860,200,880)[j],(560,620,860,900)[j],70,(.80,.68,.48),9)],a-.2,0,out=an-.05,snd=None)
+s.add(lambda t:mandel(540,1335,1.85,al=(-60,-110) if t>ma else (-90,20),ar=(110,-60+12*math.sin(t*7)),mouth='grin',look=(5*math.sin(t*3),0),t=t),a-.2,0,out=an-.05,snd=None)
+s.add(halo(tx('STEFAN MANDEL',540,340,920,170,BLUE,.18),36),st-.05,0,slam(st-.05,540,340),out=an-.05,snd='stamp')
+s.add(lambda t:tik(150,1420,.66,'happy',(.8,-.5),t=t)+[],ma,0,pop(ma,150,1300),out=an-.05,snd='pop')
+def wins(t):
+    o=[]
+    for i in range(9):
+        k=an+i*.12
+        if t>k:x=170+(i%3)*370;y=1335-(i//3)*225;o+=T(bag(0,0,.92),dx=x,dy=y-500*(1-ez(pr(t,k,.2))))
+    return o
+s.add(wins,an-.05,0,snd='pile')
+s.add(lambda t:mandel(540,690,.8,al=(-80,-100),ar=(80,-100),mouth='grin',t=t),an+.75,0,pop(an+.75,540,680),snd='pop')
+s.add(halo(tx('NOT THE FIRST!',540,240,900,125,RED,.18),34),fi-.05,0,slam(fi-.05,540,240),snd='stamp')
+cam(s,1.0,1.05,540,900)
+# 12 closing, ends on the opening picture ------------------------------------------------------------------
+s=Sc(cut(b[11]));SC.append(s);a=b[11];ri=Wd(12,'risk');ys=Wd(12,'yes');nn=Wd(12,'no');lk=Wd(12,'like');co=Wd(12,'comment');fl=Wd(12,'follow');Z=END;LP=Z-.42
+s.add(room(BL),a-.2,0,snd=None)
+s.add(lambda t:wall(t-Z),a-.2,0,snd=None)
+s.add(lambda t:[S([(-90,1335),(1170,1335),(1170,2010),(-90,2010),(-90,1335)],0,INK,tuple(v*.86 for v in BL)),line((-90,1335),(1170,1335),w=CO)],a-.2,0,snd=None)
+s.add(lambda t:open1(t-Z),a-.2,0,snd=None)
+s.add(halo(tx('RISK IT?',540,390,820,220,RED,.18),38),ri-.1,0,slam(ri-.1,540,390),out=ys-.08,snd='thud')
+s.add(lambda t:T(bubble(280,400,205,135,tail=(400,690))+tx('YES',280,400,300,150,GRN,.18),rot=.05*math.sin(t*8),px=280,py=400),ys-.08,0,pop(ys-.08,280,400),out=lk-.05,snd='pop')
+s.add(lambda t:T(bubble(800,400,205,135,tail=(830,860))+tx('NO',800,400,300,150,RED,.18),rot=-.05*math.sin(t*8),px=800,py=400),nn-.08,0,pop(nn-.08,800,400),out=lk-.05,snd='pop')
+HT=lambda x,y,r:[S([(x+r*.0625*16*math.sin(q)**3,y-r*.0625*(13*math.cos(q)-5*math.cos(2*q)-2*math.cos(3*q)-math.cos(4*q))) for q in [i*2*math.pi/36 for i in range(37)]],CO+5,INK,(.93,.24,.30))]
+s.add(lambda t:T(HT(230,390,135),s=1+.07*math.sin(t*14),px=230,py=390),lk-.05,0,pop(lk-.05,230,390),out=LP,snd='pop')
+s.add(bubble(540,380,140,110,tail=(600,530))+[S(arc(540+k*62,380,17,17,0,360,14),2,INK,INK) for k in(-1,0,1)],co-.05,0,pop(co-.05,540,380),out=LP,snd='pop')
+s.add([S(arc(850,390,130,130,0,360,36),CO+5,INK,BLUE),line((850,315),(850,465),w=34,c=WH),line((775,390),(925,390),w=34,c=WH)],fl-.05,0,pop(fl-.05,850,390),out=LP,snd='ding')
+s.add(h2(),LP,0,lambda t,g:T(g,s=lerp(.6,1.04,ez(pr(t,LP,.35))),px=540,py=395),snd='whoosh')
+cam(s,1.0,1.035,480,950)
