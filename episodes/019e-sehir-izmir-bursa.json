@@ -1,5 +1,5 @@
 {
- "id": "024a-sehir-izmir-bursa",
+ "id": "019e-sehir-izmir-bursa",
  "title": "İzmir mi Bursa mı? 3 turda kıyasladık",
  "hook": [
   "DEV DERBİ",
@@ -589,8 +589,8 @@
    ]
   },
   {
-   "text": "Sence kim kazanmalıydı? İzmir mi, Bursa mı? *Yorumlara yaz*, bilmeyen birine gönder!",
-   "say": "Sence kim kazanmalıydı? İzmir mi, Bursa mı? Yorumlara yaz, bilmeyen birine gönder!",
+   "text": "Sence kim kazanmalıydı? İzmir mi, Bursa mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Sence kim kazanmalıydı? İzmir mi, Bursa mı? Beğen, yorumlara yaz, takip et!",
    "cam": [
     28.1,
     39.05,
