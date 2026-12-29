@@ -102,56 +102,6 @@
    ]
   },
   {
-   "text": "Komşumuz *Yunanistan*'da ise bin avronun biraz üstünde.",
-   "say": "Komşumuz Yunanistan'da ise, bin avronun biraz üstünde.",
-   "cam": [
-    24.5,
-    39.2,
-    6000
-   ],
-   "hl": {
-    "TUR": "teal",
-    "BGR": "orange",
-    "GRC": "blue"
-   },
-   "head": [
-    "YUNANİSTAN",
-    "*1.027 €*"
-   ],
-   "fx": [
-    {
-     "type": "eyes",
-     "key": "gr",
-     "at": [
-      22.2,
-      39.6
-     ],
-     "mood": "normal",
-     "look": [
-      0.6,
-      0
-     ],
-     "size": 0.85,
-     "t0": 0
-    },
-    {
-     "type": "eyes",
-     "key": "tr",
-     "at": [
-      33.5,
-      39.0
-     ],
-     "mood": "normal",
-     "look": [
-      -1,
-      0
-     ],
-     "size": 0.9,
-     "t0": 0
-    }
-   ]
-  },
-  {
    "text": "Peki en düşüğü hangi komşumuzda? *Tahmin et!*",
    "say": "Peki en düşüğü hangi komşumuzda? Tahmin et!",
    "cam": [
@@ -268,8 +218,8 @@
    ]
   },
   {
-   "text": "Peki biz? Ocak 2026'da brüt asgari ücretimiz *654 avroydu*.",
-   "say": "Peki biz? Ocak iki bin yirmi altıda, brüt asgari ücretimiz altı yüz elli dört avroydu.",
+   "text": "Peki biz? Ocak 2026'da brüt *654 avroyla* hemen üstündeydik.",
+   "say": "Peki biz? Ocak iki bin yirmi altıda, brüt altı yüz elli dört avroyla, hemen üstündeydik.",
    "cam": [
     30.5,
     40.3,
@@ -352,21 +302,26 @@
    ]
   },
   {
-   "text": "Yani Bulgaristan'ın biraz üstündeydik. Yunanistan'ın ise *üçte ikisi* kadar.",
-   "say": "Yani Bulgaristan'ın biraz üstündeydik. Yunanistan'ın ise, üçte ikisi kadar.",
+   "text": "Yani Lüksemburg'da asgari ücret, bizimkinin tam *4 katıydı*!",
+   "say": "Yani Lüksemburg'da asgari ücret, bizimkinin tam dört katıydı!",
    "cam": [
-    28.0,
-    40.0,
-    4800
+    20,
+    44,
+    1700
    ],
    "hl": {
     "TUR": "teal",
+    "LUX": "yellow",
     "BGR": "orange",
     "GRC": "blue"
    },
    "head": [
-    "TÜRKİYE · OCAK 2026",
-    "*654 €*"
+    "LÜKSEMBURG",
+    "*{n} KAT*"
+   ],
+   "head_n": [
+    1,
+    4
    ],
    "fx": [
     {
@@ -376,60 +331,40 @@
       33.5,
       39.0
      ],
-     "mood": "sad",
+     "mood": "surprised",
      "look": [
       -1,
-      0
+      -0.4
      ],
      "size": 0.9,
      "t0": 0
     },
     {
-     "type": "eyes",
-     "key": "gr",
-     "at": [
-      22.2,
-      39.6
+     "type": "arrow",
+     "from": [
+      31,
+      40.5
      ],
-     "mood": "happy",
-     "look": [
-      1,
-      0
+     "to": [
+      7,
+      49.6
      ],
-     "size": 0.85,
-     "t0": 0
+     "color": "yellow",
+     "bend": -0.25
     },
     {
-     "type": "point",
-     "key": "pg",
+     "type": "sticker",
+     "emoji": "😮",
      "at": [
-      22.4,
-      39.3
+      20,
+      52
      ],
-     "color": "blue",
-     "label": "1.027 €",
-     "size": 48,
-     "offset": [
-      70,
-      -90
-     ]
-    },
-    {
-     "type": "point",
-     "key": "pt",
-     "at": [
-      32.5,
-      40.4
-     ],
-     "color": "teal",
-     "label": "654 €",
-     "size": 48,
-     "offset": [
-      0,
-      -90
-     ]
+     "size": 160,
+     "t0": 0.55,
+     "rot": -6
     }
-   ]
+   ],
+   "head_t0": 0.2
   },
   {
    "text": "2027'de ise net asgari ücret *36.521 lira* oldu.",
