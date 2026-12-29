@@ -1,5 +1,5 @@
 {
- "id": "019c-agri-dagi",
+ "id": "029a-agri-dagi",
  "title": "Türkiye'nin en yüksek dağı aslında bir volkan",
  "hook": [
   "EN YÜKSEK DAĞIMIZ",
@@ -383,8 +383,8 @@
    ]
   },
   {
-   "text": "Ağrı Dağı'nı hiç gördün mü? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Ağrı Dağı'nı hiç gördün mü? Beğen, yorumlara yaz, takip et!",
+   "text": "Ağrı Dağı'nı hiç gördün mü? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Ağrı Dağı'nı hiç gördün mü? Yorumlara yaz, bilmeyen birine gönder!",
    "cam": [
     41.5,
     39.4,
