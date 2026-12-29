@@ -1,5 +1,5 @@
 {
- "id": "019b-afrika-sinirlar",
+ "id": "025ab-afrika-sinirlar",
  "title": "Afrika'nın sınırları cetvelle mi çizildi?",
  "hook": [
   "AFRİKA'NIN SINIRLARI",
@@ -625,8 +625,8 @@
    ]
   },
   {
-   "text": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? *Yorumlara yaz*, bilmeyen birine gönder!",
-   "say": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? Yorumlara yaz, bilmeyen birine gönder!",
+   "text": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sen olsan bu toprağı alır mıydın? Evet mi, hayır mı? Kaydet, yorumlara yaz, takip et!",
    "cam": [
     31,
     22,
