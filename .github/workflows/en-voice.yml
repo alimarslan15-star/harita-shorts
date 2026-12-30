@@ -4,7 +4,7 @@ on:
     branches: [en-voice]
 permissions:
   contents: read
-env: { EP: 008-lottery2 }
+env: { EP: 009-airpass }
 jobs:
   v:
     runs-on: ubuntu-latest
