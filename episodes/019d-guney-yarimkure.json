@@ -307,7 +307,7 @@
    ]
   },
   {
-   "text": "Yani ocakta plaja, *temmuzda kayağa* giderdik.",
+   "text": "Yani ocakta plaja, *temmuzda kayağa* giderdik. Sen hangisini seçerdin? *Yorumlara yaz!*",
    "hl": {
     "ZAF": "orange"
    },
@@ -335,8 +335,8 @@
      "type": "sticker",
      "emoji": "⛷️",
      "at": [
-      35,
-      -39
+      42,
+      -36
      ],
      "size": 190,
      "t0": 0.45,
@@ -357,7 +357,8 @@
      "size": 1.0,
      "t0": 0
     }
-   ]
+   ],
+   "say": "Yani ocakta plaja, temmuzda kayağa giderdik. Sen hangisini seçerdin? Yorumlara yaz!"
   },
   {
    "text": "Güneş öğlen *kuzeyde* dururdu. Herkes kuzey cepheli ev arardı!",
@@ -387,8 +388,8 @@
      "type": "sticker",
      "emoji": "🏠",
      "at": [
-      35,
-      -39
+      41.5,
+      -35.5
      ],
      "size": 190,
      "t0": 0.4,
@@ -408,49 +409,6 @@
      ],
      "size": 1.0,
      "t0": 0
-    }
-   ]
-  },
-  {
-   "text": "Avustralya'da yılbaşı zaten yazın ortasında: *Sidney*'de herkes plajda!",
-   "say": "Avustralya'da yılbaşı zaten yazın ortasında. Sidney'de herkes plajda!",
-   "cam": [
-    148,
-    -30,
-    1300
-   ],
-   "clouds": true,
-   "hl": {
-    "AUS": "orange"
-   },
-   "head": [
-    "SİDNEY",
-    "*YILBAŞI = YAZ*"
-   ],
-   "fx": [
-    {
-     "type": "pin",
-     "at": [
-      151.21,
-      -33.87
-     ],
-     "label": "SİDNEY",
-     "t0": 0.2,
-     "offset": [
-      -80,
-      -110
-     ]
-    },
-    {
-     "type": "sticker",
-     "emoji": "🎆",
-     "at": [
-      134,
-      -22
-     ],
-     "size": 200,
-     "t0": 0.35,
-     "rot": -6
     }
    ]
   },
@@ -487,8 +445,8 @@
      "type": "sticker",
      "emoji": "🌉",
      "at": [
-      170,
-      -36.5
+      179,
+      -38
      ],
      "size": 180,
      "t0": 0.4,
@@ -600,8 +558,8 @@
      "type": "sticker",
      "emoji": "👥",
      "at": [
-      35,
-      45
+      62,
+      22
      ],
      "size": 200,
      "t0": 0.3,
@@ -610,8 +568,8 @@
    ]
   },
   {
-   "text": "Sen yılbaşında denize girer miydin? Kaydet, *yorumlara yaz*, takip et!",
-   "say": "Sen yılbaşında denize girer miydin? Kaydet, yorumlara yaz, takip et!",
+   "text": "Sence bu Türkiye daha mı güzel olurdu? Evet mi, hayır mı? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sence bu Türkiye daha mı güzel olurdu? Evet mi, hayır mı? Kaydet, yorumlara yaz, takip et!",
    "hl": {
     "TUR": "teal"
    },
@@ -636,8 +594,8 @@
   }
  ],
  "youtube": {
-  "title": "Türkiye güney yarımkürede olsaydı ne değişirdi? 🏖️ #shorts",
-  "description": "Türkiye ekvatorun öbür yanında olsaydı yılbaşını, tatili ve hatta evimizin cephesini nasıl yaşardık? Cevap videoda.\n\nSen yılbaşında denize girer miydin? Yorumlara yaz!",
+  "title": "Yılbaşını denizde kutlasaydık? Türkiye güney yarımkürede olsaydı ne değişirdi? 🏖️ #shorts",
+  "description": "Türkiye ekvatorun öbür yanında olsaydı yılbaşını, tatili ve hatta evimizin cephesini nasıl yaşardık? Cevap videoda.\n\nSence bu Türkiye daha mı güzel olurdu? Evet mi, hayır mı? Yorumlara yaz!",
   "tags": [
    "#harita",
    "#coğrafya",
