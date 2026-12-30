@@ -1,0 +1,113 @@
+TE=(.34,.78,.74);PH=(1.0,.76,.60);LI=(.76,.68,.96);GN=(.62,.86,.58);YE=(1.0,.83,.42);IC=(.62,.84,.96);RS=(.97,.60,.62);NT=(.30,.26,.52);SA=(.96,.86,.66);OG=(1.0,.68,.36)
+RC=(.90,.18,.18);TB=(.20,.45,.80)
+def kid(x,y,s=1,**k):
+    k.setdefault('hair',2);k.setdefault('body',TB);return man(x,y,s,**k)
+def ob(n,x,y,s=1,mood='happy',look=(0,0),t=0):
+    """every thing he ever held, with a face; centre (x,y), about 300 wide"""
+    q=lambda P:[(x+a*s,y+b_*s) for a,b_ in P];lw=10*s**.6;R=lambda a,b_,w,h,c,k=1.:rect(x+a*s,y+b_*s,w*s,h*s,w=lw*k,fill=c);E=lambda dx=0,dy=0,k=1.:eyes(x+dx*s,y+dy*s,k*s,mood,look,t);C=lambda a,b_,r,c,k=1.:S(arc(x+a*s,y+b_*s,r*s,r*s,0,360,28),lw*k,INK,c)
+    if n=='clip':
+        P=q([(60,-150)]+[(0+96*math.cos(a),110+92*math.sin(a)) for a in [i*math.pi/12 for i in range(13)]][0:0]+[(96,-110),(96,100)]+[(96*math.cos(a),100+92*math.sin(a)) for a in [i*math.pi/12 for i in range(1,12)]]+[(-96,100),(-96,-130)]+[(-22+74*math.cos(a),-130-70*math.sin(a)) for a in [math.pi-i*math.pi/12 for i in range(1,12)]]+[(52,-130),(52,70)]+[(6+46*math.cos(a),70+44*math.sin(a)) for a in [i*math.pi/10 for i in range(1,10)]]+[(-40,70),(-40,-80)])[1:]
+        return [S(P,44*s,INK),S(P,26*s,RC)]+E(0,-10,1.25)
+    if n=='pen':return [S(q([(-60,0),(-170,-80),(-150,0),(-170,80),(-60,0)]),lw,INK,(1.0,.62,.25)),S(q([(-90,0)]+[(20+120*math.cos(a),78*math.sin(a)) for a in [math.pi+i*math.pi/12 for i in range(1,25)]]+[(-90,0)]),lw,INK,(1.0,.70,.32)),S(q([(130,-34),(200,0),(130,34),(130,-34)]),lw,INK,GRAY),line((x+200*s,y),(x+226*s,y),w=lw)]+E(40,-20,.8)
+    if n=='knob':return [R(-60,-150,120,300,(.82,.66,.38)),C(0,0,110,(.95,.78,.45))]+E(0,-14,1.0)+[C(0,122,9,INK,.3),C(0,-128,9,INK,.3)]
+    if n=='stove':
+        fl=[S(q([(k*80-34,-70),(k*80-20,-120-16*math.sin(t*17+k)),(k*80,-150-24*math.sin(t*13+k*2)),(k*80+20,-118),(k*80+34,-70),(k*80-34,-70)]),lw*.8,INK,(1.0,.62,.15)) for k in(-1,0,1)]
+        return fl+[R(-160,-74,320,26,DKG),R(-150,-48,300,180,(.35,.62,.42)),C(-104,96,20,WH,.8),C(104,96,20,WH,.8)]+E(0,18,.95)
+    if n=='gen':return [line((x-140*s,y-110*s),(x-140*s,y-160*s),(x+140*s,y-160*s),(x+140*s,y-110*s),w=lw*1.6),R(-170,-112,340,220,RED),R(-140,-86,90,40,WH,.8)]+text('GO',x-95*s,y-80*s,30*s,INK,5*s)+[C(-110,122,40,DKG),C(110,122,40,DKG)]+E(26,-6,1.0)
+    if n=='party':
+        o=[]
+        for i,c in enumerate((RED,GOLD,BLUE,GRN)):o+=[line((x+(-120+i*80)*s,y-90*s),(x,y+60*s),w=lw*.5),S(arc(x+(-120+i*80)*s,y+(-130-20*(i%2)+8*math.sin(t*5+i))*s,46*s,58*s,0,360,22),lw,INK,c)]
+        return o+[R(-150,-10,300,150,(.98,.50,.75))]+tx('PARTY',x,y+112*s,210*s,40*s,WH,.18)+E(0,34,.75)
+    if n=='sled':return [S(q([(-190,80),(-180,10),(-60,0),(-30,-50),(60,-60),(110,-10),(200,30),(210,80),(-190,80)]),lw,INK,(.55,.35,.80)),S(q([(60,-60),(92,-128),(110,-120),(110,-10)]),lw,INK,SKY),line((x-170*s,y+120*s),(x+190*s,y+120*s),(x+236*s,y+84*s),w=lw*1.5),line((x-100*s,y+80*s),(x-100*s,y+120*s),w=lw),line((x+120*s,y+80*s),(x+120*s,y+120*s),w=lw)]+E(110,34,.62)
+    if n=='trip':return [R(-180,-130,360,260,(.60,.82,.96)),S(q([(-176,126),(-60,-70),(20,40),(80,-40),(176,126),(-176,126)]),lw,INK,(.45,.66,.50)),S(q([(-60,-70),(-92,-16),(-60,-28),(-34,-10),(-60,-70)]),lw*.6,INK,WH)]+text('TRIP',x+92*s,y-112*s,50*s,RED,9*s)+E(-20,54,.72)
+    if n=='truck':
+        o=[R(-200,-140,260,230,WH),S(q([(60,-60),(140,-60),(200,10),(200,90),(60,90),(60,-60)]),lw,INK,GRN),S(q([(84,-38),(132,-38),(172,10),(84,10),(84,-38)]),lw*.8,INK,SKY)]
+        return o+[C(-120,96,44,DKG),C(130,96,44,DKG),C(-120,96,16,WH,.7),C(130,96,16,WH,.7)]+E(-70,-46,1.15)
+    if n=='disc':return T([C(0,0,165,DKG)]+[S(arc(x,y,r*s,r*s,20,150,14),4*s,GRAY) for r in(140,118)]+[S(arc(x,y,r*s,r*s,200,330,14),4*s,GRAY) for r in(140,118)]+[C(0,0,92,(1.0,.80,.30))],rot=.0)+E(0,-14,.85)
+    if n=='key':return [C(-90,0,96,GOLD),R(0,-22,180,44,GOLD),R(110,20,26,52,GOLD),R(152,20,26,40,GOLD)]+E(-90,-12,.85)+[R(-10,-126,190,80,WH,.8)]+tx('1 YEAR',x+85*s,y-86*s,160*s,46*s,RED,.18)
+    if n=='star':return [R(-14,-240,28,190,BR),R(-30,-280,60,54,DKG),S(q([(-40,-60),(-120,-90),(-130,0),(-70,40),(-140,110),(-60,160),(40,150),(130,120),(80,30),(120,-60),(40,-56),(-40,-60)]),lw,INK,RED)]+E(0,40,.95)
+    if n=='globe':
+        o=[S(arc(x,y-30*s,150*s,150*s,0,360,36),lw,INK,(.80,.93,1.0)),S([(x+150*s*math.cos(a),y-30*s+150*s*math.sin(a)) for a in [math.radians(k) for k in range(28,153,8)]],lw*.5,INK,WH)]
+        for i in range(12):
+            a=(i*77%200-100);b_=((i*53+t*90*(1+i%2))%190)-150
+            if a*a+(b_+30)**2<128**2:o+=[S(arc(x+a*s,y+b_*s,7*s,7*s,0,360,8),1,WH,WH)]
+        return o+[S(q([(-120,100),(120,100),(150,170),(-150,170),(-120,100)]),lw,INK,BR)]+E(0,-40,1.1)
+    if n=='role':return movie(x,y+160*s,1.05*s,mood,look,al=(-50,-50+14*math.sin(t*10)),ar=(50,-50),clap=.5+.5*math.sin(t*9),t=t)
+    return [rect(x-190*s,y-60*s,380*s,230*s,w=lw,fill=(.98,.95,.88)),S(q([(-235,-55),(0,-220),(235,-55),(-235,-55)]),lw,INK,RED),rect(x+94*s,y-196*s,46*s,80*s,w=lw*.8,fill=BR),rect(x-38*s,y+60*s,76*s,110*s,w=lw*.8,fill=BLUE),rect(x-164*s,y+66*s,70*s,62*s,w=lw*.7,fill=SKY),rect(x+94*s,y+66*s,70*s,62*s,w=lw*.7,fill=SKY)]+E(0,-20,1.1)
+TR=[((.86,.30,.28),0),((.25,.55,.35),1),((.55,.35,.70),2),((.85,.55,.15),0),((.20,.50,.75),1)]
+def exch(s,a,first,seq,hold='happy',big_=1.35,tid=0,after=None):
+    """he hands over one thing and gets the next; seq = [(time, object)]"""
+    names=[first]+[n for _,n in seq]
+    def dr(t):
+        i=sum(t>=at-.12 for at,_ in seq);at=seq[i-1][0]-.12 if i else -9;u=pr(t,at,.32);o=[]
+        nxt=min(len(seq)-1,i if (i<len(seq) and t>(seq[i-1][0]+.45 if i else -9)) else max(0,i-1));c,h=TR[(tid+nxt)%5];nt=seq[nxt][0];slide=1-ez(pr(t,(seq[nxt-1][0]+.45) if nxt else a-.15,.25))
+        o+=man(905+320*slide,1335,1.2,hair=h,body=c,al=(-110,-40),ar=(46,110),mouth='grin' if t>nt else 'smile',look=(-12,0),t=t)
+        o+=kid(175,1335,1.2,ar=(110,-40) if u<1 or t>nt-.35 else (80,-20),al=(-46,110) if t<nt else (-80,-110+14*math.sin(t*14)),mouth='grin' if t>nt else 'smile',look=(12,0),t=t)
+        if i and u<1:o+=ob(names[i-1],lerp(540,900,ez(u)),lerp(820,1000,u)-160*math.sin(3.14*u),lerp(big_,.35,u),'surprised',(1,0),t)
+        k=back(u) if i else 1;o+=ob(names[i],lerp(880,540,min(1,ez(u))) if i else 540,820+12*math.sin(t*7)-(120*math.sin(3.14*u) if i and u<1 else 0),max(.05,big_*k),'surprised' if t-at<.5 else hold,(.4*math.sin(t*3),0),t)
+        return o
+    s.add(dr,a-.2,0,snd=None)
+    for at,_ in seq:SFX.extend([('whoosh',at-.12,0),('ding',at+.12,0)])
+CNT=[]
+h2=hooktext('ONE PAPERCLIP','FOR A HOUSE',RED,INK)
+def op(t):
+    return ob('house',775,1131+5*math.sin(t*5),1.2,'happy',(-.7,.1),t+.3)+T(ob('clip',255,985,1.45,'happy',(.8,0),t+.3),rot=.10*math.sin(t*6),px=255,py=1250)+arrow((430,800),(640,840),-.35,22,INK,56)+kid(505,1335,.80,al=(-60,-104+16*math.sin(t*13)),ar=(60,-104+16*math.cos(t*13)),mouth='grin',t=t+.3)
+obg=lambda t:room(TE)
+# 1 --------------------
+s=scene(1,0);pc=Wd(1,'paperclip');ho=Wd(1,'house')
+s.add(room(TE),-1,0,snd=None);s.add(lambda t:rays(TE,(.45,.84,.80),t,1000)+floor(TE),ho,0,snd=None);s.add(op,-1,0,lambda t,g:T(g,s=1+.05*math.exp(-abs(t-pc)*9)*(t>pc)+.07*math.exp(-abs(t-ho)*7)*(t>ho),px=540,py=1200),snd=None);s.add(lambda t:conf(t,26),ho,0,snd=None)
+hookin(s,h2,ho);SFX+=[('stamp',ho,0),('pop',pc,0)];cam(s,1.,1.06,540,1000)
+# 2 --------------------
+s=scene(2);a=b[1];tr=Wd(2,'tricks');ju=Wd(2,'just');fo=Wd(2,'fourteen');n1=Wd(2,'no');n2=Wd(2,'no',1)
+s.add(room(PH),a-.2,0,snd=None)
+s.add(lambda t:T(bag(0,0,1.7),dx=540,dy=1200)+[line((300,820),(780,1230),w=46,c=INK),line((300,820),(780,1230),w=28,c=RED),line((780,820),(300,1230),w=46,c=INK),line((780,820),(300,1230),w=28,c=RED)],n1-.05,0,pop(n1-.05,540,1000),out=n2-.05,snd='thud');big(s,'NO MONEY',n1,n2-.05,y=400,h=220)
+s.add(lambda t:kid(540,1335,1.7,al=(-120,-30),ar=(120,-30),mouth='smile',look=(8*math.sin(t*6),0),t=t),n2-.05,0,out=ju-.05,snd='whoosh');big(s,'NO TRICKS',n2,ju-.05,y=400,h=220,c=BLUE)
+s.add(lambda t:[z for i in range(14) for z in (T([rect(-66,-66,132,132,w=OB,fill=WH if i else (1.0,.80,.78))]+text(str(i+1),0,-36,72,INK if i else RED,11),s=back(pr(t,ju+i*.05,.2)) or .02,dx=150+(i%5)*195,dy=720+(i//5)*200) if t>ju+i*.05 else [])],ju-.05,0,snd='pile')
+big(s,'14 TRADES',fo,y=400,h=230)
+# 3 pen ----------------
+s=scene(3);a=b[2];pe=Wd(3,'pen');fi=Wd(3,'fish')
+s.add(room(LI),a-.2,0,snd=None);exch(s,a,'clip',[(pe,'pen')],tid=0)
+s.add(lambda t:[S(arc(540+(i*173%420-210),900-((t-fi)*260+i*70)%360,10+i%3*7,10+i%3*7,0,360,14),6,INK,SKY) for i in range(9)],fi,0,snd='pop')
+# 4 knob stove ---------
+s=scene(4);a=b[3];s.add(room(GN),a-.2,0,snd=None);exch(s,a,'pen',[(Wd(4,'doorknob'),'knob'),(Wd(4,'stove'),'stove')],tid=1)
+# 5 gen party ----------
+s=scene(5);a=b[4];ge=Wd(5,'generator');pa=Wd(5,'party');s.add(room(YE),a-.2,0,snd=None);s.add(lambda t:rays((.62,.36,.78),(.70,.45,.86),t*2)+floor((.62,.36,.78)),pa,0,snd=None);s.add(lambda t:conf(t,30),pa,0,snd=None);exch(s,a,'stove',[(ge,'gen'),(pa,'party')],tid=3)
+# 6 sled trip truck ----
+s=scene(6);a=b[5];sn=Wd(6,'snowmobile');s.add(room(IC),a-.2,0,snd=None)
+s.add(lambda t:[S(arc((i*211+i*i*31+30*math.sin(t*2+i))%1080,(i*317+t*260)%1330,8+i%3*3,8+i%3*3,0,360,10),2,WH,WH) for i in range(34)],a-.2,0,snd=None)
+exch(s,a,'party',[(sn,'sled'),(Wd(6,'trip'),'trip'),(Wd(6,'truck'),'truck')],tid=2)
+# 7 disc key -----------
+s=scene(7);a=b[6];s.add(room(RS),a-.2,0,snd=None);exch(s,a,'truck',[(Wd(7,'deal'),'disc'),(Wd(7,'rent'),'key')],tid=0)
+# 8 so close, star -----
+s=scene(8);a=b[7];cl=Wd(8,'close');bu=Wd(8,'but');sr=Wd(8,'star')
+s.add(room(SA),a-.2,0,snd=None);s.add(lambda t:ob('key',330,900,1.1,'happy',(.9,0),t)+ob('house',790,1130,1.25,'happy',(-.9,-.2),t)+kid(330,1335,.9,al=(-70,-110),ar=(70,-110),mouth='grin',look=(10,0),t=t),a-.2,0,out=bu-.05,snd=None);big(s,'SO CLOSE!',cl-.1,bu-.05,y=400,h=220,c=GRN)
+s.add(room(NT),bu-.05,0,snd=None);s.add(lambda t:[S([(x,-60),(x+d-150+90*math.sin(t*2+x),1335),(x+d+150+90*math.sin(t*2+x),1335),(x,-60)],0,INK,(.42,.36,.68)) for x,d in((180,160),(900,-160))],bu-.05,0,snd=None)
+exch(s,bu,'key',[(sr,'star')],tid=4,big_=1.25);s.L[-1]=(s.L[-1][0],bu-.05)+s.L[-1][2:]
+# 9 globe --------------
+s=scene(9);a=b[8];g1=Wd(9,'globe');g2=Wd(9,'globe',1);sw=Wd(9,'snow',1);an=Wd(9,'a')if False else sw-.15
+s.add(room(OG),a-.2,0,out=an,snd=None);n=len(s.L);exch(s,a,'star',[(g1-.2,'globe')],tid=1,big_=1.25);s.L[-1]=s.L[-1][:4]+(an,)
+s.add(room((.95,.40,.36)),an,0,snd=None);s.add(lambda t:ob('globe',540,960,2.3,'surprised',(.8*math.sin(t*6),0),t)+[z for i,x in enumerate((110,970)) for z in kid(x,1420,.8,al=(-70,-100),ar=(70,-100),mouth='o',brow=-9,look=((1-2*i)*10,-6),t=t,body=TR[i][0],hair=i)],an,0,snd=None);big(s,'A SNOW GLOBE?!',an+.05,y=390,h=170)
+# 10 actor -------------
+s=scene(10);a=b[9];co=Wd(10,'collected');tho=Wd(10,'thousands');so=Wd(10,'so');ro=Wd(10,'role')
+s.add(room((.66,.58,.88)),a-.2,0,snd=None);s.add([z for j in range(4) for z in [rect(60,560+j*190,960,24,w=OB,fill=WD)]],a-.2,0,out=so-.05,snd=None)
+s.add(lambda t:[z for j in range(4) for i in range(7) if t>co-.1+(i*3+j*5)%14*.05 for z in ob('globe',130+i*137,516+j*190,.36,'happy',(0,.3),t+i)],co-.1,0,out=so-.05,snd='pile')
+s.add(lambda t:boss(540,1430,1.35,al=(-110,-90+16*math.sin(t*10)),ar=(110,-90+16*math.cos(t*10)),mouth='grin',t=t),a-.2,0,out=so-.05,snd=None)
+big(s,'THOUSANDS!',tho,so-.05,y=350,h=200)
+exch(s,so,'globe',[(ro-.15,'role')],tid=3,big_=1.25);s.L[-1]=(s.L[-1][0],so-.05)+s.L[-1][2:]
+# 11 town --------------
+s=scene(11);a=b[10];ti=Wd(11,'tiny');wa=Wd(11,'wanted');th=Wd(11,'they');ho=Wd(11,'house')
+s.add(room(GN),a-.2,0,snd=None)
+s.add([z for i,(x,q,c) in enumerate(((160,.5,(.98,.86,.62)),(390,.62,SKY),(690,.55,(.96,.70,.66)),(920,.5,(.86,.80,.98)))) for z in [rect(x-150*q,980-200*q,300*q,200*q,w=OB,fill=c),S([(x-180*q,980-196*q),(x,980-330*q),(x+180*q,980-196*q),(x-180*q,980-196*q)],OB,INK,RED),rect(x-34*q,980-110*q,68*q,110*q,w=DE,fill=BR)]]+[line((-90,980),(1170,980),w=OB)],a-.2,0,out=th-.05,snd=None)
+s.add(lambda t:[z for i in range(7) for z in man(110+i*145,1335-(26*abs(math.sin(t*8+i)) if t>wa-.1 else 0),.72,hair=i%3,body=TR[i%5][0],al=(-60,-110) if t>wa-.1 else (-44,100),ar=(60,-110) if t>wa-.1 else (44,100),mouth='grin',t=t+i)],a-.2,0,out=th-.05,snd=None)
+s.add(lambda t:ob('role',540,760,1.0,'happy',(0,.5),t),wa-.1,0,pop(wa-.1,540,800),out=th-.05,snd='pop')
+big(s,'TINY TOWN',ti,wa-.1,y=380,h=210,c=GRN)
+s.add(lambda t:rays(YE,(1.0,.90,.62),t)+floor(YE),th-.05,0,snd=None);s.add(conf,ho,0,snd=None)
+s.add(lambda t:T(ob('house',540,997,2.0,'happy',(0,.2),t),dy=-900*(1-back(pr(t,ho-.15,.3)))),ho-.15,0,snd='thud')
+s.add(lambda t:kid(160,1420,1.1,al=(-80,-120),ar=(80,-120),mouth='o' if t<ho else 'grin',look=(8,-6),t=t)+[z for i in(0,1) for z in man(880+i*120,1420,.9,hair=i,body=TR[i][0],al=(-70,-90),ar=(50,-90),mouth='grin',look=(-9,-4),t=t)],th-.05,0,snd=None)
+big(s,'A HOUSE!',ho,y=370,h=260,c=GRN,snd='ding')
+# 12 -------------------
+ending(12,obg,op,h2,'SNOW GLOBE?','globe',[('like','like'),('comment','comment'),('follow','follow')],z0=(1.,1.035,540,1000))
+# trade counter
+WT=[(Wd(3,'pen'),1),(Wd(4,'doorknob'),2),(Wd(4,'stove'),3),(Wd(5,'generator'),4),(Wd(5,'party'),5),(Wd(6,'snowmobile'),6),(Wd(6,'trip'),7),(Wd(6,'truck'),8),(Wd(7,'deal'),9),(Wd(7,'rent'),10),(Wd(8,'star'),11),(Wd(9,'globe'),12),(Wd(10,'role'),13)]
+cn=lambda t:f"{max([k for x,k in WT if t>=x-.05]+[0])} OF 14"
+for x,y in((b[2]-.1,b[7]-.12),(Wd(8,'but'),b[8]+.0),(b[8]+.0,Wd(9,'snow',1)-.15),(Wd(10,'so'),b[10]-.12)):head(x,y,'TRADE',cn)
