@@ -1,0 +1,230 @@
+SY=(1.0,.80,.34);MT=(.56,.84,.68);VL=(.74,.62,.95);GR=(.66,.86,.52);AQ=(.45,.78,.90);RD=(.96,.50,.46);DP=(.28,.26,.50);PC=(1.0,.76,.62);CR=(.98,.88,.66);GY=(.64,.70,.80);TQ=(.36,.74,.72);PU=(.50,.30,.72);NB=(.20,.42,.72)
+def cloud(x,y,s=1,c=WH):return [S([(x+a*s,y+b*s) for a,b in[(-120,30)]+arc(-80,0,46,44,120,290,8)+arc(-15,-32,58,54,190,340,8)+arc(62,-4,54,48,240,430,9)+[(100,30),(-120,30)]],OB,INK,c)]
+def plane(x,y,s=1,mood='happy',look=(.6,0),rot=0,t=0,c=WH,f=1,wing=0):
+    """the hero: an airliner with a face, centre (x,y), about 620 wide at s=1, flying right (f=1) or left (f=-1)"""
+    lw=10*s**.6;q=lambda P:[(x+f*a*s,y+b_*s) for a,b_ in P];g=[]
+    g+=[S(q([(-250,-40),(-335,-190),(-262,-190),(-150,-72),(-250,-40)]),lw,INK,PU)]
+    g+=[S(q([(-40,40),(-150,-150),(-92,-150),(70,20),(-40,40)]),lw,INK,(.86,.88,.93))] if wing==2 else []
+    g+=[S(q([(-300,-46),(-240,-84)]+[(180,-92)]+[(180+130*math.sin(k*math.pi/12),2-94*math.cos(k*math.pi/12)) for k in range(0,13)]+[(-150,96),(-240,40),(-300,-46)]),lw,INK,c)]
+    g+=[S(q([(-210,56),(-120,40),(120,40),(302,40),(296,58),(180,96),(-150,96),(-210,56)]),0,INK,PU)]
+    for i in range(5):g+=[S(arc(x+f*(-190+i*56)*s,y-26*s,15*s,18*s,0,360,14),lw*.6,INK,SKY)]
+    w=18*math.sin(t*9);g+=[S(q([(-70,46),(-190,170+w),(-120,176+w),(66,52),(-70,46)]),lw,INK,(.86,.88,.93))]
+    e=eyes(x+f*186*s,y-26*s,s*1.12,mood,(look[0]*f,look[1]),t)
+    return T(g+e,rot=rot*f,px=x,py=y)
+def sky(c=SY,t=0,v=150,n=7):
+    o=[S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,c)]
+    for i in range(n):o+=cloud(1350-((i*397+t*v*(1+i%3*.5))%1560),620+(i*263)%760,.8+.3*(i%3))
+    return o
+def gold(x,y,s=1,rot=0,eye=True,t=0,mood='happy'):
+    g=[rect(x-170*s,y-95*s,340*s,190*s,w=max(5,10*s**.6),fill=(1.0,.83,.28)),line((x+92*s,y-90*s),(x+92*s,y+90*s),w=5*s,c=INK)]+text('TICKET',x-40*s,y-80*s,44*s,RED,7*s)
+    return T(g+(eyes(x-40*s,y+18*s,.62*s,mood,(0,0),t) if eye else text('1',x-40*s,y-18*s,90*s,INK,12*s)),rot=rot,px=x,py=y)
+def flyer(x,y,s=1,**k):
+    k.setdefault('hair',2);k.setdefault('body',BLUE);return man(x,y,s,**k)
+def chief(x,y,s=1,cap=True,**k):
+    """airline boss: suit and a captain's cap"""
+    l=k.get('lean',0);lk=k.get('look',(0,0));hx=x+l*1.25*s+lk[0]*.3*s;hy=y-364*s
+    g=suit(x,y,s,hair=9,**k);return g+[S([(hx-66*s,hy-34*s),(hx-82*s,hy-92*s),(hx,hy-118*s),(hx+82*s,hy-92*s),(hx+66*s,hy-34*s),(hx-66*s,hy-34*s)],8*s**.6,INK,NB),S([(hx-70*s,hy-34*s),(hx+70*s,hy-34*s),(hx+84*s,hy-14*s),(hx-52*s,hy-20*s),(hx-70*s,hy-34*s)],7*s**.6,INK,INK),S(arc(hx,hy-68*s,14*s,14*s,0,360,14),4*s,INK,GOLD)]
+def case(x,y,s=1,mood='happy',look=(0,0),t=0,c=(.72,.42,.24)):
+    """the bag: a suitcase with a face, base centre (x,y)"""
+    lw=10*s**.6;return [S([(x-46*s,y-250*s),(x-46*s,y-300*s),(x+46*s,y-300*s),(x+46*s,y-250*s)],lw*1.3),rect(x-150*s,y-250*s,300*s,250*s,w=lw,fill=c),line((x-112*s,y-245*s),(x-112*s,y-5*s),w=lw,c=(.45,.25,.13)),line((x+112*s,y-245*s),(x+112*s,y-5*s),w=lw,c=(.45,.25,.13))]+eyes(x,y-150*s,s*1.15,mood,look,t)
+def seat(x,y,s=1,c=PU):return [rect(x-120*s,y-420*s,240*s,300*s,w=CO,fill=c),rect(x-82*s,y-470*s,164*s,70*s,w=CO,fill=WH),rect(x-150*s,y-140*s,300*s,90*s,w=CO,fill=tuple(v*.85 for v in c)),line((x-110*s,y-50*s),(x-110*s,y),w=16*s),line((x+110*s,y-50*s),(x+110*s,y),w=16*s)]
+def h2():return halo(tx('HE BOUGHT 1 TICKET',540,300,920,130,INK,.18),38)+halo(tx('FLEW 10,000 TIMES',540,480,920,150,RED,.18),38)
+def open1(t):
+    y=1090+20*math.sin(t*4);r=.05*math.sin(t*3)
+    m=flyer(470,y-50,.86,al=(-70,-110+14*math.sin(t*12)),ar=(84,-90),mouth='grin',look=(8,-4),t=t+.3)
+    return T(m+gold(552,y-402,.5,.12+.05*math.sin(t*9),eye=False)+plane(540,y,1.45,'happy',(.7,-.2),0,t+.3),rot=r,px=540,py=y)
+def ground(c):return [S([(-90,1335),(1170,1335),(1170,2010),(-90,2010),(-90,1335)],0,INK,tuple(v*.86 for v in c)),line((-90,1335),(1170,1335),w=CO)]
+def city(x,y,s=1):
+    o=[]
+    for i,(a,h,c) in enumerate(((-190,240,(.92,.72,.55)),(-90,350,(.70,.78,.92)),(10,280,(.95,.85,.60)),(110,390,(.80,.70,.90)))):
+        o+=[rect(x+a*s,y-h*s,96*s,h*s,w=DE,fill=c)]+[rect(x+(a+18+k*36)*s,y-(h-40-j*62)*s,22*s,30*s,w=3,fill=WH) for j in range(int(h/62)-1) for k in(0,1)]
+    return o
+# 1 hook -----------------------------------------------------------------
+s=Sc(0);SC.append(s);te=Wd(1,'ten')
+s.add(lambda t:sky(SY,t),-1,0,snd=None)
+def swarm(t):
+    o=[]
+    for i in range(12):
+        x=-250+((t-te+.15)*1500-i*170);y=620+(i*317)%700
+        if -300<x<1350:o+=[line((x-230,y),(x-130,y),w=9,c=WH)]+plane(x,y,.34,'happy',t=t+i)
+    return o
+s.add(swarm,te-.15,0,snd=None)
+s.add(open1,-1,0,snd=None)
+s.add(lambda t:ground(SY),-1,0,snd=None)
+s.add(h2(),-1,0,lambda t,g:T(g,s=1+.05*(1-ez(pr(t,-.1,.35)))+.05*math.exp(-max(0,t-te)*8)*(t>te),px=540,py=390),snd=None)
+SFX+=[('thud',0,0),('whoosh',.1,0),('stamp',te,0),('whoosh',te+.2,0)]
+cam(s,1.0,1.06,540,900)
+# 2 sandwich ------------------------------------------------------------------
+s=Sc(cut(b[1]));SC.append(s);a=b[1];fl=Wd(2,'flew');ci=Wd(2,'city');ju=Wd(2,'just');sa=Wd(2,'sandwich')
+s.add(room(MT),a-.2,0,snd=None)
+s.add(city(800,1335,1.1),a-.2,0,out=ju-.05,snd=None)
+s.add(cloud(230,420,1.0)+cloud(860,330,.8),a-.2,0,out=ju-.05,snd=None)
+def hop(t):
+    u=ez(pr(t,a-.05,ju-a));x=lerp(120,520,u);y=lerp(1180,760,math.sin(3.14*min(1,u*1.0)*.6));return flyer(x-20,y-34,.62,al=(-60,-80),ar=(60,-80),mouth='grin',look=(10,0),t=t)+plane(x,y,.95,'happy',(.9,0),-.25*(1-u),t)
+s.add(hop,a-.2,0,out=ju-.05,snd='whoosh')
+def sandwich(x,y,s_,t,mood='surprised'):
+    q=s_;tri=lambda dy,c,k=1:S([(x-250*q*k,y-dy*q),(x-262*q*k,y-(dy+44)*q),(x+262*q*k,y-(dy+44)*q),(x+250*q*k,y-dy*q),(x-250*q*k,y-dy*q)],CO,INK,c)
+    g=[tri(0,(.88,.66,.38)),tri(48,(.92,.45,.42),.96),S([(x+(-262+i*37.5)*q,y-(96+18*(i%2))*q) for i in range(15)]+[(x+262*q,y-128*q),(x-262*q,y-128*q),(x-262*q,y-96*q)],CO,INK,(.45,.76,.35)),tri(128,(1.0,.82,.32),1.02),S([(x-250*q,y-176*q)]+arc(x,y-196*q,262*q,150*q,185,355,18)+[(x+250*q,y-176*q),(x-250*q,y-176*q)],CO,INK,(.90,.70,.42))]
+    return g+eyes(x,y-268*q,1.35*q,mood,(-.8,.1),t)
+s.add(room(MT),ju-.05,0,snd=None)
+s.add(lambda t:[rect(330,1140,700,34,w=CO,fill=WD),rect(400,1174,34,161,w=OB,fill=WD),rect(926,1174,34,161,w=OB,fill=WD)]+T(sandwich(680,1138,1.15,t,'happy' if t<sa+.15 else 'surprised'),s=1+.03*math.sin(t*12),px=680,py=1138),ju-.05,0,lambda t,g:T(g,dx=700*(1-back(pr(t,ju-.05,.3)))),snd='whoosh')
+s.add(lambda t:flyer(170,1335,1.1,al=(-60,-100+16*math.sin(t*14)),ar=(90,-50),mouth='grin',look=(13,0),t=t),ju-.05,0,snd=None)
+s.add(halo(tx('FOR A SANDWICH',540,400,920,160,RED,.18),36),sa-.05,0,slam(sa-.05,540,400),snd='stamp')
+# 3 the deal ---------------------------------------------------------------------
+s=Sc(cut(b[2]));SC.append(s);a=b[2];ni=Wd(3,'in');so=Wd(3,'sold');un=Wd(3,'unlimited');fi=Wd(3,'first');fo=Wd(3,'for')
+s.add(room(VL),a-.2,0,snd=None)
+s.add(halo(tx('HOW?',540,420,640,260,INK,.18),38),a-.05,0,slam(a-.05,540,420),out=ni-.05,snd='thud')
+s.add(halo(tx('1987',540,360,560,220,INK,.18),36),ni-.05,0,slam(ni-.05,540,360),out=un-.1,snd='stamp')
+s.add(lambda t:chief(850,1335,1.35,al=(-130,-50) if t>so-.2 else (-50,110),ar=(50,112),mouth='grin',look=(-12,0),t=t),a-.2,0,snd=None)
+s.add(lambda t:flyer(210,1335,1.35,ar=(120,-60) if t>so-.1 else (56,100),al=(-50,110) if t<un else (-90,-100),mouth='smile' if t<un else 'grin',look=(12,0),t=t),a-.2,0,snd=None)
+s.add(lambda t:gold(lerp(680,530,ez(pr(t,so,.4))),900+10*math.sin(t*8),lerp(.6,1.05,ez(pr(t,so,.4))),.06*math.sin(t*6),True,t,'happy'),so-.15,0,pop(so-.15,660,900),snd='pop')
+for at,l,y,c in((un,'UNLIMITED',270,RED),(fi,'FIRST CLASS',430,BLUE),(fo,'FOR LIFE',590,GRN)):s.add(halo(tx(l,540,y,900,140,c,.18),34),at-.05,0,slam(at-.05,540,y),snd='stamp')
+# 4 price ----------------------------------------------------------------------------
+s=Sc(cut(b[3]));SC.append(s);a=b[3];tw=Wd(4,'two');it=Wd(4,'it');ea=Wd(4,'easy')
+s.add(room(GR),a-.2,0,snd=None)
+s.add(lambda t:halo(tx('$'+num(250000*ez(pr(t,tw-.05,.8))),540,360,920,230,GRN,.18),38),tw-.05,0,pop(tw-.05,540,360),out=ea-.05,snd='count')
+def cashin(t):
+    o=[z for i,(x,q) in enumerate(((330,.95),(750,.95),(540,1.3))) for z in T(bag(0,0,q),dx=x,dy=1335-800*(1-ez(pr(t,tw+i*.16,.25)))) if t>tw+i*.16-.02]
+    return o
+s.add(lambda t:chief(540,1335-290*ez(pr(t,it-.1,.3)),1.0,al=(-80,-90+24*math.sin(t*13)) if t>it else (-50,110),ar=(80,-90+24*math.cos(t*13)) if t>it else (50,110),mouth='grin' if t>tw else 'smile',look=(0,6) if t<tw else (0,0),t=t),a-.2,0,snd=None)
+s.add(cashin,tw-.05,0,snd=None)
+SFX+=[('thud',tw+.2,0),('thud',tw+.38,0),('thud',tw+.55,0)]
+s.add(halo(tx('EASY MONEY!',540,370,920,180,GRN,.18),36),ea-.05,0,slam(ea-.05,540,370),snd='stamp')
+s.add(lambda t:plane(900,700+16*math.sin(t*6),.42,'happy' if t<ea else 'surprised',(-.9,.4),0,t,f=-1),it-.1,0,lambda t,g:T(g,dx=500*(1-ez(pr(t,it-.1,.35)))),snd='whoosh')
+# 5 never stopped ------------------------------------------------------------------------
+s=Sc(cut(b[4]));SC.append(s);a=b[4];en=Wd(5,'england');ja=Wd(5,'japan');au=Wd(5,'australia');he=Wd(5,'he',1);sr=Wd(5,'strangers')
+s.add(lambda t:sky(AQ,t,300,5),a-.2,0,out=he-.05,snd=None)
+def globe(t):
+    x,y,r=540,930,300;g=[S(arc(x,y,r,r,0,360,44),CO+4,INK,(.36,.62,.88))]
+    for k in range(3):
+        ph=((t*.55+k*.42)%1.26)-.13;w=math.sin(ph*math.pi) if 0<ph<1 else 0;cx=x-r*.95*math.cos(ph*math.pi)
+        if w>.15:g+=[S([(cx+a_*w*.9*(1 if k%2 else .85),y+b_-30+k*50) for a_,b_ in((-70,-120),(10,-150),(90,-90),(60,-20),(90,60),(20,130),(-40,60),(-90,0),(-70,-120))],DE,INK,(.50,.78,.42))]
+    return g+eyes(x,y-20,1.7,'happy' if t<en else 'surprised',(math.cos(t*3),math.sin(t*3)),t)
+def orbit(t,front):
+    o=[]
+    q=t*4.2
+    if (math.sin(q)>0)==front:
+        x=540+450*math.cos(q);y=930+170*math.sin(q);f=-1 if math.sin(q)>0 else 1;o+=flyer(x-10*f,y-18,.34,al=(-60,-100),ar=(60,-100),mouth='grin',t=t)+plane(x,y,.52 if front else .42,'happy',(.8,0),0,t,f=f)
+    return o
+s.add(lambda t:orbit(t,False)+globe(t)+orbit(t,True),a-.2,0,out=he-.05,snd='whoosh')
+for at,l,e,c in((en,'ENGLAND',ja,RED),(ja,'JAPAN',au,BLUE),(au,'AUSTRALIA',he,GRN)):
+    s.add(halo(tx(l,540,540,860,150,c,.18),34),at-.05,0,slam(at-.05,540,540),out=e-.05,snd='stamp');SFX.append(('whoosh',at,0))
+s.add(room(PC),he-.05,0,snd=None)
+s.add([S(arc(220+i*320,682,88,96,0,360,30),CO,INK,SKY) for i in range(3)],he-.05,0,snd=None)
+s.add(seat(330,1335,1.15)+seat(750,1335,1.15),he-.05,0,snd=None)
+s.add(lambda t:flyer(330,1330,.98,al=(-60,40),ar=(120,-20+10*math.sin(t*9)),mouth='grin',look=(12,0),t=t),he-.05,0,snd=None)
+s.add(lambda t:man(lerp(1250,750,ez(pr(t,sr-.15,.4))),1330,.98,hair=1,body=RED,al=(-60,-100+14*math.sin(t*12)),ar=(60,-100+14*math.cos(t*12)),mouth='grin',look=(-10,0),t=t),sr-.15,0,snd='whoosh')
+s.add(halo(tx('FREE SEAT!',540,492,700,105,GRN,.18),30),sr+.2,0,slam(sr+.2,540,492),snd='ding')
+head(a+.1,b[5]-.12,'FLIGHTS',lambda t:num(10000*ez(pr(t,a+.1,he-a+.6))))
+cam(s,1.0,1.04,540,930)
+# 6 the math --------------------------------------------------------------------------------
+s=Sc(cut(b[5]));SC.append(s);a=b[5];ma=Wd(6,'math');hi=Wd(6,'his');tw=Wd(6,'twenty')
+s.add(room(RD),a-.2,0,snd=None)
+def bars(t):
+    u=ez(pr(t,hi,tw-hi+.45));h=24+u*760;w=22*math.sin(t*30)*(t>tw)*math.exp(-(t-tw)*4) if t>tw else 0
+    return [rect(120,1335-24,180,24,w=OB,fill=GRN),rect(400+w,1335-h,240,h,w=CO,fill=(.80,.16,.16))]+tx('PAID',210,1270,170,56,INK,.16)+(tx('COST',520+w,1335-h+70,200,76,WH,.17) if h>150 else [])+(eyes(520+w,1335-h+200,1.0,'angry',(0,0),t) if h>330 else [])
+s.add(bars,a-.2,0,snd=None)
+s.add(lambda t:chief(860,1335,1.25,al=(-80,-10) if t<hi else (-70,-120),ar=(50,60) if t<hi else (70,-120),mouth='flat' if t<ma else 'o',brow=0 if t<ma else -9,look=(-11,-4),t=t),a-.2,0,snd=None)
+s.add(lambda t:[rect(640,900,170,220,w=OB,fill=DKG),rect(660,920,130,50,w=DE,fill=(.75,.88,.70))]+[rect(662+(i%3)*46,990+(i//3)*40,34,28,w=3,fill=WH if int(t*9)%9!=i else GOLD) for i in range(9)],a-.2,0,out=hi,snd='tick')
+s.add(lambda t:halo(tx(f"${lerp(.25,21,ez(pr(t,hi,tw-hi+.45))):.1f}M".replace('21.0','21'),540,340,900,240,RED,.18),40),hi,0,pop(hi,540,340),snd='count')
+SFX.append(('stamp',tw+.4,0));SFX.append(('thud',tw+.45,0))
+cam(s,1.0,1.05,540,900)
+# 7 digging ------------------------------------------------------------------------------------
+s=Sc(cut(b[6]));SC.append(s);a=b[6];tk=Wd(7,'take');th=Wd(7,'they',1);dg=Wd(7,'digging')
+s.add(room(DP),a-.2,0,snd=None)
+s.add(lambda t:halo(tx('TAKE IT BACK?',540,350,920,160,RED,.18),36),tk-.05,0,slam(tk-.05,540,350),snd='stamp')
+def tugt(t):
+    k=22*math.sin(t*10);return chief(870,1335,1.25,al=(-150,-10),ar=(-60,20),lean=12,mouth='talk',brow=9,look=(-12,0),t=t)+flyer(210,1335,1.25,al=(60,20),ar=(150,-10),lean=-12,mouth='o',brow=-8,look=(12,0),t=t)+gold(540+k,1010,.95,.05*math.sin(t*20),True,t,'surprised')
+s.add(tugt,a-.2,0,out=th-.05,snd=None)
+def dig(t):
+    o=[]
+    for i in range(16):
+        q=(t*1.5+i*.137)%1;o+=T(paper(-60,-75,120,150),dx=540+(i%2*2-1)*(80+q*420),dy=1200-math.sin(q*3.14)*(520+i%4*70),rot=q*5+i)
+    o+=chief(540,1420,1.3,al=(-90,-30+70*math.sin(t*16)),ar=(90,-30-70*math.sin(t*16)),mouth='flat',brow=9,look=(0,10),t=t)
+    for j,(w,h) in enumerate(((900,120),(760,90),(560,70))):o+=[S([(540-w/2,1335)]+[(540-w/2+w*k/12,1335-h*2.0-26*((k*7+j)%3)) for k in range(13)]+[(540+w/2,1335),(540-w/2,1335)],CO,INK,(PP,(.93,.91,.84),WH)[j])]
+    return o
+s.add(dig,th-.05,0,snd='peel')
+s.add(lambda t:plane(180,560+14*math.sin(t*6),.48,'surprised',(.8,.7),0,t),th,0,lambda t,g:T(g,dx=-500*(1-ez(pr(t,th,.35)))),snd='whoosh')
+# 8 a name -------------------------------------------------------------------------------------------
+s=Sc(cut(b[7]));SC.append(s);a=b[7];st=Wd(8,'strange');hs=Wd(8,'his');bg=Wd(8,'bag')
+s.add(room(GY),a-.2,0,snd=None)
+def plist(t):
+    g=paper(130,240,820,940,'PASSENGERS',th=100)
+    for j,n in enumerate(('1A  THE MAN','1B  ? ? ?','2A  - - -','2B  - - -','3A  - - -')):
+        y=500+j*130
+        if j==1:
+            g+=[rect(170,y-58,740,116,w=OB,fill=(1.0,.88,.42))]+(text('1B  ',210,y-42,84,INK,13,'l')+T(text('BAG',620,y-50,100,RED,18),s=1+1.2*(1-ez(pr(t,bg-.05,.16))),px=620,py=y) if t>bg-.05 else text('1B  ? ? ?',210,y-42,84,INK,13,'l'))
+        else:g+=text(n,210,y-34,68,INK if j==0 else GRAY,10,'l')
+    return T(g,rot=.015*math.sin(t*3),px=540,py=700)
+s.add(plist,a-.2,0,snd='peel')
+s.add(lambda t:glass(lerp(1000,820,ez(pr(t,st-.1,.4)))+12*math.sin(t*5),lerp(1200,640,ez(pr(t,st-.1,.4)))+10*math.cos(t*4),120,None),st-.1,0,out=bg-.05,snd='whoosh')
+s.add(lambda t:chief(190,1430,.85,al=(-50,90),ar=(64,-90) if t<bg else (70,-120),mouth='flat' if t<bg else 'o',brow=9 if t<bg else -9,look=(10,-10),t=t),a-.2,0,snd=None)
+s.add(halo(tx('WHO IS BAG?',640,1240,640,120,RED,.18),34),bg+.12,0,pop(bg+.12,640,1240),snd='thud')
+SFX.append(('stamp',bg-.05,0))
+# 9 the bag --------------------------------------------------------------------------------------------
+s=Sc(cut(b[8]));SC.append(s);a=b[8];nt=Wd(9,'not');it=Wd(9,'it');em=Wd(9,'empty');hb=Wd(9,'his')
+s.add(room(CR),a-.2,0,snd=None)
+s.add([S(arc(220+i*320,560,92,112,0,360,30),CO,INK,SKY) for i in range(3)],a-.2,0,out=em-.05,snd=None)
+s.add(seat(330,1335,1.2)+seat(750,1335,1.2),a-.2,0,snd=None)
+s.add(lambda t:flyer(330,1330,1.0,al=(-60,40),ar=(100,20) if t<hb else (130,-70),mouth='smile' if t<hb else 'grin',look=(12,0) if t>nt else (0,0),t=t),a-.2,0,snd=None)
+s.add(lambda t:[rect(600,800,300,420,w=CO,fill=(.55,.55,.62))]+text('?',750,880,240,WH,34),a-.2,0,lambda t,g:T(g,dx=0,dy=-1500*ez(pr(t,it-.05,.35))),out=it+.35,snd=None)
+s.add(halo(tx('NOT A PERSON',540,340,920,160,RED,.18),36),nt-.05,0,slam(nt-.05,540,340),out=em-.05,snd='stamp')
+s.add(halo(tx('EMPTY SEAT',540,380,900,190,BLUE,.18),36),em-.05,0,slam(em-.05,540,380),out=hb-.05,snd='thud')
+s.add(lambda t:case(750,1168,1.0,'happy',(-.6,0),t),hb-.1,0,lambda t,g:T(g,dy=-900*(1-back(pr(t,hb-.1,.3)))),snd='whoosh')
+s.add([S([(612,1090),(750,1118),(888,1090)],24,(.30,.30,.36)),rect(722,1090,56,50,w=OB,fill=GOLD)],hb+.18,.2,snd='tick')
+s.add(halo(tx('HIS BAG!',540,380,860,230,GRN,.18),38),hb-.05,0,slam(hb-.05,540,380),snd='ding')
+cam(s,1.0,1.06,600,1000)
+# 10 letter --------------------------------------------------------------------------------------------------
+s=Sc(cut(b[9]));SC.append(s);a=b[9];ai=Wd(10,'airport');hn=Wd(10,'handed');le=Wd(10,'letter');no=Wd(10,'no');ev=Wd(10,'ever')
+s.add(room((.60,.78,.94)),a-.2,0,snd=None)
+s.add([rect(60,430,960,480,w=CO,fill=SKY),line((380,430),(380,910),w=OB),line((700,430),(700,910),w=OB)],a-.2,0,out=no-.05,snd=None)
+s.add(lambda t:plane(560,770,.62,'happy' if t<le else 'surprised',(-.4,.6),0,t),a-.2,0,out=no-.05,snd=None)
+s.add([rect(250,205,580,130,w=CO,fill=NB)]+tx('AIRPORT',540,270,480,90,WH,.17),a,0,pop(a,540,270),out=no-.05,snd='pop')
+s.add(lambda t:chief(860,1335,1.25,al=(-140,-30) if t>hn-.1 else (-50,112),ar=(50,112),mouth='flat',look=(-12,0),t=t),a-.2,0,out=no-.05,snd=None)
+s.add(lambda t:flyer(lerp(-150,230,ez(pr(t,a-.1,.6))),1335,1.25,ar=(120,-30) if t>hn else (60,-80+20*math.sin(t*10)),al=(-50,112),mouth='smile' if t<le else 'o',brow=0 if t<le else -9,look=(12,0),t=t),a-.2,0,out=no-.05,snd=None)
+s.add(lambda t:env(lerp(660,520,ez(pr(t,hn,.4))),970,lerp(.6,1.15,ez(pr(t,hn,.4))),.06*math.sin(t*12)),hn-.1,0,out=no-.05,snd='whoosh')
+s.add(room((.36,.40,.56)),no-.05,0,snd=None)
+def rip(t):
+    u=ez(pr(t,ev-.08,.35));g=gold(540,760,1.9,0,True,t,'sad' if t>ev-.1 else 'surprised');o=[]
+    if u<=0:return T(g,dx=8*math.sin(t*50))
+    for sd in(-1,1):
+        cl=[]
+        for p,w,c,f_ in g:
+            e=lambda y:540+22*math.sin(y*.09);q=[((min if sd<0 else max)(x,e(y)),y) for x,y in p]
+            if max(abs(x-e(y)) for x,y in q)>3:cl.append((tuple(q),w,c,f_))
+        o+=T(cl,rot=sd*.35*u,dx=sd*130*u,dy=170*u,px=540,py=900)
+    return o
+s.add(rip,no-.05,0,snd=None)
+s.add(halo(tx('NO MORE FLIGHTS',540,350,920,150,RED,.18),36),no-.05,0,slam(no-.05,540,350),snd='stamp')
+s.add(lambda t:flyer(200,1400,.95,al=(-30,110),ar=(30,110),mouth='sad',brow=-8,look=(6,4),t=t)+plane(790,1240,.78,'sad',(-.8,.3),.05,t,f=-1),no,0,pop(no,540,1335),snd=None)
+SFX.append(('peel',ev-.1,0));SFX.append(('thud',ev,0))
+# 11 judge --------------------------------------------------------------------------------------------------------
+s=Sc(cut(b[10]));SC.append(s);a=b[10];ju=Wd(11,'judge');fk=Wd(11,'fake');bk=Wd(11,'broke')
+s.add(room(TQ),a-.2,0,snd=None)
+def judge(t):
+    g=man(540,1130,1.35,hair=2,body=INK,al=(-118,-20),ar=(150,-60),mouth='flat' if t<bk else 'talk',brow=0 if t<fk else 8,look=(-8,8) if t<bk else (0,0),t=t)
+    hx,hy=540,1130-364*1.35
+    for k in(-1,1):
+        for j in range(4):g+=[S(arc(hx+k*88,hy-30+j*42,26,24,0,360,16),DE,INK,WH)]
+    g+=[S(arc(hx+i*36,hy-88+abs(i)*9,28,26,0,360,16),DE,INK,WH) for i in(-2,-1,0,1,2)]
+    r=-.35 if t<bk-.08 else lerp(-.35,.45,pr(t,bk-.08,.09))
+    g+=[rect(130,960,820,375,w=CO,fill=WD),rect(90,915,900,52,w=CO,fill=(.76,.54,.36)),rect(180,1010,720,270,w=OB,fill=(.72,.50,.32))]+tx('JUDGE',540,1145,420,120,WH,.15)
+    return g+gavel(865,680,1.1,-r)
+s.add(judge,a-.2,0,snd=None)
+s.add(lambda t:flyer(110,1430,.8,ar=(70,-90),al=(-40,100),mouth='talk',brow=8,look=(10,-8),t=t)+chief(975,1430,.8,al=(-70,-60),ar=(40,100),mouth='grin' if t>bk else 'flat',look=(-10,-8),t=t),a-.2,0,snd=None)
+s.add(halo(tx('SEE YOU IN COURT!',540,330,920,130,BLUE,.18),34),a,0,slam(a,540,330),out=fk-.1,snd='thud')
+s.add(lambda t:T(paper(-130,-150,260,300,'BAG',th=80,tc=RED),dx=250,dy=720,rot=.06*math.sin(t*7)),fk-.1,0,pop(fk-.1,250,720),snd='peel')
+s.add(halo(tx('DEAL BROKEN',540,330,920,170,RED,.18),36),bk-.05,0,slam(bk-.05,540,330),snd='stamp')
+# 12 closing, ends on the opening picture -------------------------------------------------------------------------------
+s=Sc(cut(b[11]));SC.append(s);a=b[11];fa=Wd(12,'fair');ys=Wd(12,'yes');nn=Wd(12,'no');sv=Wd(12,'save');co=Wd(12,'comment');fl=Wd(12,'follow');Z=END;LP=Z-.42
+s.add(lambda t:sky(SY,t-Z),a-.2,0,snd=None)
+s.add(lambda t:open1(t-Z),a-.2,0,snd=None)
+s.add(lambda t:ground(SY),a-.2,0,snd=None)
+s.add(halo(tx('FAIR?',540,380,760,230,RED,.18),38),fa-.1,0,slam(fa-.1,540,380),out=ys-.08,snd='thud')
+s.add(lambda t:T(bubble(270,390,200,130,tail=(400,640))+tx('YES',270,390,300,150,GRN,.18),rot=.05*math.sin(t*8),px=270,py=390),ys-.08,0,pop(ys-.08,270,390),out=sv-.05,snd='pop')
+s.add(lambda t:T(bubble(810,390,200,130,tail=(780,900))+tx('NO',810,390,300,150,RED,.18),rot=-.05*math.sin(t*8),px=810,py=390),nn-.08,0,pop(nn-.08,810,390),out=sv-.05,snd='pop')
+s.add([S([(170,270),(310,270),(310,500),(240,440),(170,500),(170,270)],CO+5,INK,GOLD)],sv-.05,0,pop(sv-.05,240,385),out=LP,snd='pop')
+s.add(bubble(540,380,140,110,tail=(590,520))+[S(arc(540+k*62,380,17,17,0,360,14),2,INK,INK) for k in(-1,0,1)],co-.05,0,pop(co-.05,540,380),out=LP,snd='pop')
+s.add([S(arc(840,385,130,130,0,360,36),CO+5,INK,BLUE),line((840,310),(840,460),w=34,c=WH),line((765,385),(915,385),w=34,c=WH)],fl-.05,0,pop(fl-.05,840,385),out=LP,snd='ding')
+s.add(h2(),LP,0,lambda t,g:T(g,s=lerp(.6,1.04,ez(pr(t,LP,.35))),px=540,py=390),snd='whoosh')
+cam(s,1.0,1.035,540,900)
