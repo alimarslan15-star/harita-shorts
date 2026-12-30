@@ -99,8 +99,9 @@
    ]
   },
   {
-   "text": "Düşün…",
-   "countdown": 2
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 2,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: *üçten fazla*! Doğudan batıya yaklaşık *5.100 kilometre*.",

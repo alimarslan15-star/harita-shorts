@@ -23,8 +23,9 @@
    "hold": 0.3
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: *Çin* ve *Rusya*. İkisinin de *14* kara komşusu var.",
@@ -115,8 +116,9 @@
    }
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: *8*. Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak ve Suriye. Azerbaycan'la sınır *Nahçıvan* üzerinden.",

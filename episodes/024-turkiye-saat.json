@@ -266,8 +266,8 @@
    ]
   },
   {
-   "text": "Yani 19 kere 4… Sence kaç dakika fark var?",
-   "say": "Yani on dokuz kere dört. Sence kaç dakika fark var?",
+   "text": "Yani 19 kere 4… Sence kaç dakika? *Yorumlara yaz!*",
+   "say": "Yani on dokuz kere dört. Sence kaç dakika? Yorumlara yaz!",
    "hl": {
     "TUR": "teal"
    },

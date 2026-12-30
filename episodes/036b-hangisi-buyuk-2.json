@@ -27,8 +27,9 @@
    }
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: Türkiye, Japonya'nın yaklaşık *iki katı*.",
@@ -91,8 +92,9 @@
    ]
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: *Türkiye*. Karadeniz yaklaşık *436 bin* kilometrekare.",

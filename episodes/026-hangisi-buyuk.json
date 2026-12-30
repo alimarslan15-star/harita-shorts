@@ -27,8 +27,9 @@
    }
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: Türkiye, Almanya'nın *iki katından* büyük.",
@@ -91,8 +92,9 @@
    ]
   },
   {
-   "text": "Düşün…",
-   "countdown": 3
+   "text": "Tahminini *yorumlara yaz!*",
+   "countdown": 3,
+   "say": "Tahminini yorumlara yaz!"
   },
   {
    "text": "Cevap: *Van Gölü*. Lüksemburg'un tamamı gölün içine sığıyor.",
