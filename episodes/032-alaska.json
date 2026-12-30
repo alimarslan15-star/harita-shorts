@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Rusya, Alaska'yı ABD'ye *kaç dolara* sattı?",
-   "say": "Rusya, Alaska'yı ABD'ye kaç dolara sattı? Tahmin et.",
+   "say": "Rusya, Alaska'yı ABD'ye kaç dolara sattı? Tahmin et. Tahminini yorumlara yaz!",
    "cam": [
     -160,
     63,
@@ -28,8 +28,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: *7,2 milyon* dolar. Yıl *1867*.",

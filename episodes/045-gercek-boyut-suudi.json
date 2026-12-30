@@ -213,12 +213,12 @@
      "size": 1.2,
      "t0": 0.6
     }
-   ]
+   ],
+   "say": "Türkiye'yi Suudi Arabistan'ın üstüne taşıyalım. Tahminini yorumlara yaz!"
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 2,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 2
   },
   {
    "text": "Cevap: neredeyse *3 Türkiye*!",

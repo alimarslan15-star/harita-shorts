@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Türkiye mi büyük, *Almanya* mı?",
-   "say": "Türkiye mi daha büyük, yoksa Almanya mı? Tahmin et.",
+   "say": "Türkiye mi daha büyük, yoksa Almanya mı? Tahmin et. Tahminini yorumlara yaz!",
    "cam": [
     24,
     46,
@@ -28,8 +28,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: Türkiye, Almanya'nın *iki katından* büyük.",
@@ -84,7 +83,7 @@
   },
   {
    "text": "Peki Van Gölü mü büyük, *Lüksemburg* mu?",
-   "say": "Peki Van Gölü mü daha büyük, yoksa Lüksemburg mu?",
+   "say": "Peki Van Gölü mü daha büyük, yoksa Lüksemburg mu? Tahminini yorumlara yaz!",
    "cam": [
     42.9,
     38.65,
@@ -93,8 +92,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: *Van Gölü*. Lüksemburg'un tamamı gölün içine sığıyor.",

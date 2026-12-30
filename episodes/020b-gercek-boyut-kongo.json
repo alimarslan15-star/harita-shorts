@@ -239,12 +239,12 @@
      "size": 1.2,
      "t0": 0.6
     }
-   ]
+   ],
+   "say": "Türkiye'yi Kongo'nun üstüne taşıyalım. Ama cevap şaşırtıcı. Tahminini yorumlara yaz!"
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 2,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 2
   },
   {
    "text": "Cevap: Kongo neredeyse tam *3 Türkiye*!",

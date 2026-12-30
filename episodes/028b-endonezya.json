@@ -96,12 +96,12 @@
      "color": "teal",
      "key": "t0"
     }
-   ]
+   ],
+   "say": "Türkiye'yi üstüne koyalım. Sence uçtan uca kaç Türkiye? Tahminini yorumlara yaz!"
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 2,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 2
   },
   {
    "text": "Cevap: *üçten fazla*! Doğudan batıya yaklaşık *5.100 kilometre*.",

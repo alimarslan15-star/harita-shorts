@@ -259,12 +259,12 @@
      "size": 1.2,
      "t0": 0
     }
-   ]
+   ],
+   "say": "Peki gerçekte kaç Türkiye? Tahminini yorumlara yaz!"
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 2,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 2
   },
   {
    "text": "Cevap: Kanada aslında yaklaşık *13 Türkiye*.",

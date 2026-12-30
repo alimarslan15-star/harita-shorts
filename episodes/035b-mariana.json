@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Everest'i okyanusun en derin yerine koysak *zirvesi görünür mü*?",
-   "say": "Everest'i okyanusun en derin yerine koysak, zirvesi su üstünde görünür mü?",
+   "say": "Everest'i okyanusun en derin yerine koysak, zirvesi su üstünde görünür mü? Tahminini yorumlara yaz!",
    "cam": [
     142.2,
     11.35,
@@ -24,8 +24,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: *Hayır.* Zirvenin üstünde 2 kilometreden fazla su kalır.",

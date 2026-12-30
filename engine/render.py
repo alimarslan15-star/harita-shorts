@@ -509,7 +509,11 @@ def make_voice_yazgi(ep, work, says, engine="yazgi"):
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
         words = asr_words(a) if engine != "fake" else None
-        if words and dur - words[-1][1] > 0.6:   # trailing murmur after the last word: cut it
+        if words and engine != "fake":
+            print(f"asr beat {i+1}: {' '.join(w[2] for w in words)}", file=sys.stderr, flush=True)
+        # trailing murmur after the last word: cut it -- but only when the recogniser heard (almost) every word;
+        # whisper often misses unusual names at the end ("Jezero!"), and cutting then drops a real word
+        if words and dur - words[-1][1] > 0.6 and len(words) >= 0.85 * len(text.split()):
             a = a[:int((words[-1][1] + 0.25) * SR)]; dur = len(a) / SR
         if not words:   # fallback: spread by syllables (Turkish vowels), a good proxy for speaking time
             ws = text.split(); wt = [_syl(w) + 0.35 for w in ws]; tot = max(1e-6, sum(wt)); acc = 0.0; words = []

@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Japonya mı büyük, *Türkiye* mi?",
-   "say": "Japonya mı daha büyük, yoksa Türkiye mi? Tahmin et.",
+   "say": "Japonya mı daha büyük, yoksa Türkiye mi? Tahmin et. Tahminini yorumlara yaz!",
    "cam": [
     85,
     38,
@@ -28,8 +28,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: Türkiye, Japonya'nın yaklaşık *iki katı*.",
@@ -84,7 +83,7 @@
   },
   {
    "text": "Peki Türkiye mi büyük, *Karadeniz* mi?",
-   "say": "Peki Türkiye mi daha büyük, yoksa Karadeniz mi?",
+   "say": "Peki Türkiye mi daha büyük, yoksa Karadeniz mi? Tahminini yorumlara yaz!",
    "cam": [
     34,
     41.5,
@@ -93,8 +92,7 @@
   },
   {
    "text": "Tahminini *yorumlara yaz!*",
-   "countdown": 3,
-   "say": "Tahminini yorumlara yaz!"
+   "countdown": 3
   },
   {
    "text": "Cevap: *Türkiye*. Karadeniz yaklaşık *436 bin* kilometrekare.",
