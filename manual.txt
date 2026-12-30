@@ -6,3 +6,4 @@ manual-yilbasi-ilk-son
 manual-is-gocu
 manual-van-golu
 manual-asgari-ucret
+manual-2027-degisiklik

@@ -1,0 +1,495 @@
+{
+ "id": "manual-2027-degisiklik",
+ "title": "2027'de haritada 5 şey değişiyor",
+ "hook": [
+  "2027'DE HARİTADA",
+  "*5 ŞEY DEĞİŞİYOR*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  46,
+  40.5,
+  1450
+ ],
+ "beats": [
+  {
+   "text": "2027'de haritada *5 şey* değişiyor!",
+   "say": "İki bin yirmi yedide, haritada beş şey değişiyor!",
+   "title": true,
+   "cam": [
+    46,
+    40.5,
+    1450
+   ],
+   "hl": {
+    "TUR": "teal",
+    "KAZ": "orange",
+    "FRA": "blue",
+    "SRB": "pink",
+    "ETH": "yellow"
+   },
+   "hold": 0.1,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      38.9
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Ve sonuncusu, *doğrudan bizi* ilgilendiriyor.",
+   "say": "Ve sonuncusu, doğrudan bizi ilgilendiriyor.",
+   "cam": [
+    36,
+    40,
+    2200
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "5 DEĞİŞİKLİK",
+    "*BİRİ BİZE*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      38.9
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      42.5,
+      41.8
+     ],
+     "size": 160,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*Beş:* Dünyanın iklim zirvesi COP32, *Etiyopya*'da toplanacak.",
+   "say": "Beş: dünyanın iklim zirvesi, COP otuz iki, Etiyopya'da toplanacak.",
+   "cam": [
+    39,
+    8,
+    2600
+   ],
+   "clouds": true,
+   "hl": {
+    "ETH": "yellow"
+   },
+   "head": [
+    "5",
+    "*ETİYOPYA · COP32*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "et",
+     "at": [
+      39.6,
+      8.4
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.0,
+     "t0": 0.2
+    },
+    {
+     "type": "pin",
+     "at": [
+      38.75,
+      9.0
+     ],
+     "label": "ADDİS ABABA",
+     "t0": 0.35,
+     "offset": [
+      0,
+      -110
+     ]
+    }
+   ]
+  },
+  {
+   "text": "*Dört:* Belgrad, Mayıs'ta *Expo 2027*'ye kapılarını açıyor.",
+   "say": "Dört: Belgrad, Mayıs'ta Expo iki bin yirmi yediye kapılarını açıyor.",
+   "cam": [
+    21,
+    44.2,
+    6500
+   ],
+   "clouds": true,
+   "hl": {
+    "SRB": "pink"
+   },
+   "head": [
+    "4",
+    "*BELGRAD · EXPO*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "rs",
+     "at": [
+      20.9,
+      43.9
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.0,
+     "t0": 0.2
+    },
+    {
+     "type": "pin",
+     "at": [
+      20.46,
+      44.8
+     ],
+     "label": "BELGRAD",
+     "t0": 0.3,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🎵",
+     "at": [
+      23.2,
+      43.2
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*Üç:* AB, Rus gazını *yasaklıyor*. Önce LNG, sonbaharda boru gazı.",
+   "say": "Üç: Avrupa Birliği, Rus gazını yasaklıyor. Önce sıvı gaz, sonbaharda da boru gazı.",
+   "cam": [
+    15,
+    49,
+    1700
+   ],
+   "hl": {
+    "AUT": "blue",
+    "BEL": "blue",
+    "BGR": "blue",
+    "HRV": "blue",
+    "CYP": "blue",
+    "CZE": "blue",
+    "DNK": "blue",
+    "EST": "blue",
+    "FIN": "blue",
+    "FRA": "blue",
+    "DEU": "blue",
+    "GRC": "blue",
+    "HUN": "blue",
+    "IRL": "blue",
+    "ITA": "blue",
+    "LVA": "blue",
+    "LTU": "blue",
+    "LUX": "blue",
+    "MLT": "blue",
+    "NLD": "blue",
+    "POL": "blue",
+    "PRT": "blue",
+    "ROU": "blue",
+    "SVK": "blue",
+    "SVN": "blue",
+    "ESP": "blue",
+    "SWE": "blue"
+   },
+   "head": [
+    "3",
+    "*RUS GAZI YASAĞI*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🚫",
+     "at": [
+      38,
+      57
+     ],
+     "size": 170,
+     "t0": 0.35,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔥",
+     "at": [
+      33,
+      52
+     ],
+     "size": 140,
+     "t0": 0.1,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "*İki:* Fransa Nisan'da yeni cumhurbaşkanını seçiyor. *Macron aday olamıyor.*",
+   "say": "İki: Fransa Nisan'da yeni cumhurbaşkanını seçiyor. Macron aday olamıyor.",
+   "cam": [
+    2.5,
+    46.3,
+    3200
+   ],
+   "hl": {
+    "FRA": "blue"
+   },
+   "head": [
+    "2",
+    "*FRANSA · NİSAN*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "fr",
+     "at": [
+      2.6,
+      46.8
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.3
+     ],
+     "size": 1.1,
+     "t0": 0.15
+    },
+    {
+     "type": "sticker",
+     "emoji": "🗳️",
+     "at": [
+      7.5,
+      48.8
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ve *bir*: Kazakistan'a vizesiz gidiyorduk. Ama *1 Temmuz*'dan itibaren elektronik izin şart!",
+   "say": "Ve bir: Kazakistan'a vizesiz gidiyorduk. Ama bir Temmuz'dan itibaren, elektronik izin şart!",
+   "cam": [
+    52,
+    44,
+    1500
+   ],
+   "hl": {
+    "TUR": "teal",
+    "KAZ": "orange"
+   },
+   "head": [
+    "1 TEMMUZ 2027",
+    "*KAZAKİSTAN İZNİ*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "kz",
+     "at": [
+      67,
+      48.5
+     ],
+     "mood": "angry",
+     "look": [
+      -0.8,
+      0.3
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      38.9
+     ],
+     "mood": "surprised",
+     "look": [
+      1,
+      -0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "arrow",
+     "from": [
+      37,
+      40
+     ],
+     "to": [
+      62,
+      47
+     ],
+     "color": "yellow",
+     "bend": -0.2
+    },
+    {
+     "type": "sticker",
+     "emoji": "📱",
+     "at": [
+      58,
+      53.5
+     ],
+     "size": 150,
+     "t0": 0.55,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Adı *QazETA*. İnternetten, uçuştan en az 72 saat önce alınıyor.",
+   "say": "Adı Kaz-e-te-a. İnternetten, uçuştan en az yetmiş iki saat önce alınıyor.",
+   "cam": [
+    60,
+    45,
+    1700
+   ],
+   "hl": {
+    "KAZ": "orange",
+    "TUR": "teal"
+   },
+   "head": [
+    "QAZETA",
+    "*72 SAAT ÖNCE*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "kz",
+     "at": [
+      67,
+      48.5
+     ],
+     "mood": "normal",
+     "look": [
+      -0.8,
+      0.3
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "⏰",
+     "at": [
+      79,
+      44
+     ],
+     "size": 150,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Sence en önemlisi hangisi? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Sence en önemlisi hangisi? Kaydet, yorumlara yaz, takip et!",
+   "cam": [
+    46,
+    40.5,
+    1450
+   ],
+   "hl": {
+    "TUR": "teal",
+    "KAZ": "orange",
+    "FRA": "blue",
+    "SRB": "pink",
+    "ETH": "yellow"
+   },
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      38.9
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "kz",
+     "at": [
+      67,
+      48.5
+     ],
+     "mood": "happy",
+     "look": [
+      -0.8,
+      0.3
+     ],
+     "size": 1.1,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "2027'de haritada 5 şey değişiyor. Biri doğrudan bizi ilgilendiriyor! 🗺️ #shorts",
+  "description": "Yeni yılda dünya haritasında neler değişiyor? Biri, yurt dışına çıkan herkesi ilgilendiriyor. Cevap videoda.\n\nSence en önemlisi hangisi? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#2027",
+   "#yeniyıl",
+   "#kazakistan",
+   "#fransa",
+   "#expo2027",
+   "#gündem"
+  ]
+ },
+ "hl_fill": 0.8
+}
