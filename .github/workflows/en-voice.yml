@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/en-voice.yml']
 permissions:
   contents: read
-env: { EP: 013-gameshow }
+env: { EP: 012-pizza }
 jobs:
   v:
     runs-on: ubuntu-latest
