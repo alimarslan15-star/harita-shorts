@@ -59,6 +59,13 @@
      ],
      "size": 1.0,
      "t0": 0
+    },
+    {
+     "type": "badge",
+     "text": "GÜNEY YARIMKÜREDE OLSAYDIK?",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
     }
    ],
    "hold": 0.1
