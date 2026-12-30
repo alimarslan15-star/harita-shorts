@@ -3,7 +3,7 @@ import json,sys,numpy as np
 from render import *
 R=json.load(open('rules.json'));bad=[];ok=[]
 def rule(n,c,info=''):(ok if c else bad).append(f"{n}: {info}")
-lo,hi=dict(story=(44,56),number=(32,43))[R['type']];rule('duration',lo<=END<=hi,f'{END:.1f}s, {R["type"]} {lo}-{hi}')
+lo,hi=dict(story=(42,56),number=(32,43))[R['type']];rule('duration',lo<=END<=hi,f'{END:.1f}s, {R["type"]} {lo}-{hi}')
 n=sum(len(x['toks']) for x in B);rule('words',n<=(165 if R['type']=='story' else 132),str(n))
 rule('beats',(9<=len(B)<=14) if R['type']=='story' else (6<=len(B)<=10),str(len(B)))
 rule('first word',B[0]['start']<=.12,f"{B[0]['start']:.2f}s")

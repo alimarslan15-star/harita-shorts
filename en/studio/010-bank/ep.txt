@@ -1,0 +1,131 @@
+VI=(.66,.55,.95);NT=(.24,.24,.46);MT=(.58,.85,.70);OG=(1.0,.70,.34);AQ=(.45,.78,.92);PK=(.97,.62,.70);RD=(.93,.46,.42);GY=(.62,.68,.78);TQ=(.36,.74,.72);YE=(1.0,.83,.42);PC=(1.0,.80,.66)
+MG=(.95,.45,.20)
+def guy(x,y,s=1,**k):
+    k.setdefault('hair',0);k.setdefault('body',MG);return man(x,y,s,**k)
+def atm(x,y,s=1,mood='happy',look=(0,0),t=0,shake=0):
+    """the hero: a cash machine with a face, base centre (x,y), 340x620"""
+    lw=11*s**.6;g=[S([(x-170*s,y),(x-170*s,y-590*s),(x-140*s,y-620*s),(x+140*s,y-620*s),(x+170*s,y-590*s),(x+170*s,y),(x-170*s,y)],lw,INK,(.25,.58,.86)),rect(x-128*s,y-570*s,256*s,76*s,w=lw*.8,fill=WH)]+text('ATM',x,y-558*s,54*s,RED,9*s)
+    g+=[rect(x-134*s,y-466*s,268*s,220*s,w=lw,fill=(.80,.95,.86))]+eyes(x,y-378*s,1.25*s,mood,look,t)
+    g+=[rect(x-110*s,y-206*s,220*s,30*s,w=lw*.8,fill=INK)]
+    for i in range(6):g+=[rect(x+(-78+(i%3)*58)*s,y+(-140+(i//3)*52)*s,40*s,34*s,w=4*s,fill=WH)]
+    return T(g,dx=shake*math.sin(t*50))
+def fountain(x,y,t,n=22,sp=1.0):
+    o=[]
+    for i in range(n):
+        q=(t*.75*sp+i/n)%1;v=((i*7)%n)/(n/2)-1+.05
+        o+=bill(x+v*560*q,y-900*q+1120*q*q,.45+.55*min(1,q*2),q*6+i)
+    return o
+def bankf(x,y,s=1,mood='sleepy',look=(0,0),t=0):return bank(x,y,s)+[S(arc(x,y-165*s,112*s,84*s,0,360,30),OB,INK,WH)]+eyes(x,y-182*s,1.0*s,mood,look,t)
+def car(x,y,s=1,c=RED,t=0,f=1):
+    q=lambda P:[(x+f*a*s,y+b_*s) for a,b_ in P];g=[S(q([(-240,-40),(-236,-104),(-150,-122),(-80,-186),(50,-190),(120,-124),(228,-98),(246,-40),(-240,-40)]),CO,INK,c),S(q([(-120,-124),(-66,-170),(-10,-172),(-10,-124),(-120,-124)]),DE,INK,SKY),S(q([(8,-124),(8,-172),(44,-172),(88,-124),(8,-124)]),DE,INK,SKY)]
+    for k in(-150,150):g+=[S(arc(x+f*k*s,y-40*s,46*s,46*s,0,360,24),CO,INK,DKG),S(arc(x+f*k*s,y-40*s,18*s,18*s,0,360,14),DE,INK,WH)]
+    return g+eyes(x+f*190*s,y-88*s,.0*s+.42*s,'happy',(f*.5,0),t)
+def boat(x,y,s=1):return [S([(x-260*s,y-90*s),(x+290*s,y-110*s),(x+190*s,y),(x-200*s,y),(x-260*s,y-90*s)],CO,INK,WH),S([(x-244*s,y-66*s),(x+262*s,y-74*s),(x+240*s,y-48*s),(x-232*s,y-44*s),(x-244*s,y-66*s)],0,INK,RED),S([(x-90*s,y-95*s),(x-50*s,y-175*s),(x+80*s,y-178*s),(x+120*s,y-102*s),(x-90*s,y-95*s)],CO,INK,SKY)]
+def house(x,y,s=1,c=(.98,.86,.62)):return [rect(x-190*s,y-260*s,380*s,260*s,w=CO,fill=c),S([(x-235*s,y-255*s),(x,y-430*s),(x+235*s,y-255*s),(x-235*s,y-255*s)],CO,INK,RED),rect(x-45*s,y-150*s,90*s,150*s,w=CO,fill=BR),rect(x-155*s,y-190*s,74*s,70*s,w=OB,fill=SKY),rect(x+80*s,y-190*s,74*s,70*s,w=OB,fill=SKY)]
+h2=hooktext('UNLIMITED MONEY','BY MISTAKE',GRN,RED)
+def op(t):
+    return fountain(760,1120,t)+atm(760,1335,1.05,'happy',(-.6,.2),t+.3)+guy(290,1335,1.3,al=(-90,-104+18*math.sin(t*12)),ar=(90,-104+18*math.cos(t*12)),mouth='grin',look=(10,-4),t=t+.3)+[z for i in range(5) for z in bill(110+i*95,1318-(i%2)*14,.8,.3*math.sin(i*2.1))]
+obg=lambda t:room(VI)
+# 1 --------------------
+s=scene(1,0);un=Wd(1,'unlimited');by=Wd(1,'by')
+s.add(room(VI),-1,0,snd=None);s.add(op,-1,0,snd=None)
+s.add(lambda t:[z for i in range(26) for z in bill((i*271+i*i*37)%1080,(t-un)*1100-((i*397+i*i*61)%1500),.75,t*4+i)],un,0,snd=None)
+hookin(s,h2,by);SFX+=[('whoosh',un,0),('pile',.2,0),('stamp',by,0)];cam(s,1.,1.07,540,950)
+# 2 --------------------
+s=scene(2);a=b[1];no=Wd(2,'nobody');tw=Wd(2,'two')
+s.add(room(NT),a-.2,0,snd=None)
+s.add([S(arc(890,300,80,80,0,360,30),OB,INK,(1.0,.93,.62))]+[S(arc((i*211)%1080,120+(i*97)%420,7,7,0,360,8),1,WH,WH) for i in range(14)],a-.2,0,out=tw-.05,snd=None)
+s.add(lambda t:T(bankf(640,1335,1.75,'sleepy',t=0),s=1+.018*math.sin(t*3.2),sx=1,px=640,py=1335),a-.2,0,snd=None)
+s.add(lambda t:[z for i in range(3) for z in text('Z',820+60*((t*.6+i/3)%1)+i*10,700-330*((t*.6+i/3)%1),50+70*((t*.6+i/3)%1),WH,11)],a,0,out=tw-.05,snd=None)
+s.add(lambda t:run((t-a)*330-60,1400,t,.55,.9,hair=0,body=MG,ar=(60,-20),al=(-50,20),mouth='smile',look=(12,-6),sp=7)+bag((t-a)*330-150,1290,.6),a-.1,0,snd=None)
+big(s,'NOBODY NOTICED',no,tw-.05,y=440,c=RED)
+big(s,'2 YEARS',tw,y=350,h=260,c=RED)
+# 3 --------------------
+s=scene(3);a=b[2];ze=Wd(3,'zero');bu=Wd(3,'but');pd=Wd(3,'paid')
+s.add(room(MT),a-.2,0,snd=None)
+s.add(lambda t:halo(tx('$'+num(441*(1-ez(pr(t,a,ze-a)))),540,360,820,260,GRN if t<ze-.05 else RED,.18),38),a-.1,0,out=bu-.05,snd='count')
+s.add(lambda t:guy(230,1335,1.3,al=(-50,110),ar=(56,100) if t<ze else (70,-100),mouth='flat' if t<bu else 'o',brow=-8 if t>ze else 0,look=(12,-4),t=t)+atm(790,1335,.95,'normal' if t<ze else 'surprised',(-.7,0),t),a-.2,0,out=bu-.05,snd=None)
+s.add(lambda t:guy(180,1420,.95,al=(-46,100),ar=(70,-110),mouth='o',brow=-8,look=(10,-10),t=t),bu-.05,0,snd=None)
+for i,x in enumerate((230,540,850)):
+    at=bu+i*.12;s.add(T(paper(x-140,440+i%2*60,280,380)+tx('BILL',x-14,540+i%2*60,180,80,INK,.16)+[line((x-90,y),(x+90,y),w=9,c=GRAY) for y in(630+i%2*60,680+i%2*60)],rot=(-.05,.03,.06)[i],px=x,py=600),at,0,pop(at,x,620),snd='peel')
+    k=pd-.35+i*.2;s.add(T(stamp('PAID',x,760+i%2*60,74,GRN),rot=-.16,px=x,py=760),k,0,slam(k,x,760),snd='stamp')
+# 4 --------------------
+s=scene(4);a=b[3];fv=Wd(4,'five');w1=Wd(4,'worked');fo=Wd(4,'forty');w2=Wd(4,'worked',1)
+s.add(room(OG),a-.2,0,snd=None)
+s.add(lambda t:fountain(700,1100,t-w1,8),w1,0,out=fo,snd=None)
+s.add(lambda t:fountain(700,1100,t-w2,26,1.5),w2,0,snd='pile')
+s.add(lambda t:atm(700,1335,1.2,'normal' if t<w1 else ('happy' if t<fo else ('surprised' if t<w2 else 'happy')),(-.6,.3),t,6*(t>w2)),a-.2,0,snd=None)
+s.add(lambda t:guy(230,1335,1.25,ar=(150,40) if (t<w1 or fo<t<w2) else (90,-110),al=(-46,110) if t<w2 else (-90,-110+16*math.sin(t*14)),mouth='smile' if t<w1 else 'grin',look=(13,2),t=t),a-.2,0,snd=None)
+big(s,'$5,000',fv,fo-.05,y=340,h=220,c=INK);big(s,'$49,000',fo,y=340,h=240,c=RED)
+s.add(lambda t:[line((840,470),(890,520),(990,390),w=44,c=INK),line((840,470),(890,520),(990,390),w=28,c=GRN)],w1-.05,.2,out=fo-.05,snd='ding')
+s.add(lambda t:[line((840,500),(890,550),(990,420),w=44,c=INK),line((840,500),(890,550),(990,420),w=28,c=GRN)],w2-.05,.2,snd='ding')
+# 5 --------------------
+s=scene(5);a=b[4];ma=Wd(5,'maserati');ast=Wd(5,'aston');bo=Wd(5,'boat')
+s.add(room(AQ),a-.2,0,snd=None);s.add(city(200,1000,.9)+city(820,1000,.9)+floor((.80,.82,.86),1000),a-.2,0,snd=None)
+big(s,'SHOPPING!',a+.25,ma-.05,y=360,c=RED)
+for at,x,y,g,l,o_ in((ma,300,1160,lambda t:car(300,1160,1.1,BLUE,t),'MASERATI',ast),(ast,760,1250,lambda t:car(760,1250,1.15,GRN,t),'ASTON MARTIN',bo),(bo,430,1420,lambda t:boat(430,1430,1.25),'A BOAT!',None)):
+    s.add(g,at-.1,0,lambda t,g,at=at:T(g,dx=-1100*(1-back(pr(t,at-.1,.35)))),snd='whoosh');big(s,l,at,o_-.05 if o_ else None,y=360,c=(BLUE if l[0]=='M' else GRN if l[1]=='S' else RED))
+s.add(lambda t:guy(900,1000,.8,al=(-70,-110+20*math.sin(t*14)),ar=(70,-110+20*math.cos(t*14)),mouth='grin',look=(-8,4),t=t)+bag(1010,1000,.45),a-.2,0,snd=None)
+# 6 --------------------
+s=scene(6);a=b[5];sm=Wd(6,'statements');ev=Wd(6,'even');fe=Wd(6,'fee');ni=Wd(6,'nine');bk=Wd(6,'bank')
+s.add(room(PK),a-.2,0,snd=None)
+s.add(lambda t:bankf(280,1335,1.15,'sleepy' if t<bk else ('normal' if t<ni else 'happy'),(.8,-.2),t),a-.2,0,snd=None)
+s.add(lambda t:guy(930,1335,1.1,al=(-90,-70),ar=(46,110),mouth='o' if t<ni else 'grin',brow=-8 if t<ni else 0,look=(-12,-4),t=t),a-.2,0,snd=None)
+big(s,'STRANGEST PART?',a+.2,bk-.05,y=360,c=RED,snd='thud')
+s.add(lambda t:[z for i in range(4) for z in env(lerp(300,840,((t-bk)*.9+i*.25)%1),1010-420*math.sin(3.14*(((t-bk)*.9+i*.25)%1)),.55,.5*math.sin(t*6+i))],bk,0,out=ev-.05,snd='whoosh')
+def stmt(t):
+    g=paper(270,250,560,760,'STATEMENT',th=82)
+    for j in range(4):g+=[line((320,450+j*70),(540,450+j*70),w=11,c=GRAY),line((640,450+j*70),(760,450+j*70),w=11,c=RED)]
+    return T(g+(tx('FEE  +$9',540,830,440,130,RED,.17) if t>ni-.05 else []),rot=.025*math.sin(t*4),px=540,py=640)
+s.add(stmt,ev-.1,0,pop(ev-.1,540,640),snd='peel');SFX.append(('stamp',ni-.05,0))
+# 7 --------------------
+s=scene(7);a=b[6];tm=Wd(7,'two');bl=Wd(7,'below')
+s.add([S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,(.80,.92,.98))],a-.2,0,snd=None)
+def pit(t):
+    u=ez(pr(t,a,bl-a+.2));sc=u*1500;o=[]
+    for j,c in enumerate(((.55,.78,.42),(.80,.60,.38),(.70,.48,.30),(.58,.38,.25),(.46,.30,.22),(.36,.24,.20))):
+        y=700+j*330-sc*.9
+        if y<2000:o+=[S([(-90,max(-90,y)),(1170,max(-90,y)),(1170,2010),(-90,2010),(-90,max(-90,y))],CO,INK,c)]
+    o+=[S([(330,max(-90,700-sc*.9)),(750,max(-90,700-sc*.9)),(750,2010),(330,2010),(330,max(-90,700-sc*.9))],CO,INK,(.20,.16,.18))]
+    for i in range(9):
+        yy=((i*210-sc*2)%1890)-60;o+=[line((330,yy),(370,yy),w=8,c=GRAY),line((710,yy),(750,yy),w=8,c=GRAY)]
+    return o+guy(540,1130+16*math.sin(t*20),1.05,al=(-80,-120),ar=(80,-120),mouth='o',brow=-9,look=(0,-10),t=t,body=(1.0,.62,.35))+[S([(380,1140),(700,1140),(680,1180),(400,1180),(380,1140)],CO,INK,GRAY)]
+s.add(pit,a-.2,0,snd=None)
+s.add(lambda t:halo(tx('-$'+num(2e6*ez(pr(t,a+.1,tm-a+.5))),540,340,940,210,RED,.17),38),a,0,snd='count');SFX+=[('whoosh',a,0),('thud',bl,0)]
+# 8 --------------------
+s=scene(8);a=b[7];po=Wd(8,'police');se=Wd(8,'searched')
+s.add(lambda t:room((.34,.38,.66) if int(t*5)%2 or t<po else (.62,.32,.40)),a-.2,0,snd=None)
+s.add(house(330,1335,1.55),a-.2,0,snd=None)
+s.add(lambda t:guy(330,1330,.72,ar=(50,-80),al=(-50,-80),mouth='o',brow=-9,look=(10,0),t=t),se,0,snd=None)
+s.add(lambda t:T(car(0,0,1.15,WH,t,f=-1)+tx('POLICE',-14,-78,190,50,BLUE,.18)+[rect(-60,-232,60,36,w=OB,fill=RED if int(t*8)%2 else WH),rect(0,-232,60,36,w=OB,fill=WH if int(t*8)%2 else BLUE)],dx=lerp(1500,820,ez(pr(t,po-.2,.4))),dy=1420),po-.2,0,snd='ring')
+s.add(lambda t:[z for i in range(2) for z in chief(620-i*0+i*330,1335-i*20,.95,al=(-90,-50+30*math.sin(t*16)) if i==0 else (-46,100),ar=(46,100),mouth='talk' if i==0 else 'flat',look=(-10,0),t=t+i)],se-.15,0,pop(se-.15,700,1200),snd='thud')
+big(s,'KNOCK KNOCK',a+.1,po-.1,y=360,c=INK,snd='thud');big(s,'POLICE!',po,y=350,h=230,c=RED)
+# 9 --------------------
+s=scene(9);a=b[8];gu=Wd(9,'guilty');fr=Wd(9,'fraud');yr=Wd(9,'years');fu=Wd(9,'four')
+s.add(room(GY),a-.2,0,snd=None)
+s.add(lambda t:[z for i in range(6) for z in man(140+i*160,1120+(i%2)*0,.72,hair=i%3,body=(RED,BLUE,GRN)[i%3],ar=(76,-70) if t>gu-.05 else (44,100),mouth='talk' if t>gu else 'flat',brow=8,t=t+i)]+[rect(-60,1090,1200,250,w=CO,fill=WD)]+tx('JURY',540,1215,360,120,WH,.16),a-.2,0,out=fu-.1,snd=None)
+big(s,'GUILTY',gu,fu-.1,y=370,h=250,c=RED)
+s.add(rect(0,0,0,0) and [rect(120,520,840,815,w=CO,fill=(.40,.43,.50))],fu-.1,0,snd=None)
+s.add(lambda t:guy(540,1330,1.5,al=(-70,-40),ar=(70,-40),mouth='sad',brow=-9,look=(6*math.sin(t*2),4),t=t),fu-.1,0,snd=None)
+s.add(lambda t:[z for i in range(7) for z in [rect(170+i*118,520,34,815,w=OB,fill=LG)]],fu,0,lambda t,g:T(g,dy=-900*(1-ez(pr(t,fu,.25)))),snd='thud')
+big(s,'4.5 YEARS',yr-.2,y=350,h=230,c=RED)
+# 10 -------------------
+s=scene(10);a=b[9];ap=Wd(10,'appealed');qu=Wd(10,'question');tr=Wd(10,'trick')
+s.add(room(TQ),a-.2,0,snd=None);s.add(lambda t:judge(t,1e9,qu),a-.2,0,snd=None)
+s.add(lambda t:guy(110,1430,.85,ar=(70,-100),al=(-40,100),mouth='talk',brow=8,look=(10,-8),t=t)+bankf(960,1430,.5,'normal' if t<tr else 'surprised',(-.8,-.6),t),a-.2,0,snd=None)
+big(s,'APPEAL!',ap,qu-.05,y=350,h=200,c=BLUE);big(s,'DID HE TRICK IT?',tr-.1,y=350,c=RED)
+s.add(lambda t:tx('?',540,370+10*math.sin(t*9),240,280,GOLD,.2),qu-.05,0,pop(qu-.05,540,370),out=tr-.15,snd='pop')
+# 11 -------------------
+s=scene(11);a=b[10];wr=Wd(11,'wrote');fr=Wd(11,'free');so=Wd(11,'so');an=Wd(11,'and');lw=Wd(11,'law')
+s.add(room(YE),a-.2,0,snd=None)
+big(s,'NO!',a+.05,wr-.05,y=400,h=330,c=GRN)
+s.add(lambda t:bankf(540,1335,1.7,'surprised',(0,-.5),t),a-.2,0,out=so-.05,snd=None)
+s.add(lambda t:T(paper(230,300,620,560,'ITS OWN NOTES',th=74)+[z for j in range(int(min(5,(t-wr)*7))) for z in [line((290,450+j*76),(560,450+j*76),w=12,c=GRAY)]+text('-$',700,425+j*76,54,RED,9)],rot=.02*math.sin(t*5),px=540,py=560),wr-.05,0,pop(wr-.05,540,560),out=so-.05,snd='peel')
+s.add(lambda t:rays(YE,(1.0,.90,.62),t)+floor(YE),so-.05,0,out=an-.05,snd=None);s.add(conf,so,0,out=an-.05,snd=None)
+s.add(lambda t:guy(540,1335-70*abs(math.sin((t-so)*7)),1.6,al=(-100,-110),ar=(100,-110),mouth='grin',t=t),so-.05,0,out=an-.05,snd=None)
+big(s,'FREE!',fr,an-.05,y=380,h=300,c=GRN,snd='ding')
+s.add(room((.72,.60,.46)),an-.05,0,snd=None);s.add([z for j in range(2) for z in [rect(60,700+j*230,960,26,w=OB,fill=WD)]+[rect(80+i*62,700+j*230-(130+(i*37+j*11)%50),52,130+(i*37+j*11)%50,w=DE,fill=(RED,BLUE,GRN,GOLD,VI)[(i+j)%5]) for i in range(15)]],an-.05,0,snd=None)
+s.add(lambda t:guy(540,1335,1.5,al=(-60,-10),ar=(60,-10),mouth='grin',glasses=True,look=(0,6),t=t)+[S([(540,960),(330,930),(330,1110),(540,1140),(750,1110),(750,930),(540,960)],CO+2,INK,RED),line((540,960),(540,1140),w=OB)]+tx('LAW',435,1035,160,80,WH,.18),an-.05,0,snd='peel')
+big(s,'LAW STUDENT',lw,y=350,c=BLUE)
+# 12 -------------------
+ending(12,obg,op,h2,'TELL THEM?','tell',[('comment','comment'),('send','send')],z0=(1.,1.035,540,950))

@@ -170,6 +170,67 @@ def head_draw(cx,t):
         if a<=t<b:
             v=fn(t);w=max(twidth(lab,46),twidth(v,104))+90;u=back(pr(t,a,.3));g=[S([(540-w/2,196),(540+w/2,196),(540+w/2,402),(540-w/2,402),(540-w/2,196)],9,INK,WH)]+text(lab,540,218,46,INK,7)+text(v,540,282,96,c,16)
             paint(cx,T(g,s=max(.02,u),px=540,py=300),1,0)
+PU=(.50,.30,.72);NB=(.20,.42,.72)
+def cloud(x,y,s=1,c=WH):return [S([(x+a*s,y+b*s) for a,b in[(-120,30)]+arc(-80,0,46,44,120,290,8)+arc(-15,-32,58,54,190,340,8)+arc(62,-4,54,48,240,430,9)+[(100,30),(-120,30)]],OB,INK,c)]
+def chief(x,y,s=1,cap=True,**k):
+    """airline boss: suit and a captain's cap"""
+    l=k.get('lean',0);lk=k.get('look',(0,0));hx=x+l*1.25*s+lk[0]*.3*s;hy=y-364*s
+    g=suit(x,y,s,hair=9,**k);return g+[S([(hx-66*s,hy-34*s),(hx-82*s,hy-92*s),(hx,hy-118*s),(hx+82*s,hy-92*s),(hx+66*s,hy-34*s),(hx-66*s,hy-34*s)],8*s**.6,INK,NB),S([(hx-70*s,hy-34*s),(hx+70*s,hy-34*s),(hx+84*s,hy-14*s),(hx-52*s,hy-20*s),(hx-70*s,hy-34*s)],7*s**.6,INK,INK),S(arc(hx,hy-68*s,14*s,14*s,0,360,14),4*s,INK,GOLD)]
+def case(x,y,s=1,mood='happy',look=(0,0),t=0,c=(.72,.42,.24)):
+    """the bag: a suitcase with a face, base centre (x,y)"""
+    lw=10*s**.6;return [S([(x-46*s,y-250*s),(x-46*s,y-300*s),(x+46*s,y-300*s),(x+46*s,y-250*s)],lw*1.3),rect(x-150*s,y-250*s,300*s,250*s,w=lw,fill=c),line((x-112*s,y-245*s),(x-112*s,y-5*s),w=lw,c=(.45,.25,.13)),line((x+112*s,y-245*s),(x+112*s,y-5*s),w=lw,c=(.45,.25,.13))]+eyes(x,y-150*s,s*1.15,mood,look,t)
+def seat(x,y,s=1,c=PU):return [rect(x-120*s,y-420*s,240*s,300*s,w=CO,fill=c),rect(x-82*s,y-470*s,164*s,70*s,w=CO,fill=WH),rect(x-150*s,y-140*s,300*s,90*s,w=CO,fill=tuple(v*.85 for v in c)),line((x-110*s,y-50*s),(x-110*s,y),w=16*s),line((x+110*s,y-50*s),(x+110*s,y),w=16*s)]
+def city(x,y,s=1):
+    o=[]
+    for i,(a,h,c) in enumerate(((-190,240,(.92,.72,.55)),(-90,350,(.70,.78,.92)),(10,280,(.95,.85,.60)),(110,390,(.80,.70,.90)))):
+        o+=[rect(x+a*s,y-h*s,96*s,h*s,w=DE,fill=c)]+[rect(x+(a+18+k*36)*s,y-(h-40-j*62)*s,22*s,30*s,w=3,fill=WH) for j in range(int(h/62)-1) for k in(0,1)]
+    return o
+def judge(t,bk=1e9,fk=1e9):
+    g=man(540,1130,1.35,hair=2,body=INK,al=(-118,-20),ar=(150,-60),mouth='flat' if t<bk else 'talk',brow=0 if t<fk else 8,look=(-8,8) if t<bk else (0,0),t=t)
+    hx,hy=540,1130-364*1.35
+    for k in(-1,1):
+        for j in range(4):g+=[S(arc(hx+k*88,hy-30+j*42,26,24,0,360,16),DE,INK,WH)]
+    g+=[S(arc(hx+i*36,hy-88+abs(i)*9,28,26,0,360,16),DE,INK,WH) for i in(-2,-1,0,1,2)]
+    r=-.35 if t<bk-.08 else lerp(-.35,.45,pr(t,bk-.08,.09))
+    g+=[rect(130,960,820,375,w=CO,fill=WD),rect(90,915,900,52,w=CO,fill=(.76,.54,.36)),rect(180,1010,720,270,w=OB,fill=(.72,.50,.32))]+tx('JUDGE',540,1145,420,120,WH,.15)
+    return g+gavel(865,680,1.1,-r)
+def alarm(x,y,r,t,mood='angry',k=1):
+    j=6*k*math.sin(t*46);g=[line((x-r*.55,y+r*.8),(x-r*.8,y+r*1.18),w=16),line((x+r*.55,y+r*.8),(x+r*.8,y+r*1.18),w=16)]
+    for d in(-1,1):g+=[S(arc(x+d*r*.62,y-r*.92,r*.36,r*.30,180+d*28,360+d*28,14)+[(x+d*r*.62-r*.36*math.cos(math.radians(d*28)),y-r*.92-r*.3*math.sin(math.radians(d*28)))],CO,INK,GOLD)]
+    g+=[S(arc(x,y,r,r,0,360,40),CO+5,INK,WH)]+[line((x+r*.82*math.sin(q*math.pi/6),y-r*.82*math.cos(q*math.pi/6)),(x+r*.92*math.sin(q*math.pi/6),y-r*.92*math.cos(q*math.pi/6)),w=9) for q in range(12)]
+    return T(g+eyes(x,y-r*.12,r/130,mood,(.6*math.sin(t*3),.1),t),dx=j)
+
+def rays(c1,c2,t=0,y=850,n=12):
+    return [S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,c1)]+[S([(540,y),(540+1700*math.cos(i*6.2832/n+t*.6),y+1700*math.sin(i*6.2832/n+t*.6)),(540+1700*math.cos(i*6.2832/n+3.1416/n+t*.6),y+1700*math.sin(i*6.2832/n+3.1416/n+t*.6)),(540,y)],0,INK,c2) for i in range(n)]
+def conf(t,n=34):return [S([((i*397+i*i*53)%1080,(i*611+i*i*97+t*640)%1330),((i*397+i*i*53)%1080+28*math.cos(t*5+i),(i*611+i*i*97+t*640)%1330+15)],16,(RED,BLUE,GRN,(.80,.62,.93))[i%4]) for i in range(n)]
+def floor(c,y=1335):return [S([(-90,y),(1170,y),(1170,2010),(-90,2010),(-90,y)],0,INK,tuple(v*.86 for v in c)),line((-90,y),(1170,y),w=CO)]
+def big(s,sc,at,out=None,y=370,h=180,c=RED,mw=920,snd='stamp',x=540,rot=0):
+    """headline with a white edge that slams in"""
+    s.add(halo(tx(sc,x,y,mw,h,c,.18),36),at-.05,0,slam(at-.05,x,y,rot),out=out,snd=snd)
+def icon(k,x,y):
+    if k=='like':return [S([(x+8.4*16*math.sin(q)**3,y-8.4*(13*math.cos(q)-5*math.cos(2*q)-2*math.cos(3*q)-math.cos(4*q))) for q in [i*2*math.pi/36 for i in range(37)]],CO+5,INK,(.93,.24,.30))]
+    if k=='comment':return bubble(x,y,140,110,tail=(x+50,y+140))+[S(arc(x+i*62,y,17,17,0,360,14),2,INK,INK) for i in(-1,0,1)]
+    if k=='save':return [S([(x-70,y-115),(x+70,y-115),(x+70,y+115),(x,y+55),(x-70,y+115),(x-70,y-115)],CO+5,INK,GOLD)]
+    if k=='send':return [S([(x-130,y+10),(x+135,y-110),(x+40,y+120),(x-10,y+35),(x-130,y+10)],CO+5,INK,BLUE),line((x-10,y+35),(x+135,y-110),w=OB)]
+    return [S(arc(x,y,130,130,0,360,36),CO+5,INK,BLUE),line((x,y-75),(x,y+75),w=34,c=WH),line((x-75,y),(x+75,y),w=34,c=WH)]
+def ending(n,bg,op,h2,q,qw,icons,yn=True,z0=(1.0,1.035,540,900)):
+    """question, call to action, then back to the opening picture"""
+    s=Sc(cut(b[n-1]));SC.append(s);a=b[n-1];Z=END;LP=Z-.42;t1=Wd(n,'yes') if yn else Wd(n,icons[0][0])
+    s.add(lambda t:bg(t-Z),a-.2,0,snd=None);s.add(lambda t:op(t-Z),a-.2,0,snd=None)
+    big(s,q,Wd(n,qw),t1-.08,y=385,h=210,snd='thud')
+    i0=Wd(n,icons[0][0])
+    if yn:
+        for w,x,c in(('yes',270,GRN),('no',810,RED)):
+            at=Wd(n,w);s.add(lambda t,x=x,c=c,w=w:T(bubble(x,390,200,130,tail=(x+(130 if x<540 else -30),600))+tx(w.upper(),x,390,300,150,c,.18),rot=.05*math.sin(t*8+x),px=x,py=390),at-.08,0,pop(at-.08,x,390),out=i0-.05,snd='pop')
+    m=len(icons)
+    for k,(w,ic) in enumerate(icons):
+        x=540+(k-(m-1)/2)*310;at=Wd(n,w);s.add(icon(ic,x,385),at-.05,0,pop(at-.05,x,385),out=LP,snd='pop')
+    s.add(h2(),LP,0,lambda t,g:T(g,s=lerp(.6,1.04,ez(pr(t,LP,.35))),px=540,py=390),snd='whoosh');s.cam=z0
+def hooktext(a_,b_,ca=INK,cb=RED):return lambda:halo(tx(a_,540,300,920,140,ca,.18),38)+halo(tx(b_,540,485,920,160,cb,.18),38)
+def hookin(s,h2,hit=None):
+    s.add(h2(),-1,0,lambda t,g:T(g,s=1+.05*(1-ez(pr(t,-.1,.35)))+(.05*math.exp(-max(0,t-hit)*8)*(t>hit) if hit else 0),px=540,py=390),snd=None);SFX.extend([('thud',0,0),('ding',.12,0)])
+def scene(n,at=None):
+    s=Sc(cut(b[n-1]) if at is None else at);SC.append(s);return s
 SC=[]
 b=[x['start'] for x in B]
 cut=lambda t:t-.12
