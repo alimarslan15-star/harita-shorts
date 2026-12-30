@@ -68,7 +68,8 @@
      "t0": 0
     }
    ],
-   "hold": 0.1
+   "hold": 0.1,
+   "say": "Türkiye güney yarım kürede olsaydı, yılbaşını denizde kutlardık!"
   },
   {
    "text": "Üstelik en değerli evler, *kuzeye bakan* evler olurdu!",
@@ -314,7 +315,7 @@
    ]
   },
   {
-   "text": "Yani ocakta plaja, *temmuzda kayağa* giderdik. Sen hangisini seçerdin? *Yorumlara yaz!*",
+   "text": "Yani ocakta plaja gider, *temmuzda kayak* yapardık. Sen hangisini seçerdin? *Yorumlara yaz!*",
    "hl": {
     "ZAF": "orange"
    },
@@ -365,7 +366,7 @@
      "t0": 0
     }
    ],
-   "say": "Yani ocakta plaja, temmuzda kayağa giderdik. Sen hangisini seçerdin? Yorumlara yaz!"
+   "say": "Yani ocakta plaja gider, temmuzda kayak yapardık. Sen hangisini seçerdin? Yorumlara yaz!"
   },
   {
    "text": "Güneş öğlen *kuzeyde* dururdu. Herkes kuzey cepheli ev arardı!",
@@ -417,7 +418,8 @@
      "size": 1.0,
      "t0": 0
     }
-   ]
+   ],
+   "say": "Güneş öğle vakti kuzeyde dururdu. Herkes kuzey cepheli ev arardı!"
   },
   {
    "text": "İstanbul'un güneydeki ikizi de belli: *Wellington*. İkisi de *41. enlemde*!",
@@ -462,8 +464,8 @@
    ]
   },
   {
-   "text": "Bonus: Ay bile *baş aşağı* görünürdü! Hilalin parlak yüzü ters yana dönerdi.",
-   "say": "Bonus: ay bile baş aşağı görünürdü! Hilalin parlak yüzü, ters yana dönerdi.",
+   "text": "Bonus: Ay bile *baş aşağı* görünürdü! Hilal, ters yöne bakardı.",
+   "say": "Bonus: ay bile baş aşağı görünürdü! Hilal, ters yöne bakardı.",
    "cam": [
     33,
     -31,
@@ -522,7 +524,7 @@
   },
   {
    "text": "Ama orası biraz *yalnız* olurdu: insanların yaklaşık *%87*'si kuzeyde yaşıyor.",
-   "say": "Ama orası biraz yalnız olurdu. İnsanların yaklaşık yüzde seksen yedisi, kuzey yarımkürede yaşıyor.",
+   "say": "Ama orası biraz yalnız olurdu. İnsanların yaklaşık yüzde seksen yedisi, kuzey yarım kürede yaşıyor.",
    "cam": [
     35,
     20,
