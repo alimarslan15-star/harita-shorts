@@ -37,6 +37,6 @@ m=nz(rd(L+'music/bgm-sneaky-adventure.mp3'));m=np.tile(m,2)[:len(fx)]
 w=int(.05*SR);env=np.sqrt(np.convolve(v[::16]**2,np.ones(w//4)/(w//4),'same')).repeat(16)[:len(fx)];env=np.pad(env,(0,len(fx)-len(env)))
 duck=1-.45*np.clip(env/.04,0,1);k=np.ones(2400)/2400;duck=np.convolve(duck[::8],k/k.sum()*1,'same').repeat(8)[:len(fx)] if False else duck
 mrms=np.sqrt((m**2).mean());mus=m/mrms*.042*duck
-mus[:int(.02*SR)]*=np.linspace(0,1,int(.02*SR));o=(v+fx*(1-.5*np.clip(env/.04,0,1))+mus)[:N];o[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))
+mus[:int(.02*SR)]*=np.linspace(0,1,int(.02*SR));o=(v+fx*(.85-.55*np.clip(env/.03,0,1))+mus)[:N];o[-int(.06*SR):]*=np.linspace(1,0,int(.06*SR))
 o.astype(np.float32).tofile('mix.f32')
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','mix.f32','-af','loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000','-ac','2','mix.wav'],check=True)
