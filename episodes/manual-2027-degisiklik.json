@@ -381,51 +381,6 @@
    ]
   },
   {
-   "text": "Adı *QazETA*. İnternetten, uçuştan en az 72 saat önce alınıyor.",
-   "say": "Adı Kaz-e-te-a. İnternetten, uçuştan en az yetmiş iki saat önce alınıyor.",
-   "cam": [
-    60,
-    45,
-    1700
-   ],
-   "hl": {
-    "KAZ": "orange",
-    "TUR": "teal"
-   },
-   "head": [
-    "QAZETA",
-    "*72 SAAT ÖNCE*"
-   ],
-   "fx": [
-    {
-     "type": "eyes",
-     "key": "kz",
-     "at": [
-      67,
-      48.5
-     ],
-     "mood": "normal",
-     "look": [
-      -0.8,
-      0.3
-     ],
-     "size": 1.1,
-     "t0": 0
-    },
-    {
-     "type": "sticker",
-     "emoji": "⏰",
-     "at": [
-      79,
-      44
-     ],
-     "size": 150,
-     "t0": 0.3,
-     "rot": -6
-    }
-   ]
-  },
-  {
    "text": "Sence en önemlisi hangisi? Kaydet, *yorumlara yaz*, takip et!",
    "say": "Sence en önemlisi hangisi? Kaydet, yorumlara yaz, takip et!",
    "cam": [
