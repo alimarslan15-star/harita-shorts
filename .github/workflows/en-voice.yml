@@ -5,7 +5,7 @@ on:
     paths: ['.github/workflows/en-voice.yml']
 permissions:
   contents: read
-env: { EP: 010-bank }
+env: { EP: 011-paperclip }
 jobs:
   v:
     runs-on: ubuntu-latest
