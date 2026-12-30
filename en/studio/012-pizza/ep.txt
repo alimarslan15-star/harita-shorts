@@ -1,0 +1,130 @@
+TM=(.97,.45,.38);NT=(.26,.26,.48);MT=(.58,.85,.70);YE=(1.0,.83,.42);AQ=(.48,.80,.93);LI=(.76,.66,.96);RS=(1.0,.66,.62);GN=(.64,.86,.56);GY=(.60,.66,.76);PC=(1.0,.80,.62);SK=(1.0,.82,.68)
+def pz(x,y,s=1,mood='happy',look=(0,0),t=0,legs=False,arms=None,face=True):
+    """the hero: a pizza slice with a face, tip at (x,y), 420 wide 460 high"""
+    lw=10*s**.6;q=lambda P:[(x+a*s,y+b_*s) for a,b_ in P];o=[]
+    if legs:
+        for k in(-1,1):o+=[limb((x+k*50*s,y-100*s),(x+k*62*s,y+70*s),0,lw),line((x+k*62*s,y+70*s),(x+k*96*s,y+70*s),w=lw)]
+    if arms:
+        for k,(a,b_) in zip((-1,1),arms):o+=[limb((x+k*135*s,y-270*s),(x+(k*135+a)*s,y+(-270+b_)*s),k*-14*s,lw)]
+    o+=[S(q([(0,0),(-180,-380),(180,-380),(0,0)]),lw,INK,(1.0,.84,.38)),S(q([(-150,-318),(-138,-262),(-118,-250),(-104,-290),(-90,-318),(-150,-318)]),0,INK,(1.0,.92,.62))]
+    o+=[S(q([(-196,-372)]+[(-196+k*56,-440-(10 if k%2 else 0)) for k in range(0,8)]+[(196,-372),(-196,-372)]),lw,INK,(.86,.56,.28))]
+    for a,b_,r in((-92,-330,26),(98,-326,28),(4,-92,22)):o+=[S(arc(x+a*s,y+b_*s,r*s,r*s,0,360,18),lw*.7,INK,(.85,.22,.18))]
+    return o+(eyes(x,y-232*s,1.15*s,mood,look,t) if face else [])
+def mark(x,y,s=1):return pz(x,y+190*s,.5*s*1.6/1.6,face=False)
+def arm(x,y,s=1,rot=0,tat=1.):
+    """forearm with fist, centre (x,y), pointing up"""
+    g=[S([(x-62*s,y+330*s),(x-78*s,y+60*s),(x-54*s,y-150*s),(x+54*s,y-150*s),(x+78*s,y+60*s),(x+62*s,y+330*s),(x-62*s,y+330*s)],CO+2,INK,SK),S([(x-74*s,y-140*s),(x-88*s,y-250*s),(x-60*s,y-292*s),(x+66*s,y-292*s),(x+90*s,y-240*s),(x+74*s,y-140*s),(x-74*s,y-140*s)],CO+2,INK,SK)]
+    for k in(-34,2,38):g+=[line((x+k*s,y-286*s),(x+k*s,y-222*s),w=DE)]
+    if tat>0:g+=T(pz(x,y+118*s,.36*s,face=False),s=tat,px=x,py=y+40*s)
+    return T(g,rot=rot,px=x,py=y+330*s)
+def leg(x,y,s=1):return [S([(x-70*s,y-260*s),(x-46*s,y+150*s),(x+120*s,y+190*s),(x+120*s,y+240*s),(x-62*s,y+240*s),(x-70*s,y+150*s),(x-110*s,y-60*s),(x-70*s,y-260*s)][:1]+[(x-84*s,y+30*s),(x-52*s,y+240*s),(x+140*s,y+240*s),(x+130*s,y+176*s),(x+46*s,y+140*s),(x+66*s,y-260*s),(x-70*s,y-260*s)],CO+2,INK,SK)]+pz(x-2*s,y+60*s,.33*s,face=False)
+def thumb(x,y,s=1):
+    return [rect(x-190*s,y+0*s,110*s,180*s,w=CO,fill=BLUE),S([(x-90*s,y+176*s),(x-90*s,y+10*s),(x-46*s,y-50*s),(x-36*s,y-190*s),(x+2*s,y-226*s),(x+44*s,y-200*s),(x+52*s,y-60*s),(x+44*s,y-20*s),(x+136*s,y-20*s),(x+150*s,y+176*s),(x-90*s,y+176*s)],CO+2,INK,SK)]+[line((x+40*s,y+(30+k*49)*s),(x+146*s,y+(30+k*49)*s),w=DE) for k in range(3)]+pz(x+6*s,y-40*s,.23*s,face=False)
+def photo(kind,x,y,s=1,rot=0):
+    g=[rect(x-170*s,y-200*s,340*s,420*s,w=OB,fill=WH),rect(x-146*s,y-176*s,292*s,300*s,w=DE,fill=((.70,.88,.98),(.98,.84,.60),(.84,.80,.98))[('arm','leg','thumb').index(kind)])]
+    g+=dict(arm=lambda:arm(x,y-10*s,.42*s),leg=lambda:leg(x-8*s,y-24*s,.52*s),thumb=lambda:thumb(x,y-24*s,.52*s))[kind]()
+    return T(g,rot=rot,px=x,py=y)
+def pie(x,y,s=1):
+    o=[S(arc(x,y,150*s,54*s,0,360,34),max(4,OB*s**.5),INK,(.86,.56,.28)),S(arc(x,y-6*s,122*s,40*s,0,360,30),max(3,DE*s**.5),INK,(1.0,.84,.38))]
+    return o+[S(arc(x+a*s,y+(-6+b_)*s,16*s,8*s,0,360,10),3,INK,(.85,.22,.18)) for a,b_ in((-60,-6),(10,-20),(54,4),(-10,16))]
+def cook(x,y,s=1,**k):
+    k.setdefault('hair',9);k.setdefault('body',(.75,.18,.16));l=k.get('lean',0);hx=x+l*1.25*s;hy=y-364*s
+    return man(x,y,s,**k)+[S([(hx-56*s,hy-40*s),(hx-62*s,hy-96*s),(hx-92*s,hy-130*s),(hx-62*s,hy-172*s),(hx-20*s,hy-160*s),(hx+14*s,hy-184*s),(hx+58*s,hy-168*s),(hx+92*s,hy-134*s),(hx+62*s,hy-96*s),(hx+56*s,hy-40*s),(hx-56*s,hy-40*s)],9*s**.6,INK,WH)]+[curve((hx-34*s,hy+14*s),(hx,hy+2*s),(hx+34*s,hy+14*s),w=12*s)]
+def fan_(x,y,s=1,**k):
+    k.setdefault('hair',1);k.setdefault('body',BLUE);return man(x,y,s,**k)
+h2=hooktext('GET THIS TATTOO','100 YEARS OF PIZZA',INK,RED)
+def drop(t):return [z for i in range(9) for z in T(pz(0,60,.26,face=False),rot=t*1.5+i,dx=(i*271+i*i*37)%1080,dy=((i*397+i*i*61+t*330)%1650)-150)]
+def op(t):
+    return drop(t)+floor(TM)+arm(290,962,1.15,.05*math.sin(t*7),1+.06*math.sin(t*9))+pz(760,1265,1.35,'happy',(-.8,.1),t+.3,True,((-60,-90+20*math.sin(t*12)),(60,-90+20*math.cos(t*12))))
+obg=lambda t:room(TM)
+# 1 --------------------
+s=scene(1,0);tt=Wd(1,'tattoo');fr=Wd(1,'free');hu=Wd(1,'hundred')
+s.add(room(TM),-1,0,snd=None);s.add(op,-1,0,lambda t,g:T(g,s=1+.05*math.exp(-abs(t-tt)*8)*(t>tt)+.06*math.exp(-abs(t-hu)*8)*(t>hu),px=540,py=1200),snd=None)
+s.add(lambda t:[z for i in range(8) for z in pie((i*139+60)%1080,min(1300-(i%3)*34,-200+(t-fr)*1900-i*190),.95)],fr,0,snd='pile')
+hookin(s,h2,hu);SFX+=[('stamp',tt,0),('stamp',hu,0)];cam(s,1.,1.06,540,1000)
+# 2 --------------------
+s=scene(2);a=b[1];sc=Wd(2,'scam');bu=Wd(2,'but');re=Wd(2,'real')
+s.add(room(NT),a-.2,0,out=bu-.05,snd=None)
+s.add(lambda t:fan_(260,1335,1.45,al=(-60,40),ar=(50,-60),mouth='flat',brow=-9,look=(12,0),t=t)+pz(790,1270,1.15,'normal',(-.9,0),t,True,((-50,40),(50,40)))+[S([(660,800),(700,740),(880,740),(920,800),(980,812),(600,812),(660,800)],CO,INK,DKG)],a-.2,0,out=bu-.05,snd=None)
+big(s,'SCAM?',sc,bu-.05,y=420,h=280,c=RED)
+s.add(lambda t:rays(GN,(.75,.92,.66),t)+floor(GN),bu-.05,0,snd=None)
+s.add(lambda t:pz(540,1290,1.75,'happy',(0,0),t,False,((-70,-100+20*math.sin(t*12)),(70,-100+20*math.cos(t*12)))),bu-.05,0,pop(bu-.05,540,1100),snd='pop')
+big(s,'100% REAL',re,y=370,h=230,c=GRN)
+# 3 --------------------
+s=scene(3);a=b[2];de=Wd(3,'deal');pu=Wd(3,'put');bo=Wd(3,'body');po=Wd(3,'post');ph=Wd(3,'photo')
+s.add(room(AQ),a-.2,0,snd=None);s.add(store(330,1335,2.0,'PIZZA'),a-.2,0,out=pu-.05,snd=None)
+s.add(lambda t:cook(850,1335,1.3,al=(-90,-80+20*math.sin(t*9)),ar=(50,110),mouth='grin',look=(-8,0),t=t),a-.2,0,out=pu-.05,snd=None);big(s,'THE DEAL',de,pu-.05,y=400,h=220,c=RED)
+s.add(lambda t:arm(540,960,1.75,.03*math.sin(t*6),back(pr(t,bo-.1,.25)) if t>bo-.1 else 0),pu-.05,0,pop(pu-.05,540,1200),out=po-.05,snd='whoosh');SFX.append(('stamp',bo,0))
+s.add(lambda t:T([S(arc(0,0,0,0),1)]+pz(0,200,1.0*(1-.6*pr(t,bo-.3,.25)),'happy',(0,0),t),dx=lerp(840,560,ez(pr(t,bo-.3,.25))),dy=lerp(700,930,ez(pr(t,bo-.3,.25)))),pu,0,out=bo,snd=None)
+s.add(lambda t:[S([(300,400),(780,400),(780,1290),(300,1290),(300,400)],CO+6,INK,DKG),rect(330,450,420,760,w=OB,fill=(.80,.92,1.0))]+arm(540,900,1.0)+([S([(-90,-90),(1170,-90),(1170,2010),(-90,2010),(-90,-90)],0,INK,WH)] if ph-.02<t<ph+.07 else []),po-.05,0,pop(po-.05,540,850),snd='whoosh')
+s.add(icon('like',800,460),ph+.1,0,pop(ph+.1,800,460),snd='tick');big(s,'POST IT',po+.1,y=260,h=150,c=BLUE,snd='pop')
+# 4 --------------------
+s=scene(4);a=b[3];o1=Wd(4,'one');fo=Wd(4,'for');te=Wd(4,'ten');yr=Wd(4,'year');th=Wd(4,'that')
+s.add(room(YE),a-.2,0,snd=None)
+def tower(t):
+    u=ez(pr(t,o1,.6))*.25+ez(pr(t,fo,.6))*.30+ez(pr(t,te-.1,.5))*.45;o=[]
+    for c,x in enumerate((110,970,325,755,540)):
+        for i in range(int((6+(c*5)%4+(3 if x==540 else 0))*u*1.55)):o+=pie(x,1318-i*44,.72)
+    return o
+s.add(tower,a-.2,0,snd=None)
+s.add(lambda t:pz(540,1310-int((6+20%4+3)*(ez(pr(t,o1,.6))*.25+ez(pr(t,fo,.6))*.30+ez(pr(t,te-.1,.5))*.45)*1.55)*44*1.0-20,.72,'surprised' if t>te else 'happy',(0,.4),t,False,((-50,-80),(50,-80))),a-.2,0,snd=None)
+big(s,'100 A YEAR',o1,fo-.05,y=340,h=200,c=BLUE);big(s,'FOR 100 YEARS',fo,th-.05,y=340,h=200,c=INK)
+s.add(lambda t:halo(tx(num(10000*ez(pr(t,te-.1,.45))),540,310,900,260,RED,.18),38),te-.1,0,snd='count');SFX+=[('pile',o1-.2,0),('stamp',te+.35,0)]
+# 5 --------------------
+s=scene(5);a=b[4];mo=Wd(5,'months');it=Wd(5,'it',1);fv=Wd(5,'five')
+s.add(room(LI),a-.2,0,snd=None)
+def cal(t):
+    o=paper(110,500,860,790)+[rect(110,500,800,90,w=OB,fill=RED)]
+    for i in range(60):
+        x=150+(i%10)*78;y=630+(i//10)*106;d=i<5
+        if t>it and not d and t>it+(i%10)*.02+(i//10)*.03:continue
+        o+=[rect(x,y,64,84,w=5,fill=(1.0,.80,.40) if d and t>fv-.05 else WH)]+text(str(i+1),x+32,y+24,34,INK,5)
+    return o
+s.add(cal,a-.2,0,snd=None);s.add(lambda t:pz(930,1385,.62,'happy' if t<it else 'surprised',(-.8,-.6),t,True,((-40,-60),(40,-60))),a-.2,0,snd=None)
+big(s,'2 MONTHS',mo-.1,it-.05,y=350,h=230,c=INK);big(s,'5 DAYS',fv,y=350,h=280,c=RED);SFX.append(('peel',it,0))
+# 6 --------------------
+s=scene(6);a=b[5];st=Wd(6,'stop');ar=Wd(6,'arms');le=Wd(6,'legs');tb=Wd(6,'thumbs');ev=Wd(6,'even')
+s.add(room(RS),a-.2,0,snd=None)
+s.add(lambda t:[z for i in range(26) if (t-a)*9>i for z in photo(('arm','leg','thumb')[i%3],(i*347+i*i*41)%960+60,lerp(-300,480+(i*211+i*i*67)%800,ez(pr(t,a+i/9,.25))),.62,.5*math.sin(i*2.3))],a,0,snd='pile')
+for at,k,l,e,c in((ar,'arm','ARMS',le,BLUE),(le,'leg','LEGS',ev,GRN),(ev,'thumb','THUMBS!',None,RED)):
+    s.add(lambda t,k=k,at=at:photo(k,540,880,1.75,.04*math.sin(t*7)),at-.05,0,slam(at-.05,540,880),out=e-.05 if e else None,snd='stamp');big(s,l,at if k!='thumb' else tb,e-.05 if e else None,y=350,h=230,c=c,snd=None)
+s.add(lambda t:cook(130,1430,.8,al=(-60,-110),ar=(60,-110),mouth='o',brow=-9,look=(10,-8),t=t),st,0,pop(st,130,1300),snd='pop')
+# 7 --------------------
+s=scene(7);a=b[6];pa=Wd(7,'panicked');on=Wd(7,'only');th=Wd(7,'three')
+s.add(lambda t:room(TM if int(t*6)%2 else (.90,.36,.32)),a-.2,0,out=on-.05,snd=None)
+s.add(lambda t:cook(540+60*math.sin(t*9),1335,1.7,al=(-100,-130+20*math.sin(t*20)),ar=(100,-130+20*math.cos(t*20)),mouth='o',brow=-9,look=(8*math.sin(t*9),0),t=t),a-.2,0,out=on-.05,snd='ring');big(s,'PANIC!',pa-.15,on-.05,y=370,h=250)
+s.add(room(GY),on-.05,0,snd=None)
+s.add(lambda t:[z for i in range(5) for z in fan_(80+i*118,1335,.95,hair=i%3,body=(BLUE,GRN,RED,GOLD,(.5,.3,.7))[i],ar=(56,-90),al=(-44,100),mouth='grin',look=(10,0),t=t+i)]+[line((655,1335),(655,880),w=26,c=INK),T([rect(655,880,430,46,w=OB,fill=WH)]+[rect(690+i*96,880,48,46,w=0,fill=RED) for i in range(4)],rot=0)[0]]+[rect(690+i*96,884,48,38,w=0,fill=RED) for i in range(4)],on-.05,0,snd=None)
+s.add(lambda t:[z for i in(0,1) for z in fan_(800+i*170,1335,.95,hair=i+1,body=(TM,LI)[i],al=(-50,-80),ar=(50,-80),mouth='o',brow=-9,look=(-10,0),t=t+i)],on-.05,0,snd=None)
+s.add(lambda t:halo(tx(f"ONLY {int(350*ez(pr(t,th-.05,.5)))}",540,380,920,270,RED,.18),38),th-.1,0,pop(th-.1,540,380),snd='count');SFX.append(('stamp',th+.45,0))
+# 8 --------------------
+s=scene(8);a=b[7];ch=Wd(8,'chair');hu=Wd(8,'hurry');se=Wd(8,'send');no=Wd(8,'noon')
+s.add(room(MT),a-.2,0,snd=None)
+def inkshop(t):
+    j=10*math.sin(t*40);return [S([(180,1335),(260,1180),(560,1180),(640,1335)],CO,INK,DKG),S([(150,790),(250,770),(330,1150),(620,1150),(620,1200),(280,1210),(150,790)],CO+2,INK,RED)]+man(330,1290,1.15,hair=0,body=BLUE,al=(-40,60),ar=(170,10),mouth='smile' if t<hu else 'o',brow=0 if t<hu else -9,look=(10,2),t=t)+pz(590,1010+0,.24,face=False)+man(860,1335,1.25,hair=2,body=(.35,.20,.45),al=(-150,-30+j),ar=(50,112),mouth='flat' if t<hu else 'o',look=(-12,4),t=t)+[line((680+0,920+j),(612,985+j*.3),w=16),line((612,985+j*.3),(598,1000+j*.3),w=6)]
+s.add(inkshop,a-.2,0,snd='ring')
+s.add(lambda t:clock(850,560,150,-.9+.9*pr(t,hu,no-hu+.1),0),hu-.05,0,pop(hu-.05,850,560),snd='tick')
+big(s,'IN THE CHAIR?',ch,hu-.05,y=370,h=180,c=BLUE);big(s,'HURRY!',hu,no-.05,y=350,h=230,mw=560,x=350);big(s,'NOON!',no,y=350,h=230,mw=560,x=350)
+for k in range(5):SFX.append(('tick',hu+.2+k*.25,0))
+# 9 --------------------
+s=scene(9);a=b[8];la=Wd(9,'late');no_=Wd(9,'now');ta=Wd(9,'tattoo');np1=Wd(9,'no')
+s.add(room((.42,.46,.62)),a-.2,0,snd=None)
+s.add(lambda t:store(790,1335,1.6,'PIZZA' if t<la else 'CLOSED')+fan_(250,1335,1.4,al=(-50,110),ar=(70,-60) if t<la else (56,110),mouth='smile' if t<la-.1 else 'o',brow=-8 if t>la else 0,look=(12,0),t=t),a-.2,0,out=no_-.05,snd=None);big(s,'TOO LATE!',la-.15,no_-.05,y=380,h=230)
+s.add(lambda t:arm(230,1010,1.05,.03*math.sin(t*4))+fan_(600,1335,1.5,al=(-70,60),ar=(110,30),mouth='sad',brow=-9,look=(0,8),t=t)+[S(arc(800,935,120,34,0,360,28),CO,INK,WH),S(arc(800,930,76,18,0,360,24),DE,INK,LG)],no_-.05,0,snd='whoosh')
+s.add(lambda t:(moth(800+50*math.sin(t*3),840+20*math.cos(t*4),t,1.0)),np1,0,snd=None)
+big(s,'TATTOO: YES',ta,np1-.05,y=360,h=170,c=GRN);big(s,'PIZZA: NO',np1,y=360,h=210,c=RED)
+# 10 -------------------
+s=scene(10);a=b[9];thr=Wd(10,'three');mi=Wd(10,'million')
+s.add(lambda t:rays(YE,(1.0,.90,.60),t)+floor(YE),a-.2,0,snd=None)
+def moun(t):
+    u=.25+.75*ez(pr(t,thr-.1,mi-thr+.3));o=[]
+    for j in range(int(14*u),-1,-1)[::-1]:
+        n=max(1,8-j//2)
+        for i in range(n):o+=pie(540+(i-(n-1)/2)*150+(18 if j%2 else -18),1325-j*36,.62)
+    return o+pz(540,1325-int(14*u)*36-10,.75,'happy',(0,.4),t,False,((-60,-90+16*math.sin(t*13)),(60,-90+16*math.cos(t*13))))
+s.add(moun,a-.2,0,snd='pile')
+s.add(lambda t:[z for i,x in enumerate((90,990)) for z in fan_(x,1425,.95,hair=i*2,al=(-60,-110),ar=(60,-110),mouth='grin',look=((1-2*i)*10,-6),t=t+i)],a-.2,0,snd=None)
+s.add(conf,mi,0,snd=None)
+s.add(lambda t:halo(tx(num(3.5e6*ez(pr(t,thr-.05,mi-thr+.2))),540,330,940,220,RED,.17),38),thr-.05,0,snd='count');SFX.append(('stamp',mi+.15,0))
+# 11 -------------------
+ending(11,obg,op,h2,'WOULD YOU?','you',[('save','save'),('comment','comment'),('follow','follow')],z0=(1.,1.035,540,1000))
