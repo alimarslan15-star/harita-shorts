@@ -1,0 +1,556 @@
+{
+ "id": "019f-salda-golu",
+ "title": "NASA Mars'a gitmeden önce bu göle baktı",
+ "hook": [
+  "NASA BU GÖLE",
+  "*MARS İÇİN BAKTI*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  30.0,
+  37.05,
+  19000
+ ],
+ "beats": [
+  {
+   "text": "NASA, Mars'a gitmeden önce *bu göle* baktı!",
+   "say": "NASA, Mars'a gitmeden önce bu göle baktı!",
+   "title": true,
+   "cam": [
+    30.0,
+    37.05,
+    19000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "hold": 0.1,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.2,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "ps",
+     "at": [
+      29.68,
+      37.55
+     ],
+     "color": "white",
+     "label": "?",
+     "size": 56,
+     "offset": [
+      150,
+      -40
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚀",
+     "at": [
+      30.35,
+      37.9
+     ],
+     "size": 170,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Çünkü kıyısındaki *bembeyaz kumlar*, Mars'taki bir izle çok benziyor.",
+   "say": "Çünkü kıyısındaki bembeyaz kumlar, Mars'taki bir izle çok benziyor.",
+   "cam": [
+    29.75,
+    37.3,
+    38000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "lens",
+     "at": [
+      29.74,
+      37.55
+     ],
+     "R": 220000,
+     "r": 170,
+     "xy": [
+      800,
+      640
+     ],
+     "t0": 0.3,
+     "label": "BEYAZ KIYI"
+    }
+   ]
+  },
+  {
+   "text": "Mars'ta *Jezero* adında dev bir krater var. Bir zamanlar *göl* olduğu düşünülüyor.",
+   "say": "Mars'ta Jezero adında dev bir krater var. Bir zamanlar göl olduğu düşünülüyor.",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "MARS",
+    "*JEZERO KRATERİ*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🔴",
+     "at": [
+      40.5,
+      42.3
+     ],
+     "size": 180,
+     "t0": 0.15,
+     "rot": 0,
+     "say": "MARS"
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      39.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.8
+     ],
+     "size": 0.9,
+     "t0": 0.3
+    }
+   ]
+  },
+  {
+   "text": "Uydular, o eski gölün kıyısında *karbonat* mineralleri gördü.",
+   "say": "Uydular, o eski gölün kıyısında karbonat mineralleri gördü.",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "JEZERO",
+    "*KARBONAT*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🛰️",
+     "at": [
+      30,
+      41.6
+     ],
+     "size": 170,
+     "t0": 0.2,
+     "rot": -6
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      39.0
+     ],
+     "mood": "normal",
+     "look": [
+      -0.6,
+      -0.6
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Peki Dünya'da Jezero'ya en çok benzeyen göl nerede? Sence?",
+   "say": "Peki Dünya'da Jezero'ya en çok benzeyen göl nerede? Sence?",
+   "cam": [
+    33,
+    38.2,
+    3600
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "head": [
+    "MARS'IN İKİZİ",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      39.0
+     ],
+     "mood": "surprised",
+     "look": [
+      -1,
+      0.2
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      38.5,
+      41.6
+     ],
+     "size": 160,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Tahminini *yorumlara yaz!*",
+   "say": "Tahminini yorumlara yaz!",
+   "countdown": 2
+  },
+  {
+   "text": "Burada: Burdur'daki *Salda Gölü*!",
+   "say": "Burada! Burdur'daki Salda Gölü!",
+   "cam": [
+    30.0,
+    37.05,
+    19000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "head": [
+    "MARS'IN İKİZİ",
+    "*SALDA GÖLÜ*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "pin",
+     "at": [
+      29.68,
+      37.55
+     ],
+     "label": "SALDA",
+     "t0": 0.25,
+     "offset": [
+      0,
+      -110
+     ]
+    },
+    {
+     "type": "pulse",
+     "country": "TR-15"
+    }
+   ]
+  },
+  {
+   "text": "NASA'ya göre Jezero'ya benzeyen *bilinen tek göl*: aynı mineraller, aynı delta izleri.",
+   "say": "NASA'ya göre, Jezero'ya bu kadar benzeyen bilinen tek göl. Aynı mineraller, aynı delta izleri.",
+   "cam": [
+    29.75,
+    37.3,
+    38000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "head": [
+    "DÜNYADA",
+    "*BİLİNEN TEK GÖL*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌍",
+     "at": [
+      30.05,
+      37.75
+     ],
+     "size": 150,
+     "t0": 0.3,
+     "rot": -6
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔴",
+     "at": [
+      29.35,
+      37.75
+     ],
+     "size": 150,
+     "t0": 0.55,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Beyaz kumları *hidromanyezit* adlı bir karbonattan. Suyun içinde mikropların ördüğü kayalar var.",
+   "say": "Beyaz kumları, hidromanyezit adlı bir karbonattan. Suyun içinde ise mikropların ördüğü kayalar var.",
+   "cam": [
+    29.75,
+    37.3,
+    38000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "head": [
+    "BEYAZ KUM",
+    "*HİDROMANYEZİT*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.6
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "lens",
+     "at": [
+      29.74,
+      37.55
+     ],
+     "R": 220000,
+     "r": 170,
+     "xy": [
+      800,
+      640
+     ],
+     "t0": 0.2,
+     "label": "SALDA KIYISI"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🦠",
+     "at": [
+      30.75,
+      36.95
+     ],
+     "size": 140,
+     "t0": 0.6,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bu yüzden NASA'nın Mars ekibinden bilim insanları *2019*'da Salda'ya geldi.",
+   "say": "Bu yüzden NASA'nın Mars ekibinden bilim insanları, iki bin on dokuzda Salda'ya geldi.",
+   "cam": [
+    30.0,
+    37.05,
+    19000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "head": [
+    "2019",
+    "*NASA SALDA'DA*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "happy",
+     "look": [
+      0.4,
+      -0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🔬",
+     "at": [
+      30.25,
+      37.8
+     ],
+     "size": 160,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Ve *18 Şubat 2021*'de Perseverance, tam o kratere indi: Jezero!",
+   "say": "Ve on sekiz Şubat iki bin yirmi birde, Perseverance tam o kratere indi. Jezero!",
+   "cam": [
+    34.5,
+    37.3,
+    3300
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-15": "orange"
+   },
+   "head": [
+    "18 ŞUBAT 2021",
+    "*JEZERO'YA İNİŞ*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.5,
+      39.0
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.8
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚀",
+     "at": [
+      36,
+      41.8
+     ],
+     "size": 180,
+     "t0": 0.2,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Beğen, yorumlara yaz, takip et!",
+   "cam": [
+    30.0,
+    37.05,
+    19000
+   ],
+   "hl": {
+    "TR-15": "orange"
+   },
+   "hold": 0.5,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "sa",
+     "at": [
+      29.72,
+      37.58
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.5
+     ],
+     "size": 1.2,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "NASA, Mars'a gitmeden önce Türkiye'deki bu göle baktı. Neden? 🚀 #shorts",
+  "description": "Mars'taki bir kraterin Dünya'daki en yakın benzeri Türkiye'de. NASA'nın Mars ekibi bu göl için ta buraya geldi. Hangi göl? Cevap videoda.\n\nSalda'yı hiç gördün mü? Evet mi, hayır mı? Yorumlara yaz!",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#salda",
+   "#burdur",
+   "#nasa",
+   "#mars",
+   "#perseverance",
+   "#türkiye"
+  ]
+ },
+ "hl_fill": 0.8
+}
