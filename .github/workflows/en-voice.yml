@@ -2,9 +2,10 @@ name: English voice (encrypted)
 on:
   push:
     branches: [en-voice]
+    paths: ['.github/workflows/en-voice.yml']
 permissions:
   contents: read
-env: { EP: 009-airpass }
+env: { EP: 010-bank }
 jobs:
   v:
     runs-on: ubuntu-latest
@@ -38,4 +39,5 @@ jobs:
         with: { path: takes, merge-multiple: true }
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f takes/*.enc && git commit -qm "encrypted takes $EP" && git push origin HEAD:en-voice-out
+          git add -f takes/*.enc && git commit -qm "encrypted takes $EP"
+          for i in 1 2 3 4 5 6; do git push origin HEAD:en-voice-out && exit 0; sleep $((RANDOM%9+3)); git pull -q --rebase origin en-voice-out; done; exit 1
