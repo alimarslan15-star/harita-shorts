@@ -506,8 +506,8 @@
    ]
   },
   {
-   "text": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Beğen, *yorumlara yaz*, takip et!",
-   "say": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Beğen, yorumlara yaz, takip et!",
+   "text": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Salda'yı hiç gördün mü? Evet mi, hayır mı? Kaydet, yorumlara yaz, takip et!",
    "cam": [
     30.0,
     37.05,
