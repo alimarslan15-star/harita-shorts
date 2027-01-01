@@ -573,7 +573,7 @@ def make_voice(ep, work, fake):
     return audio, bounds
 
 # ---------------------------------------------------------------- timeline
-LEAD, TAIL = 0.12, 1.4   # voice starts almost immediately: viewers decide in the first second
+LEAD, TAIL, JCUT = 0.12, 1.4, 0.2   # voice starts almost immediately: viewers decide in the first second
 
 def build_timeline(ep, voice):
     """Cuts the single take at beat boundaries and inserts optional 'hold' pauses."""
@@ -584,7 +584,8 @@ def build_timeline(ep, voice):
         seg = audio[int(st * SR):int(en * SR)]
         hold = b.get("hold", 0) + (TAIL if i == last else 0)
         d = len(seg) / SR + hold
-        beats.append(dict(b, start=max(0.0, t - (0.12 if i else 0.0)), end=t + d - (0.12 if i < last else 0.0),
+        # J-cut: the new sentence starts ~0.2 s before the picture changes (the ear pulls the eye)
+        beats.append(dict(b, start=t + (JCUT if i else 0.0), end=t + d + (JCUT if i < last else 0.0),
                           voice_start=t, voice_len=len(seg) / SR, words=w))
         pieces.append(seg); pieces.append(np.zeros(int(hold * SR), np.float32))
         t += d
@@ -1947,6 +1948,13 @@ def mix(beats, voice_track, total, path):
     mus = music(n / SR)[:n]
     env = np.convolve((np.abs(voice) > 0.01).astype(np.float32), np.ones(SR // 5) / (SR // 5), "same")
     duck = 1 - 0.55 * np.clip(env * 3, 0, 1)
+    # contrast: music drops out for ~0.6 s right before the reveal that follows a countdown, so the answer hits harder
+    for i, b in enumerate(beats[1:], 1):
+        if beats[i - 1].get("countdown") or b.get("reveal"):
+            a0, a1 = int(max(0, b["voice_start"] - 0.5) * SR), int((b["voice_start"] + 0.15) * SR)
+            r = int(0.08 * SR); g = np.ones(n, np.float32); g[a0:a1] = 0
+            g[max(0, a0 - r):a0] = np.linspace(1, 0, a0 - max(0, a0 - r)); g[a1:a1 + r] = np.linspace(0, 1, len(g[a1:a1 + r]))
+            duck = duck * g
     fx = np.zeros(n, np.float32)
     impact(fx)   # hit on frame 0 together with the opening push-in
     for i, b in enumerate(beats):
