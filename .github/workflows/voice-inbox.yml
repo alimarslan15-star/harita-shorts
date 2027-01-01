@@ -1,0 +1,57 @@
+name: Ses referansı değiştir (şifreli)
+# Yeni bir klon-ses örneğini, VOICE_KEY'i hiç görmeden güvenle içeri almak için:
+#   mode=keygen : RSA anahtar çifti üretir; özel anahtar VOICE_KEY ile şifrelenip voice/inbox_priv.pem.enc olarak,
+#                 açık anahtar voice/inbox_pub.pem olarak commit'lenir.
+#   mode=import : voice/ref_new.wav.enc (AES, rastgele anahtar) + voice/ref_new.key.enc (o anahtar, RSA-OAEP ile
+#                 şifreli) çözülür; eski referans voice/ref_old.wav.enc olarak saklanır, yenisi VOICE_KEY ile
+#                 voice/ref.wav.enc olur. Ara dosyalar silinir.
+#   mode=revert : voice/ref_old.wav.enc'i geri yükler.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "keygen | import | revert"
+        required: true
+        default: keygen
+permissions:
+  contents: write
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Çalıştır
+        env:
+          VOICE_KEY: ${{ secrets.VOICE_KEY }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          set -e
+          umask 077
+          printf '%s' "$VOICE_KEY" > /tmp/k
+          enc() { openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "$1" -out "$2" -pass file:/tmp/k; }
+          dec() { openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in "$1" -out "$2" -pass file:/tmp/k; }
+          if [ "$MODE" = keygen ]; then
+            openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out /tmp/priv.pem
+            openssl pkey -in /tmp/priv.pem -pubout -out voice/inbox_pub.pem
+            enc /tmp/priv.pem voice/inbox_priv.pem.enc
+            git add voice/inbox_pub.pem voice/inbox_priv.pem.enc
+            MSG="Ses: içeri alma anahtarı (açık anahtar + VOICE_KEY ile şifreli özel anahtar)"
+          elif [ "$MODE" = import ]; then
+            dec voice/inbox_priv.pem.enc /tmp/priv.pem
+            openssl pkeyutl -decrypt -inkey /tmp/priv.pem -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 \
+              -in voice/ref_new.key.enc -out /tmp/ak
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in voice/ref_new.wav.enc -out /tmp/new.wav -pass file:/tmp/ak
+            head -c 4 /tmp/new.wav | grep -q RIFF
+            git mv -f voice/ref.wav.enc voice/ref_old.wav.enc
+            enc /tmp/new.wav voice/ref.wav.enc
+            git rm -q voice/ref_new.wav.enc voice/ref_new.key.enc
+            git add voice/ref.wav.enc voice/ref_old.wav.enc
+            MSG="Ses: yeni klon-ses referansı (eskisi ref_old.wav.enc)"
+          elif [ "$MODE" = revert ]; then
+            git mv -f voice/ref_old.wav.enc voice/ref.wav.enc
+            MSG="Ses: eski klon-ses referansına dönüldü"
+          fi
+          rm -f /tmp/k /tmp/priv.pem /tmp/ak /tmp/new.wav
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "$MSG" && git pull --rebase -q origin main && git push
