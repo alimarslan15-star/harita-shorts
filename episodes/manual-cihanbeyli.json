@@ -233,76 +233,13 @@
    ]
   },
   {
-   "text": "*Kocaeli*,",
-   "say": "Kocaeli,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow"
-   },
-   "head": [
-    "*2 İL*",
-    ""
-   ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-41"
-    }
-   ],
+   "text": "*Kocaeli*, *Düzce*, *Zonguldak*, *Bartın*,",
+   "say": "Kocaeli, Düzce, Zonguldak, Bartın,",
    "cam": [
     31.3,
     40.7,
     16500
-   ]
-  },
-  {
-   "text": "*Düzce*,",
-   "say": "Düzce,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow",
-    "TR-81": "yellow"
-   },
-   "head": [
-    "*3 İL*",
-    ""
    ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-81"
-    }
-   ]
-  },
-  {
-   "text": "*Zonguldak*,",
-   "say": "Zonguldak,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow",
-    "TR-81": "yellow",
-    "TR-67": "yellow"
-   },
-   "head": [
-    "*4 İL*",
-    ""
-   ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-67"
-    }
-   ]
-  },
-  {
-   "text": "*Bartın*,",
-   "say": "Bartın,",
    "hl": {
     "TR-42": "blue",
     "ILCE-CIHANBEYLI": "red",
@@ -312,11 +249,34 @@
     "TR-67": "yellow",
     "TR-74": "yellow"
    },
+   "hl_words": {
+    "TR-41": 0,
+    "TR-81": 1,
+    "TR-67": 2,
+    "TR-74": 3
+   },
    "head": [
-    "*5 İL*",
+    "*{n} İL*",
     ""
    ],
+   "head_n": [
+    1,
+    5
+   ],
+   "head_year": true,
    "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-41"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-81"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-67"
+    },
     {
      "type": "pulse",
      "country": "TR-74"
@@ -324,37 +284,13 @@
    ]
   },
   {
-   "text": "*Kilis*,",
-   "say": "Kilis,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow",
-    "TR-81": "yellow",
-    "TR-67": "yellow",
-    "TR-74": "yellow",
-    "TR-79": "yellow"
-   },
-   "head": [
-    "*6 İL*",
-    ""
-   ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-79"
-    }
-   ],
+   "text": "*Kilis*, *Osmaniye*,",
+   "say": "Kilis, Osmaniye,",
    "cam": [
     37.0,
     36.9,
     26000
-   ]
-  },
-  {
-   "text": "*Osmaniye*,",
-   "say": "Osmaniye,",
+   ],
    "hl": {
     "TR-42": "blue",
     "ILCE-CIHANBEYLI": "red",
@@ -366,11 +302,24 @@
     "TR-79": "yellow",
     "TR-80": "yellow"
    },
+   "hl_words": {
+    "TR-79": 0,
+    "TR-80": 1
+   },
    "head": [
-    "*7 İL*",
+    "*{n} İL*",
     ""
    ],
+   "head_n": [
+    5,
+    7
+   ],
+   "head_year": true,
    "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-79"
+    },
     {
      "type": "pulse",
      "country": "TR-80"
@@ -378,66 +327,13 @@
    ]
   },
   {
-   "text": "*Rize*,",
-   "say": "Rize,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow",
-    "TR-81": "yellow",
-    "TR-67": "yellow",
-    "TR-74": "yellow",
-    "TR-79": "yellow",
-    "TR-80": "yellow",
-    "TR-53": "yellow"
-   },
-   "head": [
-    "*8 İL*",
-    ""
-   ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-53"
-    }
-   ],
+   "text": "*Rize*, *Bayburt* ve *Iğdır*!",
+   "say": "Rize, Bayburt ve Iğdır!",
    "cam": [
     42.4,
     40.3,
     13500
-   ]
-  },
-  {
-   "text": "*Bayburt*,",
-   "say": "Bayburt,",
-   "hl": {
-    "TR-42": "blue",
-    "ILCE-CIHANBEYLI": "red",
-    "TR-77": "yellow",
-    "TR-41": "yellow",
-    "TR-81": "yellow",
-    "TR-67": "yellow",
-    "TR-74": "yellow",
-    "TR-79": "yellow",
-    "TR-80": "yellow",
-    "TR-53": "yellow",
-    "TR-69": "yellow"
-   },
-   "head": [
-    "*9 İL*",
-    ""
    ],
-   "fx": [
-    {
-     "type": "pulse",
-     "country": "TR-69"
-    }
-   ]
-  },
-  {
-   "text": "*Iğdır*!",
-   "say": "ığdır!",
    "hl": {
     "TR-42": "blue",
     "ILCE-CIHANBEYLI": "red",
@@ -452,11 +348,29 @@
     "TR-69": "yellow",
     "TR-76": "yellow"
    },
+   "hl_words": {
+    "TR-53": 0,
+    "TR-69": 1,
+    "TR-76": 3
+   },
    "head": [
-    "*10 İL*",
+    "*{n} İL*",
     ""
    ],
+   "head_n": [
+    7,
+    10
+   ],
+   "head_year": true,
    "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-53"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-69"
+    },
     {
      "type": "pulse",
      "country": "TR-76"
@@ -469,7 +383,7 @@
       42.0
      ],
      "size": 150,
-     "t0": 0.3,
+     "t0": 0.6,
      "rot": -6
     }
    ]

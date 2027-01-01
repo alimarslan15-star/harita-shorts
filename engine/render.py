@@ -633,6 +633,13 @@ def caption_chunks(beat):
     return out
 
 # ---------------------------------------------------------------- scene state
+def word_time(b, idx):
+    """When word idx of the beat's speech starts: spread by syllables over the voiced length (robust to ASR misses)."""
+    ws = _say(b).split()
+    if not ws: return b["start"]
+    wt = [_syl(w) + 0.35 for w in ws]; idx = max(0, min(idx, len(ws) - 1))
+    return b["voice_start"] + b["voice_len"] * sum(wt[:idx]) / max(1e-6, sum(wt))
+
 def cam_at(beats, t, ep):
     first = ep.get("start_cam") or beats[0].get("cam")
     prev = first; cur = first; seg_start = None
@@ -1805,6 +1812,10 @@ class Scene:
         bt = self.beats
         for a3, col in self.hl_keys:
             al = presence(bt, lambda i: bt[i].get("hl", {}).get(a3) == col, t)
+            for b in bt:   # "hl_words": {"TR-41": 0} -> this region lights up exactly when word 0 of the beat is spoken
+                if b["start"] <= t < b["end"] and a3 in b.get("hl_words", {}):
+                    tw = word_time(b, b["hl_words"][a3])
+                    al *= ease(win(t, tw - 0.05, tw + 0.2))
             if al > 0:
                 pulse = 0
                 if any(f.get("type") == "pulse" and f.get("country") == a3 for b in bt if b["start"] <= t < b["end"] for f in b.get("fx", [])):
