@@ -671,11 +671,11 @@ def draw_clouds(cv, beats, t):
     """Beat option "clouds": true -> fly through a cloud bank while the camera travels to this beat."""
     for b in beats:
         if not b.get("clouds"): continue
-        dur = min(1.8, max(0.8, 0.45 * (b["end"] - b["start"])))
+        dur = min(1.1, max(0.6, 0.3 * (b["end"] - b["start"])))   # short, light pass (the long dense bank felt like a cut)
         t0, t1 = b["start"] - 0.25, b["start"] + dur
         if not (t0 <= t < t1): continue
         k = (t - t0) / (t1 - t0)
-        a = clamp(math.sin(math.pi * k) * 1.5)
+        a = clamp(math.sin(math.pi * k) * 1.1) * 0.6
         for i, img in enumerate(cloud_layers()):
             sc = 2 * (1.15 + (0.9 + 0.5 * i) * k)        # zooming in = flying through
             w, h = W / 2 * sc, H / 2 * sc
@@ -1853,8 +1853,9 @@ class Scene:
             at = b["start"] + b.get("head_t0", 0.0) * (b["end"] - b["start"])   # e.g. reveal the answer number a bit later
             if "head" in b and t >= at: hd, since = b["head"], at
             if "head" in b and t >= at and b.get("head_n"):   # counting number: "{n}" in the headline runs from -> to
-                n0, n1 = b["head_n"][:2]; v = lerp(n0, n1, ease(win(t, at, b["end"] - 0.3)))
-                hd = [l.replace("{n}", fmt_num(v, b.get("head_dec", 0))) for l in hd]; since = at
+                n0, n1 = b["head_n"][:2]; v = lerp(n0, n1, ease(win(t, at, min(b["end"] - 0.3, at + 1.8))))
+                nv = str(int(round(v))) if b.get("head_year") else fmt_num(v, b.get("head_dec", 0))   # years: no thousands dot
+                hd = [l.replace("{n}", nv) for l in hd]; since = at
         if hd and not (self.ep.get("hook") and t < self.beats[0]["end"]):
             draw_head(cv, hd, t, since)
         lb = self.beats[-1]
@@ -1928,14 +1929,14 @@ def pop(buf, at, amp=0.16):
     ph = 2 * np.pi * np.cumsum(f) / SR
     buf[a:a + m] += (amp * np.sin(ph) * np.exp(-k * 38)).astype(np.float32)
 
-def whoosh(buf, at, dur=1.2, amp=0.075, seed=0):
+def whoosh(buf, at, dur=1.2, amp=0.035, seed=0):
     """Soft airy swish for camera moves: low-passed noise with a gentle rise and fall (no hard hiss)."""
     rng = np.random.default_rng(seed)
     a = int(at * SR); m = min(int(dur * SR), len(buf) - a)
     if m <= 0: return
     x = rng.standard_normal(m).astype(np.float32); k = np.linspace(0, 1, m)
     lo = np.convolve(x, np.ones(140) / 140, "same"); mid = np.convolve(x, np.ones(45) / 45, "same")
-    y = (lo * 2.2 * (1 - np.sin(np.pi * k)) + mid * np.sin(np.pi * k)) / 1.6
+    y = (lo * 2.2 * (1 - np.sin(np.pi * k)) + mid * 0.45 * np.sin(np.pi * k)) / 1.6   # less hiss in the middle
     env = np.sin(np.pi * k) ** 3
     buf[a:a + m] += amp * 6 * y * env
 

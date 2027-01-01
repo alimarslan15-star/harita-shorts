@@ -1,0 +1,394 @@
+{
+ "id": "manual-takvim-yillari",
+ "title": "Bu ülkede yıl 2083",
+ "hook": [
+  "BİR ÜLKE",
+  "*2083'TE* YAŞIYOR"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  40,
+  37,
+  3000
+ ],
+ "beats": [
+  {
+   "text": "Bir ülke şu an *2083* yılında yaşıyor!",
+   "say": "Bir ülke şu an, iki bin seksen üç yılında yaşıyor!",
+   "title": true,
+   "cam": [
+    40,
+    37,
+    3000
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "HERKES 2027'DE DEĞİL",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      33.5,
+      39.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      -0.2
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "⏰",
+     "at": [
+      45.5,
+      41.5
+     ],
+     "size": 160,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Biz *2027*'deyiz. Ama komşumuz İran'da yıl *1405*!",
+   "say": "Biz iki bin yirmi yedideyiz. Ama komşumuz İran'da yıl, bin dört yüz beş!",
+   "cam": [
+    47,
+    35,
+    2300
+   ],
+   "hl": {
+    "TUR": "teal",
+    "IRN": "orange"
+   },
+   "head": [
+    "İRAN",
+    "*1405*"
+   ],
+   "head_t0": 0.45,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      33.5,
+      39.0
+     ],
+     "mood": "normal",
+     "look": [
+      1,
+      -0.2
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ir",
+     "at": [
+      54.5,
+      32.5
+     ],
+     "mood": "happy",
+     "look": [
+      -1,
+      0.2
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "IRN"
+    }
+   ]
+  },
+  {
+   "text": "Etiyopya'da ise yıl *2019*. Üstelik yılda *13 ay* var!",
+   "say": "Etiyopya'da ise yıl iki bin on dokuz. Üstelik yılda on üç ay var!",
+   "cam": [
+    40,
+    9,
+    3200
+   ],
+   "clouds": true,
+   "hl": {
+    "ETH": "yellow"
+   },
+   "head": [
+    "ETİYOPYA",
+    "*2019*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "et",
+     "at": [
+      39.5,
+      8.6
+     ],
+     "mood": "sleepy",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🕰️",
+     "at": [
+      47.5,
+      14.5
+     ],
+     "size": 150,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Tayland ise bizden çok ileride: *2570*!",
+   "say": "Tayland ise bizden çok ileride: iki bin beş yüz yetmiş!",
+   "cam": [
+    101,
+    14,
+    3200
+   ],
+   "clouds": true,
+   "hl": {
+    "THA": "blue"
+   },
+   "head": [
+    "TAYLAND",
+    "*{n}*"
+   ],
+   "head_n": [
+    2027,
+    2570
+   ],
+   "head_t0": 0.15,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "th",
+     "at": [
+      101.0,
+      15.5
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🚀",
+     "at": [
+      107.5,
+      20
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ],
+   "head_year": true
+  },
+  {
+   "text": "Peki Himalaya'daki bu ülke? *Sence kaçıncı yılda?*",
+   "say": "Peki Himalaya dağlarındaki bu ülke? Sence kaçıncı yılda?",
+   "cam": [
+    84.1,
+    27.6,
+    7000
+   ],
+   "hl": {
+    "NPL": "red"
+   },
+   "head": [
+    "EN İLERİDEKİ",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "np",
+     "at": [
+      84.2,
+      28.3
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      80.5,
+      30.5
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2,
+   "cam": [
+    84.1,
+    27.6,
+    7000
+   ],
+   "hl": {
+    "NPL": "red"
+   },
+   "head": [
+    "EN İLERİDEKİ",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "np",
+     "at": [
+      84.2,
+      28.3
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "*Nepal*! Orada yıl *2083*. Bizden *56 yıl* ileride!",
+   "say": "Nepal! Orada yıl iki bin seksen üç. Bizden elli altı yıl ileride!",
+   "cam": [
+    84.1,
+    27.6,
+    7000
+   ],
+   "hl": {
+    "NPL": "red"
+   },
+   "head": [
+    "NEPAL",
+    "*{n}*"
+   ],
+   "head_n": [
+    2027,
+    2083
+   ],
+   "head_t0": 0.1,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "np",
+     "at": [
+      84.2,
+      28.3
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "NPL"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      80.5,
+      30.5
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ],
+   "head_year": true
+  },
+  {
+   "text": "2019 mu, 2083 mü? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "İki bin on dokuz mu, iki bin seksen üç mü? Yorumlara yaz, bilmeyen birine gönder!",
+   "cam": [
+    40,
+    37,
+    3000
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      33.5,
+      39.0
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      -0.2
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Bu ülkede yıl 2083! Etiyopya ise 2019'da 😮 #shorts",
+  "description": "Biz 2027'ye girdik ama dünyada herkes aynı yılda değil. Bir ülke bizden 56 yıl ileride, bir ülke 8 yıl geride. Hangileri? Cevap videoda.\n\n2019 mu, 2083 mü? Yorumlara yaz!\n\nKaynak: İran resmî takvimi (Hicri Şemsi 1405), Etiyopya takvimi (2019), Tayland Budist takvimi (2570), Nepal resmî takvimi Bikram Sambat (2083).",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#2027",
+   "#takvim",
+   "#nepal",
+   "#etiyopya",
+   "#iran",
+   "#tayland"
+  ]
+ },
+ "hl_fill": 0.85
+}
