@@ -281,7 +281,8 @@
      "type": "pulse",
      "country": "TR-74"
     }
-   ]
+   ],
+   "cam_dur": 0.55
   },
   {
    "text": "*Kilis*, *Osmaniye*,",
@@ -324,7 +325,8 @@
      "type": "pulse",
      "country": "TR-80"
     }
-   ]
+   ],
+   "cam_dur": 0.55
   },
   {
    "text": "*Rize*, *Bayburt* ve *Iğdır*!",
@@ -386,7 +388,8 @@
      "t0": 0.6,
      "rot": -6
     }
-   ]
+   ],
+   "cam_dur": 0.55
   },
   {
    "text": "Senin ilin kaç Cihanbeyli? *Yorumlara yaz*, bilmeyen birine gönder!",

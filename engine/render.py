@@ -650,7 +650,7 @@ def cam_at(beats, t, ep):
     if seg_start is None:
         lon, lat, R = first
         return Cam(lon, lat, R * _punch(ep, 0.0, t) * _opening(t))
-    dur = min(1.8, max(0.8, 0.45 * (seg_b["end"] - seg_b["start"])))
+    dur = seg_b.get("cam_dur") or min(1.8, max(0.8, 0.45 * (seg_b["end"] - seg_b["start"])))   # "cam_dur": land fast (lists)
     k = eio((t - seg_start) / dur)
     lon = lerp(prev[0], cur[0], k); lat = lerp(prev[1], cur[1], k)
     va, vb = unit(np.radians([[prev[0], prev[1]]])), unit(np.radians([[cur[0], cur[1]]]))
