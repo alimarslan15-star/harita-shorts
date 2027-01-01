@@ -25,10 +25,18 @@ try:
     gj = json.loads(get(meta["simplifiedGeometryGeoJSON"]))
     out["sources"]["districts"] = f"geoBoundaries gbOpen TUR ADM2 ({meta.get('boundarySource')}, license: {meta.get('boundaryLicense')})"
     ist = shape([f for f in ne["features"] if f["properties"].get("iso_3166_2") == "TR-34"][0]["geometry"]).buffer(0.02)
+    import math
+    EXTRA = {"Cihanbeyli", "Siverek", "Gürpınar", "Karapınar", "Ereğli"}   # large districts used in episodes
+    areas = []
     for f in gj["features"]:
-        g = shape(f["geometry"])
+        g = shape(f["geometry"]); nm = f["properties"].get("shapeName")
+        c = g.representative_point()
+        areas.append((g.area * 111.32 ** 2 * math.cos(math.radians(c.y)), nm, round(c.x, 2), round(c.y, 2)))
+        if nm in EXTRA:
+            out["districts"][nm] = {"rings": rings(f["geometry"], 0.002)}; continue
         if not ist.contains(g.representative_point()): continue
         out["districts"][f["properties"].get("shapeName")] = {"rings": rings(f["geometry"], 0.0005)}
+    for ar, nm, x, y in sorted(areas, reverse=True)[:12]: print(f"AREA {nm} {ar:.0f} km2 ({x},{y})")
     print("istanbul districts", len(out["districts"]), sorted(out["districts"])[:50])
 except Exception as e:
     print("districts failed:", e, file=sys.stderr)
