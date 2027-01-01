@@ -1,0 +1,529 @@
+{
+ "id": "manual-kopru-zammi",
+ "title": "Köprü zammı: biri diğerinin 17 katı",
+ "hook": [
+  "KÖPRÜ ZAMMI",
+  "*17 KAT FARK*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  28.9,
+  40.55,
+  16000
+ ],
+ "beats": [
+  {
+   "text": "Bu köprülerden biri, diğerinin *17 katı* pahalı!",
+   "say": "Bu köprülerden biri, diğerinin on yedi katı pahalı!",
+   "title": true,
+   "cam": [
+    28.9,
+    40.55,
+    16000
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "KÖPRÜ ZAMLARI 2027",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ist",
+     "at": [
+      28.95,
+      41.25
+     ],
+     "mood": "surprised",
+     "look": [
+      0.3,
+      0.4
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "osm",
+     "at": [
+      29.9,
+      40.55
+     ],
+     "mood": "normal",
+     "look": [
+      -0.5,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🌉",
+     "at": [
+      27.6,
+      41.3
+     ],
+     "size": 160,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yeni yılda köprüler zamlandı. Boğaz'da otomobil *75 lira*.",
+   "say": "Yeni yılda köprüler zamlandı. Boğazda otomobil, yetmiş beş lira.",
+   "cam": [
+    29.05,
+    41.06,
+    70000
+   ],
+   "head": [
+    "15 TEMMUZ · FSM",
+    "*75 TL*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.0217,
+       41.0473
+      ],
+      [
+       29.0446,
+       41.0437
+      ]
+     ],
+     "color": "yellow",
+     "width": 22,
+     "t0": 0,
+     "t1": 0.35
+    },
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.0501,
+       41.0923
+      ],
+      [
+       29.0699,
+       41.0887
+      ]
+     ],
+     "color": "yellow",
+     "width": 22,
+     "t0": 0.1,
+     "t1": 0.45
+    },
+    {
+     "type": "eyes",
+     "key": "ist",
+     "at": [
+      29.1,
+      41.0
+     ],
+     "mood": "happy",
+     "look": [
+      -0.6,
+      0.4
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "p1",
+     "at": [
+      29.033,
+      41.0455
+     ],
+     "color": "yellow",
+     "label": "75 TL",
+     "size": 48,
+     "offset": [
+      -150,
+      -60
+     ]
+    }
+   ],
+   "hl": {
+    "TR-34": "teal"
+   }
+  },
+  {
+   "text": "Kuzeydeki Yavuz Sultan Selim ise *125 lira*.",
+   "say": "Kuzeydeki Yavuz Sultan Selim ise, yüz yirmi beş lira.",
+   "cam": [
+    29.09,
+    41.12,
+    55000
+   ],
+   "head": [
+    "YAVUZ SULTAN SELİM",
+    "*125 TL*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.0217,
+       41.0473
+      ],
+      [
+       29.0446,
+       41.0437
+      ]
+     ],
+     "color": "yellow",
+     "width": 22,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.0501,
+       41.0923
+      ],
+      [
+       29.0699,
+       41.0887
+      ]
+     ],
+     "color": "yellow",
+     "width": 22,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.1,
+       41.2061
+      ],
+      [
+       29.136,
+       41.1989
+      ]
+     ],
+     "color": "orange",
+     "width": 22,
+     "t0": 0,
+     "t1": 0.35
+    },
+    {
+     "type": "eyes",
+     "key": "ist",
+     "at": [
+      29.17,
+      41.08
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.3,
+      -0.6
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "p2",
+     "at": [
+      29.118,
+      41.2025
+     ],
+     "color": "orange",
+     "label": "125 TL",
+     "size": 48,
+     "offset": [
+      -170,
+      -40
+     ]
+    }
+   ],
+   "hl": {
+    "TR-34": "teal"
+   }
+  },
+  {
+   "text": "Peki güneydeki şu köprü? *Sence kaç lira?*",
+   "say": "Peki güneydeki şu köprü? Sence kaç lira?",
+   "cam": [
+    29.52,
+    40.72,
+    60000
+   ],
+   "head": [
+    "OSMANGAZİ",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.5084,
+       40.78
+      ],
+      [
+       29.5246,
+       40.726
+      ]
+     ],
+     "color": "red",
+     "width": 22,
+     "t0": 0.1,
+     "t1": 0.45
+    },
+    {
+     "type": "eyes",
+     "key": "osm",
+     "at": [
+      29.68,
+      40.67
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.6,
+      0.3
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      29.32,
+      40.92
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ],
+   "hl": {
+    "TR-41": "orange",
+    "TR-77": "blue"
+   }
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2
+  },
+  {
+   "text": "*1.290 lira!* Boğaz köprüsünün tam *17 katı*.",
+   "say": "Bin iki yüz doksan lira! Boğaz köprüsünün tam on yedi katı.",
+   "cam": [
+    29.52,
+    40.72,
+    60000
+   ],
+   "head": [
+    "OSMANGAZİ",
+    "*1.290 TL*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "draw",
+     "path": [
+      [
+       29.5084,
+       40.78
+      ],
+      [
+       29.5246,
+       40.726
+      ]
+     ],
+     "color": "red",
+     "width": 22,
+     "t0": 0,
+     "t1": 0
+    },
+    {
+     "type": "eyes",
+     "key": "osm",
+     "at": [
+      29.68,
+      40.67
+     ],
+     "mood": "angry",
+     "look": [
+      -0.6,
+      0.3
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "point",
+     "key": "p3",
+     "at": [
+      29.5165,
+      40.753
+     ],
+     "color": "red",
+     "label": "1.290 TL",
+     "size": 52,
+     "offset": [
+      -190,
+      -70
+     ]
+    },
+    {
+     "type": "sticker",
+     "emoji": "😱",
+     "at": [
+      29.85,
+      40.9
+     ],
+     "size": 160,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ],
+   "hl": {
+    "TR-41": "orange",
+    "TR-77": "blue"
+   }
+  },
+  {
+   "text": "Çanakkale Köprüsü de *1.290 lira*. Ama o, dünyanın en uzun asma köprüsü!",
+   "say": "Çanakkale Köprüsü de bin iki yüz doksan lira. Ama o, dünyanın en uzun asma köprüsü!",
+   "cam": [
+    26.62,
+    40.3,
+    55000
+   ],
+   "clouds": true,
+   "head": [
+    "1915 ÇANAKKALE",
+    "*1.290 TL*"
+   ],
+   "fx": [
+    {
+     "type": "draw",
+     "path": [
+      [
+       26.5982,
+       40.3706
+      ],
+      [
+       26.6738,
+       40.3094
+      ]
+     ],
+     "color": "red",
+     "width": 22,
+     "t0": 0.05,
+     "t1": 0.4
+    },
+    {
+     "type": "eyes",
+     "key": "can",
+     "at": [
+      26.82,
+      40.24
+     ],
+     "mood": "happy",
+     "look": [
+      -0.6,
+      0.4
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🏆",
+     "at": [
+      26.42,
+      40.47
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ],
+   "hl": {
+    "TR-17": "yellow"
+   }
+  },
+  {
+   "text": "Sen hangisinden geçtin? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Sen hangisinden geçtin? Yorumlara yaz, bilmeyen birine gönder!",
+   "cam": [
+    28.9,
+    40.55,
+    16000
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ist",
+     "at": [
+      28.95,
+      41.25
+     ],
+     "mood": "happy",
+     "look": [
+      0.3,
+      0.4
+     ],
+     "size": 0.9,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "osm",
+     "at": [
+      29.9,
+      40.55
+     ],
+     "mood": "angry",
+     "look": [
+      -0.5,
+      0.3
+     ],
+     "size": 0.9,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Köprü zammı 2027: biri diğerinin 17 katı pahalı! Hangisi? 🌉 #shorts",
+  "description": "Yeni yılda köprü geçiş ücretleri zamlandı. Aynı suyun üstünden geçmek bir köprüde 75 lira, diğerinde 17 katı. Hangisi? Cevap videoda.\n\nSen hangisinden geçtin? Yorumlara yaz!\n\nKaynak: Karayolları Genel Müdürlüğü 2027 otomobil (1. sınıf) geçiş ücretleri.",
+  "tags": [
+   "#harita",
+   "#köprü",
+   "#köprüzammı",
+   "#2027",
+   "#osmangazi",
+   "#çanakkale",
+   "#istanbul",
+   "#shorts",
+   "#bilgi",
+   "#gündem"
+  ]
+ },
+ "hl_fill": 0.8
+}
