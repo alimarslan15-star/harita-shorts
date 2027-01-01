@@ -1946,6 +1946,7 @@ def mix(beats, voice_track, total, path):
     voice = np.zeros(n, np.float32)
     voice[:min(n, len(voice_track))] = voice_track[:n]
     mus = music(n / SR)[:n]
+    if len(mus) < n: mus = np.pad(mus, (0, n - len(mus)))   # float rounding can leave music one sample short
     env = np.convolve((np.abs(voice) > 0.01).astype(np.float32), np.ones(SR // 5) / (SR // 5), "same")
     duck = 1 - 0.55 * np.clip(env * 3, 0, 1)
     # contrast: music drops out for ~0.6 s right before the reveal that follows a countdown, so the answer hits harder

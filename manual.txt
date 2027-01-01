@@ -10,3 +10,4 @@ manual-2027-degisiklik
 019d-guney-yarimkure
 manual-kopru-zammi
 manual-takvim-yillari
+manual-cihanbeyli
