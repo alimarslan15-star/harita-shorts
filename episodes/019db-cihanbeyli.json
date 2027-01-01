@@ -1,0 +1,397 @@
+{
+ "id": "019db-cihanbeyli",
+ "title": "Bu ilçe 10 ilimizden büyük",
+ "hook": [
+  "BU İLÇE",
+  "*10 İLİMİZDEN BÜYÜK*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  32.85,
+  38.5,
+  38000
+ ],
+ "beats": [
+  {
+   "text": "Bu ilçe, tam *10 ilimizden* daha büyük!",
+   "say": "Bu ilçe, tam on ilimizden daha büyük!",
+   "title": true,
+   "cam": [
+    32.85,
+    38.5,
+    38000
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "SENİN İLİN LİSTEDE Mİ?",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ci",
+     "at": [
+      32.62,
+      38.66
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      33.55,
+      39.2
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Konya'da, Tuz Gölü'nün kıyısında: *Cihanbeyli*. Tam *4.109 km²*!",
+   "say": "Konya'da, Tuz Gölü'nün kıyısında: Cihanbeyli. Tam dört bin yüz dokuz kilometre kare!",
+   "cam": [
+    33.0,
+    38.55,
+    26000
+   ],
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "head": [
+    "CİHANBEYLİ",
+    "*4.109 km²*"
+   ],
+   "head_t0": 0.35,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ci",
+     "at": [
+      32.62,
+      38.66
+     ],
+     "mood": "happy",
+     "look": [
+      0.4,
+      0.2
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "ILCE-CIHANBEYLI"
+    }
+   ]
+  },
+  {
+   "text": "Yalova'nın üstüne koyalım. *5 Yalova'dan* bile büyük!",
+   "say": "Yalova'nın üstüne koyalım. Beş Yalova'dan bile büyük!",
+   "cam": [
+    31.0,
+    39.55,
+    7500
+   ],
+   "hl": {
+    "TR-77": "yellow",
+    "TR-42": "blue"
+   },
+   "head": [
+    "CİHANBEYLİ",
+    "*5 YALOVA*"
+   ],
+   "head_t0": 0.5,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "ILCE-CIHANBEYLI",
+     "src": [
+      32.85,
+      38.7
+     ],
+     "dst": [
+      29.35,
+      40.62
+     ],
+     "dst_from": [
+      32.85,
+      38.7
+     ],
+     "m0": 0.05,
+     "m1": 0.55,
+     "color": "red"
+    },
+    {
+     "type": "eyes",
+     "key": "ya",
+     "at": [
+      30.4,
+      40.9
+     ],
+     "mood": "surprised",
+     "look": [
+      0.5,
+      -0.3
+     ],
+     "size": 0.8,
+     "t0": 0.6
+    }
+   ]
+  },
+  {
+   "text": "Peki diğer 9 il hangileri? *Senin ilin listede mi?*",
+   "say": "Peki diğer dokuz il hangileri? Senin ilin listede mi?",
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hl": {
+    "TR-42": "blue",
+    "TR-77": "yellow",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "head": [
+    "10 İL",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "ILCE-CIHANBEYLI",
+     "src": [
+      32.85,
+      38.7
+     ],
+     "dst": [
+      29.35,
+      40.62
+     ],
+     "color": "red"
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      34.2,
+      38.1
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.3
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      33.5,
+      43.5
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2,
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hl": {
+    "TR-42": "blue",
+    "TR-77": "yellow",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "head": [
+    "10 İL",
+    "*?*"
+   ]
+  },
+  {
+   "text": "Kilis, Bartın, Düzce, Osmaniye, Zonguldak…",
+   "say": "Kilis, Bartın, Düzce, Osmaniye, Zonguldak…",
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hl": {
+    "TR-42": "blue",
+    "TR-77": "yellow",
+    "TR-79": "yellow",
+    "TR-74": "yellow",
+    "TR-81": "yellow",
+    "TR-80": "yellow",
+    "TR-67": "yellow",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "head": [
+    "*{n}* İL",
+    ""
+   ],
+   "head_n": [
+    1,
+    6
+   ],
+   "head_year": true,
+   "head_t0": 0.05,
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-79"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-74"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-81"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-80"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-67"
+    }
+   ]
+  },
+  {
+   "text": "…Kocaeli, Iğdır, Bayburt ve *Rize*! Hepsi bu ilçeden küçük.",
+   "say": "Kocaeli, Iğdır, Bayburt ve Rize! Hepsi bu ilçeden küçük.",
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hl": {
+    "TR-42": "blue",
+    "TR-77": "yellow",
+    "TR-79": "yellow",
+    "TR-74": "yellow",
+    "TR-81": "yellow",
+    "TR-80": "yellow",
+    "TR-67": "yellow",
+    "TR-41": "yellow",
+    "TR-76": "yellow",
+    "TR-69": "yellow",
+    "TR-53": "yellow",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "head": [
+    "*{n}* İL",
+    ""
+   ],
+   "head_n": [
+    6,
+    10
+   ],
+   "head_year": true,
+   "head_t0": 0.05,
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-41"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-76"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-69"
+    },
+    {
+     "type": "pulse",
+     "country": "TR-53"
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      33.5,
+      43.5
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Senin ilin kaç Cihanbeyli? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Senin ilin kaç Cihanbeyli? Yorumlara yaz, bilmeyen birine gönder!",
+   "cam": [
+    32.85,
+    38.5,
+    38000
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ci",
+     "at": [
+      32.62,
+      38.66
+     ],
+     "mood": "happy",
+     "look": [
+      0,
+      0.4
+     ],
+     "size": 1.1,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Bu ilçe 10 ilimizden büyük! Senin ilin listede mi? 😮 #shorts",
+  "description": "Konya'nın bir ilçesi, tam 10 ilimizden daha büyük. Hangi iller? Senin ilin listede mi? Cevap videoda.\n\nSenin ilin kaç Cihanbeyli? Yorumlara yaz!\n\nKaynak: Harita Genel Müdürlüğü il ve ilçe yüzölçümleri.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#konya",
+   "#cihanbeyli",
+   "#türkiye",
+   "#il",
+   "#ilçe",
+   "#yüzölçümü"
+  ]
+ },
+ "hl_fill": 1.0
+}
