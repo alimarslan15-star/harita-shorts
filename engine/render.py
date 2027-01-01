@@ -503,12 +503,17 @@ def make_voice_yazgi(ep, work, says, engine="yazgi"):
     if engine == "fake":
         clips = [np.zeros(int((_silence(b) if not x else 0.40 * len(x.split()) + 0.1) * SR), np.float32)
                  for b, x in zip(ep["beats"], says)]
+    elif engine == "user":
+        d = os.environ["HS_VOICE_DIR"]; clips = []
+        for i, (b, x) in enumerate(zip(ep["beats"], says), 1):
+            f = os.path.join(d, f"beat{i:02d}.wav")
+            clips.append(decode(f) if x and os.path.exists(f) else np.zeros(int(_silence(b) * SR), np.float32))
     else:
         clips = clips_clone(ep, work, says) if engine == "clone" else clips_yazgi(ep, work, says)
     pieces, bounds, t = [], [], 0.0
     for i, (a, text) in enumerate(zip(clips, says)):
         dur = len(a) / SR
-        words = asr_words(a) if engine != "fake" else None
+        words = asr_words(a) if engine not in ("fake", "user") else None
         if words and engine != "fake":
             print(f"asr beat {i+1}: {' '.join(w[2] for w in words)}", file=sys.stderr, flush=True)
         # trailing murmur after the last word: cut it -- but only when the recogniser heard (almost) every word;
@@ -532,6 +537,8 @@ def make_voice(ep, work, fake):
     engine = ep.get("tts", default)
     if fake:
         return make_voice_yazgi(ep, work, says, "fake")
+    if os.environ.get("HS_VOICE_DIR"):   # the owner's own recording, pre-cut per beat: beatNN.wav (countdowns stay silent)
+        return make_voice_yazgi(ep, work, says, "user")
     if engine == "clone":
         try:
             return make_voice_yazgi(ep, work, says, "clone")
