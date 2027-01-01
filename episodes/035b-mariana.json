@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Everest'i okyanusun en derin yerine koysak *zirvesi görünür mü*?",
-   "say": "Everest'i okyanusun en derin yerine koysak, zirvesi su üstünde görünür mü? Tahminini yorumlara yaz!",
+   "say": "Everest'i okyanusun en derin yerine koysak, zirvesi su üstünde görünür mü?",
    "cam": [
     142.2,
     11.35,
@@ -23,7 +23,7 @@
    "hold": 0.3
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {

@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Rusya, Alaska'yı ABD'ye *kaç dolara* sattı?",
-   "say": "Rusya, Alaska'yı ABD'ye kaç dolara sattı? Tahmin et. Tahminini yorumlara yaz!",
+   "say": "Rusya, Alaska'yı ABD'ye kaç dolara sattı? Tahmin et.",
    "cam": [
     -160,
     63,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {

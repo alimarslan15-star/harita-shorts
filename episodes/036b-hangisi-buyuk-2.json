@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Japonya mı büyük, *Türkiye* mi?",
-   "say": "Japonya mı daha büyük, yoksa Türkiye mi? Tahmin et. Tahminini yorumlara yaz!",
+   "say": "Japonya mı daha büyük, yoksa Türkiye mi? Tahmin et.",
    "cam": [
     85,
     38,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {
@@ -83,7 +83,7 @@
   },
   {
    "text": "Peki Türkiye mi büyük, *Karadeniz* mi?",
-   "say": "Peki Türkiye mi daha büyük, yoksa Karadeniz mi? Tahminini yorumlara yaz!",
+   "say": "Peki Türkiye mi daha büyük, yoksa Karadeniz mi?",
    "cam": [
     34,
     41.5,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {

@@ -144,10 +144,10 @@
      "color": "teal"
     }
    ],
-   "say": "Peki gerçekte kaç Türkiye? Tahminini yorumlara yaz!"
+   "say": "Peki gerçekte kaç Türkiye?"
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 2
   },
   {

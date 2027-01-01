@@ -14,7 +14,7 @@
   {
    "title": true,
    "text": "Türkiye mi büyük, *Almanya* mı?",
-   "say": "Türkiye mi daha büyük, yoksa Almanya mı? Tahmin et. Tahminini yorumlara yaz!",
+   "say": "Türkiye mi daha büyük, yoksa Almanya mı? Tahmin et.",
    "cam": [
     24,
     46,
@@ -27,7 +27,7 @@
    }
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {
@@ -83,7 +83,7 @@
   },
   {
    "text": "Peki Van Gölü mü büyük, *Lüksemburg* mu?",
-   "say": "Peki Van Gölü mü daha büyük, yoksa Lüksemburg mu? Tahminini yorumlara yaz!",
+   "say": "Peki Van Gölü mü daha büyük, yoksa Lüksemburg mu?",
    "cam": [
     42.9,
     38.65,
@@ -91,7 +91,7 @@
    ]
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 3
   },
   {

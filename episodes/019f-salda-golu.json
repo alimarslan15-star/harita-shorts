@@ -204,7 +204,7 @@
   },
   {
    "text": "Peki Dünya'da Jezero'ya en çok benzeyen göl nerede? Sence?",
-   "say": "Peki Dünya'da Jezero'ya en çok benzeyen göl nerede? Sence? Tahminini yorumlara yaz!",
+   "say": "Peki Dünya'da Jezero'ya en çok benzeyen göl nerede? Sence?",
    "cam": [
     33,
     38.2,
@@ -247,7 +247,7 @@
    ]
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 2
   },
   {

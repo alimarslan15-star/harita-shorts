@@ -97,10 +97,10 @@
      "key": "t0"
     }
    ],
-   "say": "Türkiye'yi üstüne koyalım. Sence uçtan uca kaç Türkiye? Tahminini yorumlara yaz!"
+   "say": "Türkiye'yi üstüne koyalım. Sence uçtan uca kaç Türkiye?"
   },
   {
-   "text": "Tahminini *yorumlara yaz!*",
+   "text": "Düşün…",
    "countdown": 2
   },
   {
