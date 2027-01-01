@@ -233,50 +233,67 @@
    ]
   },
   {
-   "text": "Kilis, Bartın, Düzce, Osmaniye, Zonguldak…",
-   "say": "Kilis, Bartın, Düzce, Osmaniye, Zonguldak…",
-   "cam": [
-    36.2,
-    37.6,
-    3700
-   ],
+   "text": "*Kocaeli*,",
+   "say": "Kocaeli,",
    "hl": {
     "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
     "TR-77": "yellow",
-    "TR-79": "yellow",
-    "TR-74": "yellow",
-    "TR-81": "yellow",
-    "TR-80": "yellow",
-    "TR-67": "yellow",
-    "ILCE-CIHANBEYLI": "red"
+    "TR-41": "yellow"
    },
    "head": [
-    "*{n}* İL",
+    "*2 İL*",
     ""
    ],
-   "head_n": [
-    1,
-    6
-   ],
-   "head_year": true,
-   "head_t0": 0.05,
    "fx": [
     {
      "type": "pulse",
-     "country": "TR-79"
-    },
-    {
-     "type": "pulse",
-     "country": "TR-74"
-    },
+     "country": "TR-41"
+    }
+   ],
+   "cam": [
+    31.3,
+    40.7,
+    16500
+   ]
+  },
+  {
+   "text": "*Düzce*,",
+   "say": "Düzce,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow"
+   },
+   "head": [
+    "*3 İL*",
+    ""
+   ],
+   "fx": [
     {
      "type": "pulse",
      "country": "TR-81"
-    },
-    {
-     "type": "pulse",
-     "country": "TR-80"
-    },
+    }
+   ]
+  },
+  {
+   "text": "*Zonguldak*,",
+   "say": "Zonguldak,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow"
+   },
+   "head": [
+    "*4 İL*",
+    ""
+   ],
+   "fx": [
     {
      "type": "pulse",
      "country": "TR-67"
@@ -284,63 +301,175 @@
    ]
   },
   {
-   "text": "…Kocaeli, Iğdır, Bayburt ve *Rize*! Hepsi bu ilçeden küçük.",
-   "say": "Kocaeli, Iğdır, Bayburt ve Rize! Hepsi bu ilçeden küçük.",
-   "cam": [
-    36.2,
-    37.6,
-    3700
-   ],
+   "text": "*Bartın*,",
+   "say": "Bartın,",
    "hl": {
     "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
     "TR-77": "yellow",
-    "TR-79": "yellow",
-    "TR-74": "yellow",
-    "TR-81": "yellow",
-    "TR-80": "yellow",
-    "TR-67": "yellow",
     "TR-41": "yellow",
-    "TR-76": "yellow",
-    "TR-69": "yellow",
-    "TR-53": "yellow",
-    "ILCE-CIHANBEYLI": "red"
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow"
    },
    "head": [
-    "*{n}* İL",
+    "*5 İL*",
     ""
    ],
-   "head_n": [
-    6,
-    10
-   ],
-   "head_year": true,
-   "head_t0": 0.05,
    "fx": [
     {
      "type": "pulse",
-     "country": "TR-41"
-    },
+     "country": "TR-74"
+    }
+   ]
+  },
+  {
+   "text": "*Kilis*,",
+   "say": "Kilis,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow",
+    "TR-79": "yellow"
+   },
+   "head": [
+    "*6 İL*",
+    ""
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-79"
+    }
+   ],
+   "cam": [
+    37.0,
+    36.9,
+    26000
+   ]
+  },
+  {
+   "text": "*Osmaniye*,",
+   "say": "Osmaniye,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow",
+    "TR-79": "yellow",
+    "TR-80": "yellow"
+   },
+   "head": [
+    "*7 İL*",
+    ""
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-80"
+    }
+   ]
+  },
+  {
+   "text": "*Rize*,",
+   "say": "Rize,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow",
+    "TR-79": "yellow",
+    "TR-80": "yellow",
+    "TR-53": "yellow"
+   },
+   "head": [
+    "*8 İL*",
+    ""
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-53"
+    }
+   ],
+   "cam": [
+    42.4,
+    40.3,
+    13500
+   ]
+  },
+  {
+   "text": "*Bayburt*,",
+   "say": "Bayburt,",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow",
+    "TR-79": "yellow",
+    "TR-80": "yellow",
+    "TR-53": "yellow",
+    "TR-69": "yellow"
+   },
+   "head": [
+    "*9 İL*",
+    ""
+   ],
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-69"
+    }
+   ]
+  },
+  {
+   "text": "*Iğdır*!",
+   "say": "ığdır!",
+   "hl": {
+    "TR-42": "blue",
+    "ILCE-CIHANBEYLI": "red",
+    "TR-77": "yellow",
+    "TR-41": "yellow",
+    "TR-81": "yellow",
+    "TR-67": "yellow",
+    "TR-74": "yellow",
+    "TR-79": "yellow",
+    "TR-80": "yellow",
+    "TR-53": "yellow",
+    "TR-69": "yellow",
+    "TR-76": "yellow"
+   },
+   "head": [
+    "*10 İL*",
+    ""
+   ],
+   "fx": [
     {
      "type": "pulse",
      "country": "TR-76"
     },
     {
-     "type": "pulse",
-     "country": "TR-69"
-    },
-    {
-     "type": "pulse",
-     "country": "TR-53"
-    },
-    {
      "type": "sticker",
      "emoji": "🤯",
      "at": [
-      33.5,
-      43.5
+      43.2,
+      42.0
      ],
      "size": 150,
-     "t0": 0.5,
+     "t0": 0.3,
      "rot": -6
     }
    ]
