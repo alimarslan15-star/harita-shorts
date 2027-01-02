@@ -110,7 +110,7 @@
   },
   {
    "text": "Peki rekor hangi ilde? *Erzurum* mu, *Kars* mı, *Ardahan* mı?",
-   "say": "Peki rekor hangi ilde? Erzurum mu, Kars mı, Ardahan mı?",
+   "say": "Peki bu rekor, hangi ilde? Erzurum mu, Kars mı, Ardahan mı?",
    "cam": [
     42.4,
     40.5,
@@ -124,9 +124,9 @@
     "TR-75": "yellow"
    },
    "hl_words": {
-    "TR-25": 4,
-    "TR-36": 6,
-    "TR-75": 8
+    "TR-25": 5,
+    "TR-36": 7,
+    "TR-75": 9
    },
    "head": [
     "REKOR",

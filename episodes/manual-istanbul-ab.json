@@ -107,8 +107,7 @@
     46.5,
     1550
    ],
-   "clouds": true,
-   "cam_dur": 0.9,
+   "cam_dur": 1.0,
    "hl": {
     "TUR": "teal",
     "BEL": "yellow",
