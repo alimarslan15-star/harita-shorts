@@ -1,0 +1,358 @@
+{
+ "id": "manual-en-soguk",
+ "title": "Türkiye'nin en soğuk yeri",
+ "hook": [
+  "EKSİ 46 DERECE",
+  "*TÜRKİYE'DE NEREDE?*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  36.2,
+  37.6,
+  3700
+ ],
+ "beats": [
+  {
+   "text": "Türkiye'de bir yer *eksi 46 dereceyi* gördü!",
+   "say": "Türkiye'de bir yer, eksi kırk altı dereceyi gördü!",
+   "title": true,
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "TÜRKİYE'NİN EN SOĞUK YERİ",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.0,
+      39.0
+     ],
+     "mood": "surprised",
+     "look": [
+      0.6,
+      0.1
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🥶",
+     "at": [
+      39.5,
+      43.0
+     ],
+     "size": 160,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Bu hafta da doğuda *kar ve dondurucu soğuk* bekleniyor.",
+   "say": "Bu hafta da doğuda, kar ve dondurucu soğuk bekleniyor.",
+   "cam": [
+    41.0,
+    38.2,
+    6000
+   ],
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      39.5,
+      39.3
+     ],
+     "mood": "sad",
+     "look": [
+      0.6,
+      0.2
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "rain",
+     "country": "TUR",
+     "len": 9,
+     "n": 120,
+     "color": "#ffffff"
+    },
+    {
+     "type": "sticker",
+     "emoji": "❄️",
+     "at": [
+      43.5,
+      42.3
+     ],
+     "size": 140,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki rekor hangi ilde? *Erzurum* mu, *Kars* mı, *Ardahan* mı?",
+   "say": "Peki rekor hangi ilde? Erzurum mu, Kars mı, Ardahan mı?",
+   "cam": [
+    42.4,
+    40.5,
+    11000
+   ],
+   "cam_dur": 0.9,
+   "hl": {
+    "TUR": "teal",
+    "TR-25": "yellow",
+    "TR-36": "orange",
+    "TR-75": "yellow"
+   },
+   "hl_words": {
+    "TR-25": 4,
+    "TR-36": 6,
+    "TR-75": 8
+   },
+   "head": [
+    "REKOR",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "er",
+     "at": [
+      41.3,
+      39.9
+     ],
+     "mood": "surprised",
+     "look": [
+      0.4,
+      0.2
+     ],
+     "size": 0.8,
+     "t0": 0.2
+    },
+    {
+     "type": "eyes",
+     "key": "ka",
+     "at": [
+      43.0,
+      40.4
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.4,
+      0.2
+     ],
+     "size": 0.75,
+     "t0": 0.45
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      40.0,
+      42.2
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2,
+   "cam": [
+    42.4,
+    40.5,
+    11000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-25": "yellow",
+    "TR-36": "orange",
+    "TR-75": "yellow"
+   },
+   "head": [
+    "REKOR",
+    "*?*"
+   ]
+  },
+  {
+   "text": "*Hiçbiri!* Van'ın *Çaldıran* ilçesi: eksi *46,4* derece!",
+   "say": "Hiçbiri! Van'ın Çaldıran ilçesi: eksi kırk altı virgül dört derece!",
+   "cam": [
+    43.6,
+    39.1,
+    13000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-65": "orange"
+   },
+   "head": [
+    "ÇALDIRAN, VAN",
+    "*-46,4°C*"
+   ],
+   "head_t0": 0.25,
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "TR-65"
+    },
+    {
+     "type": "place",
+     "at": [
+      43.92,
+      39.14
+     ],
+     "name": "ÇALDIRAN",
+     "sub": "9 OCAK 1990",
+     "offset": [
+      150,
+      -150
+     ],
+     "size": 54
+    },
+    {
+     "type": "eyes",
+     "key": "va",
+     "at": [
+      43.2,
+      38.5
+     ],
+     "mood": "sad",
+     "look": [
+      0.5,
+      0.4
+     ],
+     "size": 0.95,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🥶",
+     "at": [
+      41.2,
+      37.6
+     ],
+     "size": 160,
+     "t0": 0.45,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Üstelik Kars *Sarıkamış*'ta bir yıl boyunca ortalama *sıfırın altında* kaldı!",
+   "say": "Üstelik Kars Sarıkamış'ta, bir yıl boyunca ortalama sıfırın altında kaldı!",
+   "cam": [
+    42.2,
+    40.7,
+    12000
+   ],
+   "hl": {
+    "TUR": "teal",
+    "TR-36": "orange"
+   },
+   "head": [
+    "SARIKAMIŞ · 1960",
+    "*YILLIK -0,2°C*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "place",
+     "at": [
+      42.59,
+      40.33
+     ],
+     "name": "SARIKAMIŞ",
+     "offset": [
+      -100,
+      -160
+     ],
+     "size": 50
+    },
+    {
+     "type": "eyes",
+     "key": "ka",
+     "at": [
+      43.2,
+      40.6
+     ],
+     "mood": "sad",
+     "look": [
+      -0.5,
+      0.2
+     ],
+     "size": 0.85,
+     "t0": 0
+    }
+   ]
+  },
+  {
+   "text": "Senin ilinde en soğuk kaç derece gördün? *Yorumlara yaz*, bilmeyen birine gönder!",
+   "say": "Senin ilinde en soğuk kaç derece gördün? Yorumlara yaz, bilmeyen birine gönder!",
+   "cam": [
+    36.2,
+    37.6,
+    3700
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TUR": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "tr",
+     "at": [
+      35.0,
+      39.0
+     ],
+     "mood": "happy",
+     "look": [
+      0.6,
+      0.1
+     ],
+     "size": 1.0,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Türkiye'de eksi 46 derece! En soğuk yer neresi? 🥶 #shorts",
+  "description": "Türkiye'nin en düşük sıcaklık rekoru eksi 46 derecenin altında. Peki bu soğuk hangi ilde ölçüldü? Tahminin Erzurum mu, Kars mı? Cevap videoda.\n\nSenin ilinde en soğuk kaç derece gördün? Yorumlara yaz!\n\nKaynak: Meteoroloji Genel Müdürlüğü, Türkiye'de kaydedilen en düşük değerler.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#kış",
+   "#kar",
+   "#soğuk",
+   "#van",
+   "#erzurum",
+   "#kars"
+  ]
+ },
+ "hl_fill": 1.0
+}

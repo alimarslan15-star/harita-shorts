@@ -1,0 +1,411 @@
+{
+ "id": "manual-istanbul-ab",
+ "title": "İstanbul, 20 AB ülkesinden kalabalık",
+ "hook": [
+  "İSTANBUL",
+  "*20 AB ÜLKESİNDEN KALABALIK*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  28.85,
+  41.25,
+  38000
+ ],
+ "beats": [
+  {
+   "text": "İstanbul, tam *20 AB ülkesinden* daha kalabalık!",
+   "say": "İstanbul, tam yirmi Avrupa Birliği ülkesinden daha kalabalık!",
+   "title": true,
+   "cam": [
+    28.85,
+    41.25,
+    38000
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TR-34": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "SENCE HANGİLERİ?",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "is",
+     "at": [
+      28.75,
+      41.12
+     ],
+     "mood": "happy",
+     "look": [
+      -0.4,
+      0.2
+     ],
+     "size": 1.1,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😮",
+     "at": [
+      29.5,
+      41.45
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "İstanbul'da tam *15 milyon 754 bin* kişi yaşıyor.",
+   "say": "İstanbul'da tam on beş milyon yedi yüz elli dört bin kişi yaşıyor.",
+   "cam": [
+    28.85,
+    41.2,
+    30000
+   ],
+   "hl": {
+    "TR-34": "teal"
+   },
+   "head": [
+    "İSTANBUL",
+    "*15,75 MİLYON*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "is",
+     "at": [
+      28.75,
+      41.12
+     ],
+     "mood": "normal",
+     "look": [
+      0.3,
+      0.3
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "TR-34"
+    }
+   ]
+  },
+  {
+   "text": "Belçika, Çekya, İsveç, Portekiz, Yunanistan…",
+   "say": "Belçika, Çekya, İsveç, Portekiz, Yunanistan…",
+   "cam": [
+    14.0,
+    46.5,
+    1550
+   ],
+   "clouds": true,
+   "cam_dur": 0.9,
+   "hl": {
+    "TUR": "teal",
+    "BEL": "yellow",
+    "CZE": "yellow",
+    "SWE": "yellow",
+    "PRT": "yellow",
+    "GRC": "yellow"
+   },
+   "hl_words": {
+    "BEL": 0,
+    "CZE": 1,
+    "SWE": 2,
+    "PRT": 3,
+    "GRC": 4
+   },
+   "head": [
+    "*{n}* ÜLKE",
+    ""
+   ],
+   "head_n": [
+    0,
+    5
+   ],
+   "head_year": true,
+   "fx": [
+    {
+     "type": "pulse",
+     "country": "BEL"
+    },
+    {
+     "type": "pulse",
+     "country": "CZE"
+    },
+    {
+     "type": "pulse",
+     "country": "SWE"
+    },
+    {
+     "type": "pulse",
+     "country": "PRT"
+    },
+    {
+     "type": "pulse",
+     "country": "GRC"
+    }
+   ]
+  },
+  {
+   "text": "Macaristan, Avusturya, Bulgaristan, Danimarka… ve *11 ülke* daha!",
+   "say": "Macaristan, Avusturya, Bulgaristan, Danimarka, ve on bir ülke daha!",
+   "cam": [
+    14.0,
+    46.5,
+    1550
+   ],
+   "hl": {
+    "TUR": "teal",
+    "BEL": "yellow",
+    "CZE": "yellow",
+    "SWE": "yellow",
+    "PRT": "yellow",
+    "GRC": "yellow",
+    "HUN": "yellow",
+    "AUT": "yellow",
+    "BGR": "yellow",
+    "DNK": "yellow",
+    "FIN": "yellow",
+    "IRL": "yellow",
+    "SVK": "yellow",
+    "HRV": "yellow",
+    "LTU": "yellow",
+    "SVN": "yellow",
+    "LVA": "yellow",
+    "EST": "yellow",
+    "LUX": "yellow",
+    "MLT": "yellow"
+   },
+   "hl_words": {
+    "HUN": 0,
+    "AUT": 1,
+    "BGR": 2,
+    "DNK": 3,
+    "FIN": 5,
+    "IRL": 5,
+    "SVK": 5,
+    "HRV": 5,
+    "LTU": 5,
+    "SVN": 5,
+    "LVA": 5,
+    "EST": 5,
+    "LUX": 5,
+    "MLT": 5
+   },
+   "head": [
+    "*{n}* ÜLKE",
+    ""
+   ],
+   "head_n": [
+    5,
+    20
+   ],
+   "head_year": true,
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      -14.0,
+      50.0
+     ],
+     "size": 150,
+     "t0": 0.6,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Peki İstanbul'dan *kalabalık* kaç AB ülkesi var?",
+   "say": "Peki İstanbul'dan kalabalık kaç Avrupa Birliği ülkesi var?",
+   "cam": [
+    14.0,
+    46.5,
+    1550
+   ],
+   "hl": {
+    "TUR": "teal",
+    "BEL": "yellow",
+    "CZE": "yellow",
+    "SWE": "yellow",
+    "PRT": "yellow",
+    "GRC": "yellow",
+    "HUN": "yellow",
+    "AUT": "yellow",
+    "BGR": "yellow",
+    "DNK": "yellow",
+    "FIN": "yellow",
+    "IRL": "yellow",
+    "SVK": "yellow",
+    "HRV": "yellow",
+    "LTU": "yellow",
+    "SVN": "yellow",
+    "LVA": "yellow",
+    "EST": "yellow",
+    "LUX": "yellow",
+    "MLT": "yellow"
+   },
+   "head": [
+    "İSTANBUL'U GEÇEN",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      -14.0,
+      50.0
+     ],
+     "size": 150,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2,
+   "cam": [
+    14.0,
+    46.5,
+    1550
+   ],
+   "hl": {
+    "TUR": "teal",
+    "BEL": "yellow",
+    "CZE": "yellow",
+    "SWE": "yellow",
+    "PRT": "yellow",
+    "GRC": "yellow",
+    "HUN": "yellow",
+    "AUT": "yellow",
+    "BGR": "yellow",
+    "DNK": "yellow",
+    "FIN": "yellow",
+    "IRL": "yellow",
+    "SVK": "yellow",
+    "HRV": "yellow",
+    "LTU": "yellow",
+    "SVN": "yellow",
+    "LVA": "yellow",
+    "EST": "yellow",
+    "LUX": "yellow",
+    "MLT": "yellow"
+   },
+   "head": [
+    "İSTANBUL'U GEÇEN",
+    "*?*"
+   ]
+  },
+  {
+   "text": "*Sadece 7!* Almanya, Fransa, İtalya, İspanya, Polonya, Romanya ve Hollanda.",
+   "say": "Sadece yedi! Almanya, Fransa, İtalya, İspanya, Polonya, Romanya ve Hollanda.",
+   "cam": [
+    14.0,
+    46.5,
+    1550
+   ],
+   "hl": {
+    "TUR": "teal",
+    "BEL": "yellow",
+    "CZE": "yellow",
+    "SWE": "yellow",
+    "PRT": "yellow",
+    "GRC": "yellow",
+    "HUN": "yellow",
+    "AUT": "yellow",
+    "BGR": "yellow",
+    "DNK": "yellow",
+    "FIN": "yellow",
+    "IRL": "yellow",
+    "SVK": "yellow",
+    "HRV": "yellow",
+    "LTU": "yellow",
+    "SVN": "yellow",
+    "LVA": "yellow",
+    "EST": "yellow",
+    "LUX": "yellow",
+    "MLT": "yellow",
+    "DEU": "orange",
+    "FRA": "orange",
+    "ITA": "orange",
+    "ESP": "orange",
+    "POL": "orange",
+    "ROU": "orange",
+    "NLD": "orange"
+   },
+   "hl_words": {
+    "DEU": 2,
+    "FRA": 3,
+    "ITA": 4,
+    "ESP": 5,
+    "POL": 6,
+    "ROU": 7,
+    "NLD": 9
+   },
+   "head": [
+    "İSTANBUL'U GEÇEN",
+    "*7 ÜLKE*"
+   ],
+   "head_t0": 0.1
+  },
+  {
+   "text": "Senin ilin hangi ülke kadar kalabalık? Kaydet, *yorumlara yaz*, takip et!",
+   "say": "Senin ilin hangi ülke kadar kalabalık? Kaydet, yorumlara yaz, takip et!",
+   "cam": [
+    28.85,
+    41.25,
+    38000
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TR-34": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "is",
+     "at": [
+      28.75,
+      41.12
+     ],
+     "mood": "happy",
+     "look": [
+      -0.4,
+      0.2
+     ],
+     "size": 1.1,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "İstanbul, 20 AB ülkesinden kalabalık! Sence hangileri? 😮 #shorts",
+  "description": "İstanbul'un nüfusu Avrupa Birliği'nin 27 ülkesinin çoğunu geride bırakıyor. Peki İstanbul'dan kalabalık kaç AB ülkesi var? Cevap videoda.\n\nSenin ilin hangi ülke kadar kalabalık? Yorumlara yaz!\n\nKaynak: TÜİK ADNKS 2025 (İstanbul 15.754.053); Eurostat, 1 Ocak 2025 ülke nüfusları.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#istanbul",
+   "#nüfus",
+   "#avrupa",
+   "#avrupabirliği",
+   "#türkiye",
+   "#ülkeler"
+  ]
+ },
+ "hl_fill": 1.0
+}

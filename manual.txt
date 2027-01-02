@@ -11,3 +11,7 @@ manual-2027-degisiklik
 manual-kopru-zammi
 manual-takvim-yillari
 manual-cihanbeyli
+manual-konya-belcika
+manual-en-soguk
+manual-istanbul-ab
+manual-gercek-boyut-kongo

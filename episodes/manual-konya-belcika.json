@@ -1,0 +1,384 @@
+{
+ "id": "manual-konya-belcika",
+ "title": "Konya, Belçika'dan büyük",
+ "hook": [
+  "KONYA",
+  "*BELÇİKA'DAN BÜYÜK*"
+ ],
+ "hud": "Haritanın Sırrı",
+ "start_cam": [
+  32.9,
+  37.35,
+  10500
+ ],
+ "beats": [
+  {
+   "text": "Konya, koca bir *Avrupa ülkesinden* daha büyük!",
+   "say": "Konya, koca bir Avrupa ülkesinden daha büyük!",
+   "title": true,
+   "cam": [
+    32.9,
+    37.35,
+    10500
+   ],
+   "hold": 0.1,
+   "hl": {
+    "TR-42": "teal"
+   },
+   "fx": [
+    {
+     "type": "badge",
+     "text": "KONYA KAÇ ÜLKEYİ GEÇİYOR?",
+     "y": 1430,
+     "size": 58,
+     "t0": 0
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "happy",
+     "look": [
+      0.4,
+      0.2
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "😎",
+     "at": [
+      35.2,
+      39.3
+     ],
+     "size": 150,
+     "t0": 0.35,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Yüzölçümü yaklaşık *41 bin km²*. Türkiye'nin en büyük ili.",
+   "say": "Yüzölçümü yaklaşık kırk bir bin kilometre kare. Türkiye'nin en büyük ili.",
+   "cam": [
+    32.9,
+    37.35,
+    13000
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "KONYA",
+    "*~41.000 km²*"
+   ],
+   "head_t0": 0.3,
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "normal",
+     "look": [
+      0.4,
+      0.2
+     ],
+     "size": 1.15,
+     "t0": 0
+    },
+    {
+     "type": "pulse",
+     "country": "TR-42"
+    }
+   ]
+  },
+  {
+   "text": "Belçika'yı alıp Konya'nın üstüne koyalım…",
+   "say": "Belçika'yı alıp Konya'nın üstüne koyalım.",
+   "cam": [
+    32.9,
+    37.35,
+    12000
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "BELÇİKA",
+    "*30.528 km²*"
+   ],
+   "head_t0": 0.2,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "BEL",
+     "src": [
+      4.65,
+      50.6
+     ],
+     "dst": [
+      32.8,
+      38.0
+     ],
+     "dst_from": [
+      29.5,
+      39.8
+     ],
+     "m0": 0.05,
+     "m1": 0.6,
+     "color": "orange"
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "surprised",
+     "look": [
+      -0.5,
+      0.4
+     ],
+     "size": 1.0,
+     "t0": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Belçika sığdı, üstüne *koca bir boşluk* kaldı!",
+   "say": "Belçika sığdı, üstüne koca bir boşluk kaldı!",
+   "cam": [
+    32.9,
+    37.35,
+    12000
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "BELÇİKA",
+    "*30.528 km²*"
+   ],
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "BEL",
+     "src": [
+      4.65,
+      50.6
+     ],
+     "dst": [
+      32.8,
+      38.0
+     ],
+     "color": "orange"
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "happy",
+     "look": [
+      0.5,
+      -0.3
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🇧🇪",
+     "at": [
+      35.2,
+      39.3
+     ],
+     "size": 140,
+     "t0": 0.3,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Arnavutluk da sığar, Slovenya da. Peki Konya kadar büyük olan *hangi ülke?*",
+   "say": "Arnavutluk da sığar, Slovenya da. Peki Konya kadar büyük olan hangi ülke?",
+   "cam": [
+    32.9,
+    37.35,
+    11500
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "KONYA KADAR",
+    "*?*"
+   ],
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "normal",
+     "look": [
+      0,
+      0.5
+     ],
+     "size": 1.0,
+     "t0": 0
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤔",
+     "at": [
+      35.2,
+      39.3
+     ],
+     "size": 150,
+     "t0": 0.4,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Düşün…",
+   "countdown": 2,
+   "cam": [
+    32.9,
+    37.35,
+    11500
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "KONYA KADAR",
+    "*?*"
+   ]
+  },
+  {
+   "text": "*İsviçre!* Konya ile neredeyse *birebir aynı* büyüklükte.",
+   "say": "İsviçre! Konya ile neredeyse birebir aynı büyüklükte.",
+   "cam": [
+    32.9,
+    37.35,
+    12000
+   ],
+   "hl": {
+    "TR-42": "teal"
+   },
+   "head": [
+    "İSVİÇRE",
+    "*41.291 km²*"
+   ],
+   "head_t0": 0.2,
+   "fx": [
+    {
+     "type": "overlay",
+     "country": "CHE",
+     "src": [
+      8.2,
+      46.8
+     ],
+     "dst": [
+      32.9,
+      38.0
+     ],
+     "dst_from": [
+      29.5,
+      39.8
+     ],
+     "m0": 0.0,
+     "m1": 0.45,
+     "color": "yellow"
+    },
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "surprised",
+     "look": [
+      0,
+      -0.4
+     ],
+     "size": 1.0,
+     "t0": 0.55
+    },
+    {
+     "type": "sticker",
+     "emoji": "🤯",
+     "at": [
+      35.2,
+      39.3
+     ],
+     "size": 150,
+     "t0": 0.5,
+     "rot": -6
+    }
+   ]
+  },
+  {
+   "text": "Senin ilin hangi ülke kadar? Beğen, *yorumlara yaz*, takip et!",
+   "say": "Senin ilin hangi ülke kadar? Beğen, yorumlara yaz, takip et!",
+   "cam": [
+    32.9,
+    37.35,
+    10500
+   ],
+   "hold": 0.5,
+   "hl": {
+    "TR-42": "teal"
+   },
+   "fx": [
+    {
+     "type": "eyes",
+     "key": "ko",
+     "at": [
+      32.6,
+      38.2
+     ],
+     "mood": "happy",
+     "look": [
+      0.4,
+      0.2
+     ],
+     "size": 1.15,
+     "t0": 0
+    }
+   ]
+  }
+ ],
+ "youtube": {
+  "title": "Konya, Belçika'dan büyük! Peki Konya kadar olan ülke hangisi? 😮 #shorts",
+  "description": "Türkiye'nin en büyük ili Konya, bazı Avrupa ülkelerinden bile büyük. Peki Konya ile neredeyse aynı büyüklükteki ülke hangisi? Cevap videoda.\n\nSenin ilin hangi ülke kadar? Yorumlara yaz!\n\nKaynak: Konya yüzölçümü TÜİK / Harita Genel Müdürlüğü; ülke yüzölçümleri BM Demografi Yıllığı.",
+  "tags": [
+   "#harita",
+   "#coğrafya",
+   "#bilgi",
+   "#shorts",
+   "#konya",
+   "#belçika",
+   "#isviçre",
+   "#avrupa",
+   "#türkiye",
+   "#yüzölçümü"
+  ]
+ },
+ "hl_fill": 1.0
+}

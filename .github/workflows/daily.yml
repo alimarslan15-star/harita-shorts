@@ -29,7 +29,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: daily-short
+  group: ${{ github.event.inputs.dry_run == 'true' && format('dry-{0}', github.run_id) || 'daily-short' }}   # deneme üretimleri paralel, yayınlar sırayla
   cancel-in-progress: false
 
 jobs:
